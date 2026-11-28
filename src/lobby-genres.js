@@ -28,6 +28,7 @@
     ["arcstep-vanguard", "Action", "RPG"],
     ["storm-evacuation", "Action", "Shooting", "Survival"],
     ["sundrift-hunt", "Action", "RPG"],
+    ["bloomlight-patrol", "Action", "Timing"],
     ["axle-circuit", "Action", "Timing"],
     ["price-tag-check", "Puzzle", "Deduction"],
     ["cloudbreak-patrol", "Action", "Shooting"],
