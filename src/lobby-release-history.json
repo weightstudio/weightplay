@@ -1105,6 +1105,10 @@
       "date": "2026-11-06T23:18:22.452Z",
       "evidence": "canonical-public-catalog"
     },
+    "storm-evacuation": {
+      "date": "2026-11-28T16:47:19.842Z",
+      "evidence": "canonical-public-catalog"
+    },
     "streak-prism": {
       "date": "2026-11-22T04:29:11+08:00",
       "evidence": "git:9b4150e2b5ba05e1aa0bb09476ea4792156c4e37"

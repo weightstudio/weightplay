@@ -26,6 +26,7 @@
   // Keep this list curated alongside each game's actual playable loop.
   const entries = [
     ["arcstep-vanguard", "Action", "RPG"],
+    ["storm-evacuation", "Action", "Shooting", "Survival"],
     ["sundrift-hunt", "Action", "RPG"],
     ["axle-circuit", "Action", "Timing"],
     ["price-tag-check", "Puzzle", "Deduction"],

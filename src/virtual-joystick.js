@@ -1,4 +1,4 @@
-/* WeightPlay shared virtual joystick. Load virtual-joystick.css?wp-media=894673e8a543f9d7 with this file. */
+/* WeightPlay shared virtual joystick. Load virtual-joystick.css?wp-media=764ae0bca825b44c with this file. */
 (function (global) {
   'use strict';
   if (global.WeightPlayJoystick) return;
