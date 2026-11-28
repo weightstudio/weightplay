@@ -1,4 +1,4 @@
-import ENV from './environment-data.mjs?wp-media=764ae0bca825b44c';
+import ENV from './environment-data.mjs?wp-media=0a8efb7a9d28c292';
 export {ENV};
 
 // These sources support the setting, not the invented person's exact experience.

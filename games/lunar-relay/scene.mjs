@@ -1,5 +1,5 @@
-import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=764ae0bca825b44c';
-import { STATIONS } from './core.mjs?wp-media=764ae0bca825b44c';
+import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=0a8efb7a9d28c292';
+import { STATIONS } from './core.mjs?wp-media=0a8efb7a9d28c292';
 
 export function mountObservatory(host, finish, pick, onContext) {
   const renderer = new T.WebGLRenderer({ alpha: true, antialias: true });

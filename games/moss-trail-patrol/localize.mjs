@@ -2,11 +2,11 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import vm from 'node:vm';
-import { routes, words } from './copy.mjs?wp-media=764ae0bca825b44c';
+import { routes, words } from './copy.mjs?wp-media=0a8efb7a9d28c292';
 
 const id = 'moss-trail-patrol';
 const origin = 'https://weightplay.com';
-const cover = origin + '/games/moss-trail-patrol/assets/cover.webp?wp-media=764ae0bca825b44c';
+const cover = origin + '/games/moss-trail-patrol/assets/cover.webp?wp-media=0a8efb7a9d28c292';
 const entry = new URL('./index.html', import.meta.url);
 const relatives = ['outpost-tactics', 'magnetwheel-guard', 'ridgewatch-keep'];
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -14,7 +14,7 @@ const route = slug => `${origin}/${slug}/games/${id}/`;
 
 function catalog() {
   const sandbox = { window: {} };
-  for (const name of ['src/lobby-data.js?wp-media=764ae0bca825b44c', 'src/game-title-registry.js?wp-media=764ae0bca825b44c']) {
+  for (const name of ['src/lobby-data.js?wp-media=0a8efb7a9d28c292', 'src/game-title-registry.js?wp-media=0a8efb7a9d28c292']) {
     vm.runInNewContext(readFileSync(new URL('../../' + name, import.meta.url), 'utf8'), sandbox, { filename: name });
   }
   return sandbox.window;

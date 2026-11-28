@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { copies, routeLanguages } from './copy.mjs?wp-media=764ae0bca825b44c';
-import { guideSections, toolNotes } from './guide.mjs?wp-media=764ae0bca825b44c';
+import { copies, routeLanguages } from './copy.mjs?wp-media=0a8efb7a9d28c292';
+import { guideSections, toolNotes } from './guide.mjs?wp-media=0a8efb7a9d28c292';
 
 const site = 'https://weightplay.com';
 const game = 'price-tag-check';
-const cover = '/games/price-tag-check/assets/cover.webp?wp-media=764ae0bca825b44c';
+const cover = '/games/price-tag-check/assets/cover.webp?wp-media=0a8efb7a9d28c292';
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const escape = value => String(value).replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -39,7 +39,7 @@ export function renderEntry(locale) {
   const slug = Object.entries(routeLanguages).find(([, lang]) => lang === locale)?.[0];
   if (!slug || !Object.hasOwn(copies, locale)) throw new Error('Unknown Price Tag Check locale: ' + locale);
   const context = { window: {} };
-  runInNewContext(read('../../src/lobby-data.js?wp-media=764ae0bca825b44c'), context, { timeout: 3500 });
+  runInNewContext(read('../../src/lobby-data.js?wp-media=0a8efb7a9d28c292'), context, { timeout: 3500 });
   const available = context.window.WONDER_LOBBY.games;
   const card = available.find(entry => entry.id === game);
   const copy = copies[locale];
