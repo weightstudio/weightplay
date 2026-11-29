@@ -6,7 +6,7 @@ if (!window.__weightPlayCastleBlockRewardExcludedGameIds) window.__weightPlayCas
 // END generated Castle Block reward exclusions
 
 window.WONDER_SITE = {
-  version: "v0.46.61",
+  version: "v0.46.62",
   localization: {
     defaultLocale: "en",
     fallbackLocale: "en",
