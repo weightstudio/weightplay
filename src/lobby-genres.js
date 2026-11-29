@@ -25,6 +25,7 @@
   // [stable catalog ID, one primary genre, optional secondary gameplay tags]
   // Keep this list curated alongside each game's actual playable loop.
   const entries = [
+    ["kelp-surge", "Action", "Shooting"],
     ["arcstep-vanguard", "Action", "RPG"],
     ["storm-evacuation", "Action", "Shooting", "Survival"],
     ["sundrift-hunt", "Action", "RPG"],

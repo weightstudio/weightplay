@@ -785,6 +785,10 @@
       "date": "2026-11-24T01:14:51.678Z",
       "evidence": "canonical-public-catalog"
     },
+    "kelp-surge": {
+      "date": "2026-11-29T00:48:42.889Z",
+      "evidence": "canonical-public-catalog"
+    },
     "kilnshift-duel": {
       "date": "2026-11-21T00:47:25+08:00",
       "evidence": "git:2a3ec63c52969638a0ddd86b20eb1cb45e52dca2"
