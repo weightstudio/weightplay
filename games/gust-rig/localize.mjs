@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { copies, routeLanguages } from './copy.mjs?wp-media=31d7dccce2a69839';
+import { copies, routeLanguages } from './copy.mjs?wp-media=b6e22fd313aa9e8f';
 
 const origin = 'https://weightplay.com';
 const id = 'gust-rig';
-const cover = '/games/gust-rig/assets/cover.webp?wp-media=31d7dccce2a69839';
+const cover = '/games/gust-rig/assets/cover.webp?wp-media=b6e22fd313aa9e8f';
 const escaping = value => String(value).replace(/[&<>"]/g, character =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[character]);
 const slugs = Object.fromEntries(Object.entries(routeLanguages).map(([key, value]) => [value, key]));
@@ -15,7 +15,7 @@ function buildInfo(locale) {
   const copy = copies[locale];
   if (!copy) throw new Error('Incomplete Gust Rig locale: ' + locale);
   const scope = { window: {} };
-  for (const name of ['lobby-data.js?wp-media=31d7dccce2a69839', 'game-title-registry.js?wp-media=31d7dccce2a69839']) {
+  for (const name of ['lobby-data.js?wp-media=b6e22fd313aa9e8f', 'game-title-registry.js?wp-media=b6e22fd313aa9e8f']) {
     runInNewContext(read('../../src/' + name), scope, { timeout: 3500 });
   }
   const { WONDER_LOBBY: lobby, WEIGHTPLAY_GAME_TITLES: titles } = scope.window;
