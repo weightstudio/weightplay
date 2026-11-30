@@ -1030,6 +1030,8 @@ const extras = {
     objective: "इन्हें क्रम से रोशन करें",
     serve: "किसी भी फ्लिपर से गेंद भेजें",
     approach: "गेंद {side} तरफ़",
+    approachL: "गेंद बाईं तरफ़",
+    approachR: "गेंद दाईं तरफ़",
     hitNow: "{side} फ्लिपर दबाएँ",
     flying: "गेंद चल रही है",
     drain: "गेंद निकास में",
