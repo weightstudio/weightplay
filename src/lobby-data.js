@@ -23,6 +23,7 @@ window.WONDER_LOBBY = {
   heroGameIds: ["color-lunchbox", "animal-zoo-idle", "bubble-bakery"],
   audiences: {
     generalGameIds: [
+      "silkline-bastion",
       "switchrail-striker",
       "winddeck-tactics",
       "boughwright",
@@ -200,6 +201,7 @@ window.WONDER_LOBBY = {
     castleBlockRewardExcludedGameIds: ["animal-crownfall"],
   },
   games: [
+    {"id":"silkline-bastion","audience":"general","status":"planned","internalOnly":true,"href":"games/silkline-bastion/","internalTrial":"index.html?preview=1","title":{"__localizedExact":true,"en":"Silkline Bastion","zh-Hant":"牽絲守陣","zh-Hans":"牵丝守阵","ja":"糸のとりで","ko":"실로 지키는 요새","es":"Bastión de Seda","pt-BR":"Bastião de Seda","fr":"Bastion de soie","de":"Seidenbastion","it":"Bastione di seta","ru":"Шёлковый бастион","hi":"रेशम का किला","ar":"حصن الحرير"},"type":{"en":"Silk barrier tower defense","zh-Hant":"拉線塔防遊戲","zh-Hans":"拉线塔防游戏","ja":"糸を張るタワーディフェンス","ko":"실을 잇는 타워 디펜스","es":"Defensa con barreras de seda","pt-BR":"Defesa com barreiras de seda","fr":"Défense avec des fils de soie","de":"Tower Defense mit Seidenfäden","it":"Difesa con fili di seta","ru":"Защита шёлковыми нитями","hi":"रेशमी अवरोध वाला रक्षा खेल","ar":"دفاع بحواجز الحرير"},"description":{"en":"Stretch silk between posts to stop invading beetles and protect the greenhouse.","zh-Hant":"在織柱間拉出絲網，攔下入侵甲蟲，守住溫室。","zh-Hans":"在织柱间拉出丝网，拦下入侵甲虫，守住温室。","ja":"柱の間に糸を張り、侵入する甲虫を止めて温室を守ろう。","ko":"기둥 사이에 실을 걸어 딱정벌레를 막고 온실을 지키세요.","es":"Tiende seda entre postes para detener escarabajos y proteger el invernadero.","pt-BR":"Estenda fios entre postes para deter besouros e proteger a estufa.","fr":"Tends des fils entre les poteaux pour arrêter les scarabées et protéger la serre.","de":"Spanne Seide zwischen Pfosten, halte Käfer auf und schütze das Gewächshaus.","it":"Tendi la seta tra i pali per fermare i coleotteri e proteggere la serra.","ru":"Натягивай шёлк между столбами, чтобы задержать жуков и защитить теплицу.","hi":"खंभों के बीच रेशम तानकर भृंगों को रोकें और ग्रीनहाउस बचाएँ।","ar":"مدّ الحرير بين الأعمدة لإيقاف الخنافس وحماية الدفيئة."},"categories":["Tower Defense","Animal Games"],"skills":["Planning","Timing"],"ages":["9+"],"art":{"kind":"image","background":"games/silkline-bastion/assets/cover.webp?wp-media=c9f775e7dce3de10","hideHero":true}},
     {
       id: "switchrail-striker", audience: "general", status: "playable",
       href: "games/switchrail-striker/", previewVideo: "assets/previews/switchrail-striker-battle.webm",
