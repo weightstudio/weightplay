@@ -25,6 +25,7 @@
   // [stable catalog ID, one primary genre, optional secondary gameplay tags]
   // Keep this list curated alongside each game's actual playable loop.
   const entries = [
+    ["winddeck-tactics", "Strategy"],
     ["boughwright", "Action", "Construction", "Physics"],
     ["floatbridge-traverse", "Action", "Platform", "Physics"],
     ["kelp-surge", "Action", "Shooting"],
