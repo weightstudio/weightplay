@@ -1145,6 +1145,10 @@
       "date": "2026-11-16T21:07:00.787Z",
       "evidence": "canonical-public-catalog"
     },
+    "switchrail-striker": {
+      "date": "2026-11-30T08:37:37.994Z",
+      "evidence": "canonical-public-catalog"
+    },
     "terrace-drop": {
       "date": "2026-11-20T08:54:35+08:00",
       "evidence": "git:7bb2ab4ea8329ce7936aa91f91895a2856f0c4da"

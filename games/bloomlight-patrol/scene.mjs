@@ -1,6 +1,6 @@
-import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=64393cabce680d71';
-import { WIDTH, DEPTH } from './stages.mjs?wp-media=64393cabce680d71';
-import { gateState } from './model.mjs?wp-media=64393cabce680d71';
+import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=c9f775e7dce3de10';
+import { WIDTH, DEPTH } from './stages.mjs?wp-media=c9f775e7dce3de10';
+import { gateState } from './model.mjs?wp-media=c9f775e7dce3de10';
 
 const STONE = 0x465a55;
 const GOLD = 0xf3a85c;
