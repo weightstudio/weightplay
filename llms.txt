@@ -409,7 +409,7 @@ Games with local saves keep progress in the current browser.
 - Pinball: https://weightplay.com/en/games/fluxrail-pinball/ — Time your flippers, charge the center rail, and light the workshop before you run out of balls.
 - River Rescue: https://weightplay.com/en/games/surge-tow/ — Read the currents, tow stranded crews, and bring them back to a safe dock.
 - Pace Runner: https://weightplay.com/en/games/windstep-circuit/ — Train your runner, read the next stretch, and set the pace through hills and headwinds.
-- Team Arena: https://weightplay.com/en/games/rotation-crown/ — Choose a captain and partner for each arena. Save the right teammates for the final round.
+- Team Arena: https://weightplay.com/en/games/rotation-crown/ — Choose a captain for each arena, add a partner when available, and save teammates for the final round.
 - Roller Coaster Park: https://weightplay.com/en/games/skyclover-park/ — Lay a roller coaster loop, load waiting guests and reinvest the fares.
 - Wildlife Reserve: https://weightplay.com/en/games/groveward/ — Restore corridors, build bridges and survey wildlife as the seasons change.
 - Element Paths: https://weightplay.com/en/games/lumenwell-paths/ — Freeze pools, bend light and power wet circuits to recover the wellstones.
