@@ -26,6 +26,7 @@
   // Keep this list curated alongside each game's actual playable loop.
   const entries = [
     ["silkline-bastion", "Tower Defense"],
+    ["box-clearance", "Sports", "Reaction", "Aim"],
     ["switchrail-striker", "Action", "Platform", "Timing"],
     ["winddeck-tactics", "Strategy"],
     ["boughwright", "Action", "Construction", "Physics"],
