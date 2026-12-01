@@ -1,11 +1,11 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {descriptions, routes, titles, types, words} from './copy.mjs?wp-media=53cbc409cc29a8db';
+import {descriptions, routes, titles, types, words} from './copy.mjs?wp-media=df991fb0ffb4f2b4';
 
 const id = 'box-clearance';
 const origin = 'https://weightplay.com';
 const sandbox = {window:{}};
-for (const file of ['lobby-data.js?wp-media=53cbc409cc29a8db','game-title-registry.js?wp-media=53cbc409cc29a8db']) {
+for (const file of ['lobby-data.js?wp-media=df991fb0ffb4f2b4','game-title-registry.js?wp-media=df991fb0ffb4f2b4']) {
   vm.runInNewContext(fs.readFileSync(new URL('../../src/' + file,import.meta.url),'utf8'),sandbox);
 }
 const games = sandbox.window.WONDER_LOBBY.games;
@@ -13,7 +13,7 @@ const registry = sandbox.window.WEIGHTPLAY_GAME_TITLES;
 const publicGame = games.find(entry => entry.id === id);
 const released = publicGame?.status === 'playable' && !publicGame.internalOnly && !publicGame.internalTrial;
 const story = JSON.parse(fs.readFileSync(new URL('../../docs/game-specs/box-clearance/newsroom-draft.json',import.meta.url),'utf8')).item.news;
-const image = origin + '/games/' + id + '/assets/cover.webp?wp-media=53cbc409cc29a8db';
+const image = origin + '/games/' + id + '/assets/cover.webp?wp-media=df991fb0ffb4f2b4';
 const urlFor = locale => origin + '/' + routes[locale] + '/games/' + id + '/';
 const esc = value => String(value).replace(/[&<>"']/g,character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[character]);
 function faq(text) {

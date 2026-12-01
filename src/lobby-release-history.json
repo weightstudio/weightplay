@@ -757,6 +757,10 @@
       "date": "2026-09-06T08:21:14+08:00",
       "evidence": "git:bb9f3549c258959ec1d6c4877d60e6c0b2e82db7"
     },
+    "grooveglass-garden": {
+      "date": "2026-12-01T00:55:23.224Z",
+      "evidence": "canonical-public-catalog"
+    },
     "grove-expeditions": {
       "date": "2026-11-26T09:07:06.952Z",
       "evidence": "canonical-public-catalog"

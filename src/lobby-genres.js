@@ -25,6 +25,7 @@
   // [stable catalog ID, one primary genre, optional secondary gameplay tags]
   // Keep this list curated alongside each game's actual playable loop.
   const entries = [
+    ["grooveglass-garden", "Reaction", "Timing"],
     ["silkline-bastion", "Tower Defense"],
     ["box-clearance", "Sports", "Reaction", "Aim"],
     ["switchrail-striker", "Action", "Platform", "Timing"],
