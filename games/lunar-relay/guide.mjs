@@ -185,15 +185,15 @@ const sections = {
 
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import { copyByLocale, routes } from './locales.mjs?wp-media=e27a2c6554a1cb2c';
+import { copyByLocale, routes } from './locales.mjs?wp-media=53cbc409cc29a8db';
 
 const id = 'lunar-relay';
 const host = 'https://weightplay.com';
 const directory = '/games/lunar-relay/';
-const poster = host + directory + 'art/poster.webp?wp-media=e27a2c6554a1cb2c';
+const poster = host + directory + 'art/poster.webp?wp-media=53cbc409cc29a8db';
 const blueprint = new URL('index.html', import.meta.url);
 const catalog = vm.createContext({ window: {} });
-for (const file of ['src/lobby-data.js?wp-media=e27a2c6554a1cb2c','src/game-title-registry.js?wp-media=e27a2c6554a1cb2c']) {
+for (const file of ['src/lobby-data.js?wp-media=53cbc409cc29a8db','src/game-title-registry.js?wp-media=53cbc409cc29a8db']) {
   const source = readFileSync(new URL('../../' + file, import.meta.url), 'utf8');
   vm.runInContext(source, catalog, {filename:file, timeout:2000});
 }
