@@ -3,10 +3,10 @@ import { readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
-import { loadTestBrowserRuntime } from '../../scripts/lib/test-browser-runtime.mjs?wp-media=7f16e1adcc9f08dd';
-import { installLocalTestNetworkPolicy, localTestOrigin, localTestBrowserArgs } from '../../scripts/local-test-network-policy.mjs?wp-media=7f16e1adcc9f08dd';
-import { STAGES } from './stages.mjs?wp-media=7f16e1adcc9f08dd';
-import { solve } from './model.mjs?wp-media=7f16e1adcc9f08dd';
+import { loadTestBrowserRuntime } from '../../scripts/lib/test-browser-runtime.mjs?wp-media=f278fa259547644e';
+import { installLocalTestNetworkPolicy, localTestOrigin, localTestBrowserArgs } from '../../scripts/local-test-network-policy.mjs?wp-media=f278fa259547644e';
+import { STAGES } from './stages.mjs?wp-media=f278fa259547644e';
+import { solve } from './model.mjs?wp-media=f278fa259547644e';
 
 const dir = process.env.GUST_RIG_EVIDENCE;
 assert(dir && process.env.WEIGHTPLAY_TEST_ORIGIN, 'Set the task-owned evidence directory and loopback origin');

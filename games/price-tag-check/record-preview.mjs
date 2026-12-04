@@ -3,9 +3,9 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { loadTestBrowserRuntime } from '../../scripts/lib/test-browser-runtime.mjs?wp-media=7f16e1adcc9f08dd';
-import { installLocalTestNetworkPolicy, localTestOrigin, localTestBrowserArgs } from '../../scripts/local-test-network-policy.mjs?wp-media=7f16e1adcc9f08dd';
-import { CASES } from './casebook.mjs?wp-media=7f16e1adcc9f08dd';
+import { loadTestBrowserRuntime } from '../../scripts/lib/test-browser-runtime.mjs?wp-media=f278fa259547644e';
+import { installLocalTestNetworkPolicy, localTestOrigin, localTestBrowserArgs } from '../../scripts/local-test-network-policy.mjs?wp-media=f278fa259547644e';
+import { CASES } from './casebook.mjs?wp-media=f278fa259547644e';
 
 const origin = localTestOrigin();
 const evidence = process.env.PRICE_EVIDENCE_DIR;

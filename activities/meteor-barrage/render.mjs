@@ -1,5 +1,5 @@
-import * as THREE from '../../games/pawflow/vendor/three/three.module.min.js?wp-media=7f16e1adcc9f08dd';
-import {shieldPositions} from './physics.mjs?v=2&wp-media=7f16e1adcc9f08dd';
+import * as THREE from '../../games/pawflow/vendor/three/three.module.min.js?wp-media=f278fa259547644e';
+import {shieldPositions} from './physics.mjs?v=2&wp-media=f278fa259547644e';
 export class MeteorScene {
   constructor(canvas,arena) {
     this.arena=arena;this.renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
