@@ -3,8 +3,8 @@ import {readFileSync,writeFileSync,statSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {loadTestBrowserRuntime} from '../../scripts/lib/test-browser-runtime.mjs?wp-media=8a7c16094b3300d8';
-import {installLocalTestNetworkPolicy,localTestBrowserArgs,localTestOrigin} from '../../scripts/local-test-network-policy.mjs?wp-media=8a7c16094b3300d8';
+import {loadTestBrowserRuntime} from '../../scripts/lib/test-browser-runtime.mjs?wp-media=8ee26fc87e9cd07b';
+import {installLocalTestNetworkPolicy,localTestBrowserArgs,localTestOrigin} from '../../scripts/local-test-network-policy.mjs?wp-media=8ee26fc87e9cd07b';
 
 const origin = localTestOrigin();
 const output = process.env.BOX_CLEARANCE_VIDEO_WORK;

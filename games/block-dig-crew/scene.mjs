@@ -1,5 +1,5 @@
-import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=8a7c16094b3300d8';
-import {LANDS} from './model.mjs?v=2&wp-media=8a7c16094b3300d8';
+import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=8ee26fc87e9cd07b';
+import {LANDS} from './model.mjs?v=2&wp-media=8ee26fc87e9cd07b';
 
 export const SLOT_COUNT=20;
 const pos = id => [((id%5)-2)*1.38,(Math.floor(id/5)-1.5)*1.35];
