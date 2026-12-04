@@ -1,4 +1,4 @@
-import {stageById} from './stage-config.mjs?wp-media=b1a327833ffa5122';
+import {stageById} from './stage-config.mjs?wp-media=1ac463cfd34a72a7';
 
 export const SAVE_KEY = 'weightplay:lantern-stride:progress:v1';
 const SAVE_LOCK = 'weightplay-lantern-stride-progress-v1';
