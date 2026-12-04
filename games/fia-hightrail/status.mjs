@@ -1,4 +1,4 @@
-import {format} from './feedback-locales.mjs?wp-media=8ee26fc87e9cd07b';
+import {format} from './feedback-locales.mjs?wp-media=ef8bce817b04de23';
 export function terrainStatus(sim,t){
  if(sim.catchMotion)return t.checkpoint;
  if(sim.motion)return t.moving;
