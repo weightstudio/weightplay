@@ -18,9 +18,9 @@ function base64Url(input) {
 }
 
 async function readLobbyGames() {
-  const code = await fs.readFile(path.join(root, "src", "lobby-data.js?wp-media=b3773490b681eeb5"), "utf8");
+  const code = await fs.readFile(path.join(root, "src", "lobby-data.js?wp-media=e294b4d5a428f1df"), "utf8");
   const sandbox = { window: {} };
-  vm.runInNewContext(code, sandbox, { filename: "lobby-data.js?wp-media=b3773490b681eeb5" });
+  vm.runInNewContext(code, sandbox, { filename: "lobby-data.js?wp-media=e294b4d5a428f1df" });
   return (sandbox.window.WONDER_LOBBY?.games || []).filter((game) => game.status === "playable");
 }
 
@@ -320,7 +320,7 @@ async function main() {
     // Reuse the authenticated token. Detailed reports never enter public assets.
     if (process.env.GA4_BEHAVIOR_REPORT_PATH) {
       try {
-        const { exportGameBehaviorReport } = await import("./lib/game-behavior-report.mjs?wp-media=b3773490b681eeb5");
+        const { exportGameBehaviorReport } = await import("./lib/game-behavior-report.mjs?wp-media=e294b4d5a428f1df");
         await exportGameBehaviorReport({
           retentionInputPath: process.env.GA4_RETENTION_INPUT_PATH || "",
           propertyId, accessToken, games, root,
