@@ -247,7 +247,7 @@
       details: "",
       locked,
       cleared,
-      poster: "/assets/interface7-redrawn/animal-echo-orchard.webp?wp-media=435718dcda19e5c5",
+      poster: "/assets/interface7-redrawn/animal-echo-orchard.webp?wp-media=43691d481c1cab79",
       posterPosition: "center"
     };
   };
