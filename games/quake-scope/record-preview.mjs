@@ -3,9 +3,9 @@ import {execFileSync} from 'node:child_process';
 import {mkdirSync, realpathSync, statSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, resolve, sep} from 'node:path';
-import {loadTestBrowserRuntime} from '../../scripts/lib/test-browser-runtime.mjs?wp-media=57fcbf313b31f15f';
-import {installLocalTestNetworkPolicy, localTestBrowserArgs, localTestOrigin} from '../../scripts/local-test-network-policy.mjs?wp-media=57fcbf313b31f15f';
-import {stages} from './stages.mjs?wp-media=57fcbf313b31f15f';
+import {loadTestBrowserRuntime} from '../../scripts/lib/test-browser-runtime.mjs?wp-media=f4b1fcd108c32a52';
+import {installLocalTestNetworkPolicy, localTestBrowserArgs, localTestOrigin} from '../../scripts/local-test-network-policy.mjs?wp-media=f4b1fcd108c32a52';
+import {stages} from './stages.mjs?wp-media=f4b1fcd108c32a52';
 
 const origin = localTestOrigin();
 const output = resolve(process.env.QUAKE_TEST_OUTPUT || '.');

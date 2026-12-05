@@ -1,5 +1,5 @@
-import DATA from './demography.mjs?wp-media=57fcbf313b31f15f';
-import {newEnvironment,validEnvironment,environmentEvent,ENV_KEYS,LOCAL_SOURCES} from './life-environment.mjs?wp-media=57fcbf313b31f15f';
+import DATA from './demography.mjs?wp-media=f4b1fcd108c32a52';
+import {newEnvironment,validEnvironment,environmentEvent,ENV_KEYS,LOCAL_SOURCES} from './life-environment.mjs?wp-media=f4b1fcd108c32a52';
 
 export {DATA};
 export const SAVE_KEY='weightplay.smallwood-lives.v2';
