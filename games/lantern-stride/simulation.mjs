@@ -1,4 +1,4 @@
-import { stageById } from './stage-config.mjs?wp-media=37e29c9a4ea11021';
+import { stageById } from './stage-config.mjs?wp-media=435718dcda19e5c5';
 
 const SHOES = Object.freeze({ balanced: { acceleration: 1, penalty: 1, topSpeed: 0 }, steady: { acceleration: .9, penalty: .8, topSpeed: 0 }, swift: { acceleration: 1.1, penalty: 1.2, topSpeed: .22 } });
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));

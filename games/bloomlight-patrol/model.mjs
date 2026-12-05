@@ -1,4 +1,4 @@
-import { DEPTH, WIDTH, equipment } from './stages.mjs?wp-media=37e29c9a4ea11021';
+import { DEPTH, WIDTH, equipment } from './stages.mjs?wp-media=435718dcda19e5c5';
 
 const OFFSETS = [[-.45, .24], [.43, .31], [0, -.44]];
 const limit = (value, min, max) => Math.min(max, Math.max(min, value));
