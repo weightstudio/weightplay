@@ -1,1 +1,1 @@
-import{PAGES as r}from"./page-copy.mjs?v=7&wp-media=43691d481c1cab79";export const guides=Object.freeze(Object.fromEntries(Object.entries(r).map(([e,t])=>[e,Object.freeze([...t.guide])])));
+import{PAGES as r}from"./page-copy.mjs?v=7&wp-media=ca94c09bf48c7391";export const guides=Object.freeze(Object.fromEntries(Object.entries(r).map(([e,t])=>[e,Object.freeze([...t.guide])])));
