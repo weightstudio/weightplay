@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { loadTestBrowserRuntime } from '../../scripts/lib/test-browser-runtime.mjs?wp-media=d6d10112172c1ae8';
-import { localTestBrowserArgs, localTestOrigin } from '../../scripts/local-test-network-policy.mjs?wp-media=d6d10112172c1ae8';
-import { routes, words } from './copy.mjs?wp-media=d6d10112172c1ae8';
-import { stages } from './stages.mjs?wp-media=d6d10112172c1ae8';
-import { witness } from '../../scripts/test-moss-trail-patrol.mjs?wp-media=d6d10112172c1ae8';
+import { loadTestBrowserRuntime } from '../../scripts/lib/test-browser-runtime.mjs?wp-media=e98eccb4e1e811d8';
+import { localTestBrowserArgs, localTestOrigin } from '../../scripts/local-test-network-policy.mjs?wp-media=e98eccb4e1e811d8';
+import { routes, words } from './copy.mjs?wp-media=e98eccb4e1e811d8';
+import { stages } from './stages.mjs?wp-media=e98eccb4e1e811d8';
+import { witness } from '../../scripts/test-moss-trail-patrol.mjs?wp-media=e98eccb4e1e811d8';
 
 const id = 'moss-trail-patrol';
 const root = localTestOrigin();
