@@ -1,1 +1,1 @@
-import"./campaign-copy.js?wp-media=4a3eaddc668a9f42";import"./game.js?wp-media=4a3eaddc668a9f42";export const GUIDE_COPY=globalThis.HabitatRescueGuideCopy;
+import"./campaign-copy.js?wp-media=e4d47d4352a2b062";import"./game.js?wp-media=e4d47d4352a2b062";export const GUIDE_COPY=globalThis.HabitatRescueGuideCopy;
