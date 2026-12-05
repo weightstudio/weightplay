@@ -1,4 +1,4 @@
-import {STAGES,EQUIPMENT} from './stages.mjs?v=6&wp-media=e98eccb4e1e811d8';
+import {STAGES,EQUIPMENT} from './stages.mjs?v=6&wp-media=51fd7377bc497abf';
 export const SAVE_KEY='weightplay-rain-roost-v6';
 export const LEGACY_KEY='weightplay-rain-roost-best';
 export const LANTERN_PRICE=15;
