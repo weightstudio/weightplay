@@ -3,9 +3,9 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync, statSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, resolve, sep} from 'node:path';
-import {loadTestBrowserRuntime} from '../../scripts/lib/test-browser-runtime.mjs?wp-media=9f341c76d3802fbf';
-import {installLocalTestNetworkPolicy, localTestBrowserArgs, localTestOrigin} from '../../scripts/local-test-network-policy.mjs?wp-media=9f341c76d3802fbf';
-import {routes} from './copy.mjs?wp-media=9f341c76d3802fbf';
+import {loadTestBrowserRuntime} from '../../scripts/lib/test-browser-runtime.mjs?wp-media=d6d10112172c1ae8';
+import {installLocalTestNetworkPolicy, localTestBrowserArgs, localTestOrigin} from '../../scripts/local-test-network-policy.mjs?wp-media=d6d10112172c1ae8';
+import {routes} from './copy.mjs?wp-media=d6d10112172c1ae8';
 
 const output = resolve(process.env.TREAD_TEST_OUTPUT || '.');
 assert(output.startsWith(resolve(tmpdir()) + sep), 'Provide TREAD_TEST_OUTPUT in the task temporary directory');
