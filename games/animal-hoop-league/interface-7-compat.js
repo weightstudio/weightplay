@@ -1,2 +1,2 @@
-/* Historical compatibility URL retained for old caches. Current game.js?wp-media=843fadaf4e6f3066 owns
+/* Historical compatibility URL retained for old caches. Current game.js?wp-media=1e7abb2a68861be7 owns
    its scene, pause, Result and leave-dialog lifecycle without global RAF patches. */
