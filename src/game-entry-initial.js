@@ -26,7 +26,7 @@
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=7378eed155c46cea`, '/src/diamond-special-progression.js?wp-media=7378eed155c46cea', '/src/diamond-special-progression.css?wp-media=7378eed155c46cea'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=fff1873ddec58b00`, '/src/diamond-special-progression.js?wp-media=fff1873ddec58b00', '/src/diamond-special-progression.css?wp-media=fff1873ddec58b00'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;

@@ -1,5 +1,5 @@
-import {MAPS} from './data.mjs?wp-media=7378eed155c46cea';
-import {monsterIndex} from './monster-index.mjs?wp-media=7378eed155c46cea';
+import {MAPS} from './data.mjs?wp-media=fff1873ddec58b00';
+import {monsterIndex} from './monster-index.mjs?wp-media=fff1873ddec58b00';
 export function bossIndex(maps=MAPS){
  return monsterIndex(maps).filter(row=>row.tier==='boss').map(({id,definition,maps})=>({id,definition,maps}));
 }
