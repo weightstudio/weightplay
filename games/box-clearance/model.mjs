@@ -1,4 +1,4 @@
-import {kits, stages} from './stages.mjs?wp-media=b3d58495c4bacc09';
+import {kits, stages} from './stages.mjs?wp-media=7d47cfe181c215c8';
 
 export const STEP = 1 / 120;
 export const LESSON = 1;
