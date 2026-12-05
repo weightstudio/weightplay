@@ -1,6 +1,6 @@
 // Complete rule explanations shared by runtime and static route generation.
 // Do not describe prototype-only three-chain/five-tile rules as this campaign.
-import {campaignCopy} from './campaign-copy.mjs?v=20260909-grove-campaign-v6&wp-media=7c9b01312c9190f7';
+import {campaignCopy} from './campaign-copy.mjs?v=20260909-grove-campaign-v6&wp-media=7378eed155c46cea';
 const rows={
  en:[
   'Plan a habitat route, use every required domino and reach the moon after completing the stage objectives.',
