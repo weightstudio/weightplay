@@ -1,11 +1,11 @@
-import { createEnemyImpactLayer } from './game-enemy-impact-3d.mjs?v=world-hit-1&wp-media=ca94c09bf48c7391';
+import { createEnemyImpactLayer } from './game-enemy-impact-3d.mjs?v=world-hit-1&wp-media=5d2de4f2e0cfea8d';
 
 const atlasUrls = new Map([
-  ["fire", new URL("./effects/fire-impact-v1.webp?wp-media=ca94c09bf48c7391", import.meta.url).href],
-  ["wind", new URL("./effects/wind-impact-v1.webp?wp-media=ca94c09bf48c7391", import.meta.url).href],
-  ["water", new URL("./effects/water-impact-v1.webp?wp-media=ca94c09bf48c7391", import.meta.url).href],
-  ["light", new URL("./effects/light-impact-v1.webp?wp-media=ca94c09bf48c7391", import.meta.url).href],
-  ["dark", new URL("./effects/dark-impact-v1.webp?wp-media=ca94c09bf48c7391", import.meta.url).href],
+  ["fire", new URL("./effects/fire-impact-v1.webp?wp-media=5d2de4f2e0cfea8d", import.meta.url).href],
+  ["wind", new URL("./effects/wind-impact-v1.webp?wp-media=5d2de4f2e0cfea8d", import.meta.url).href],
+  ["water", new URL("./effects/water-impact-v1.webp?wp-media=5d2de4f2e0cfea8d", import.meta.url).href],
+  ["light", new URL("./effects/light-impact-v1.webp?wp-media=5d2de4f2e0cfea8d", import.meta.url).href],
+  ["dark", new URL("./effects/dark-impact-v1.webp?wp-media=5d2de4f2e0cfea8d", import.meta.url).href],
 ]);
 const TILE_SIZE = 192;
 const COLUMNS = 6;
