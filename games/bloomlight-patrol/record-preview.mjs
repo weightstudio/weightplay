@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { loadTestBrowserRuntime } from '../../scripts/lib/test-browser-runtime.mjs?wp-media=9958494c0f8ecee3';
-import { installLocalTestNetworkPolicy, localTestBrowserArgs, localTestOrigin } from '../../scripts/local-test-network-policy.mjs?wp-media=9958494c0f8ecee3';
-import { gardenRoute } from '../../scripts/test-bloomlight-patrol.mjs?wp-media=9958494c0f8ecee3';
-import { stages } from './stages.mjs?wp-media=9958494c0f8ecee3';
-import { routes } from './copy.mjs?wp-media=9958494c0f8ecee3';
+import { loadTestBrowserRuntime } from '../../scripts/lib/test-browser-runtime.mjs?wp-media=4a6908692c0083fd';
+import { installLocalTestNetworkPolicy, localTestBrowserArgs, localTestOrigin } from '../../scripts/local-test-network-policy.mjs?wp-media=4a6908692c0083fd';
+import { gardenRoute } from '../../scripts/test-bloomlight-patrol.mjs?wp-media=4a6908692c0083fd';
+import { stages } from './stages.mjs?wp-media=4a6908692c0083fd';
+import { routes } from './copy.mjs?wp-media=4a6908692c0083fd';
 
 const folder = process.env.BLOOM_TEST_OUTPUT;
 assert(folder, 'The supervised run requires BLOOM_TEST_OUTPUT under the OS temporary directory.');
@@ -71,7 +71,7 @@ async function openLobbyCard(page, key) {
     await image.decode();
     return {path:new URL(image.currentSrc).pathname,width:image.naturalWidth,height:image.naturalHeight};
   });
-  assert.equal(delivery.path,'/games/bloomlight-patrol/assets/cover.webp?wp-media=9958494c0f8ecee3');
+  assert.equal(delivery.path,'/games/bloomlight-patrol/assets/cover.webp?wp-media=4a6908692c0083fd');
   assert(delivery.width>0&&delivery.width===delivery.height);
   const imageElement=await poster.elementHandle();
   await page.waitForFunction(image=>Number(getComputedStyle(image).opacity)>.99,imageElement);
