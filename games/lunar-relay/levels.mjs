@@ -1,4 +1,4 @@
-import { STATIONS } from './core.mjs?wp-media=d6ff4054955021fb';
+import { STATIONS } from './core.mjs?wp-media=ac6a10434ed657a9';
 
 // Required observation windows. One lowercase letter means the last site sees glare.
 // An isolated dot reserves the recommended round for a recharge.

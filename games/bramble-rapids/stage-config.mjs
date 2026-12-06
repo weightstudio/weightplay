@@ -1,4 +1,4 @@
-import {STAGES} from './content.mjs?wp-media=d6ff4054955021fb';
+import {STAGES} from './content.mjs?wp-media=ac6a10434ed657a9';
 export function makeStageConfig(stage){
-  return {gameId:'bramble-rapids',count:STAGES.length,poster:'/games/bramble-rapids/assets/cover.webp?wp-media=d6ff4054955021fb',background:'/assets/lobby-block-atmosphere.svg',stage};
+  return {gameId:'bramble-rapids',count:STAGES.length,poster:'/games/bramble-rapids/assets/cover.webp?wp-media=ac6a10434ed657a9',background:'/assets/lobby-block-atmosphere.svg',stage};
 }
