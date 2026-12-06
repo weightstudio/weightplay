@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import { descriptions, routes, titles, types, words } from './copy.mjs?wp-media=4a6908692c0083fd';
+import { descriptions, routes, titles, types, words } from './copy.mjs?wp-media=d6ff4054955021fb';
 
 const id = 'bloomlight-patrol';
 const origin = 'https://weightplay.com';
 const root = new URL('../../', import.meta.url);
 const sandbox = { window: {} };
-for (const file of ['lobby-data.js?wp-media=4a6908692c0083fd', 'game-title-registry.js?wp-media=4a6908692c0083fd']) {
+for (const file of ['lobby-data.js?wp-media=d6ff4054955021fb', 'game-title-registry.js?wp-media=d6ff4054955021fb']) {
   vm.runInNewContext(readFileSync(new URL('src/' + file, root), 'utf8'), sandbox);
 }
 const lobby = sandbox.window.WONDER_LOBBY.games;

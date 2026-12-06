@@ -1,5 +1,5 @@
-import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=4a6908692c0083fd';
-import {band} from './model.mjs?wp-media=4a6908692c0083fd';
+import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=d6ff4054955021fb';
+import {band} from './model.mjs?wp-media=d6ff4054955021fb';
 
 export function createBench(host, reducedMotion) {
   const renderer = new T.WebGLRenderer({antialias: true, powerPreference: 'low-power'});
