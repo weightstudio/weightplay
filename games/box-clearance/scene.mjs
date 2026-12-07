@@ -1,5 +1,5 @@
-import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=4ea77024c6d83eaf';
-import {closedWing, current, landing, location, TRACK_Z} from './model.mjs?wp-media=4ea77024c6d83eaf';
+import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=88015c41d83c5080';
+import {closedWing, current, landing, location, TRACK_Z} from './model.mjs?wp-media=88015c41d83c5080';
 
 export function createPitch(host, reduced) {
   const renderer = new T.WebGLRenderer({antialias:true,powerPreference:'low-power'});
