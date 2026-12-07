@@ -20,7 +20,7 @@
 
   const $ = (id) => document.getElementById(id);
   const GAME_ID = "animal-penalty-cup";
-  const GAME_VERSION = 19;
+  const GAME_VERSION = Number(document.body.dataset.wpGameVersion.slice(1));
   const INTERFACE_VERSION = 10;
   const LOCALES = ["en","zh-Hant","zh-Hans","ja","ko","es","pt-BR","fr","de","it","ru","hi","ar"];
   const LOCALE_LABELS = {en:"English","zh-Hant":"繁體中文","zh-Hans":"简体中文",ja:"日本語",ko:"한국어",es:"Español","pt-BR":"Português",fr:"Français",de:"Deutsch",it:"Italiano",ru:"Русский",hi:"हिन्दी",ar:"العربية"};
@@ -157,10 +157,16 @@
   function zoneKeyUp(index,event){if((event.key===" "||event.key==="Enter")&&match?.phase==="shoot-ready"&&match.holding&&match.heldZone===index){event.preventDefault();commitShot(index)}}
   function powerBucket(value){const start=match.level.sweetStart,end=start+match.level.sweetWidth;if(value>=start&&value<=end)return"perfect";if(value<start-.25)return"low";return value>end?"high":"good"}
   function keeperTarget(){return match.repeats>=1&&match.lastShot!==null?match.lastShot:Math.floor(seeded(match.stage,match.round,71)*6)}
+  function keeperCanReachLowShot(chapter, bucket, keeperZone, shotZone) {
+    const rowDistance = Math.abs(Math.floor(keeperZone / 3) - Math.floor(shotZone / 3));
+    const columnDistance = Math.abs(keeperZone % 3 - shotZone % 3);
+    return chapter >= 1 && bucket === "low" && rowDistance + columnDistance === 1;
+  }
   function commitShot(zone){
     if(match?.phase!=="shoot-ready"||paused||!Number.isInteger(zone)||!ZONES[zone])return;const power=match.power,bucket=powerBucket(power),keeperZone=keeperTarget();match.holding=false;match.heldZone=null;match.phase="shot-flight";refreshZoneAvailability();match.mutable=true;openingLesson.accept("shoot",{accepted:true});
-    const repeat=match.lastShot===zone?match.repeats+1:0;match.repeats=repeat;match.lastShot=zone;const wide=power>.98;const goal=!wide&&(keeperZone!==zone||(bucket==="perfect"&&repeat<2));if(bucket==="perfect")match.perfectShots++;
-    track("shot_committed",{zone,power:bucket,round:match.round+1});beep("sport.kick");animateBall(zone,wide);animateKeeper(keeperZone);$("strikerArt").classList.add("kick");setStatus("shoot");schedule(()=>{if(!wide)impactAt(zone);if(goal){match.player++;match.playerMarks[match.round]="goal";setStatus(bucket==="perfect"?"perfectGoal":"goal");beep("sport.goal")}else if(wide){match.playerMarks[match.round]="miss";setStatus("wide");beep("feedback.error")}else{match.playerMarks[match.round]="miss";setStatus(repeat>=2?"repeatSaved":"opponentSaved");beep("sport.bounce")}track("shot_result",{zone,power:bucket,round:match.round+1,outcome:goal?"goal":wide?"wide":"saved"});renderScores();schedule(prepareDefence,1050)},560);
+    const repeat=match.lastShot===zone?match.repeats+1:0;match.repeats=repeat;match.lastShot=zone;const wide=power>.98;const reachedLowShot = keeperCanReachLowShot(match.level.chapter, bucket, keeperZone, zone);
+    const goal=!wide&&!reachedLowShot&&(keeperZone!==zone||(bucket==="perfect"&&repeat<2));if(bucket==="perfect")match.perfectShots++;
+    track("shot_committed",{zone,power:bucket,round:match.round+1});beep("sport.kick");animateBall(zone,wide);animateKeeper(reachedLowShot ? zone : keeperZone);$("strikerArt").classList.add("kick");setStatus("shoot");schedule(()=>{if(!wide)impactAt(zone);if(goal){match.player++;match.playerMarks[match.round]="goal";setStatus(bucket==="perfect"?"perfectGoal":"goal");beep("sport.goal")}else if(wide){match.playerMarks[match.round]="miss";setStatus("wide");beep("feedback.error")}else{match.playerMarks[match.round]="miss";setStatus(repeat>=2?"repeatSaved":"opponentSaved");beep("sport.bounce")}track("shot_result",{zone,power:bucket,round:match.round+1,outcome:goal?"goal":wide?"wide":"saved"});renderScores();schedule(prepareDefence,1050)},560);
   }
   function prepareDefence(){resetActors();match.phase="cue-wait";match.defendChoice=null;$("turnLabel").textContent=t("defend");setStatus("defendHint");refreshZoneAvailability();const target=Math.floor(seeded(match.stage,match.round,match.rival,131)*6);match.defendTarget=target;if(match.level.feint){let fake=(target+1+Math.floor(seeded(match.stage,match.round,151)*5))%6;if(fake===target)fake=(fake+1)%6;showCue(fake,true);setStatus("fakeCue");schedule(()=>{clearCue();schedule(()=>showRealCue(target),350)},600)}else schedule(()=>showRealCue(target),1000)}
   function showCue(zone,fake){const point=zonePoint(zone),cue=$("cue");cue.style.left=`${point.x}%`;cue.style.top=`${point.y}%`;cue.className=`cue ${fake?"fake":"real"}`;const button=$("goalGrid").querySelector(`[data-zone="${zone}"]`);if(!button)return;button.classList.add(fake?"cue-fake":"cue-real");if(!fake){button.setAttribute("aria-current","true");button.setAttribute("aria-label",t("defendTarget",{zone:zoneLabel(zone)}))}}
