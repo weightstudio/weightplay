@@ -183,7 +183,7 @@ function renderHUD(){
   $('stageValue').textContent=String(s.id);$('catchValue').textContent=`${run.caught} / ${s.target}`;$('comboValue').textContent=String(run.combo);
   $('goalLine').textContent=objective(s,true);
   const next=s.events.find(event=>event.kind!=='leaf'&&event.at>run.time);
-  $('landingCue').textContent=next?`${t('landing')} · ${t('lane')} ${next.lane+1}${next.kind==='gold'?` · ${t('gold')}`:''}`:t('complete');
+  $('landingCue').textContent=next?`${t('landing')} · ${t('lane')} ${next.lane+1}${next.kind==='gold'?` · ${t('gold')}`:''}`:'';
   $('windLabel').textContent=next?.wind?`${t('wind')} ${next.wind>0?'→':'←'}`:t('calm');
   $('timeLabel').textContent=`${t('time')} ${Math.max(0,Math.ceil(s.duration-run.time))}s`;
   updateLaneControls(next);
@@ -247,6 +247,7 @@ function finish(result){
   $('resultStars').textContent=result.win?'★'.repeat(result.stars)+'☆'.repeat(3-result.stars):'☆☆☆';
   $('resultStars').setAttribute('aria-label',`${t('stars')} ${result.stars} / 3`);
   $('resultSummary').textContent=`${objective(run.stage,true)} · ${t('score')} ${result.score}`;
+  if (result.win && result.stars < 3) $('resultSummary').append(document.createElement('br'), t('starText'));
   $('saveNotice').textContent=everPractice?t('practice'):saveFailed?t('saveError'):result.win&&[5,10].includes(cleared())&&cleared()>wasCleared?`${t('unlock')} · ${t(cleared()===5?'net':'magnet')}`:'';
   $('nextButton').disabled=!result.win||selected===29||saveFailed;
   openModal($('resultView'),!$('nextButton').disabled?$('nextButton'):$('replayButton'));
