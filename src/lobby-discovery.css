@@ -1125,6 +1125,13 @@ body.general-lobby-page #lobbyToast[data-kind="removed"]::before { background: #
   12%, 84% { opacity: 1; translate: 0; }
   100% { opacity: 0; translate: 0 -4px; }
 }
+/* Forced colors remove gradients. Keep the dialog and notice opaque over art. */
+@media (forced-colors: active) {
+  body.general-lobby-page .demon-event-dialog,
+  body.general-lobby-page #lobbyToast { background: Canvas; color: CanvasText; border-color: CanvasText; }
+  body.general-lobby-page .spotlight-game--poster > div::before { content: none; }
+  body.general-lobby-page .favorite-toggle.active::before { border: 2px solid Highlight; }
+}
 @media (prefers-reduced-motion: reduce) {
   body.general-lobby-page #lobbyToast { animation: none; }
   body.general-lobby-page .general-hero-scene { transition: none; }
