@@ -3,11 +3,19 @@ body.general-lobby-page .lobby-topbar {direction:ltr;}
 /* General lobby storefront. Loaded only by General entrypoints; gameplay and
    Kids retain the shared stylesheet. See specialist-lobby-discovery.md. */
 body.general-lobby-page {
-  --lobby-skin-panel: #061c29c9;
-  --lobby-skin-control: #0e2c3b;
-  --lobby-skin-selected: #1b514f80;
-  --lobby-skin-line: #5d899b88;
-  --lobby-skin-poster: #0c2332;
+  --lobby-skin-panel: #071c32e6;
+  --lobby-skin-control: #133553;
+  --lobby-skin-selected: #116579;
+  --lobby-skin-line: #75bbdc70;
+  --lobby-skin-poster: #0b203b;
+  --lobby-light: var(--hall-selected-edge, #73f4ec);
+  --lobby-bevel: inset 0 1px #ffffff24, inset 0 -3px #02091c45, 0 2px 0 #020c1b88;
+  --lobby-key: linear-gradient(165deg, #ffffff0f, transparent 62%), var(--lobby-skin-control);
+  --lobby-selected-key: linear-gradient(118deg, #ffffff16 25%, transparent 25% 70%, #ffffff09 70%),
+    linear-gradient(#ffffff14, #000c2d36), var(--lobby-skin-selected);
+  --lobby-card-shadow: 0 3px 0 #031122, 0 6px 12px #01091655;
+  --lobby-caption: linear-gradient(0deg, #04112bfa, #061733df 45%, transparent);
+  --lobby-forward: 90deg;
   --lobby-scene-tint: #08233322;
   --lobby-ink: #173b32;
   --lobby-muted: #62766c;
@@ -92,15 +100,52 @@ body.general-lobby-page .spotlight-game h3 { margin: 5px 0; font-size: 16px; lin
 body.general-lobby-page .spotlight-game p { display: none; }
 body.general-lobby-page .spotlight-game span { margin: 0; padding: 0; border: 0; background: none; color: #d8ebd9; font-size: 11px; }
 
+body.general-lobby-page .quick-pick-btn::after {
+  content: ""; display: block; width: 21px; height: 21px; margin: auto; border-radius: 5px;
+  transform: rotate(-12deg); box-shadow: inset 0 -2px #a9591a, 0 2px 4px #0006;
+  background: radial-gradient(circle, #341e0b 1.6px, transparent 2px) center / 100% 100%,
+    radial-gradient(circle, #341e0b 1.6px, transparent 2px) 0 -1px / 50% 50%, linear-gradient(#fff3a0, #ffb82a);
+}
+html[dir="rtl"] body.general-lobby-page { --lobby-forward: 270deg; }
+
+/* A shared action face for the featured entry and the activity dialog. */
+body.general-lobby-page .lobby-hero .spotlight-game span,
+body.general-lobby-page .demon-event-dialog-actions .demon-event-dialog-play {
+  border: 1px solid #fff49f; border-radius: 10px;
+  background: linear-gradient(115deg, transparent 15%, #fff6 15% 21%, transparent 21% 24%, #fff4 24% 26%, transparent 26%),
+    linear-gradient(#fff19b, #ffda49 48%, #ffc129 50%, #ffa51c);
+  color: #381c03; font-weight: 900; text-shadow: 0 1px #fff6b6;
+  box-shadow: inset 0 2px #ffffcf, inset 0 -2px #ee8513, 0 3px #a94f0c, 0 6px 12px #020a1e80;
+}
+body.general-lobby-page .spotlight-game:hover span,
+body.general-lobby-page .demon-event-dialog-play:hover { filter: brightness(1.08); }
+body.general-lobby-page .spotlight-game:active span,
+body.general-lobby-page .demon-event-dialog-play:active { translate: 0 2px; }
+body.general-lobby-page .spotlight-game small {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px;
+  border: 1px solid #ffe49788; border-radius: 6px; background: #091329a6;
+  color: #ffe691; font-weight: 800; line-height: 1.25;
+}
+body.general-lobby-page .spotlight-game small::before {
+  content: ""; width: 1em; height: 1em; background: #ffda43;
+  clip-path: polygon(50% 0, 65% 32%, 100% 38%, 75% 63%, 81% 100%, 50% 82%, 18% 100%, 25% 63%, 0 38%, 36% 32%);
+}
+body.general-lobby-page .spotlight-game h3 { text-shadow: 0 3px 0 #10224b, 0 5px 10px #0008; }
+
 /* Reuse the entry poster as a seamless banner when no wide scene is supplied. */
 body.general-lobby-page .lobby-hero .spotlight-game.spotlight-game--poster { display: flex; }
 body.general-lobby-page .lobby-hero .spotlight-game.spotlight-game--poster::before {
   content: ''; position: absolute; z-index: -3; inset: -12px;
-  background: var(--spotlight-art) center / cover; filter: blur(10px); opacity: 1;
+  background: var(--spotlight-art) center / cover; filter: blur(7px); opacity: 1;
 }
 body.general-lobby-page .lobby-hero .spotlight-game.spotlight-game--poster::after {
   content: ''; position: absolute; z-index: -1; inset: 0;
-  background: linear-gradient(90deg, #061c2bf5, #061c2b88 45%, #061c2b00 78%);
+  background:
+    linear-gradient(117deg, transparent 34%, #43caff10 34% 35%, transparent 35% 37%, #43caff12 37% 45%, transparent 45%),
+    radial-gradient(#76faff18 1px, transparent 1.4px) 0 0 / 8px 8px,
+    radial-gradient(ellipse at top, #22ccee55, transparent 67%), linear-gradient(135deg, #105e7a, #102555 54%, #101b41);
+  /* Keep the fade anchored to the square art, even on an ultrawide stage. */
+  mask-image: linear-gradient(var(--lobby-forward), black, #000f max(37%, 100% - var(--poster-size)), transparent max(74%, 100% - var(--poster-size) * .58));
 }
 body.general-lobby-page .lobby-hero .spotlight-game.spotlight-game--poster > img {
   position: absolute; z-index: -2; inset: 0 0 0 auto;
@@ -112,9 +157,6 @@ body.general-lobby-page .lobby-hero .spotlight-game.spotlight-game--poster > div
 html[dir='rtl'] body.general-lobby-page .lobby-hero .spotlight-game.spotlight-game--poster > img {
   inset: 0 auto 0 0; object-position: left center;
   mask-image: linear-gradient(270deg, transparent, #000 28%);
-}
-html[dir='rtl'] body.general-lobby-page .lobby-hero .spotlight-game.spotlight-game--poster::after {
-  background: linear-gradient(270deg, #061c2bf5, #061c2b88 45%, #061c2b00 78%);
 }
 body.general-lobby-page .lobby-hero .sound-toggle { inset: auto auto 14px 20px; width: 36px; height: 36px; min-height: 36px; background: #143e35cc; border: 1px solid #83a594; }
 body.general-lobby-page .weightplay-version-badge { display: block !important; }
@@ -213,15 +255,15 @@ body.general-lobby-page #latestGames .hero-game-card.has-visual-identity { grid-
 body.general-lobby-page #latestGames .hero-game-art-identity {
   position:absolute; inset-inline:0; top:auto; bottom:0; z-index:2; display:grid; grid-template-columns:minmax(0,1fr);
   align-content:end; gap:3px; width:auto; height:auto; padding:30px 9px 9px; overflow:hidden;
-  border:0; border-radius:0; background:linear-gradient(0deg,#071721f2 0%,#071721c9 40%,#07172100 100%);
-  color:#fff; text-align:start; pointer-events:none;
+  border:0; border-radius:0; background:var(--lobby-caption);
+  color:#fff; text-align:center; justify-items:stretch; pointer-events:none;
 }
 body.general-lobby-page #latestGames .hero-game-art-identity :is(strong,small) {
   display:-webkit-box; min-width:0; overflow:hidden; color:#fff; text-shadow:0 1px 3px #000b;
-  -webkit-box-orient:vertical; overflow-wrap:anywhere;
+  -webkit-box-orient:vertical; -webkit-line-clamp:2; white-space:normal; overflow-wrap:anywhere; text-wrap:balance;
 }
-body.general-lobby-page #latestGames .hero-game-art-identity strong { font-size:13px; font-weight:900; line-height:1.12; -webkit-line-clamp:2; }
-body.general-lobby-page #latestGames .hero-game-art-identity small { color:#f3dfae; font-size:10px; font-weight:800; line-height:1.15; -webkit-line-clamp:1; }
+body.general-lobby-page #latestGames .hero-game-art-identity strong { font-size:clamp(13px,1.1vw,16px); font-weight:900; line-height:1.12; }
+body.general-lobby-page #latestGames .hero-game-art-identity small { color:#9be9ff; font-size:11px; font-weight:800; line-height:1.15; }
 body.general-lobby-page #heroGames .hero-game-copy { min-height: 64px; padding: 8px 10px; gap: 4px; }
 body.general-lobby-page .hero-game-rank { position: static; inset: auto; transform: none; order: -1; justify-self: start; max-width: 100%; padding: 0; background: none; color: #7a6842; font-size: 11px; line-height: 1.2; overflow-wrap: anywhere; }
 body.general-lobby-page .topic-preview-label { justify-self:start; padding:2px 6px; border:1px solid var(--hall-selected-edge,#ffb6ce); background:var(--hall-surface-deep,#28172f); color:var(--hall-text,#fff3f7); font-size:10px; font-weight:800; line-height:1.15; }
@@ -512,7 +554,8 @@ body.general-lobby-page #catalogPagination button { border: 2px solid var(--hall
 body.general-lobby-page .continue-playing-card { border: 2px solid var(--hall-border, #5b7974); border-radius: 3px; background: var(--hall-surface, #16383f); box-shadow: 0 4px 0 var(--hall-shadow, #071c23); }
 body.general-lobby-page .continue-playing-card:is(:hover,:focus,:active) { background: var(--hall-selected, #254f4e); color: var(--hall-text, #f4f3d9); }
 body.general-lobby-page .continue-playing-card:is(:hover,:focus,:active) :is(strong,small) { color: var(--hall-text, #f4f3d9); }
-body.general-lobby-page .favorite-toggle::before { border-radius: 3px; }
+body.general-lobby-page .favorite-toggle::before { border-radius: 50%; box-shadow: inset 0 1px #fff3, 0 2px 5px #040e2866; }
+body.general-lobby-page .favorite-toggle:not(.active)::before { background: #071635e6; border-color: #fff9; }
 
 body.general-lobby-page .lobby-kids-gateway { border: 2px solid var(--hall-border, #7fbe83); border-radius: 3px; background: var(--hall-selected, #285d4d); color: var(--hall-text, #f3f4cc); box-shadow: 0 5px 0 var(--hall-shadow, #102d2e); }
 body.general-lobby-page .lobby-kids-gateway :is(span,strong) { color: var(--hall-text, #eff4d6); }
@@ -879,11 +922,10 @@ body.general-lobby-page .demon-event-dialog-done { display: inline-flex; align-i
 body.general-lobby-page .demon-event-unavailable:disabled { border-color: #7e8f91; background: #33464e; color: #e4e8de; box-shadow: inset 0 2px 0 #53666b, 0 2px 0 #17272d; cursor: not-allowed; }
 body.general-lobby-page .demon-event-details:focus-visible,
 body.general-lobby-page .demon-event-dialog :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-body.general-lobby-page .demon-event-dialog { position: fixed; inset: 50% auto auto 50%; width: min(420px, calc(100vw - 32px)); max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 32px); box-sizing: border-box; overflow: auto; transform: translate(-50%,-50%); margin: 0; padding: 24px; border: 3px solid #d8955a; border-radius: 4px; background: linear-gradient(145deg,#1a2d3a,#273f49); color: #fff7df; box-shadow: inset 0 4px 0 #536b70, 0 8px 0 #111e28; }
+body.general-lobby-page .demon-event-dialog { position: fixed; inset: 50% auto auto 50%; width: min(420px, calc(100vw - 32px)); max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 32px); box-sizing: border-box; overflow: auto; transform: translate(-50%,-50%); margin: 0; color: #fff7df; }
 body.general-lobby-page .demon-event-dialog::backdrop { background: #07141cbb; }
-body.general-lobby-page .demon-event-dialog form { position: absolute; top: 8px; right: 8px; margin: 0; }
+body.general-lobby-page .demon-event-dialog form { position: absolute; top: 8px; inset-inline-end: 8px; margin: 0; }
 body.general-lobby-page .demon-event-close { width: 44px; height: 44px; border: 1px solid #9aaead; background: #334c53; color: #fff8e5; font-size: 28px; line-height: 1; cursor: pointer; }
-body.general-lobby-page .demon-event-dialog h2 { margin: 14px 42px 8px 0; color: #ffe29a; font-size: 20px; line-height: 1.2; }
 body.general-lobby-page .demon-event-dialog h3 { margin: 0 0 14px; color: #fff4d4; font-size: 24px; }
 body.general-lobby-page .demon-event-dialog p { color: #f0f0e2; font-size: 15px; line-height: 1.55; }
 body.general-lobby-page .demon-event-dialog-done { margin-top: 10px; }
@@ -917,20 +959,53 @@ body.general-lobby-page .demon-event-count{margin-top:9px;font-size:11px;align-i
 body.general-lobby-page .demon-event-actions{gap:8px;margin-top:10px;align-items:center}
 body.general-lobby-page .demon-event-actions button{margin:0;min-height:44px;line-height:1.2;padding:8px 12px;box-shadow:none}
 body.general-lobby-page .demon-event-actions .demon-event-details{background:transparent;border-color:transparent;color:#cfe2e7;font-weight:650;text-decoration:underline;text-underline-offset:3px;padding-inline:4px}
-body.general-lobby-page .demon-event-dialog{padding:24px;border-width:2px;border-radius:8px;background:linear-gradient(145deg,#172a38,#273948);box-shadow:0 12px 40px #0008}
-body.general-lobby-page .demon-event-dialog .demon-event-close{width:44px;height:44px;border-radius:6px;font-size:23px;background:transparent;border-color:transparent;color:#dbe6e9}
-body.general-lobby-page .demon-event-dialog-heading{padding-right:36px;margin-bottom:18px}
-body.general-lobby-page .demon-event-dialog .demon-event-dialog-eyebrow{font-size:11px;letter-spacing:.08em;margin:0 0 7px;color:#b9cdd3}
-body.general-lobby-page .demon-event-dialog h2{margin:0;font-size:26px;line-height:1.25}
-body.general-lobby-page .demon-event-dialog-body{display:grid;gap:12px}
-body.general-lobby-page .demon-event-dialog-body p{margin:0;font-size:14px;line-height:1.65}
-body.general-lobby-page .demon-event-dialog-schedule{padding:11px 12px;border:1px solid #7e9ca244;border-radius:5px;background:#11232b66;color:#ffe1a2}
-body.general-lobby-page .demon-event-dialog .demon-event-dialog-reward{font-size:12px;color:#bcced3}
-body.general-lobby-page .demon-event-dialog-actions{display:flex;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid #78949a44}
-body.general-lobby-page .demon-event-dialog-actions .demon-event-dialog-play{width:100%;height:44px;min-height:44px;margin:0;padding:8px 16px;border-radius:5px;font-size:14px;box-shadow:none}
+/* Activity artwork and accent follow the selected event into its details. */
+body.general-lobby-page :is(.demon-event-card, .demon-event-dialog) {
+  --event-accent: #ffb8ed;
+  --event-color: #572c83;
+  --event-edge: #b77cf3;
+  --event-banner: linear-gradient(115deg, transparent 70%, #ffffff08 70% 75%, transparent 75% 77%, #ffffff0b 77%),
+    linear-gradient(150deg, var(--event-color), #0c1939);
+}
+body.general-lobby-page [data-activity="meteor-barrage"] {
+  --event-accent: #82f4ff;
+  --event-color: #066ca1;
+  --event-edge: #39c6fa;
+}
+body.general-lobby-page .demon-event-dialog {
+  --dialog-pad: clamp(16px, 5vw, 24px);
+  padding: var(--dialog-pad); border: 2px solid var(--event-edge); border-radius: 16px;
+  background: linear-gradient(150deg, #172e50, #09172f); box-shadow: 0 6px #040c20, 0 20px 60px #0009;
+}
+body.general-lobby-page .demon-event-dialog .demon-event-close {
+  border-radius: 10px; font-size: 23px; background: #07163599; border-color: #ffffff52; color: white;
+}
+body.general-lobby-page .demon-event-dialog-heading {
+  display: grid; grid-template-columns: clamp(58px, 19vw, 88px) minmax(0, 1fr); column-gap: 14px;
+  margin: calc(-1 * var(--dialog-pad)) calc(-1 * var(--dialog-pad)) 16px;
+  padding: 14px; padding-inline-end: 58px; border-bottom: 1px solid var(--event-edge);
+  background: var(--event-banner); overflow-wrap: anywhere;
+}
+body.general-lobby-page .demon-event-dialog-heading::before {
+  content: ""; grid-row: 1 / 3; align-self: center; aspect-ratio: 1; border: 1px solid #ffffff69;
+  border-radius: 10px; background: var(--activity-art) center / cover; box-shadow: 0 3px 6px #03051e99;
+}
+body.general-lobby-page .demon-event-dialog .demon-event-dialog-eyebrow {
+  align-self: end; font-size: 12px; letter-spacing: .08em; margin: 0 0 4px; color: var(--event-accent);
+}
+body.general-lobby-page .demon-event-dialog h2 { margin: 0; font-size: clamp(20px, 6vw, 26px); line-height: 1.25; color: white; }
+body.general-lobby-page .demon-event-dialog-body { display: grid; gap: 12px; overflow-wrap: anywhere; }
+body.general-lobby-page .demon-event-dialog-body p { margin: 0; font-size: 14px; line-height: 1.65; }
+body.general-lobby-page .demon-event-dialog-body [data-event-body] { color: #cedff6; }
+body.general-lobby-page .demon-event-dialog-body .demon-event-dialog-schedule {
+  padding: 10px 12px; border-inline-start: 3px solid var(--event-edge); border-radius: 5px; background: #05112b99; color: var(--event-accent);
+}
+body.general-lobby-page .demon-event-dialog .demon-event-dialog-reward { font-size: 13px; color: #ffe8af; }
+body.general-lobby-page .demon-event-dialog-actions { display: flex; margin-top: 18px; }
+body.general-lobby-page .demon-event-dialog-actions .demon-event-dialog-play { width: 100%; min-height: 46px; margin: 0; padding: 8px 16px; font-size: 16px; }
 body.general-lobby-page .demon-event-preview[data-motion="on"] .demon-event-art img{animation:none;translate:none;scale:1}
 @media(min-width:1120px){body.general-lobby-page .desktop-filter-rail .demon-event-preview{grid-template-columns:1fr;gap:12px;padding:9px}body.general-lobby-page .desktop-filter-rail .demon-event-art{width:100%;height:auto;aspect-ratio:1}body.general-lobby-page .desktop-filter-rail .demon-event-actions{gap:3px;margin-top:10px}body.general-lobby-page .desktop-filter-rail .demon-event-actions .demon-event-play{width:100%;min-height:44px}body.general-lobby-page .desktop-filter-rail .demon-event-actions .demon-event-details{width:auto;align-self:center}body.general-lobby-page .desktop-filter-rail .demon-event-copy h3{font-size:16px}}
-@media(max-width:360px){body.general-lobby-page .demon-event-preview{grid-template-columns:86px minmax(0,1fr);gap:10px;padding:10px}body.general-lobby-page .demon-event-art{width:86px;height:86px}body.general-lobby-page .demon-event-line{font-size:10px}body.general-lobby-page .demon-event-copy h3{font-size:16px}body.general-lobby-page .demon-event-actions{gap:3px}body.general-lobby-page .demon-event-actions button{padding-inline:8px}body.general-lobby-page .demon-event-dialog{width:calc(100vw - 24px);padding:20px}body.general-lobby-page .demon-event-dialog h2{font-size:23px}}
+@media(max-width:360px){body.general-lobby-page .demon-event-preview{grid-template-columns:86px minmax(0,1fr);gap:10px;padding:10px}body.general-lobby-page .demon-event-art{width:86px;height:86px}body.general-lobby-page .demon-event-line{font-size:10px}body.general-lobby-page .demon-event-copy h3{font-size:16px}body.general-lobby-page .demon-event-actions{gap:3px}body.general-lobby-page .demon-event-actions button{padding-inline:8px}body.general-lobby-page .demon-event-dialog{width:calc(100vw - 24px)}}
 
 /* Quiet event bulletin: artwork supports the title without becoming a second hero. */
 body.general-lobby-page .demon-event-preview {
@@ -954,24 +1029,24 @@ body.general-lobby-page .demon-event-card:active { background: #d4e3e914; }
 body.general-lobby-page .demon-event-card:focus-visible { outline: 2px solid #e7d4a3; outline-offset: -2px; }
 body.general-lobby-page .demon-event-card .demon-event-art {
   position: relative; display: block; width: 84px; height: 84px; aspect-ratio: 1;
-  box-sizing: border-box; overflow: hidden; border: 1px solid #89748766;
-  border-radius: 6px; background: #202938;
+  box-sizing: border-box; overflow: hidden; border: 0; border-radius: 0;
+  mask-image: linear-gradient(var(--lobby-forward), black 68%, transparent);
 }
 body.general-lobby-page .demon-event-card .demon-event-art img { width: 100%; height: 100%; object-fit: cover; }
 body.general-lobby-page .demon-event-card-copy { display: grid; align-content: center; gap: 6px; min-width: 0; padding-block: 3px; }
 body.general-lobby-page .demon-event-label {
-  display: flex; align-items: center; gap: 6px; color: #bdaac5;
+  display: flex; align-items: center; gap: 6px; color: var(--event-accent);
   font-size: 10px; font-weight: 650; line-height: 1.3; letter-spacing: .04em;
 }
-body.general-lobby-page .demon-event-label::before { content: ""; flex: 0 0 4px; width: 4px; height: 4px; border-radius: 50%; background: #bea0c2; }
+body.general-lobby-page .demon-event-label::before { content: ""; flex: 0 0 4px; width: 4px; height: 4px; transform: rotate(45deg); background: currentColor; box-shadow: 0 0 5px currentColor; }
 body.general-lobby-page .demon-event-title {
   display: block; position: static; width: auto; padding: 0; margin: 0;
-  overflow: visible; background: none; color: #f5efe2;
+  overflow: visible; background: none; color: #fff;
   font-size: 19px; font-weight: 800; line-height: 1.2;
   text-shadow: none; white-space: normal; overflow-wrap: anywhere;
 }
-body.general-lobby-page .demon-event-card-schedule { color: #aebfc5; font-size: 11px; font-weight: 450; line-height: 1.45; overflow-wrap: anywhere; }
-body.general-lobby-page .demon-event-chevron { color: #b7a58d; font-size: 26px; font-weight: 400; line-height: 1; text-align: center; transition: translate 160ms ease; }
+body.general-lobby-page .demon-event-card-schedule { color: #cfe3ff; font-size: 11px; font-weight: 450; line-height: 1.45; overflow-wrap: anywhere; }
+body.general-lobby-page .demon-event-chevron { color: var(--event-accent); font-size: 26px; font-weight: 400; line-height: 1; text-align: center; transition: translate 160ms ease; }
 body.general-lobby-page .demon-event-card:hover .demon-event-chevron { translate: 2px 0; }
 html[dir="rtl"] body.general-lobby-page .demon-event-chevron { transform: scaleX(-1); }
 body.general-lobby-page .demon-event-carousel-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 5px; }

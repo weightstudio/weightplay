@@ -668,7 +668,7 @@ function createDemonEventPreview() {
   const appendEventCard = (event, index) => {
     const card = document.createElement("button");
     card.className = "demon-event-card";
-    card.style.setProperty("--activity-art", `url(${JSON.stringify(new URL(event.image, document.baseURI).href)})`);
+    card.dataset.activity = event.id;
     card.type = "button";
     card.dataset.eventIndex = String(index);
     card.setAttribute("aria-label", event.title);
@@ -754,6 +754,8 @@ function createDemonEventPreview() {
   const isPaused = () => Boolean(dragStart || isKeyboardFocused() || isHoverPaused());
   const updateDialog = () => {
     const selected = events[activeIndex];
+    dialog.dataset.activity = selected.id;
+    dialog.style.setProperty("--activity-art", `url(${JSON.stringify(new URL(selected.image, document.baseURI).href)})`);
     dialog.querySelector("#demonEventDialogTitle").textContent = selected.title;
     dialog.querySelector("[data-event-line]").textContent = selected.details.line;
     dialog.querySelector("[data-event-body]").textContent = selected.details.body;
