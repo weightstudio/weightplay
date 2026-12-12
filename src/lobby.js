@@ -1908,7 +1908,14 @@ function openQuickPick() {
   openGame(game, title, ageLabel);
 }
 
-function toggleFavorite(game, title) {
+function favoriteCopy(favorite, title) {
+  return {
+    action: i18n.t(favorite ? "action.remove_favorite" : "action.add_favorite"),
+    label: i18n.t(favorite ? "action.remove_favorite_title" : "action.add_favorite_title", { title }),
+  };
+}
+
+function toggleFavorite(game, title, card, button) {
   const wasFavorite = isFavorite(game.id);
   favoriteGameIds = wasFavorite ? favoriteGameIds.filter((id) => id !== game.id) : [...favoriteGameIds, game.id];
   saveFavorites();
@@ -1918,8 +1925,39 @@ function toggleFavorite(game, title) {
     game_title: title,
     locale: i18n.locale(),
   });
-  showToast(i18n.t(wasFavorite ? "toast.favorite_removed" : "toast.favorite_added", { title }));
-  renderLobby();
+  showToast(i18n.t(wasFavorite ? "toast.favorite_removed" : "toast.favorite_added", { title }), wasFavorite ? "removed" : "saved");
+  if (isKidsLobby || hallMotion) {
+    renderLobby();
+    return;
+  }
+
+  // Preserve the loaded posters, preview and keyboard focus in the existing grid.
+  const favorite = !wasFavorite;
+  const { action, label } = favoriteCopy(favorite, title);
+  card.dataset.favorite = String(favorite);
+  button.classList.toggle("active", favorite);
+  button.toggleAttribute("data-just-added", favorite);
+  button.setAttribute("aria-label", label);
+  button.title = action;
+  for (const upcoming of document.querySelectorAll("#upcomingGames [data-game-id]")) {
+    if (upcoming.dataset.gameId === game.id) upcoming.dataset.favorite = String(favorite);
+  }
+  renderRecommendations();
+  if (activeLibrary !== "favorites") {
+    libraryButtons.forEach(tab => {
+      if (tab.dataset.libraryTab === "favorites") setFilterCount(tab, "library", "favorites");
+    });
+    return;
+  }
+
+  // Removing from Favorites changes membership, pagination and the empty state.
+  const position = [...gameGrid.children].indexOf(card);
+  const hadFocus = document.activeElement === button;
+  applyFilter({ historyMode: "none" });
+  if (hadFocus && !button.isConnected) {
+    const next = gameGrid.children[position] || gameGrid.lastElementChild;
+    (next?.querySelector(".favorite-toggle") || filterStatus.querySelector("[data-clear-filters]"))?.focus();
+  }
 }
 
 function createGameCard(game) {
@@ -2009,8 +2047,7 @@ function createGameCard(game) {
     cardArt.kind === "image"
       ? `<div class="game-card-art image-art"><img class="game-card-fg" ${lobbyImageAttributes(cardArt.background)} alt="" width="480" height="480" />${isPlayable && game.previewVideo ? `<video class="game-card-preview" data-preview-src="${game.previewVideo}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ""}${comingSoonBadge}</div>`
       : `<div class="game-card-art ${cardArt.className || ""}">${showAgeLabels ? `<span>${isKidsLobby ? cardAgeLabel : ageLabel}</span>` : ""}${comingSoonBadge}</div>`;
-  const favoriteAction = i18n.t(favorite ? "action.remove_favorite" : "action.add_favorite");
-  const favoriteLabel = i18n.t(favorite ? "action.remove_favorite_title" : "action.add_favorite_title", { title });
+  const { action: favoriteAction, label: favoriteLabel } = favoriteCopy(favorite, title);
   const primaryAction = isPlayable
     ? i18n.t(recent ? "recent_play.action" : "action.play")
     : ownerPreviewMode && internalTrialPath(game)
@@ -2066,7 +2103,7 @@ function createGameCard(game) {
   card.querySelector(".favorite-toggle").addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
-    toggleFavorite(game, title);
+    toggleFavorite(game, title, card, event.currentTarget);
   });
 
   attachLobbyPreview(card);
@@ -2149,9 +2186,14 @@ let renderingHallMotion = false;
 const hallMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function hallMotionImageSources(targetHall) {
-  const sources = new Set([hallHeroImageSource(targetHall)].filter(Boolean));
+  const sources = new Set();
   const featured = lobby.games.find(game => game.id === lobby.featuredGameId);
-  if (featured && gameMatchesHall(featured, targetHall)) sources.add(lobbyThumbnail(primaryArt(featured), 480));
+  // Decode only the visible hero. The world fallback is hidden by the spotlight.
+  if (featured && gameMatchesHall(featured, targetHall)) {
+    sources.add(featured.art?.lobbyScene || lobbyThumbnail(primaryArt(featured), 480));
+  } else {
+    sources.add(hallHeroImageSource(targetHall));
+  }
   const previewIds = targetHall === 'topics' ? [...topicGameIds]
     : targetHall === 'first-person' ? gamesInHall(targetHall).map((game) => game.id)
     : targetHall === 'tabletop' ? tabletopHeroGameIds : lobby.heroGameIds;
@@ -3239,6 +3281,10 @@ function scheduleToastDismiss(delay, revision) {
   }, delay);
 }
 
+function toastAnimation() {
+  return lobbyToast.getAnimations().find(value => value.animationName === (isKidsLobby ? "lobby-toast-up" : "lobby-notice"));
+}
+
 function pauseToastForHallMotion() {
   if (!lobbyToast || lobbyToast.classList.contains("hidden")) return null;
   clearTimeout(toastMotionClassTimer);
@@ -3246,7 +3292,7 @@ function pauseToastForHallMotion() {
   lobbyToast.classList.add("hall-motion-toast");
   clearTimeout(toastTimer);
   const remaining = Math.max(0, toastDeadline - Date.now());
-  const animation = lobbyToast.getAnimations().find(value => value.animationName === "lobby-toast-up");
+  const animation = toastAnimation();
   animation?.pause();
   toastTimer = null;
   toastDeadline = 0;
@@ -3271,15 +3317,16 @@ function resumeToastAfterHallMotion(state) {
   scheduleToastDismiss(state.remaining, state.revision);
 }
 
-function showToast(message) {
+function showToast(message, kind = "") {
   clearTimeout(toastTimer);
   toastTimer = null;
   toastDeadline = 0;
   toastRevision += 1;
-  lobbyToast.getAnimations().filter(value => value.animationName === "lobby-toast-up").forEach(value => value.cancel());
+  toastAnimation()?.cancel();
   lobbyToast.classList.add("hidden");
   void lobbyToast.offsetWidth;
   lobbyToast.textContent = message;
+  if (!isKidsLobby) lobbyToast.dataset.kind = kind;
   lobbyToast.classList.remove("hidden");
   scheduleToastDismiss(1500, toastRevision);
   if (hallMotion) hallMotion.toastState = pauseToastForHallMotion();

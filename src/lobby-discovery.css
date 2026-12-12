@@ -111,6 +111,7 @@ html[dir="rtl"] body.general-lobby-page { --lobby-forward: 270deg; }
 /* A shared action face for the featured entry and the activity dialog. */
 body.general-lobby-page .lobby-hero .spotlight-game span,
 body.general-lobby-page .demon-event-dialog-actions .demon-event-dialog-play {
+  position: relative; overflow: hidden;
   border: 1px solid #fff49f; border-radius: 10px;
   background: linear-gradient(115deg, transparent 15%, #fff6 15% 21%, transparent 21% 24%, #fff4 24% 26%, transparent 26%),
     linear-gradient(#fff19b, #ffda49 48%, #ffc129 50%, #ffa51c);
@@ -131,29 +132,38 @@ body.general-lobby-page .spotlight-game small::before {
   clip-path: polygon(50% 0, 65% 32%, 100% 38%, 75% 63%, 81% 100%, 50% 82%, 18% 100%, 25% 63%, 0 38%, 36% 32%);
 }
 body.general-lobby-page .spotlight-game h3 { text-shadow: 0 3px 0 #10224b, 0 5px 10px #0008; }
+body.general-lobby-page .lobby-hero .spotlight-game:focus-visible {
+  outline: 3px solid #fff7a2; outline-offset: -4px;
+}
 
 /* Reuse the entry poster as a seamless banner when no wide scene is supplied. */
 body.general-lobby-page .lobby-hero .spotlight-game.spotlight-game--poster { display: flex; }
 body.general-lobby-page .lobby-hero .spotlight-game.spotlight-game--poster::before {
-  content: ''; position: absolute; z-index: -3; inset: -12px;
+  content: ''; position: absolute; z-index: -4; inset: -12px;
   background: var(--spotlight-art) center / cover; filter: blur(7px); opacity: 1;
 }
 body.general-lobby-page .lobby-hero .spotlight-game.spotlight-game--poster::after {
-  content: ''; position: absolute; z-index: -1; inset: 0;
+  content: ''; position: absolute; z-index: -2; inset: 0;
   background:
     linear-gradient(117deg, transparent 34%, #43caff10 34% 35%, transparent 35% 37%, #43caff12 37% 45%, transparent 45%),
     radial-gradient(#76faff18 1px, transparent 1.4px) 0 0 / 8px 8px,
-    radial-gradient(ellipse at top, #22ccee55, transparent 67%), linear-gradient(135deg, #105e7a, #102555 54%, #101b41);
+    radial-gradient(ellipse at 52% 0, #21c7ff80, transparent 64%), linear-gradient(135deg, #105e7a, #102555 54%, #101b41);
   /* Keep the fade anchored to the square art, even on an ultrawide stage. */
   mask-image: linear-gradient(var(--lobby-forward), black, #000f max(37%, 100% - var(--poster-size)), transparent max(74%, 100% - var(--poster-size) * .58));
 }
 body.general-lobby-page .lobby-hero .spotlight-game.spotlight-game--poster > img {
-  position: absolute; z-index: -2; inset: 0 0 0 auto;
+  position: absolute; z-index: -3; inset: 0 0 0 auto;
   width: auto; height: 100%; max-width: 80%; max-height: none; aspect-ratio: 1;
   object-fit: contain; object-position: right center; border-radius: 0; filter: none;
   mask-image: linear-gradient(90deg, transparent, #000 28%);
 }
 body.general-lobby-page .lobby-hero .spotlight-game.spotlight-game--poster > div { width: 57%; }
+/* A small layer of voxel lights in the space between the title and the art. */
+body.general-lobby-page .spotlight-game--poster > div::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset-block: 0; inset-inline-start: 31%; width: 37%;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 280'><defs><g id='cube' stroke='%2398faff' stroke-width='1.4' stroke-linejoin='round'><path fill='%232d9ffc' d='M0 10l18 10v21L0 31z'/><path fill='%230245ad' d='M18 20l18-10v21L18 41z'/><path fill='%235cecff' d='M0 10L18 0l18 10-18 10z'/></g><path id='shine' fill='white' d='M0-12L2-2 10 0 2 2 0 12-2 2-10 0-2-2Z'/></defs><g opacity='.4' fill='none' stroke='%2352d5ff'><path d='M90 280L250 0M100 280L260 0M150 280L310 0'/></g><use href='%23cube' transform='translate(197 68) scale(.92)' opacity='.76'/><use href='%23cube' transform='translate(101 201) scale(.56)' opacity='.65'/><use href='%23cube' transform='translate(270 155) scale(.38)' opacity='.9'/><use href='%23cube' transform='translate(33 34) scale(.37)' opacity='.5'/><use href='%23shine' transform='translate(133 50) scale(.84)'/><use href='%23shine' transform='translate(203 185)'/><use href='%23shine' transform='translate(45 241) scale(.58)'/><use href='%23shine' transform='translate(263 48) scale(.6)'/></svg>") center / contain no-repeat;
+}
 html[dir='rtl'] body.general-lobby-page .lobby-hero .spotlight-game.spotlight-game--poster > img {
   inset: 0 auto 0 0; object-position: left center;
   mask-image: linear-gradient(270deg, transparent, #000 28%);
@@ -532,8 +542,14 @@ body.general-lobby-page :is(#continuePlayingSection,#latestGamesSection,#heroGam
 body.general-lobby-page :is(#continuePlayingSection,#latestGamesSection,#heroGamesSection) .section-heading h2,
 body.general-lobby-page .catalog-heading h2 { color: var(--hall-text, #fff1c8); text-shadow: 2px 2px var(--hall-shadow, #061c27); }
 body.general-lobby-page :is(#continuePlayingSection,#latestGamesSection,#heroGamesSection) .section-heading h2::before,
-body.general-lobby-page .catalog-heading h2::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-inline-end: 13px; background: var(--hall-action, #edc164); box-shadow: 3px 3px 0 var(--hall-edge, #966134),-2px -2px 0 var(--hall-edge, #ffe9a4); vertical-align: 2px; }
-body.general-lobby-page #heroGamesSection .section-heading h2::before { background: var(--hall-action, #ee9364); box-shadow: 3px 3px 0 var(--hall-edge, #a6503c),-2px -2px 0 var(--hall-edge, #ffd0a0); }
+body.general-lobby-page .catalog-heading h2::before {
+  content: ""; display: inline-block; width: 18px; height: 20px; margin-inline-end: 8px; vertical-align: -2px;
+  background: conic-gradient(from 60deg, var(--hall-edge, #b36a11) 120deg, var(--hall-action, #ffbf2f) 120deg 240deg, #ffefa1 240deg);
+  clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+}
+body.general-lobby-page #heroGamesSection .section-heading h2::before {
+  background: conic-gradient(from 60deg, #1678af 120deg, #28c8fc 120deg 240deg, #adfffd 240deg);
+}
 body.general-lobby-page .section-heading span { color: var(--hall-muted, #a7c1b5); }
 body.general-lobby-page .catalog-jump { color: var(--hall-muted, #a5e5b8); }
 body.general-lobby-page .catalog-jump:hover { color: var(--hall-accent, #ffe29b); }
@@ -556,6 +572,10 @@ body.general-lobby-page .continue-playing-card:is(:hover,:focus,:active) { backg
 body.general-lobby-page .continue-playing-card:is(:hover,:focus,:active) :is(strong,small) { color: var(--hall-text, #f4f3d9); }
 body.general-lobby-page .favorite-toggle::before { border-radius: 50%; box-shadow: inset 0 1px #fff3, 0 2px 5px #040e2866; }
 body.general-lobby-page .favorite-toggle:not(.active)::before { background: #071635e6; border-color: #fff9; }
+body.general-lobby-page .game-card .favorite-toggle.active::before {
+  border-color: #fff2a8; background: linear-gradient(#fff4a3,#ffbb32);
+}
+body.general-lobby-page .game-card .favorite-toggle.active .favorite-icon { color: #a02a35; }
 
 body.general-lobby-page .lobby-kids-gateway { border: 2px solid var(--hall-border, #7fbe83); border-radius: 3px; background: var(--hall-selected, #285d4d); color: var(--hall-text, #f3f4cc); box-shadow: 0 5px 0 var(--hall-shadow, #102d2e); }
 body.general-lobby-page .lobby-kids-gateway :is(span,strong) { color: var(--hall-text, #eff4d6); }
@@ -906,10 +926,6 @@ body.general-lobby-page .demon-event-art::after {
   pointer-events: none;
   background: radial-gradient(ellipse at 50% 43%, #e2acff14 0%, #9a6aff0a 48%, transparent 76%);
 }
-body.general-lobby-page .demon-event-preview[data-motion="on"] .demon-event-art img { animation: demon-keyart-float 7.2s ease-in-out infinite alternate; }
-body.general-lobby-page .demon-event-preview[data-motion="on"] .demon-event-art::after { animation: demon-keyart-aura 7.2s ease-in-out infinite alternate; }
-@keyframes demon-keyart-float { from { translate: 0 1px; scale: 1; } to { translate: 0 -2px; scale: 1.015; } }
-@keyframes demon-keyart-aura { from { opacity: .62; } to { opacity: 1; } }
 body.general-lobby-page .demon-event-copy { min-width: 0; }
 body.general-lobby-page .demon-event-copy h3 { margin: 4px 0 2px; color: #fff4d4; font-size: 17px; font-weight: 900; line-height: 1.1; }
 body.general-lobby-page .demon-event-line { margin: 0; color: #e5e8d7; font-size: 11px; line-height: 1.3; }
@@ -1003,7 +1019,6 @@ body.general-lobby-page .demon-event-dialog-body .demon-event-dialog-schedule {
 body.general-lobby-page .demon-event-dialog .demon-event-dialog-reward { font-size: 13px; color: #ffe8af; }
 body.general-lobby-page .demon-event-dialog-actions { display: flex; margin-top: 18px; }
 body.general-lobby-page .demon-event-dialog-actions .demon-event-dialog-play { width: 100%; min-height: 46px; margin: 0; padding: 8px 16px; font-size: 16px; }
-body.general-lobby-page .demon-event-preview[data-motion="on"] .demon-event-art img{animation:none;translate:none;scale:1}
 @media(min-width:1120px){body.general-lobby-page .desktop-filter-rail .demon-event-preview{grid-template-columns:1fr;gap:12px;padding:9px}body.general-lobby-page .desktop-filter-rail .demon-event-art{width:100%;height:auto;aspect-ratio:1}body.general-lobby-page .desktop-filter-rail .demon-event-actions{gap:3px;margin-top:10px}body.general-lobby-page .desktop-filter-rail .demon-event-actions .demon-event-play{width:100%;min-height:44px}body.general-lobby-page .desktop-filter-rail .demon-event-actions .demon-event-details{width:auto;align-self:center}body.general-lobby-page .desktop-filter-rail .demon-event-copy h3{font-size:16px}}
 @media(max-width:360px){body.general-lobby-page .demon-event-preview{grid-template-columns:86px minmax(0,1fr);gap:10px;padding:10px}body.general-lobby-page .demon-event-art{width:86px;height:86px}body.general-lobby-page .demon-event-line{font-size:10px}body.general-lobby-page .demon-event-copy h3{font-size:16px}body.general-lobby-page .demon-event-actions{gap:3px}body.general-lobby-page .demon-event-actions button{padding-inline:8px}body.general-lobby-page .demon-event-dialog{width:calc(100vw - 24px)}}
 
@@ -1035,7 +1050,8 @@ body.general-lobby-page .demon-event-card .demon-event-art {
 body.general-lobby-page .demon-event-card .demon-event-art img { width: 100%; height: 100%; object-fit: cover; }
 body.general-lobby-page .demon-event-card-copy { display: grid; align-content: center; gap: 6px; min-width: 0; padding-block: 3px; }
 body.general-lobby-page .demon-event-label {
-  display: flex; align-items: center; gap: 6px; color: var(--event-accent);
+  display: flex; align-items: center; gap: 6px; color: var(--event-accent); width: fit-content;
+  padding: 3px 6px; border-radius: 5px; background: #070e2b80;
   font-size: 10px; font-weight: 650; line-height: 1.3; letter-spacing: .04em;
 }
 body.general-lobby-page .demon-event-label::before { content: ""; flex: 0 0 4px; width: 4px; height: 4px; transform: rotate(45deg); background: currentColor; box-shadow: 0 0 5px currentColor; }
@@ -1090,6 +1106,88 @@ body.general-lobby-page .demon-event-dialog .demon-event-count { margin: 0; colo
   body.general-lobby-page .demon-event-card, body.general-lobby-page .demon-event-chevron { transition: none; }
 }
 
+/* Keep status text off the selected cover, including long translations. */
+body.general-lobby-page #lobbyToast {
+  top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); transform: translateX(-50%);
+  box-sizing: border-box; min-width: 0; width: max-content; max-width: min(440px, 92vw);
+  padding: 11px 18px; font-size: 14px; line-height: 1.4; text-wrap: balance; overflow-wrap: anywhere;
+  color: white; background: linear-gradient(145deg, var(--lobby-skin-control), #081429);
+  border: 1px solid var(--lobby-light); border-radius: 12px; box-shadow: var(--lobby-card-shadow);
+  animation-name: lobby-notice;
+}
+body.general-lobby-page #lobbyToast:is([data-kind="saved"],[data-kind="removed"])::before {
+  content: ""; display: inline-block; vertical-align: -2px; margin-inline-end: 8px; width: 16px; height: 14px;
+  background: #ffcc4d; clip-path: polygon(0 15%,15% 15%,15% 0,40% 0,40% 15%,60% 15%,60% 0,85% 0,85% 15%,100% 15%,100% 47%,50% 100%,0 47%);
+}
+body.general-lobby-page #lobbyToast[data-kind="removed"]::before { background: #aac3de; }
+@keyframes lobby-notice {
+  0% { opacity: 0; translate: 0 8px; }
+  12%, 84% { opacity: 1; translate: 0; }
+  100% { opacity: 0; translate: 0 -4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.general-lobby-page #lobbyToast { animation: none; }
+  body.general-lobby-page .general-hero-scene { transition: none; }
+  body.general-lobby-page .spotlight-game:active span,
+  body.general-lobby-page .demon-event-dialog-play:active { translate: none; }
+}
+body.general-lobby-page .lobby-shell :is(.hero-game-card,.game-card,.continue-playing-card):is(:focus-visible,:focus-within) {
+  outline: 2px solid var(--lobby-light); outline-offset: -3px;
+}
+body.general-lobby-page .lobby-shell .lobby-search input:focus {
+  border-color: var(--lobby-light); box-shadow: 0 0 0 2px #30dfff36, inset 0 0 12px #44cdff19;
+}
+@media (hover:hover) and (pointer:fine) {
+  body.general-lobby-page .lobby-shell :is(#gameGrid,#heroGames,#latestGames,#continuePlaying) > :hover {
+    border-color: var(--lobby-light); box-shadow: 0 0 0 1px var(--lobby-light), 0 4px 16px #20bdff59;
+  }
+}
+body.general-lobby-page .lobby-shell :is(.hero-game-card,.continue-playing-card,.demon-event-card,.game-card):active {
+  border-color: #fff397; filter: brightness(1.12);
+}
+
+/* One-shot feedback. Do not animate snapshots or keep a loop running while idle. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  body.general-lobby-page .lobby-shell:not(.hall-crossfade-snapshot) .spotlight-game--poster > div::before {
+    animation: lobby-lights-in 1200ms ease-out;
+  }
+  body.general-lobby-page .spotlight-game span::after,
+  body.general-lobby-page .demon-event-dialog-play::after {
+    content: ""; position: absolute; pointer-events: none; top: -40%; bottom: -40%; left: 0; width: 30%;
+    background: linear-gradient(90deg, transparent, #fff9 55%, transparent); transform: translateX(-150%) skewX(-18deg);
+  }
+  body.general-lobby-page .spotlight-game:is(:hover,:focus-visible) span::after,
+  body.general-lobby-page .demon-event-dialog[open] .demon-event-dialog-play::after {
+    animation: lobby-shine 550ms ease-out;
+  }
+  body.general-lobby-page .demon-event-dialog[open] {
+    animation: lobby-event-open 210ms ease-out;
+  }
+  body.general-lobby-page .demon-event-dialog[open] .demon-event-dialog-heading::before {
+    animation: lobby-pick 340ms ease-out;
+  }
+  body.general-lobby-page .favorite-toggle[data-just-added] .favorite-icon {
+    animation: lobby-pick 360ms ease-out;
+  }
+  body.general-lobby-page .favorite-toggle[data-just-added]::after {
+    content: ""; position: absolute; inset: 50%; width: 4px; height: 4px; pointer-events: none;
+    margin: -2px; opacity: 0; color: #ffdc48;
+    box-shadow: 0 -19px, 17px -9px #fff, 17px 9px, 0 19px #fff, -17px 9px, -17px -9px #fff;
+    animation: lobby-starburst 420ms ease-out;
+  }
+}
+@keyframes lobby-lights-in {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes lobby-shine { to { transform: translateX(445%) skewX(-18deg); } }
+@keyframes lobby-event-open { from { opacity: .25; transform: translate(-50%, -50%) scale(.96); } }
+@keyframes lobby-pick { 0% { scale: .85; } 45% { scale: 1.18; } 78% { scale: .96; } }
+@keyframes lobby-starburst {
+  from { transform: scale(.5); opacity: 0; }
+  25% { opacity: 1; }
+  to { transform: scale(1.45); opacity: 0; }
+}
 /* One genre list per responsive surface; long catalogs keep the rail usable. */
 body.general-lobby-page .lobby-hero::before { content: none; }
 body.general-lobby-page .lobby-hero::after {
