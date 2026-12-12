@@ -61,36 +61,41 @@
   }
 }
 
-/* Midnight Atlas: a shared visual skin, not a scene or game rules migration. */
+/* Midnight Atlas arcade finish. Keep patterns on chrome, clear of the playfield. */
 @media (forced-colors: none) {
   :root:where([data-wp-shared-interface], :has(body[data-wp-game-id])) {
-    --wp-atlas-rim:#657897;
-    --wp-atlas-trim:#e9b875;
-    --wp-atlas-glint:#fff0c6;
-    --wp-atlas-ink:#151f34;
-    --wp-atlas-paper:#f7ecda;
-    --wp-atlas-main:radial-gradient(ellipse at 6% 0%,#374768 0%,transparent 57%),linear-gradient(152deg,#1e2a44,#111b30 60%,#0a1428);
-    --wp-atlas-rail:linear-gradient(180deg,#273852 0%,#18253b 47%,#0b1425 100%);
-    --wp-atlas-control:linear-gradient(145deg,#3b4e6b,#25344e 46%,#152039 100%);
-    --wp-atlas-cta:linear-gradient(155deg,#fff0c6,#f1cb91 38%,#d89655 100%);
-    --wp-atlas-door:linear-gradient(145deg,#485168,#25354c 42%,#172235 100%);
-    --wp-atlas-stage-shade:linear-gradient(180deg,transparent 25%,#0912213d 52%,#0a1428e8 80%,#080f20 100%);
-    --wp-atlas-result-edge:#daae71;
+    --wp-atlas-rim:#589ae7;
+    --wp-atlas-trim:#ffb636;
+    --wp-atlas-glint:#fff1a4;
+    --wp-atlas-ink:#261630;
+    --wp-atlas-led:#75f5ff;
+    --wp-atlas-dots:radial-gradient(circle,#91caff16 1px,transparent 1.4px) 0 0/8px 8px;
+    --wp-atlas-main:
+      linear-gradient(117deg,transparent 68%,#6390ff0d 68% 76%,transparent 76% 78%,#6390ff12 78%),
+      radial-gradient(ellipse at 96% 100%,#5234bf66,transparent 52%),
+      var(--wp-atlas-dots),linear-gradient(145deg,#214d96,#0b1941 64%,#10143d);
+    --wp-atlas-rail:
+      linear-gradient(118deg,#55dfff35 18%,transparent 18% 19%,#66e8ff30 19% 20%,transparent 20%),
+      linear-gradient(-118deg,#719aff38 18%,transparent 18% 19%,#82d4ff30 19% 20%,transparent 20%),
+      radial-gradient(ellipse at 50% 0%,#4889ff77,transparent 68%),
+      linear-gradient(#224c9b,#142e69 49%,#102354 50%,#0b163a);
+    --wp-atlas-control:linear-gradient(#4269af,#24447e 48%,#183568 50%,#10234a);
+    --wp-atlas-cta:
+      linear-gradient(115deg,transparent 9%,#fff8d455 9% 12%,transparent 12% 14%,#fff8d430 14% 19%,transparent 19% 81%,#ff810039 81% 86%,transparent 86% 88%,#ff81004d 88% 91%,transparent 91%),
+      linear-gradient(#fff19b,#ffda49 48%,#ffc129 50%,#ff9a19);
+    --wp-atlas-key-shadow:inset 0 2px #fffbd9,inset 0 -4px #d56b11,0 3px #6d330f,0 5px #050d27,0 5px 20px #ffad2733;
+    --wp-atlas-result-edge:#ffd36c;
     --wp-ui-header-image:var(--wp-atlas-rail);
     --wp-ui-button-image:var(--wp-atlas-control);
-    --wp-stage-briefing-surface:linear-gradient(115deg,#2a3c59,#101b2f 80%);
+    --wp-stage-briefing-surface:linear-gradient(114deg,#1d5086,#132c57 24%,#0c1632 80%);
     --wp-ui-battle-backdrop:radial-gradient(ellipse at 50% 49%,#131e3300 35%,#090f1fe8 100%),var(--wp-ui-battle-inlay),linear-gradient(140deg,#222f48,#111a2d 53%,#212a41);
     --wp-ui-battle-backdrop-size:100% 100%,240px auto,100% 100%;
   }
+  /* Keep the cooler Kids trim on the same panels, header and gold Start. */
   :root:where([data-wp-shared-interface], :has(body[data-wp-game-id])):has(body:is(.wp-kids-audience, [data-audience="kids"], [data-wp-audience="kids"])) {
     --wp-atlas-rim:#729caf;
     --wp-atlas-trim:#9ae1e7;
     --wp-atlas-glint:#defcff;
-    --wp-atlas-main:radial-gradient(ellipse at 8% 0%,#466980 0%,transparent 58%),linear-gradient(152deg,#234455,#122f44 62%,#10233a);
-    --wp-atlas-rail:linear-gradient(#33566d,#1b354b 55%,#12283d);
-    --wp-atlas-control:linear-gradient(145deg,#4a7187,#29475e 50%,#173247);
-    --wp-atlas-cta:linear-gradient(155deg,#e7fbff,#aee7ec 55%,#78cbd9);
-    --wp-atlas-door:linear-gradient(145deg,#4b7386,#254b61 54%,#153045);
     --wp-atlas-result-edge:#a9e2e8;
   }
 }

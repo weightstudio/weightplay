@@ -312,7 +312,7 @@ html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) [data-wp-frame-actio
     row-gap: 0 !important;
     column-gap: clamp(16px, 2vw, 28px) !important;
     border-radius: 16px;
-    background: linear-gradient(145deg, var(--wp-ui-surface), var(--wp-ui-background)) !important;
+    background: var(--wp-atlas-main,linear-gradient(145deg, var(--wp-ui-surface), var(--wp-ui-background))) !important;
   }
   html [data-wp-frame="2"][data-wp-play-ui="1"] [data-wp-frame-content="main"] > [data-wp-frame-copy] {
     align-self: center !important;
@@ -1873,56 +1873,65 @@ html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) dialog:modal {
   }
 }
 
-/* Midnight Atlas surfaces: no layout, track, focus order or ownership changes. */
+/* Important paint in a sublayer wins over flat wp-frame-contract rules,
+   including older ID-based themes. Keep geometry and focus in the frame. */
 @media (forced-colors: none) {
-@layer wp-frame-contract {
-  html :is(body[data-wp-frame="2"],body [data-wp-frame="2"]) [data-wp-frame-scene="main"] {
+@layer wp-frame-contract.arcade {
+  html body:is(.wp-frame-main-active,.wp-shell-main-active) {
+    background:
+      radial-gradient(circle,#94dcff99 1px,transparent 1.5px) 0 0/113px 101px,
+      radial-gradient(circle,#b6afff80 1px,transparent 1.5px) 38px 17px/73px 89px,
+      linear-gradient(#72acff0d 1px,transparent 1px) center top/36px 36px,
+      linear-gradient(90deg,#72acff0d 1px,transparent 1px) center top/36px 36px,
+      radial-gradient(ellipse at 50% 0,#21397d,transparent 70%) center top/100% 880px no-repeat,
+      var(--wp-ui-background) !important;
+  }
+  [data-wp-frame="2"] [data-wp-frame-scene="main"],
+  html[data-wp-shared-interface="7"] .wp-standard-main-composition {
     border-color:var(--wp-atlas-rim,var(--wp-ui-line)) !important;
     border-radius:20px !important;
     background:var(--wp-atlas-main,var(--wp-ui-header-image)) !important;
-    box-shadow:inset 0 1px #e7f2ff20,0 16px 32px #05091266 !important;
+    box-shadow:inset 0 2px #b8eaff77,inset 0 -4px #050e29aa,0 5px #050e29,0 12px 28px #04092580 !important;
   }
-  html :is(body[data-wp-frame="2"],body [data-wp-frame="2"]) [data-wp-frame-content="main"] [data-wp-frame-poster] {
-    border-color:var(--wp-atlas-rim,var(--wp-ui-line)) !important;
-    border-radius:15px !important;
-    box-shadow:0 8px 20px #02071466 !important;
-  }
-  html[data-wp-shared-interface="7"] .wp-standard-main-composition {
-    background:var(--wp-atlas-main,var(--wp-ui-header-image)) !important;
-    border-color:var(--wp-atlas-rim,var(--wp-ui-line)) !important;
-  }
+  [data-wp-frame="2"] [data-wp-frame-content="main"] [data-wp-frame-poster],
   html[data-wp-shared-interface="7"] .wp-standard-main-poster {
     border-color:var(--wp-atlas-rim,var(--wp-ui-line)) !important;
-    box-shadow:0 8px 20px #02071466 !important;
+    border-radius:15px !important;
+    box-shadow:0 0 0 2px #09183a,0 4px #081432,0 8px 20px #02071466 !important;
   }
-  html :is(body[data-wp-frame="2"],body [data-wp-frame="2"]) .wp-frame-header,
-  html[data-wp-shared-interface="7"] body :is(.wp-main-shell-header,.wp-stage-shell-header,.wp-battle-shell-header) {
+  [data-wp-frame="2"] .wp-frame-header,
+  html[data-wp-shared-interface="7"] :is(.wp-main-shell-header,.wp-stage-shell-header,.wp-battle-shell-header,.wp-generated-main-header,.wp-generated-stage-header) {
     background-image:var(--wp-atlas-rail,var(--wp-ui-header-image)) !important;
-    box-shadow:inset 0 1px #d3e7ff29,inset 0 -1px #a4bada42,0 3px 10px #02071445 !important;
   }
-  html :is(body[data-wp-frame="2"],body [data-wp-frame="2"]) [data-wp-frame-content="main"] [data-wp-frame-progress] {
-    border-color:var(--wp-atlas-rim,var(--wp-ui-line)) !important;
-    background-color:#080f215c !important;
+  [data-wp-frame="2"] .wp-frame-header [data-wp-frame-title],
+  html[data-wp-shared-interface="7"] :is(.wp-shell-main-title,.wp-generated-main-title) {
+    color:#fff !important;
+    text-shadow:0 2px #06143a,0 0 12px #6acbff77 !important;
   }
-    html:not(:has(body:is([data-wp-button-skin="metal"],[data-wp-interface-version="11"],[data-wp-interface-version^="11."])))
-      :is(body[data-wp-frame="2"],body [data-wp-frame="2"]) [data-wp-frame-content="main"] [data-wp-frame-action="primary"]:not([data-wp-main-start-art]) {
-      background:var(--wp-atlas-cta,var(--wp-ui-gold)) !important;
-      color:#201b1c !important;
-      border-color:var(--wp-atlas-trim,var(--wp-ui-gold)) !important;
-      border-radius:12px !important;
-      box-shadow:inset 0 1px #fff3d393,inset 0 -2px #69412c52,0 5px 12px #03061474 !important;
-    }
-    html:not(:has(body:is([data-wp-button-skin="metal"],[data-wp-interface-version="11"],[data-wp-interface-version^="11."])))
-      :is(body[data-wp-frame="2"],body [data-wp-frame="2"])[data-wp-play-ui="1"] [data-wp-frame-copy] > [data-wp-main-start][data-wp-main-start-art] {
-      color:var(--wp-atlas-paper,var(--wp-ui-text)) !important;
-      background:var(--wp-atlas-door,var(--wp-ui-button-image)) !important;
-      border-color:var(--wp-atlas-trim,var(--wp-ui-gold)) !important;
-      box-shadow:inset 0 1px #fff0c665,inset 0 -3px #111b2b,0 3px 0 #050f15 !important;
-    }
-  html[data-wp-shared-interface="7"] body:not([data-wp-button-skin="metal"],[data-wp-interface-version="11"],[data-wp-interface-version^="11."]) .wp-standard-main-start {
+  [data-wp-frame="2"] [data-wp-frame-content="main"] [data-wp-frame-progress],
+  html[data-wp-shared-interface="7"] .wp-standard-main-progress {
+    color:var(--wp-atlas-led,var(--wp-ui-text)) !important;
+    border-color:currentColor !important;
+    background:#071736 !important;
+    box-shadow:inset 0 0 0 1px #559bdb7a !important;
+  }
+  /* Only the Main launch action gets the gold finish. Secondary actions,
+     tabs and Result retain their registered action skins. */
+  [data-wp-frame="2"] [data-wp-frame-content="main"]
+    :is([data-wp-frame-action="primary"],[data-wp-main-start],.standard-main-start),
+  html[data-wp-shared-interface="7"] :is(.wp-standard-main-start,[data-wp-main-start]) {
     background:var(--wp-atlas-cta,var(--wp-ui-gold)) !important;
-    color:#201b1c !important;
+    color:var(--wp-atlas-ink,#201b1c) !important;
+    border-color:var(--wp-atlas-glint,var(--wp-ui-gold)) !important;
+    box-shadow:var(--wp-atlas-key-shadow) !important;
+    text-shadow:0 1px #ffffff69 !important;
+    border-radius:12px !important;
+    &[data-wp-main-start-art] {border-radius:28px 11px !important}
+    &:enabled:not([aria-disabled="true"]):active {filter:brightness(.88) !important}
+    &:focus-visible {outline:3px solid var(--wp-atlas-led,#75f5ff) !important;outline-offset:2px !important}
   }
+}
+@layer wp-frame-contract {
   html :is([data-wp-frame="2"],body.wp-shell-battle-active)
     :is([data-wp-frame-result-card],[data-wp-result-card],.wp-result-art > .result-card) {
     border-color:var(--wp-atlas-result-edge,var(--wp-ui-line)) !important;
