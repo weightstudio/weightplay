@@ -1,4 +1,4 @@
-@import url('./game-ui-theme.css?v=20260923-play-header48&wp-media=e716a1a8c7f78397');
+@import url('./game-ui-theme.css?v=20260923-play-header48&wp-media=0fbf03a03f03b47a');
 /* Explicit frames inside a scaled Battle may opt into the existing physical
    control track. Keep scaling compensation in the shared owner, not game CSS. */
 @layer wp-frame-contract {
@@ -149,23 +149,104 @@ html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) [data-wp-frame-title
 }
 html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) .wp-frame-return {grid-column:1!important;grid-row:1!important;justify-self:start}
 html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) .wp-frame-utility {grid-column:3;grid-row:1;justify-self:end;position:relative}
-html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) .wp-frame-popover {position:absolute;right:0;top:56px;width:min(280px,calc(100vw - 40px));box-sizing:border-box;padding:12px;border:2px solid var(--wp-ui-line);border-radius:var(--wp-ui-radius);background:var(--wp-ui-surface);color:var(--wp-ui-text);box-shadow:0 5px 0 var(--wp-ui-shadow);direction:initial}
-html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) .wp-frame-popover[hidden],html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) .wp-frame-popover > [hidden] {display:none!important}
-html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) .wp-frame-popover > :is(label,div) {display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px}
-html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) .wp-frame-popover span {font:600 14px/1.2 system-ui;color:var(--wp-ui-text);white-space:nowrap}
-html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) .wp-frame-popover select {min-width:0;max-width:160px;height:44px;font-size:14px;color:var(--wp-ui-text);background:var(--wp-ui-header)}
-html body [data-wp-preferences] .wp-frame-popover {position:absolute!important;inset:var(--wp-frame-popover-top,56px) 0 auto auto!important;display:block!important;width:min(280px,calc(100vw - 40px))!important;min-width:0!important;height:auto!important;max-height:calc(100dvh - 100px)!important;overflow:auto!important;box-sizing:border-box!important;margin:0!important;padding:12px!important;border:2px solid var(--wp-ui-line)!important;border-radius:3px!important;background:var(--wp-ui-surface)!important;color:var(--wp-ui-text)!important;box-shadow:0 5px 0 var(--wp-ui-shadow)!important;transform:scale(var(--wp-frame-popover-scale,1))!important;transform-origin:top right!important;direction:initial}
-html body [data-wp-preferences] .wp-frame-popover > :is(label,div) {display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-height:48px!important;margin:0!important;padding:0!important;background:none!important;border:0!important}
-html body [data-wp-preferences] .wp-frame-popover span {color:var(--wp-ui-text)!important;font:600 14px/1.3 system-ui!important;white-space:nowrap!important}
-html body [data-wp-preferences] .wp-frame-popover select {box-sizing:border-box!important;width:160px!important;min-width:0!important;max-width:65%!important;height:44px!important;margin:0!important;padding:0 8px!important;border:2px solid var(--wp-ui-line)!important;border-radius:3px!important;background:#0b202b!important;color:#f6f2dd!important;font:600 14px/1.3 system-ui!important;box-shadow:none!important;color-scheme:dark}
-html body [data-wp-preferences] .wp-frame-popover option {background:#0b202b!important;color:#f6f2dd!important}
-html body [data-wp-preferences] .wp-frame-sound {box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;flex:0 0 auto!important;width:auto!important;min-width:108px!important;max-width:150px!important;height:44px!important;min-height:44px!important;padding:6px 12px!important;margin:0!important;border:2px solid var(--wp-ui-line)!important;border-radius:3px!important;background:var(--wp-ui-background)!important;color:var(--wp-ui-text)!important;position:static!important;transform:none!important;box-shadow:inset 0 1px 0 var(--wp-ui-highlight)!important;cursor:pointer;touch-action:manipulation}
-html body [data-wp-preferences] .wp-frame-sound::after {content:none!important}
-html body [data-wp-preferences] .wp-frame-sound-icon {display:block!important;flex:0 0 22px!important;width:22px!important;height:22px!important;margin:0!important;background:var(--wp-ui-muted)!important;mask:var(--wp-ui-sound-off-image) center/contain no-repeat!important;pointer-events:none}
-html body [data-wp-preferences] .wp-frame-sound-state {display:block!important;min-width:2.5em!important;margin:0!important;color:var(--wp-ui-muted)!important;font:700 14px/1.2 system-ui!important;text-align:center!important;pointer-events:none}
-html body [data-wp-preferences] .wp-frame-sound[aria-checked="true"] {background:var(--wp-ui-active)!important;border-color:var(--wp-ui-gold)!important}
-html body [data-wp-preferences] .wp-frame-sound[aria-checked="true"] .wp-frame-sound-icon {background:var(--wp-ui-gold)!important;mask-image:var(--wp-ui-sound-on-image)!important}
-html body [data-wp-preferences] .wp-frame-sound[aria-checked="true"] .wp-frame-sound-state {color:var(--wp-ui-text)!important}
+/* Both frame generations share the same panel and native picker. Keep the
+   scaled frame's physical positioning independent of the control finish. */
+html body [data-wp-preferences] .wp-frame-popover {
+  position:absolute!important; inset:var(--wp-frame-popover-top,64px) 0 auto auto!important;
+  display:grid!important; gap:8px!important;
+  transform:scale(var(--wp-frame-popover-scale,1))!important; transform-origin:top right!important;
+  direction:ltr;
+}
+html body :is([data-wp-preferences],.wp-shell-settings) > .wp-shell-settings-popover {
+  box-sizing:border-box!important; width:min(280px,calc(100vw - 60px))!important;
+  min-width:0!important; height:auto!important; max-height:calc(100dvh - 100px)!important;
+  overflow:auto!important; margin:0!important; padding:12px!important;
+  border:2px solid var(--wp-atlas-rim,#75beff)!important; border-radius:17px!important;
+  background:
+    var(--wp-atlas-dots,none),
+    var(--wp-stage-briefing-surface,linear-gradient(150deg,#244d94,#101c40)) #102650!important;
+  box-shadow:inset 0 2px #d3f4ff4d,inset 0 -3px #060e28,0 0 0 2px #0b1837,
+    0 5px 0 #071027,0 12px 20px #02092270!important;
+  color:#f5faff!important; text-align:start;
+}
+html body [data-wp-preferences] .wp-frame-popover > :is(label,div) {
+  display:flex!important; align-items:center!important; justify-content:space-between!important;
+  gap:6px!important; min-height:48px!important; margin:0!important; padding:0!important;
+  background:none!important; border:0!important;
+}
+html body .wp-shell-settings-popover > :is(label,div) > span:first-child {
+  color:#f5faff!important; font:700 14px/1.3 system-ui,sans-serif!important;
+  text-shadow:0 2px #071531; white-space:nowrap!important;
+}
+html body .wp-shell-settings-popover > label { position:relative; cursor:pointer; }
+html body .wp-shell-settings-popover > label::after {
+  content:""; position:absolute; right:15px; top:50%;
+  width:8px; height:8px; border:solid #ffda78; border-width:0 3px 3px 0;
+  transform:translateY(-70%) rotate(45deg); pointer-events:none;
+}
+html body .wp-shell-settings-popover :is(select,.wp-frame-sound) {
+  box-sizing:border-box!important; width:156px!important; max-width:100%!important; min-width:0!important;
+  height:46px!important; min-height:46px!important; margin:0!important;
+  border:2px solid #83d4ff!important; border-radius:12px!important;
+  box-shadow:inset 0 2px #ffffff38,inset 0 -3px #04123955,0 3px #051331!important;
+  color:#f6f2dd!important; font:700 16px/1.2 system-ui,sans-serif!important;
+  text-shadow:0 1px 2px #021337; cursor:pointer; touch-action:manipulation;
+}
+html body .wp-shell-settings-popover select {
+  appearance:none!important; -webkit-appearance:none!important; color-scheme:dark;
+  padding:0 28px 0 34px!important; text-align:left!important;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8f3ff' stroke-width='1.9'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cellipse cx='12' cy='12' rx='4.4' ry='10'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E") left 9px center / 20px no-repeat,
+    linear-gradient(#3477d6,#2553a1 50%,#1a468f 51%,#153879) #0b202b!important;
+}
+html body .wp-shell-settings-popover option {background:#0b202b!important;color:#f6f2dd!important}
+html body .wp-shell-settings-popover .wp-frame-sound {
+  display:flex!important; align-items:center!important; justify-content:space-between!important;
+  gap:4px!important; padding:0 10px!important; position:static!important; transform:none!important;
+  border-color:#899abc!important; background:linear-gradient(#44567c,#233252)!important;
+}
+html body .wp-shell-settings-popover .wp-frame-sound[aria-checked="true"] {
+  border-color:#67efd4!important;
+  background:linear-gradient(#138b89,#086567 50%,#07595e 51%,#084855)!important;
+}
+html body .wp-shell-settings-popover .wp-frame-sound::after {
+  content:""!important; flex:0 0 32px; height:18px; border-radius:12px;
+  background:radial-gradient(circle at 9px 50%,#dae4fa 6px,transparent 7px) #152340;
+  box-shadow:inset 0 1px 3px #020a21,0 1px #ffffff40;
+}
+html body .wp-shell-settings-popover .wp-frame-sound[aria-checked="true"]::after {
+  background:radial-gradient(circle at 23px 50%,#fff4c6 6px,transparent 7px) #10ba98;
+}
+html body [data-wp-preferences] .wp-frame-sound-icon {
+  display:block!important; flex:0 0 22px!important; width:22px!important; height:22px!important;
+  margin:0!important; background:#d8e8ff!important;
+  mask:var(--wp-ui-sound-off-image) center/contain no-repeat!important; pointer-events:none;
+}
+html body [data-wp-preferences] .wp-frame-sound[aria-checked="true"] .wp-frame-sound-icon {
+  background:#ffda78!important; mask-image:var(--wp-ui-sound-on-image)!important;
+}
+html body [data-wp-preferences] .wp-frame-sound-state {
+  margin:0!important; color:#fff!important; font:700 14px/1.2 system-ui,sans-serif!important;
+  white-space:nowrap!important; pointer-events:none;
+}
+html body .wp-shell-settings-popover :is(select,button):focus-visible {
+  outline:3px solid var(--wp-ui-gold)!important; outline-offset:2px!important;
+}
+html body .wp-shell-settings-popover :is(select,button):disabled {opacity:.7;cursor:wait}
+html body .wp-shell-settings-popover :is(select,button):enabled:active {filter:brightness(.88)}
+@media (forced-colors:active) {
+  html body .wp-shell-settings-popover select {
+    appearance:auto!important; padding:0 6px!important; background:Field!important; color:FieldText!important;
+  }
+  html body [data-wp-preferences] .wp-frame-settings .wp-frame-settings-icon,
+  html body [data-wp-preferences] .wp-frame-sound[aria-checked] .wp-frame-sound-icon,
+  html body .wp-shell-settings .wp-shell-combined-sound-toggle::before,
+  html body .wp-shell-settings > .wp-shell-settings-button::before {
+    forced-color-adjust:none; background:ButtonText!important;
+  }
+  html body .wp-shell-settings-popover > label::after,
+  html body .wp-shell-settings-popover .wp-frame-sound::after { display:none; }
+}
 html body [data-wp-preferences] .wp-frame-popover[hidden],html body [data-wp-preferences] .wp-frame-popover > [hidden] {display:none!important}
 html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) :is(.wp-frame-return,.wp-frame-settings,[data-wp-frame-action]):hover {filter:brightness(1.12)}
 html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) :is(.wp-frame-return,.wp-frame-settings,[data-wp-frame-action]):active {filter:brightness(.9)}
@@ -557,20 +638,11 @@ body[data-wp-frame-tutorial="true"] :is(.wp-tutorial-action,.wp-tutorial-close):
 }
 
 .wp-shell-settings-popover {
-  box-sizing: border-box;
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  width: min(280px, calc(100vw - 24px));
   display: grid;
   gap: 10px;
-  padding: 14px;
-  border: 1px solid #ffffff42;
-  border-radius: 16px;
-  background: #071426;
-  color: #fff;
-  box-shadow: 0 18px 45px #0009;
-  text-align: start;
 }
 
 .wp-shell-settings-popover[hidden] {
@@ -593,7 +665,7 @@ body[data-wp-frame-tutorial="true"] :is(.wp-tutorial-action,.wp-tutorial-close):
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
+  gap: 6px;
   min-height: 44px;
   font: 800 13px/1.25 system-ui, sans-serif;
 }
@@ -615,24 +687,12 @@ body:is(.wp-shell-stage-active, .wp-shell-battle-active) .wp-shell-language-row 
   grid-column: 2;
   grid-row: 1;
   justify-self: end;
-  width: 144px !important;
-  max-width: 144px !important;
+  width: 156px !important;
+  max-width: 100% !important;
 }
 
 .wp-shell-language-row > :not(span:first-child) > span {
   display: none !important;
-}
-
-.wp-shell-settings-row select {
-  width: 144px !important;
-  max-width: 144px !important;
-  min-height: 44px !important;
-  margin: 0 !important;
-  border: 1px solid #ffffff42 !important;
-  border-radius: 10px !important;
-  background: #10233c !important;
-  color: #fff !important;
-  padding: 0 10px !important;
 }
 
 .wp-shell-volume-control {
@@ -1274,7 +1334,7 @@ body:is(.wp-shell-stage-active, .wp-shell-battle-active) {
   overscroll-behavior: none !important;
 }
 
-/* game-page-info.css?wp-media=e716a1a8c7f78397 intentionally restores document flow for Main and has a
+/* game-page-info.css?wp-media=0fbf03a03f03b47a intentionally restores document flow for Main and has a
    more specific selector. These explicit active-play selectors keep that
    Main-only rule from reopening the browser edge during a live scene. */
 html.has-game-page-info:has(body.wp-shell-stage-active),
@@ -1530,7 +1590,7 @@ html[data-wp-shared-interface="7"] body .wp-shell-combined-sound-toggle {
   min-height: 48px !important;
   max-height: 48px !important;
   border: 2px solid var(--wp-ui-line) !important;
-  border-radius: var(--wp-ui-radius) !important;
+  border-radius: 12px !important;
   background: var(--wp-ui-button-image) !important;
   box-shadow: inset 0 2px 0 var(--wp-ui-highlight), 0 3px 0 var(--wp-ui-shadow) !important;
   font-size: 0 !important;

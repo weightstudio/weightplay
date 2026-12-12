@@ -2393,7 +2393,9 @@
     rootElement.dataset.wpCardGame = id;
     const title = window.WEIGHTPLAY_GAME_TITLES?.[id]?.[currentLocale()] || TITLES[id]?.[currentLocale()] || TITLES[id]?.en || id;
     document.querySelectorAll("img.cover").forEach((image) => {
-      image.src = `../../assets/card-games-${id}-cover.webp`;
+      // Keep the authored entrance image through initialization and locale changes.
+      const poster = document.documentElement.dataset.wpEntryPoster || window.WEIGHTPLAY_INTERFACE7_POSTERS?.[id];
+      if (poster && image.getAttribute("src") !== poster) image.src = poster;
       image.alt = title;
     });
     document.querySelectorAll("[data-card-title]").forEach((node) => { node.textContent = title; node.setAttribute("data-runtime-localize", "off"); });

@@ -950,19 +950,10 @@
     const undoLabel = id === "tower-of-hanoi"
       ? ({ it: "Annulla", hi: "पिछली चाल पूर्ववत करें", ar: "ألغِ الحركة السابقة" }[locale] || t("undo"))
       : t("undo");
-    const poster = id === "code-breaker" ? "/assets/interface7-redrawn/code-breaker-voxel-v2.webp?wp-media=e716a1a8c7f78397" : assetPath(id === "reversi" ? "reversi-cover-v1.webp" : id === "tower-of-hanoi" ? "tower-of-hanoi-cover-v1.webp" : id === "naval-battle"
-      ? "naval-battle-cover-v1.webp"
-      : id === "sliding-15"
-      ? "sliding-15-cover-v1.webp"
-      : id === "lights-out"
-      ? "lights-out-cover-v2.webp"
-      : id === "peg-solitaire"
-        ? "peg-solitaire-cover-v2.webp"
-          : id === "four-in-a-row"
-            ? "four-in-a-row-cover-v1.webp"
-            : "classic-logic-lab-cover.webp");
+    const poster = document.documentElement.dataset.wpEntryPoster
+      || window.WEIGHTPLAY_INTERFACE7_POSTERS?.[id]
+      || (id === "code-breaker" ? "/assets/interface7-redrawn/code-breaker-voxel-v2.webp?wp-media=0fbf03a03f03b47a" : `/assets/interface7-redrawn/${id}.webp`);
     const initialEntry = document.documentElement.hasAttribute("data-wp-entry-initial");
-    const mainPoster = document.documentElement.dataset.wpEntryPoster || poster;
     const entryClass = name => initialEntry ? ` ${name}` : "";
     const searchTitle = document.head.dataset.wpSearchLocale === locale ? document.head.dataset.wpSearchTitle : "";
     document.title = searchTitle || `${title} | WeightPlay`;
@@ -983,7 +974,7 @@
       <div class="logic-lab">
           <main class="logic-main main-screen${entryClass("wp-standard-main-screen wp-standard-main-flow-owner")}" id="logicMain" data-screen="main">
           <header class="logic-header wp-main-shell-header"><a class="logic-return wp-shell-return" data-wp-return="main" href="/" aria-label="${esc(t("back"))}"><span class="wp-shell-return-arrow" aria-hidden="true">←</span><img src="${assetPath("weightplay-logo.png.webp")}" alt=""></a><h1 class="wp-shell-main-title">${esc(title)}</h1><div class="logic-header-tools wp-shell-settings"><button id="settingsButton" class="logic-icon-button wp-shell-settings-button" data-wp-settings type="button" aria-label="${esc(t("settings"))}" aria-expanded="false">⚙</button><div id="settingsPanel" class="logic-settings wp-shell-settings-popover" hidden><h2>${esc(t("settings"))}</h2><div class="logic-setting-row wp-shell-sound-row"><span>${esc(t("sound"))}</span><button id="soundButton" type="button"></button></div><label class="logic-setting-row"><span>${esc(t("language"))}</span><select id="localePicker" aria-label="${esc(t("language"))}"></select></label></div></div></header>
-          <section class="logic-hero${entryClass("wp-standard-main-composition")}"><div class="logic-poster${entryClass("wp-standard-main-poster")}"><img class="main-poster${entryClass("wp-standard-main-poster-media")}" src="${mainPoster}" alt=""></div><div class="logic-copy main-copy${entryClass("wp-standard-main-copy")}"><p class="logic-kicker${entryClass("wp-main-legacy-layout")}">${esc(preview)}</p><h2 class="${initialEntry ? "wp-main-legacy-layout" : ""}">${esc(title)}</h2><p class="${initialEntry ? "wp-standard-main-summary" : ""}">${esc(mainSummary)}</p><div class="logic-facts${entryClass("wp-main-legacy-layout")}"><span>${esc(text(cfg.type))}</span><span>${esc(t("moves"))} + ${esc(t("hint"))}</span><span>${esc(text(mineCopy.inputSupport))}</span></div><div class="logic-progress-slot${entryClass("wp-standard-main-progress")}" data-wp-main-progress>${esc(t("ready"))}</div><button id="startButton" class="logic-primary${entryClass("wp-standard-main-start")}" data-wp-main-start type="button">${esc(t("start"))}</button></div></section>
+          <section class="logic-hero${entryClass("wp-standard-main-composition")}"><div class="logic-poster${entryClass("wp-standard-main-poster")}"><img class="main-poster${entryClass("wp-standard-main-poster-media")}" src="${poster}" alt=""></div><div class="logic-copy main-copy${entryClass("wp-standard-main-copy")}"><p class="logic-kicker${entryClass("wp-main-legacy-layout")}">${esc(preview)}</p><h2 class="${initialEntry ? "wp-main-legacy-layout" : ""}">${esc(title)}</h2><p class="${initialEntry ? "wp-standard-main-summary" : ""}">${esc(mainSummary)}</p><div class="logic-facts${entryClass("wp-main-legacy-layout")}"><span>${esc(text(cfg.type))}</span><span>${esc(t("moves"))} + ${esc(t("hint"))}</span><span>${esc(text(mineCopy.inputSupport))}</span></div><div class="logic-progress-slot${entryClass("wp-standard-main-progress")}" data-wp-main-progress>${esc(t("ready"))}</div><button id="startButton" class="logic-primary${entryClass("wp-standard-main-start")}" data-wp-main-start type="button">${esc(t("start"))}</button></div></section>
           <section class="logic-guide"><h2>${esc(t("how"))}</h2><p>${esc(text(cfg.blurb))}</p><h3>${esc(t("ready"))}</h3><p>${esc(text(quickStart))}</p></section>
         </main>
         <section id="logicStage" class="code-breaker-stage-screen wp-standard-stage-panel wp-stage-art-shell" data-screen="stage" data-wp-standard-stage-screen data-wp-logical-stage-canvas hidden aria-label="${esc(text(codeCampaignCopy.chooseStage))}" style="--wp-stage-art: url('${poster}')"><header class="wp-standard-stage-heading code-breaker-stage-heading"><button id="stageBack" class="logic-battle-back" data-wp-return="stage" type="button" aria-label="${esc(text(codeCampaignCopy.backToMain))}">←</button><div><span class="logic-kicker">${esc(text(codeCampaignCopy.chooseStage))}</span><h1>${esc(title)}</h1><p id="stageProgress" class="logic-live"></p></div><button id="stageSound" class="logic-icon-button utility-button code-breaker-stage-settings" type="button" aria-label="${esc(t("sound"))}" aria-pressed="false">🔊</button></header><p id="stageBrowseHint" class="code-breaker-stage-hint">${esc(text(codeCampaignCopy.stageStart))}</p><section id="stageRail" class="stage-grid stage-rail" data-wp-stage-rail data-wp-stage-v6-auto="true" data-wp-stage-v6-total="30" data-wp-stage-recommendation="last" data-wp-stage-total="30" data-wp-stage-settle-duration="340" data-wp-stage-settle-easing="smoothstep" aria-label="${esc(text(codeCampaignCopy.chooseStage))}"></section><nav class="stage-tabs code-breaker-stage-tabs" aria-label="${esc(text(codeCampaignCopy.stages))}"><button type="button" role="tab" aria-selected="true" tabindex="0" data-wp-stage-tab="stages">${esc(text(codeCampaignCopy.stages))}</button></nav><p id="stageStatus" class="logic-live" role="status" aria-live="polite"></p></section>
@@ -1740,7 +1731,7 @@
         status: cleared ? text(slidingCampaignCopy.cleared) : locked ? text(slidingCampaignCopy.locked) : fillTemplate(text(slidingCampaignCopy.ready), { stage: data.stage }),
         summary: `${text(data.arc.title)} · ${text(data.arc.rule)}`,
         details,
-        poster: "/assets/interface7-redrawn/sliding-15.webp?wp-media=e716a1a8c7f78397",
+        poster: "/assets/interface7-redrawn/sliding-15.webp?wp-media=0fbf03a03f03b47a",
         locked,
         cleared,
         stage: data.stage,
@@ -1771,7 +1762,7 @@
         status: cleared ? text(codeCampaignCopy.cleared) : locked ? text(codeCampaignCopy.locked) : fillTemplate(text(codeCampaignCopy.ready), { stage: data.stage }),
         summary: codeStageBrief(data),
         details: [codeStageRule(data)],
-        poster: "/assets/interface7-redrawn/code-breaker-voxel-v2.webp?wp-media=e716a1a8c7f78397",
+        poster: "/assets/interface7-redrawn/code-breaker-voxel-v2.webp?wp-media=0fbf03a03f03b47a",
         locked,
         cleared,
       };
