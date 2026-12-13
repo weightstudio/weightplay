@@ -153,6 +153,7 @@ export function mountGrove(host, stage, finish, { onLost, position, paused, moti
   const traceGeom = new T.BufferGeometry();
   const tracePoints = new Float32Array(20 * 3);
   traceGeom.setAttribute('position', new T.BufferAttribute(tracePoints, 3));
+  const playGuide=Array.from({length:20},()=>box(0xffdc80,0,0,0,.10,.10,.08,scene,.32));
   const trace = new T.Line(traceGeom, traceMaterial);
   trace.frustumCulled = false;
   scene.add(trace);
@@ -188,6 +189,14 @@ export function mountGrove(host, stage, finish, { onLost, position, paused, moti
     seeds.forEach(({ i, flower }) => { flower.visible = current.blooms > i; });
     mouths.forEach((m, i) => { m.material = material(stage.mouths[i] === mouth ? 0xfbd384 : 0xb98c66); });
     trace.visible = Boolean(preview);
+    playGuide.forEach((bead,i)=>{
+      const p=preview?.path[i];
+      bead.visible=Boolean(p && i>0);
+      if(!bead.visible)return;
+      bead.position.copy(at(p.row,p.col,.68));
+      bead.rotation.z=Math.PI/4;
+      bead.scale.setScalar(p.kind==='wall'?.15:.095);
+    });
     if (preview) {
       preview.path.forEach(({ row, col }, i) => at(row, col, .34).toArray(tracePoints, i * 3));
       traceGeom.setDrawRange(0, preview.path.length);
@@ -202,6 +211,7 @@ export function mountGrove(host, stage, finish, { onLost, position, paused, moti
     seed.position.copy(path[0]);
     seed.rotation.set(0, 0, 0);
     trace.visible = false;
+    playGuide.forEach(p=>{p.visible=false;});
     let index = 0;
     const period = motion() ? 70 : 152;
     nextFrame = dt => {
@@ -223,6 +233,8 @@ export function mountGrove(host, stage, finish, { onLost, position, paused, moti
       const frac = (age % period) / period;
       seed.position.lerpVectors(path[index], path[index + 1], frac);
       seed.position.z += Math.sin(frac * Math.PI) * (motion() ? .04 : .23);
+      const stretch=motion()?0:.13*Math.cos(Math.PI*frac*2);
+      seed.rotation.y=stretch;
       seed.rotation.x += .003 * dt;
       seed.rotation.z -= .004 * dt;
     };
@@ -247,6 +259,7 @@ export function mountGrove(host, stage, finish, { onLost, position, paused, moti
       seeds.forEach(item => {
         if (!item.flower.visible) { item.grow = 0; return; }
         item.grow = Math.min(1, item.grow + dt / (motion() ? 70 : 260));
+        item.flower.rotation.z=motion()?0:Math.sin(item.grow*Math.PI)*.25;
         item.flower.scale.setScalar(.25 + .75 * Math.sin(item.grow * Math.PI / 2));
       });
     }
