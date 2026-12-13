@@ -57,10 +57,11 @@ export function intent(run) {
 
 export function legal(run, action) {
   if (run.result) return false;
-  if (run.foe) return action === 'strike' || (action === 'guard' && intent(run).hit > 0 && !run.foe.counter);
+  if (run.foe) return action === 'strike' || (run.stage.id>=4 && action === 'guard' && intent(run).hit > 0 && !run.foe.counter);
   if (action === 'trail') return true;
   const site = preview(run);
   if (!site) return false;
+  if(action==='undoMark') return !!site.mark && run.pendingSite===site.index;
   if (action === 'bypass') {
     return run.stage.id >= 21 && !run.skipped && site.enemy !== 'b'
       && (site.enemy === '.' || run.stage.total > run.stage.required);
@@ -159,11 +160,20 @@ export function act(run, action) {
   if (run.foe) {
     fight(run, action, events);
   } else if (action === 'trail' || action === 'bypass') {
+    run.pendingSite=null;
     const skip = action === 'bypass';
     if (skip) run.skipped = true;
     events.push({ kind: 'move' });
     arrive(run, after(run, run.site + (skip ? 2 : 1)), events);
   } else {
+    if(action==='undoMark'){
+      const mark=run.marks[run.pendingSite];
+      run.shards+=costs[mark];
+      run.marks[run.pendingSite]=null;
+      run.pendingSite=null;
+      return [{kind:'recalled',mark}];
+    }
+    run.pendingSite=run.site+1;
     run.marks[run.site + 1] = action;
     run.shards -= costs[action];
     events.push({ kind: 'placed', mark: action });
@@ -176,4 +186,8 @@ export function stars(run) {
   if (run.wins === run.stage.total && run.hp >= run.stage.goldHealth && run.turns <= run.stage.goldTurns) return 3;
   return run.hp >= 6 ? 2 : 1;
 }
-
+export function previewAction(run,action){
+  const draft={...run,marks:run.marks.slice(),foe:run.foe&&{...run.foe}};
+  const effects=act(draft,action);
+  return effects?{hp:draft.hp,shards:draft.shards,damage:effects.find(e=>['strike','counter'].includes(e.kind))?.amount??0}:null;
+}

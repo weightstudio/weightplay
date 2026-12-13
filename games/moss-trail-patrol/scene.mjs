@@ -1,4 +1,4 @@
-import * as THREE from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=0fbf03a03f03b47a';
+import * as THREE from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=1f5fb70d6860bab9';
 
 const ground = [0x172b27, 0x233f35, 0x315042, 0x397055];
 const troopColors = { s: 0xa76ac8, r: 0xd77f54, m: 0x84a8ec, g: 0x9e9cbd, b: 0x9d5676 };
@@ -233,12 +233,13 @@ export function mountScene(host, stage, gilded) {
     const progress = reduced ? 1 : clamped(time / 0.34);
     const pulse = Math.sin(progress * Math.PI);
     const moving = animation === 'move';
-    const striking = animation === 'strike' || animation === 'counter';
+    const playGuide=animation==='counter';
+    const striking = animation === 'strike' || playGuide;
     const guarding = animation === 'block';
     const position = positions[run.site + 1];
     turtle.position.copy(position);
     if (moving) turtle.position.copy(previous).lerp(destination, progress);
-    if (striking) turtle.position.x += pulse * 0.3;
+    if (striking) turtle.position.x += pulse * (playGuide?.46:.3);
     turtle.rotation.y = moving && progress < 1 ?
       Math.atan2(destination.x - previous.x, destination.z - previous.z) : 0.67;
     body.position.y = moving && progress < 1 ? Math.abs(Math.sin(progress * Math.PI * 4)) * 0.09 : 0;
@@ -253,7 +254,7 @@ export function mountScene(host, stage, gilded) {
     enemyRoot.position.x += 0.83 + (striking ? pulse * 0.28 : guarding ? -pulse * 0.19 : 0);
     enemyRoot.position.z -= 0.53;
     enemyRoot.rotation.y = -0.53;
-    enemyRoot.rotation.z = striking ? -pulse * 0.19 : 0;
+    enemyRoot.rotation.z = striking ? -pulse * (playGuide?.36:.19) : 0;
     for (const [id, enemy] of enemyModels) enemy.visible = id === foe;
     landmarks.forEach(({ group, props }, index) => {
       const marker = run.marks[index];
@@ -262,13 +263,14 @@ export function mountScene(host, stage, gilded) {
       for (const [id, prop] of Object.entries(props)) prop.visible = id === marker;
     });
     nextMarker.visible = !run.foe && !run.result;
+    nextMarker.scale.setScalar(reduced?1:1+.056*Math.sin(time*5.71));
     nextMarker.position.copy(positions[run.site + 2] || positions[0]);
     if (run.site + 1 >= stage.sites.length) nextMarker.position.copy(positions[0]);
     flashes.forEach((spark, i) => {
       spark.visible = (striking || guarding || animation === 'placed') && progress > 0.14 && progress < 1;
       if (!spark.visible) return;
       spark.position.copy(animation === 'placed' ? nextMarker.position : position);
-      const radius = progress * 0.85;
+      const radius = progress * (playGuide?1.24:.85);
       spark.position.x += 0.57 + Math.sin(i * 2.39996) * radius;
       spark.position.z += Math.cos(i * 2.39996) * radius;
       spark.position.y += 0.32 + (i % 3) * 0.12 + pulse * 0.31;
@@ -320,4 +322,3 @@ export function mountScene(host, stage, gilded) {
 
   return { canvas: renderer.domElement, play, draw, resize, dispose, rewardPoint, info: renderer.info };
 }
-

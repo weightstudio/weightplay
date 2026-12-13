@@ -1,5 +1,5 @@
-import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=0fbf03a03f03b47a';
-import { STATIONS } from './core.mjs?wp-media=0fbf03a03f03b47a';
+import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=1f5fb70d6860bab9';
+import { STATIONS } from './core.mjs?v=a9cb0f7698a5&wp-media=1f5fb70d6860bab9';
 
 export function mountObservatory(host, finish, pick, onContext) {
   const renderer = new T.WebGLRenderer({ alpha: true, antialias: true });
@@ -147,11 +147,15 @@ export function mountObservatory(host, finish, pick, onContext) {
       for (const [index, station] of platforms.entries()) {
         const name = STATIONS[index];
         const active = selected.includes(name);
+        const playGuide=Boolean(feedback?.stations?.includes(name));
+        station.tube.userData.base=active?.71:.43+index*.11;
+        station.tube.rotation.z=station.tube.userData.base;
+        station.lens.scale.z=active?.31:.235;
         const weather = slots?.[name]?.weather;
         station.cloud.visible = weather === 'cloud';
-        station.tube.rotation.z = active ? .71 : .43 + index * .11;
+        station.lens.scale.x=active?.13:.085;
         station.hood.visible = weather === 'glare';
-        station.beam.visible = Boolean(feedback?.stations?.includes(name));
+        station.beam.visible = playGuide && !reduced.matches;
         station.beam.scale.x = 1.32;
         station.lens.scale.y = station.beam.visible ? .29 : .235;
       }
@@ -160,7 +164,13 @@ export function mountObservatory(host, finish, pick, onContext) {
         const start = performance.now();
         function animate(now) {
           const time = Math.min(1, (now - start) / 310);
-          for (const s of platforms) if (s.beam.visible) s.beam.scale.x = 1.32 * (1 - .8 * time);
+          for (const s of platforms) if(s.beam.visible){
+            const flare=Math.sin(time*Math.PI);
+            s.beam.scale.set(1.32*(1-time),.045+.075*flare,.045+.075*flare);
+            s.tube.rotation.z=s.tube.userData.base+flare*.24;
+            s.lens.scale.y=.235+flare*.17;
+            if(time===1) s.beam.visible=false;
+          }
           render();
           if (time < 1 && !document.hidden) job = requestAnimationFrame(animate);
         }

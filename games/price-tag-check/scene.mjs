@@ -1,4 +1,4 @@
-import * as THREE from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=0fbf03a03f03b47a';
+import * as THREE from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=1f5fb70d6860bab9';
 
 const drawerColors = [0x165950, 0x305d73, 0x82442e, 0x514a71];
 

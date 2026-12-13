@@ -1,11 +1,11 @@
-import {rewardCopy,rewardStatus,payRewards} from './demon-assault-rewards.mjs?v=20261030-weekdays-1&wp-media=0fbf03a03f03b47a';
-import {makeShieldCanvas,SHIELD_REVISION} from './demon-assault-shield.mjs?v=20261014-obsidian-shield-1&wp-media=0fbf03a03f03b47a';
-import {CanvasBattleRenderer,loadBattleImages,RENDER_REVISION,imageDiagnostics,installBattleArt} from './demon-assault-canvas.mjs?v=20261014-ammo-shield-1&wp-media=0fbf03a03f03b47a';
+import {rewardCopy,rewardStatus,payRewards} from './demon-assault-rewards.mjs?v=20261030-weekdays-1&wp-media=1f5fb70d6860bab9';
+import {makeShieldCanvas,SHIELD_REVISION} from './demon-assault-shield.mjs?v=20261014-obsidian-shield-1&wp-media=1f5fb70d6860bab9';
+import {CanvasBattleRenderer,loadBattleImages,RENDER_REVISION,imageDiagnostics,installBattleArt} from './demon-assault-canvas.mjs?v=20261014-ammo-shield-1&wp-media=1f5fb70d6860bab9';
 let THREE;
-import {STAGES,WORLD,BOSS,ANCHOR,MAX_PULL,STEP,pullPoint,makeShot,tickShot,trace} from './demon-assault-v4-physics.mjs?v=20261014-ammo-exact-1&wp-media=0fbf03a03f03b47a';
-import {VERSION,SAVE_KEY,readSave,transaction,openSession,nextStage,settle,launchShot,dailyStatus,finished} from './demon-assault-daily-store.mjs?v=20261030-weekdays-1&wp-media=0fbf03a03f03b47a';
-import {playCopy as copy,dailyCopy} from './demon-assault-daily-copy.mjs?v=20261030-weekdays-1&wp-media=0fbf03a03f03b47a';
-import {BattleCamera} from './demon-assault-v4-camera.mjs?v=20261014-settle-1&wp-media=0fbf03a03f03b47a';
+import {STAGES,WORLD,BOSS,ANCHOR,MAX_PULL,STEP,pullPoint,makeShot,tickShot,trace} from './demon-assault-v4-physics.mjs?v=20261014-ammo-exact-1&wp-media=1f5fb70d6860bab9';
+import {VERSION,SAVE_KEY,readSave,transaction,openSession,nextStage,settle,launchShot,dailyStatus,finished} from './demon-assault-daily-store.mjs?v=20261030-weekdays-1&wp-media=1f5fb70d6860bab9';
+import {playCopy as copy,dailyCopy} from './demon-assault-daily-copy.mjs?v=20261030-weekdays-1&wp-media=1f5fb70d6860bab9';
+import {BattleCamera} from './demon-assault-v4-camera.mjs?v=20261014-settle-1&wp-media=1f5fb70d6860bab9';
 const rig=new BattleCamera(WORLD.width,ANCHOR.x,BOSS.x);
 let panPointer=null,panX=0;
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),locale=params.get('locale')||'zh-Hant',t=copy(locale);
@@ -113,8 +113,29 @@ function resize(){cancelPull(false);const r=arena.getBoundingClientRect();width=
 function syncUI(){syncDaily();if(!state)return;const r=state.run,s=STAGES[r.stage];text('stageLabel',`${t.stage} ${String(r.stage+1).padStart(2,'0')}`);text('damageValue',`${s.hp-r.hp} / ${s.hp}`);const rewards=rewardStatus(state,window.WeightPlayWallet);diamondText('rewardValue',rewardText.stage(s.reward)+' · '+rewardText.balance(rewards.balance??'—'));$('rewardValue').title=dailyText.rewardInfo;text('hpValue',`${r.hp} / ${s.hp} HP`);$('hpFill').style.width=`${r.hp/s.hp*100}%`;$('progressFill').style.width=`${(1-r.hp/s.hp)*100}%`;text('ammoValue',r.ammo);text('ammoCap',` / ${r.cap}`);power=r.ammo?Math.min(Math.max(1,power),r.ammo):0;const locked=busy||!!r.pending||r.status!=='playing'||!dailyStatus(state).canFire;text('costHint',power?t.cost(power):t.empty);document.querySelectorAll('[data-power]').forEach(b=>{b.setAttribute('aria-pressed',String(Number(b.dataset.power)===power));b.disabled=locked||r.ammo<Number(b.dataset.power);});const custom=$('customPower');custom.max=r.ammo;custom.value=power;custom.disabled=locked||!r.ammo;custom.setAttribute('aria-invalid','false');custom.closest('label').classList.toggle('selected',power>0&&![1,5,10].includes(power));}
 function syncVisuals(){if(renderMode!=='webgl'||!assetsLoaded||!state)return;for(const m of state.run.defenders){let o=minionMeshes.get(m.id);if(!o){o=new THREE.Mesh(new THREE.PlaneGeometry(m.r*2,m.r*2),basic({map:shieldMap,transparent:true,alphaTest:.1,depthWrite:false,toneMapped:false}));resources.geometry.add(o.geometry);root.add(o);minionMeshes.set(m.id,o);}o.position.set(m.x,m.y,8);o.rotation.z=0;o.visible=m.alive;}for(const [id,o]of minionMeshes)if(!state.run.defenders.some(m=>m.id===id))o.visible=false;}
 function apply(d){state=d;syncUI();syncVisuals();}
-function openModal(kind,title,body,label,fn,secondaryLabel=null,secondaryFn=null,stats=''){cancelPull(false);modalKind=kind;primaryAction=fn;secondaryAction=secondaryFn;text('modalTitle',title);text('modalCopy',body);kind==='result'&&state?.run.status==='cleared'?diamondText('modalStats',stats):text('modalStats',stats);text('primary',label);text('secondary',secondaryLabel||'');$('secondary').hidden=!secondaryLabel;$('liveGame').inert=true;if(!modal.open)modal.showModal();$('primary').focus();}
-function closeModal(){modal.close();$('liveGame').inert=false;modalKind='';last=0;arena.focus({preventScroll:true});}
+// Preserve the translated rule and reward text as independent, readable
+// paragraphs. The short first action stays above the optional details.
+function presentCopy(kind,body){
+ modal.dataset.kind=kind;
+ const copy=$('modalCopy');
+ if(kind!=='intro'&&kind!=='help'){copy.textContent=body;return;}
+ const lines=body.split('\n');
+ const paragraphs=lines.map(line=>{
+  const row=document.createElement('span');
+  row.textContent=line;
+  if(line===dailyText.rewardInfo)row.className='reward-line';
+  return row;
+ });
+ if(kind==='intro'&&lines[1]===dailyText.rule){
+  const detail=document.createElement('details'),summary=document.createElement('summary');
+  summary.textContent=t.help;
+  detail.append(summary,paragraphs[1]);
+  paragraphs[1]=detail;
+ }
+ copy.replaceChildren(...paragraphs);
+}
+function openModal(kind,title,body,label,fn,secondaryLabel=null,secondaryFn=null,stats=''){cancelPull(false);modalKind=kind;primaryAction=fn;secondaryAction=secondaryFn;text('modalTitle',title);presentCopy(kind,body);kind==='result'&&state?.run.status==='cleared'?diamondText('modalStats',stats):text('modalStats',stats);text('primary',label);text('secondary',secondaryLabel||'');$('secondary').hidden=!secondaryLabel;$('liveGame').inert=true;if(!modal.open)modal.showModal();modal.scrollTop=0;$('primary').focus({preventScroll:true});}
+function closeModal(){modal.close();wake();$('liveGame').inert=false;modalKind='';last=0;arena.focus({preventScroll:true});}
 $('primary').onclick=()=>primaryAction?.();$('secondary').onclick=()=>secondaryAction?.();modal.addEventListener('cancel',e=>{e.preventDefault();if(['help','leave','restart'].includes(modalKind))closeModal();});
 function showIntroduction(){openModal('intro',t.introTitle,t.intro,state?t.resume:t.start,startRun,t.back,leave,dailyText.local);}
 async function startRun(){try{const result=await openSession(collectedBlocks(),{rewardable:!localFixture});apply(result.state);await flushRewards();started=true;closeModal();spawnTime=time;rig.intro();recoverPending();checkEnd();}catch(error){text('modalStats',error.message==='CLOCK_ROLLBACK'?dailyText.clock:error.message==='ACTIVITY_CLOSED'?dailyText.closed:t.error);}}
@@ -171,7 +192,10 @@ pad.addEventListener('pointercancel',()=>{padReset();cancelPull(true);});pad.add
 arena.addEventListener('blur',()=>cancelPull(false));
 async function fire(point){if(!canPull())return;if(Math.hypot(point.x-ANCHOR.x,point.y-ANCHOR.y)<12){note(t.short);return;}const revision=state.revision,runId=state.run.id,id=crypto.randomUUID(),chosen=power;busy=true;syncUI();try{const result=await transaction(d=>launchShot(d,{revision,runId,id,point,power:chosen}));apply(result.state);if(result.state?.run.pending?.id===id){shot=makeShot(point,chosen,id);rig.follow();recoil=.42;$('hint').classList.add('hide');}else{note(t.sync);recoverPending();}}catch(error){note(error.message==='CLOCK_ROLLBACK'?dailyText.clock:error.message==='ACTIVITY_CLOSED'?dailyText.closed:t.error);}finally{busy=false;syncUI();}}
 function burst(x,y,n=16){if(reduced.matches)return;for(let i=0;i<n;i++){const p=particlePool.find(p=>p.life<=0);if(!p)break;const a=(i/n)*Math.PI*2;p.life=p.max=.45+(i%5)*.07;p.mesh.visible=true;p.mesh.position.set(x,y,20);p.mesh.scale.setScalar(3+i%4);p.vx=Math.cos(a)*(45+i%3*34);p.vy=Math.sin(a)*95+50;p.vz=(i%5)*8;}}
-async function impact(event,s){lastOutcome=event;const id=s.id;shot=null;rig.finish();busy=true;const previousHP=state.run.hp;try{const result=await transaction(d=>settle(d,id,event));apply(result.state);if(result.changed){metrics.settlements++;await flushRewards();if(event.kind==='boss'){const damage=previousHP-state.run.hp;hitTime=time;floaters.push({x:event.x,y:event.y,label:t.hit(damage),born:time,color:'#fff0b6'});burst(event.x,event.y,damage>=10?30:18);note(t.hit(damage));if(state.run.hp===0){defeatTime=time;burst(BOSS.x,BOSS.y,48);note(t.clear,2);}}else if(event.kind==='minion'){if(!reduced.matches)shieldBursts.push({x:event.x,y:event.y,born:time});floaters.push({x:event.x,y:event.y,label:'✦',born:time,color:'#cf9bff'});note(t.minion);}else note(t.miss);}else note(t.sync);}catch{note(t.error);apply(readView());}finally{busy=false;syncUI();if(!state?.run.pending){if(state?.run.status==='playing')checkEnd();}else recoverPending();}}
+async function impact(event,s){lastOutcome=event;const id=s.id;shot=null;rig.finish();busy=true;const previousHP=state.run.hp;try{const result=await transaction(d=>settle(d,id,event));apply(result.state);if(result.changed){metrics.settlements++;await flushRewards();if(event.kind==='boss'){const damage=previousHP-state.run.hp;
+ if(!reduced.matches&&damage>0)$('damageValue').animate(
+  [{color:'#fff'},{color:'#ffdb7c',transform:'scale(1.24)'},{color:'#fff'}],{duration:300,easing:'ease-out'});
+ hitTime=time;floaters.push({x:event.x,y:event.y,label:t.hit(damage),born:time,color:'#fff0b6'});burst(event.x,event.y,damage>=10?30:18);note(t.hit(damage));if(state.run.hp===0){defeatTime=time;burst(BOSS.x,BOSS.y,48);note(t.clear,2);}}else if(event.kind==='minion'){if(!reduced.matches)shieldBursts.push({x:event.x,y:event.y,born:time});floaters.push({x:event.x,y:event.y,label:'✦',born:time,color:'#cf9bff'});note(t.minion);}else note(t.miss);}else note(t.sync);}catch{note(t.error);apply(readView());}finally{busy=false;syncUI();if(!state?.run.pending){if(state?.run.status==='playing')checkEnd();}else recoverPending();}}
 function update(dt){rig.update(dt,shot);time+=dt;recoil=Math.max(0,recoil-dt);if(shot&&!busy){acc+=dt;let budget=14;while(acc>=STEP&&budget--){acc-=STEP;const e=tickShot(shot,state.run.defenders);if(shot.trail.length>22)shot.trail.shift();if(metrics.frames%2===0)shot.trail.push({x:shot.x,y:shot.y});if(e?.kind==='bounce'){metrics.bounces++;burst(e.x,e.y,8);note(t.bounce,.6);}else if(e){impact(e,shot);break;}}}else acc=0;
  for(const p of particlePool){if(p.life<=0)continue;p.life-=dt;p.mesh.visible=p.life>0;p.vy-=260*dt;p.mesh.position.x+=p.vx*dt;p.mesh.position.y+=p.vy*dt;p.mesh.position.z+=p.vz*dt;p.mesh.rotation.x+=dt*6;p.mesh.rotation.y+=dt*5;p.mesh.scale.multiplyScalar(1-dt*.8);}
  shieldBursts=shieldBursts.filter(f=>time-f.born<.4);floaters=floaters.filter(f=>time-f.born<.9);if(time>feedbackUntil)$('feedback').classList.remove('show');if(!modal.open&&!shot&&!busy&&state?.run.status!=='playing'&&time-defeatTime>.8)checkEnd();
@@ -186,8 +210,8 @@ function drawEffects(){drawPad();ctx.clearRect(0,0,width,height);const line=(a,b
 function render(dt){if(!renderer||!assetsLoaded)return;syncCamera();if(renderMode==='canvas2d'){renderer.render({project:toScreen,scale:viewScale,run:state?.run,pull,shot,anchor:ANCHOR,boss:BOSS,time,spawnTime,hitTime,defeatTime,reduced:reduced.matches});drawEffects();return;}const r=state?.run;const hit=Math.max(0,1-(time-hitTime)/.28),defeated=r?.status==='cleared',age=time-defeatTime;boss.visible=!defeated||age<.75;boss.material.opacity=defeated?clamp(1-age/.75,0,1):clamp((time-spawnTime)/.35,0,1);const breath=reduced.matches?0:Math.sin(time*1.8)*.006;boss.scale.set(1+breath,1-breath,1);boss.rotation.z=0+(reduced.matches?0:hit*Math.sin(time*55)*.018);boss.position.set(BOSS.x,BOSS.y+(reduced.matches?0:hit*4),0);if(defeated&&!reduced.matches)boss.scale.multiplyScalar(1+age*.12);
  for(const m of minionMeshes.values())if(m.visible){const k=reduced.matches?1:clamp((time-spawnTime)/.45,0,1);m.scale.setScalar(k);}
  const p=shot||pull||ANCHOR;ammoMesh.visible=!!r&&r.status==='playing'&&(!busy||!!shot);ammoMesh.position.set(p.x,p.y,32);if(shot&&!reduced.matches){ammoMesh.rotation.x+=dt*5;ammoMesh.rotation.y+=dt*7;ammoMesh.rotation.z+=dt*3;}else ammoMesh.rotation.set(.24,.3,0+.12);sling.rotation.z=reduced.matches?0:Math.sin(recoil*40)*recoil*.025;starfield.visible=!reduced.matches;starfield.rotation.z=reduced.matches?0:Math.sin(time*.03)*.008;backBand.visible=false;frontBand.visible=false;try{renderer.render(scene,camera);}catch(error){canvasFallback(error);resize();return;}drawEffects();}
-function loop(stamp){frame=0;if(disposed||!active||!onscreen)return;const elapsed=last?Math.min((stamp-last)/1000,.05):0;last=stamp;metrics.frames++;metrics.maxFrameMs=Math.max(metrics.maxFrameMs,elapsed*1000);if(!modal.open&&started)update(elapsed);render(elapsed);frame=requestAnimationFrame(loop);}
-function wake(){if(!frame&&!disposed&&active&&onscreen){last=0;frame=requestAnimationFrame(loop);}}
+function loop(stamp){frame=0;if(disposed||!active||!onscreen||modal.open)return;const elapsed=last?Math.min((stamp-last)/1000,.05):0;last=stamp;metrics.frames++;metrics.maxFrameMs=Math.max(metrics.maxFrameMs,elapsed*1000);if(!modal.open&&started)update(elapsed);render(elapsed);frame=requestAnimationFrame(loop);}
+function wake(){if(!frame&&!disposed&&active&&onscreen&&!modal.open){last=0;frame=requestAnimationFrame(loop);}}
 document.addEventListener('visibilitychange',()=>{active=!document.hidden;cancelPull(false);if(!active){cancelAnimationFrame(frame);frame=0;last=0;}else wake();});window.addEventListener('blur',()=>cancelPull(false));
 window.addEventListener('storage',e=>{if(e.key===window.WeightPlayWallet?.key){syncUI();if(modalKind==='result')checkEnd();return;}if(e.key!==SAVE_KEY)return;const d=readView();if(!d||d.revision===state?.revision)return;shot=null;rig.reset();apply(d);if(started){recoverPending();if(modalKind==='result'&&d.run.status==='playing')closeModal();note(t.sync);checkEnd();}});
 const observer=new IntersectionObserver(([entry])=>{onscreen=entry.isIntersecting;if(!onscreen){cancelAnimationFrame(frame);frame=0;cancelPull(false);}else wake();},{threshold:.01});observer.observe(arena);
@@ -203,7 +227,7 @@ $('loadBack').textContent=t.back;$('loadBack').onclick=leave;
 try{
  battleImages=await loadBattleImages();
  try{
-  let timer;try{THREE=await Promise.race([import('../../games/pawflow/vendor/three/three.module.min.js?wp-media=0fbf03a03f03b47a'),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('WEBGL_MODULE_TIMEOUT')),6000);})]);}finally{clearTimeout(timer);}
+  let timer;try{THREE=await Promise.race([import('../../games/pawflow/vendor/three/three.module.min.js?wp-media=1f5fb70d6860bab9'),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('WEBGL_MODULE_TIMEOUT')),6000);})]);}finally{clearTimeout(timer);}
   setup();renderMode='webgl';const maps=[battleImages.boss,battleImages.sling].map(image=>{const tex=new THREE.Texture(image);tex.colorSpace=THREE.SRGBColorSpace;tex.needsUpdate=true;resources.textures.add(tex);return tex;});bossMap=maps[0];shieldMap=new THREE.CanvasTexture(makeShieldCanvas());shieldMap.colorSpace=THREE.SRGBColorSpace;resources.textures.add(shieldMap);const g=new THREE.PlaneGeometry(300,300,4,8);resources.geometry.add(g);boss=new THREE.Mesh(g,basic({map:bossMap,transparent:true,alphaTest:.02,depthWrite:false,toneMapped:false}));root.add(boss);sling.clear();const sg=new THREE.PlaneGeometry(80,120);resources.geometry.add(sg);slingArt=new THREE.Mesh(sg,basic({map:maps[1],transparent:true,alphaTest:.02,depthWrite:false,toneMapped:false}));slingArt.position.set(0,88,12);sling.add(slingArt);
  }catch(error){canvasFallback(error);}
  assetsLoaded=true;syncUI();resize();$('loading').hidden=true;showIntroduction();wake();

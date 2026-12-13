@@ -570,12 +570,44 @@ body.general-lobby-page #catalogPagination button { border: 2px solid var(--hall
 body.general-lobby-page .continue-playing-card { border: 2px solid var(--hall-border, #5b7974); border-radius: 3px; background: var(--hall-surface, #16383f); box-shadow: 0 4px 0 var(--hall-shadow, #071c23); }
 body.general-lobby-page .continue-playing-card:is(:hover,:focus,:active) { background: var(--hall-selected, #254f4e); color: var(--hall-text, #f4f3d9); }
 body.general-lobby-page .continue-playing-card:is(:hover,:focus,:active) :is(strong,small) { color: var(--hall-text, #f4f3d9); }
-body.general-lobby-page .favorite-toggle::before { border-radius: 50%; box-shadow: inset 0 1px #fff3, 0 2px 5px #040e2866; }
-body.general-lobby-page .favorite-toggle:not(.active)::before { background: #071635e6; border-color: #fff9; }
-body.general-lobby-page .game-card .favorite-toggle.active::before {
-  border-color: #fff2a8; background: linear-gradient(#fff4a3,#ffbb32);
+/* One cut-glass heart, with a stable 44px hit area on every poster. */
+body.general-lobby-page .game-card .favorite-toggle {
+  width: 44px; height: 44px; padding: 0; border: none; background: none;
+  border-radius: 12px; box-shadow: none; backdrop-filter: none;
+  opacity: 1; transform: none; touch-action: manipulation;
 }
-body.general-lobby-page .game-card .favorite-toggle.active .favorite-icon { color: #a02a35; }
+body.general-lobby-page .game-card .favorite-toggle::before { content: none; }
+body.general-lobby-page .game-card .favorite-icon {
+  width: 28px; height: 28px; overflow: visible; pointer-events: none;
+  filter: drop-shadow(0 2px 0 #0a172f) drop-shadow(0 1px 3px #04112ece);
+}
+body.general-lobby-page .favorite-toggle .heart-cut {
+  stroke: #fff; stroke-width: 2; fill: #102748a8; stroke-linejoin: round;
+}
+body.general-lobby-page .favorite-toggle .heart-facet { fill: #08173875; stroke: none; }
+body.general-lobby-page .favorite-toggle .heart-glint {
+  fill: none; stroke: #fff; stroke-linecap: round; stroke-width: 1.7; opacity: 0;
+}
+body.general-lobby-page .favorite-toggle.active .heart-cut { fill: #ff4464; stroke: #fff9e7; }
+body.general-lobby-page .favorite-toggle.active .heart-facet { fill: #d20d47; }
+body.general-lobby-page .favorite-toggle.active .heart-glint { fill: none; opacity: 1; }
+body.general-lobby-page .favorite-toggle:focus-visible { outline: 3px solid white; outline-offset: -3px; box-shadow: inset 0 0 0 5px #042042; }
+body.general-lobby-page .game-card:has(.favorite-toggle:is(:hover,:focus-visible,:active)) .game-card-art::after,
+body.general-lobby-page .game-card:has(.favorite-toggle:is(:hover,:focus-visible,:active)) .game-card-art::before { opacity: 0; }
+@media (hover: hover) and (pointer: fine) {
+  body.general-lobby-page .favorite-toggle:not(.active):hover .heart-cut { fill: #84294ec9; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body.general-lobby-page .favorite-toggle .favorite-icon { transition: scale .14s ease-out; }
+  body.general-lobby-page .favorite-toggle:is(:hover,:focus-visible) .favorite-icon { scale: 1.09; }
+  body.general-lobby-page .favorite-toggle:active .favorite-icon { scale: .84; }
+}
+@media (forced-colors: active) {
+  body.general-lobby-page .game-card .favorite-icon { filter: none; forced-color-adjust: none; }
+  body.general-lobby-page .favorite-toggle .heart-cut { fill: Canvas; stroke: ButtonText; }
+  body.general-lobby-page .favorite-toggle.active .heart-cut { fill: Highlight; stroke: ButtonText; }
+  body.general-lobby-page .favorite-toggle .favorite-icon :is(.heart-facet,.heart-glint) { display: none; }
+}
 
 body.general-lobby-page .lobby-kids-gateway { border: 2px solid var(--hall-border, #7fbe83); border-radius: 3px; background: var(--hall-selected, #285d4d); color: var(--hall-text, #f3f4cc); box-shadow: 0 5px 0 var(--hall-shadow, #102d2e); }
 body.general-lobby-page .lobby-kids-gateway :is(span,strong) { color: var(--hall-text, #eff4d6); }
@@ -606,7 +638,6 @@ body.general-lobby-page :is(#catalogDirectory,.site-footer,.site-footer a) { col
   body.general-lobby-page :is(#latestGames,#heroGames) { gap: 10px; }
   body.general-lobby-page .game-card-body { background: var(--hall-surface, #193b46); border-top: 2px solid var(--hall-border, #486c70); }
   body.general-lobby-page .game-card h2 { color: var(--hall-text, #f0f3db); }
-  body.general-lobby-page .favorite-toggle { border-radius: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   body.general-lobby-page *, body.general-lobby-page *::before { scroll-behavior: auto; transition: none !important; animation: none !important; }
@@ -779,10 +810,6 @@ body.general-lobby-page:is([data-game-hall="tabletop"]:not([data-hall-transition
 
 body.general-lobby-page #catalogPagination button { color:var(--hall-action-ink,#302717); }
 
-body.general-lobby-page:is([data-game-hall="tabletop"]:not([data-hall-transition-target="games"]),[data-hall-transition-target="tabletop"]) .favorite-toggle { color:var(--hall-text); }
-body.general-lobby-page:is([data-game-hall="tabletop"]:not([data-hall-transition-target="games"]),[data-hall-transition-target="tabletop"]) .favorite-toggle::before { background-color:var(--hall-surface-deep); border-color:var(--hall-border); }
-body.general-lobby-page:is([data-game-hall="tabletop"]:not([data-hall-transition-target="games"]),[data-hall-transition-target="tabletop"]) .favorite-toggle.active { color:var(--hall-action-ink); }
-body.general-lobby-page:is([data-game-hall="tabletop"]:not([data-hall-transition-target="games"]),[data-hall-transition-target="tabletop"]) .favorite-toggle.active::before { background-color:var(--hall-action); border-color:var(--hall-selected-edge); }
 
 body.general-lobby-page .game-hall-switch button { transition:transform 120ms ease,background-color 1s cubic-bezier(.4,0,.2,1),border-color 1s cubic-bezier(.4,0,.2,1),color 1s cubic-bezier(.4,0,.2,1),box-shadow 1s cubic-bezier(.4,0,.2,1); }
 @media (prefers-reduced-motion:reduce) { body.general-lobby-page .game-hall-switch button { transition:none; } }
@@ -977,15 +1004,15 @@ body.general-lobby-page .demon-event-actions button{margin:0;min-height:44px;lin
 body.general-lobby-page .demon-event-actions .demon-event-details{background:transparent;border-color:transparent;color:#cfe2e7;font-weight:650;text-decoration:underline;text-underline-offset:3px;padding-inline:4px}
 /* Activity artwork and accent follow the selected event into its details. */
 body.general-lobby-page :is(.demon-event-card, .demon-event-dialog) {
-  --event-accent: #ffb8ed;
-  --event-color: #572c83;
-  --event-edge: #b77cf3;
-  --event-banner: linear-gradient(115deg, transparent 70%, #ffffff08 70% 75%, transparent 75% 77%, #ffffff0b 77%),
-    linear-gradient(150deg, var(--event-color), #0c1939);
+  --event-accent: #ffdc9f;
+  --event-color: #9d3052;
+  --event-edge: #ff9974;
+  --event-banner: radial-gradient(ellipse at 30% -25%, var(--event-color), transparent 83%),
+    linear-gradient(122deg, transparent 80%, #ffffff0a 80% 86%, transparent 86% 89%, #ffffff08 89%), #231636;
 }
-body.general-lobby-page [data-activity="meteor-barrage"] {
+body.general-lobby-page :is([data-activity="meteor-barrage"],.demon-event-card[href*="/meteor-barrage/"]) {
   --event-accent: #82f4ff;
-  --event-color: #066ca1;
+  --event-color: #007fae;
   --event-edge: #39c6fa;
 }
 body.general-lobby-page .demon-event-dialog {
@@ -1000,7 +1027,7 @@ body.general-lobby-page .demon-event-dialog-heading {
   display: grid; grid-template-columns: clamp(58px, 19vw, 88px) minmax(0, 1fr); column-gap: 14px;
   margin: calc(-1 * var(--dialog-pad)) calc(-1 * var(--dialog-pad)) 16px;
   padding: 14px; padding-inline-end: 58px; border-bottom: 1px solid var(--event-edge);
-  background: var(--event-banner); overflow-wrap: anywhere;
+  background: var(--event-banner); overflow-wrap: anywhere; align-items: center;
 }
 body.general-lobby-page .demon-event-dialog-heading::before {
   content: ""; grid-row: 1 / 3; align-self: center; aspect-ratio: 1; border: 1px solid #ffffff69;
@@ -1009,14 +1036,20 @@ body.general-lobby-page .demon-event-dialog-heading::before {
 body.general-lobby-page .demon-event-dialog .demon-event-dialog-eyebrow {
   align-self: end; font-size: 12px; letter-spacing: .08em; margin: 0 0 4px; color: var(--event-accent);
 }
-body.general-lobby-page .demon-event-dialog h2 { margin: 0; font-size: clamp(20px, 6vw, 26px); line-height: 1.25; color: white; }
+body.general-lobby-page .demon-event-dialog h2 { align-self: start; margin: 0; font-size: clamp(20px, 6vw, 26px); line-height: 1.25; color: white; }
 body.general-lobby-page .demon-event-dialog-body { display: grid; gap: 12px; overflow-wrap: anywhere; }
 body.general-lobby-page .demon-event-dialog-body p { margin: 0; font-size: 14px; line-height: 1.65; }
 body.general-lobby-page .demon-event-dialog-body [data-event-body] { color: #cedff6; }
 body.general-lobby-page .demon-event-dialog-body .demon-event-dialog-schedule {
   padding: 10px 12px; border-inline-start: 3px solid var(--event-edge); border-radius: 5px; background: #05112b99; color: var(--event-accent);
 }
-body.general-lobby-page .demon-event-dialog .demon-event-dialog-reward { font-size: 13px; color: #ffe8af; }
+body.general-lobby-page .demon-event-dialog [data-event-line] { font-weight: 750; color: #fff; }
+body.general-lobby-page .demon-event-dialog .demon-event-dialog-reward {
+  display: flex; gap: 9px; align-items: center; font-size: 13px; color: #ffedbd;
+}
+body.general-lobby-page .demon-event-dialog-reward::before {
+  content: ""; flex: 0 0 24px; height: 24px; background: url("/assets/weightplay-diamond.svg") center / contain no-repeat;
+}
 body.general-lobby-page .demon-event-dialog-actions { display: flex; margin-top: 18px; }
 body.general-lobby-page .demon-event-dialog-actions .demon-event-dialog-play { width: 100%; min-height: 46px; margin: 0; padding: 8px 16px; font-size: 16px; }
 @media(min-width:1120px){body.general-lobby-page .desktop-filter-rail .demon-event-preview{grid-template-columns:1fr;gap:12px;padding:9px}body.general-lobby-page .desktop-filter-rail .demon-event-art{width:100%;height:auto;aspect-ratio:1}body.general-lobby-page .desktop-filter-rail .demon-event-actions{gap:3px;margin-top:10px}body.general-lobby-page .desktop-filter-rail .demon-event-actions .demon-event-play{width:100%;min-height:44px}body.general-lobby-page .desktop-filter-rail .demon-event-actions .demon-event-details{width:auto;align-self:center}body.general-lobby-page .desktop-filter-rail .demon-event-copy h3{font-size:16px}}
@@ -1045,10 +1078,10 @@ body.general-lobby-page .demon-event-card:focus-visible { outline: 2px solid #e7
 body.general-lobby-page .demon-event-card .demon-event-art {
   position: relative; display: block; width: 84px; height: 84px; aspect-ratio: 1;
   box-sizing: border-box; overflow: hidden; border: 0; border-radius: 0;
-  mask-image: linear-gradient(var(--lobby-forward), black 68%, transparent);
+  mask-image: linear-gradient(var(--lobby-forward), black 74%, transparent);
 }
 body.general-lobby-page .demon-event-card .demon-event-art img { width: 100%; height: 100%; object-fit: cover; }
-body.general-lobby-page .demon-event-card-copy { display: grid; align-content: center; gap: 6px; min-width: 0; padding-block: 3px; }
+body.general-lobby-page .demon-event-card-copy { display: grid; text-align: start; text-shadow: 0 2px 3px #04092599; align-content: center; gap: 6px; min-width: 0; padding-block: 3px; }
 body.general-lobby-page .demon-event-label {
   display: flex; align-items: center; gap: 6px; color: var(--event-accent); width: fit-content;
   padding: 3px 6px; border-radius: 5px; background: #070e2b80;
@@ -1059,9 +1092,9 @@ body.general-lobby-page .demon-event-title {
   display: block; position: static; width: auto; padding: 0; margin: 0;
   overflow: visible; background: none; color: #fff;
   font-size: 19px; font-weight: 800; line-height: 1.2;
-  text-shadow: none; white-space: normal; overflow-wrap: anywhere;
+  text-shadow: 0 2px 3px #050929aa; white-space: normal; overflow-wrap: anywhere;
 }
-body.general-lobby-page .demon-event-card-schedule { color: #cfe3ff; font-size: 11px; font-weight: 450; line-height: 1.45; overflow-wrap: anywhere; }
+body.general-lobby-page .demon-event-card-schedule { color: var(--event-accent); font-size: 11px; font-weight: 450; line-height: 1.45; overflow-wrap: anywhere; }
 body.general-lobby-page .demon-event-chevron { color: var(--event-accent); font-size: 26px; font-weight: 400; line-height: 1; text-align: center; transition: translate 160ms ease; }
 body.general-lobby-page .demon-event-card:hover .demon-event-chevron { translate: 2px 0; }
 html[dir="rtl"] body.general-lobby-page .demon-event-chevron { transform: scaleX(-1); }
@@ -1130,7 +1163,6 @@ body.general-lobby-page #lobbyToast[data-kind="removed"]::before { background: #
   body.general-lobby-page .demon-event-dialog,
   body.general-lobby-page #lobbyToast { background: Canvas; color: CanvasText; border-color: CanvasText; }
   body.general-lobby-page .spotlight-game--poster > div::before { content: none; }
-  body.general-lobby-page .favorite-toggle.active::before { border: 2px solid Highlight; }
 }
 @media (prefers-reduced-motion: reduce) {
   body.general-lobby-page #lobbyToast { animation: none; }

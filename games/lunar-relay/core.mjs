@@ -96,3 +96,11 @@ export function normalizeProgress(value = {}, count = 60) {
     finish: ['indigo', 'stone', 'amber'].includes(input.finish) ? input.finish : 'indigo',
   };
 }
+export function readingOptions(level,state,signal,selected) {
+  if(!signal || outcome(level,state)) return [];
+  const pair=level.goals[signal]==='Z';
+  const sets=pair?[['E','V'],['V','W'],['E','W']]:STATIONS.map(name=>[name]);
+  return sets.filter(group=>!pair || selected.length!==1 || group.includes(selected[0]))
+    .map(stations=>({stations,...evaluate(level,state,{type:'read',signal,stations})}))
+    .filter(offer=>offer.ok);
+}

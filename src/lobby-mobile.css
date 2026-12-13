@@ -7,11 +7,11 @@
     --lobby-line: var(--lobby-skin-line);
     --lobby-paper: var(--lobby-skin-poster);
     color-scheme: dark;
-    background: #071c2a url('../assets/lobby-adventure-desktop-v1.webp?wp-media=0fbf03a03f03b47a') center top / auto 900px no-repeat;
+    background: #071c2a url('../assets/lobby-adventure-desktop-v1.webp?wp-media=1f5fb70d6860bab9') center top / auto 900px no-repeat;
   }
   body.general-lobby-page::before,
   body.general-lobby-page::after {
-    background: linear-gradient(var(--lobby-scene-tint), var(--lobby-scene-tint)), url('../assets/lobby-adventure-desktop-v1.webp?wp-media=0fbf03a03f03b47a') center top / auto 900px no-repeat;
+    background: linear-gradient(var(--lobby-scene-tint), var(--lobby-scene-tint)), url('../assets/lobby-adventure-desktop-v1.webp?wp-media=1f5fb70d6860bab9') center top / auto 900px no-repeat;
   }
   body.general-lobby-page .lobby-shell { width: calc(100% - 28px); padding-bottom: 24px; }
   body.general-lobby-page .lobby-topbar {
@@ -109,7 +109,7 @@
   }
   body.general-lobby-page .demon-event-card,
   body.general-lobby-page .demon-event-card + .demon-event-card {
-    --activity-icon-size: clamp(58px, 20vw, 84px);
+    --activity-icon-size: clamp(54px, 18vw, 84px);
     grid-template-columns: var(--activity-icon-size) minmax(0, 1fr); min-height: 80px;
     align-items: center; gap: 4px; padding: 0; padding-inline-end: 8px; overflow: hidden;
     border: 1px solid var(--event-edge); border-radius: 12px;
@@ -119,9 +119,12 @@
     width: var(--activity-icon-size); height: 100%; aspect-ratio: auto; min-height: 0;
   }
   body.general-lobby-page .demon-event-card-copy { gap: 4px; padding-block: 5px; }
-  body.general-lobby-page .demon-event-label { min-width: 0; font-size: 9px; letter-spacing: 0; overflow-wrap: anywhere; }
-  body.general-lobby-page .demon-event-title { font-size: 14px; line-height: 1.25; }
-  body.general-lobby-page .demon-event-card-schedule { display: none; }
+  body.general-lobby-page .demon-event-label,
+  body.general-lobby-page .demon-event-card-schedule span { display: none; }
+  body.general-lobby-page .demon-event-card-schedule {
+    font-size: clamp(10px, 2.8vw, 12px); font-weight: 650; line-height: 1.4; overflow-wrap: anywhere;
+  }
+  body.general-lobby-page .demon-event-title { font-size: 16px; line-height: 1.25; }
   body.general-lobby-page .demon-event-chevron,
   body.general-lobby-page .demon-event-carousel-controls { display: none; }
   /* Schedule and reward details remain in the existing accessible activity dialog. */
@@ -173,7 +176,7 @@
   body.general-lobby-page .spotlight-game { padding: 24px 30px; }
   body.general-lobby-page .spotlight-game--scene > div { width: 48%; }
   body.general-lobby-page .spotlight-game h3 { font-size: 38px; }
-  body.general-lobby-page .demon-event-card-schedule { display: block; }
+  body.general-lobby-page .demon-event-card-schedule span { display: inline; }
 }
 
 @media (min-width:600px) and (max-width:1119px) {
@@ -189,5 +192,4 @@
   body.general-lobby-page .demon-event-preview { margin-bottom: 6px; }
   body.general-lobby-page .demon-event-card,
   body.general-lobby-page .demon-event-card + .demon-event-card { --activity-icon-size: 56px; min-height: 56px; }
-  body.general-lobby-page .demon-event-card-schedule { display: none; }
 }

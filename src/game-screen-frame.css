@@ -1,4 +1,4 @@
-@import url('./game-ui-theme.css?v=20260923-play-header48&wp-media=0fbf03a03f03b47a');
+@import url('./game-ui-theme.css?v=20260923-play-header48&wp-media=1f5fb70d6860bab9');
 /* Explicit frames inside a scaled Battle may opt into the existing physical
    control track. Keep scaling compensation in the shared owner, not game CSS. */
 @layer wp-frame-contract {
@@ -1334,7 +1334,7 @@ body:is(.wp-shell-stage-active, .wp-shell-battle-active) {
   overscroll-behavior: none !important;
 }
 
-/* game-page-info.css?wp-media=0fbf03a03f03b47a intentionally restores document flow for Main and has a
+/* game-page-info.css?wp-media=1f5fb70d6860bab9 intentionally restores document flow for Main and has a
    more specific selector. These explicit active-play selectors keep that
    Main-only rule from reopening the browser edge during a live scene. */
 html.has-game-page-info:has(body.wp-shell-stage-active),
@@ -1999,4 +1999,149 @@ html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) dialog:modal {
     box-shadow:inset 0 1px #fff0c64a,0 16px 32px #03061183 !important;
   }
 }
+}
+
+/* Result surfaces. Keep the outcome on the game's existing card or backdrop.
+   Only settled win/loss screens participate. Draws and pause dialogs keep their skin. */
+@media (forced-colors: none) {
+  @layer wp-frame-contract {
+    html body .wp-result-art:is([data-outcome="win"], [data-outcome="loss"]) {
+      /* Some legacy frames load the icon sheet only after entering Battle. */
+      --wp-result-artwork: var(--wp-result-image, url("/assets/game-results/victory.webp?wp-media=1f5fb70d6860bab9"));
+      --wp-result-edge: #ffcf70;
+      --wp-result-ink: #fff2bd;
+      --wp-result-sky: #0c285e;
+      --wp-result-wash: #214882;
+      --wp-result-height: clamp(74px, 15svh, 142px);
+      --wp-atlas-result-edge: var(--wp-result-edge);
+
+      &[data-outcome="loss"] {
+        --wp-result-artwork: var(--wp-result-image, url("/assets/game-results/defeat.webp?wp-media=1f5fb70d6860bab9"));
+        --wp-result-edge: #a9bfff;
+        --wp-result-ink: #e2edff;
+        --wp-result-sky: #151e51;
+        --wp-result-wash: #32386d;
+      }
+
+      /* A separate modal backdrop must not repeat the artwork at full-screen scale. */
+      &:has(> :is(.result-card, .resultCard, .logic-result-card, #resultCard, .arcade-panel,
+          .dialog-card, .modal-card, .mf-dialog, .result-layout, .result-content, .expedition-panel,
+          [data-wp-result-card], [data-wp-frame-result-card]) > :is(h2, .result-heading, [class$="-result-heading"])) {
+        background: radial-gradient(ellipse, #07163899, #03091cde) !important;
+      }
+      &:has(> .arcade-panel > #resultStats.stats + .result-actions) {
+        align-content: safe center !important;
+        overflow-y: auto !important;
+      }
+
+      /* Style only cards with a known title slot. Custom compositions keep their own geometry. */
+      &:has(> :is(h2, .result-heading, [class$="-result-heading"])),
+      & > :is(.result-card, .resultCard, .logic-result-card, #resultCard, .arcade-panel,
+          .dialog-card, .modal-card, .mf-dialog, .result-layout, .result-content, .expedition-panel,
+          [data-wp-result-card], [data-wp-frame-result-card]):has(> :is(h2, .result-heading, [class$="-result-heading"])) {
+        border-color: var(--wp-result-edge) !important;
+        border-radius: 18px !important;
+        background: radial-gradient(ellipse at 35% 0, var(--wp-result-wash), transparent 78%),
+          linear-gradient(155deg, #142c57, #0b1835 85%) !important;
+        box-shadow: inset 0 0 0 1px var(--wp-result-edge), inset 0 3px 0 #ffffff12,
+          0 0 0 2px #071530, 0 14px 32px #01071a80 !important;
+        color: #f5f8ff !important;
+
+        /* Arcade games use a full-height panel even for a single score line. */
+        &.arcade-panel:has(> #resultStats.stats + .result-actions) {
+          height: fit-content !important;
+          max-height: calc(100% - 16px) !important;
+          overflow-y: auto !important;
+          width: min(540px, calc(100% - 24px)) !important;
+          margin: auto !important;
+          align-self: center !important;
+          padding: clamp(12px, 2svh, 20px) !important;
+          gap: clamp(8px, 1.8svh, 16px) !important;
+
+          & > #resultCopy { margin: 0 !important; line-height: 1.5; }
+          & > #resultStats > * {
+            background: #071939a8 !important;
+            box-shadow: inset 0 0 0 1px #98c5ff40 !important;
+            color: #c8defd !important;
+          }
+        }
+
+        /* Fixed character / stars grids reserve only a single track for the title. */
+        &:has(> img, > .result-stars, > #resultStars) {
+          --wp-result-height: 48px;
+        }
+        &:is(dialog) { box-sizing: border-box !important; max-width: calc(100% - 20px) !important; }
+        & > :is(.result-heading, [class$="-result-heading"]) {
+          margin-block-end: clamp(6px, 1.4svh, 14px) !important;
+        }
+        & > :is(.result-heading, [class$="-result-heading"]) ~ .result-actions {
+          margin-top: clamp(8px, 1.7svh, 16px) !important;
+        }
+
+        /* Use the existing heading as the banner. Preserve games with a separate art slot. */
+        & > :is(.result-heading, [class$="-result-heading"]),
+        &:not(:has(> :is(.result-art:empty, .result-hero, .result-mascot, .outcome-art,
+          .result-identity, img[src*="/game-results/"]))) > h2 {
+          box-sizing: border-box;
+          width: 100% !important;
+          max-width: 560px !important;
+          margin-inline: auto !important;
+          border-radius: 12px !important;
+          border: 1px solid #bedaff61 !important;
+          background: linear-gradient(to left,
+              transparent min(38%, var(--wp-result-height)),
+              var(--wp-result-sky) min(74%, 1.88 * var(--wp-result-height))),
+            var(--wp-result-artwork) right center / contain no-repeat var(--wp-result-sky) !important;
+          box-shadow: inset 0 1px 0 #ffffff24, 0 3px 8px #020c2752 !important;
+          min-height: var(--wp-result-height) !important;
+          padding: 5px min(44%, 1.28 * var(--wp-result-height)) 5px clamp(12px, 4vw, 22px) !important;
+          align-content: center !important;
+          align-items: center !important;
+          text-align: left !important;
+          text-wrap: balance;
+        }
+        & > :is(.result-heading, [class$="-result-heading"]) > h2 {
+          margin: 0 !important;
+          padding: 0 !important;
+          max-width: 100% !important;
+          background: none !important;
+        }
+        & > h2, & > :is(.result-heading, [class$="-result-heading"]) > h2 {
+          font-size: clamp(20px, min(3.35svh, 7vw), 30px) !important;
+          font-weight: 850 !important;
+          line-height: 1.18 !important;
+          color: var(--wp-result-ink) !important;
+          text-shadow: 0 2px 3px #030e35 !important;
+          overflow-wrap: anywhere !important;
+        }
+        & > :is(#resultCopy, #resultText, #resultBody, #resultStats) {
+          color: #f4f9ff !important;
+        }
+        & > :is(#resultAdvice, #resultDetail, #bestText) {
+          color: #c4dcff !important;
+        }
+        & > .result-art:empty:not(img) {
+          margin-inline: auto !important;
+          border: 1px solid #bedaff61 !important;
+          border-radius: 12px !important;
+          aspect-ratio: 2;
+          width: min(100%, 32svh) !important;
+          height: auto !important;
+          background: var(--wp-result-sky) var(--wp-result-artwork) center / contain no-repeat !important;
+        }
+        /* Avoid stacking a decorative portrait on the star. */
+        & > .result-heading > canvas[aria-hidden="true"] { visibility: hidden; }
+      }
+
+      & img[src*="/game-results/"] { object-fit: contain !important; }
+      & :is(.dungeon-result-hero, #resultBanner) {
+        background: linear-gradient(to left, transparent 32%, var(--wp-result-sky) 67%),
+          var(--wp-result-artwork) right center / contain no-repeat var(--wp-result-sky) !important;
+      }
+
+      @media (max-height: 500px) {
+        --wp-result-height: 48px;
+      }
+    }
+  }
 }

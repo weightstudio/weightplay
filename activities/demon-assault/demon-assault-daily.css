@@ -1,4 +1,4 @@
-@import url('./demon-assault-v4.css?wp-media=0fbf03a03f03b47a');
+@import url('./demon-assault-v4.css?wp-media=1f5fb70d6860bab9');
 #liveGame{grid-template-rows:52px 40px 47px minmax(0,1fr) 66px 92px}
 #dailyStatusLine{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 18px;background:#233448;border-bottom:1px solid #93aec044;z-index:3;font-size:11px;color:#e4ebf3;min-width:0}
 #dailyState{color:#ffe3a6;white-space:nowrap}#dailyNext{text-align:right;overflow-wrap:anywhere;font-size:10px}
@@ -14,3 +14,68 @@
 #power{left:auto;right:max(10px,env(safe-area-inset-right));bottom:12px}
 @media(max-width:600px) and (orientation:portrait){#power{right:max(10px,env(safe-area-inset-right));bottom:10px}}
 @media(max-height:500px) and (orientation:landscape){#power{right:max(10px,env(safe-area-inset-right));bottom:8px}}
+
+/* The lobby's ember palette continues into the rift. */
+#modal {
+  padding: max(12px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom));
+  background: radial-gradient(ellipse at 50% 8%,#58245377,#080e26dd 75%);
+  align-items: safe center;
+}
+#modal .panel {
+  width: min(100%,440px); overflow: hidden; padding: 18px; text-align: start;
+  color: #fff; border: 1px solid #ee9c85; border-radius: 18px;
+  background: linear-gradient(154deg,#263762,#131e3b 54%,#101a35);
+  box-shadow: inset 0 1px #fff3,0 6px #080c22,0 20px 48px #060617ac;
+}
+#modalKicker { display: block; color: #ffe4ac; font-size: 12px; letter-spacing: .025em; font-weight: 750; }
+#modalTitle { font-size: clamp(20px,5vw,25px); margin: 7px 0 14px; color: #fff; text-wrap: balance; }
+#modal[data-kind="intro"] .panel::before {
+  content: ""; display: block; height: clamp(76px,17dvh,156px);
+  margin: -18px -18px 14px; border-bottom: 1px solid #ff996688;
+  background: linear-gradient(0deg,#201e45,transparent 30%),
+    url('/assets/demon-assault-preview-keyart-v1.webp?wp-media=1f5fb70d6860bab9') center 38% / cover;
+}
+#modalCopy { display: grid; gap: 10px; font-size: 14px; line-height: 1.6; color: #e5edff; overflow-wrap: anywhere; white-space: pre-line; }
+#modalCopy details { background: #0a163488; border: 1px solid #a197e869; border-radius: 10px; }
+#modalCopy summary { min-height: 44px; padding: 11px 12px; color: #c9eaff; cursor: pointer; font-weight: 750; }
+#modalCopy details span { display: block; padding: 0 12px 12px; color: #d8e6ff; }
+#modalCopy .reward-line { padding-inline-start: 32px; background: url('/assets/weightplay-diamond.svg') left center / 24px auto no-repeat; color: #ffe2a1; }
+[dir=rtl] #modalCopy .reward-line { background-position: right center; }
+#modalStats { color: #bad0f3; font-size: 12px; line-height: 1.55; }
+#modalStats:empty { display: none; }
+#modal[data-kind="result"] #modalStats { color: #ffe4a2; font-size: 16px; font-weight: 750; }
+#modal .panel button { display: block; width: 100%; margin: 12px 0 0; border-radius: 12px; }
+#modal .panel button[hidden] { display: none; }
+#modal .secondary, #battle .icon-button, #cameraNav button, #multipliers button {
+  color: #f6f9ff; border-color: #7699ce91; background: linear-gradient(170deg,#365786,#1a2d54 85%);
+  box-shadow: inset 0 1px #ffffff26,0 2px #060d24;
+}
+#battle .top-track, #dailyStatusLine, #cameraNav, #aimDeck, #battle .control-track {
+  background: radial-gradient(ellipse at 90% -40%,#77367966,transparent 60%),linear-gradient(115deg,#1b3259,#171b3c);
+}
+#dailyStatusLine { border-bottom-color: #b797e557; }
+#dailyState { color: #ffe59e; }
+#cameraNav button[aria-current=true] { border-color: #ffa793; background: linear-gradient(145deg,#a73e5d,#4e2b64); }
+#modal .primary, #multipliers button[aria-pressed=true] {
+  color: #311932; background: linear-gradient(110deg,transparent 19%,#fff3 19% 25%,transparent 25%),
+    linear-gradient(#fff498,#ffc436 60%,#ff9d28);
+  border: 1px solid #ffefa9; box-shadow: inset 0 2px #fff9,inset 0 -2px #dc671d,0 3px #643021;
+}
+#modal .primary { font-size: 16px; }
+#multipliers button[aria-pressed=true] :is(b,small), #multipliers button[aria-pressed=true] small::before { color: #371934; }
+#battle button:enabled:active { filter: brightness(1.18); box-shadow: inset 0 2px 6px #090a2866; }
+#battle :is(button,summary):focus-visible { outline: 3px solid #a4efff; outline-offset: -3px; }
+#battle .demon-power-custom input { font-size: 16px; }
+#aimPad { border-color: #66c5ff99; background: radial-gradient(circle at 69% 43%,#348dba80,transparent 46%),#0b1834; }
+#aimPad.dragging { border-color: #ffe59e; box-shadow: inset 0 0 18px #ed904137; }
+#aimPad .pad-arrow { color: #a5edff; font-size: 30px; }
+#padBlock { box-shadow: 0 0 0 3px #502944,0 0 16px #7deaff; }
+@media (prefers-reduced-motion:no-preference) {
+  #battle #hpFill, #battle #progressFill { transition: width .24s ease-out; }
+  #aimPad[aria-disabled=false]:not(.dragging) .pad-arrow { animation: rift-guide .92s ease-out 2; }
+  @keyframes rift-guide { 50% { translate: -8px 5px; } }
+}
+@media (max-height:650px) {
+  #modal[data-kind="intro"] .panel::before { display: none; }
+  #modalCopy { font-size: 13px; }
+}

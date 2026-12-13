@@ -9,7 +9,7 @@ const COPY = Object.freeze({
     how: "You and the AI start with ten cards each. On your turn, take one card from the stock or the top of the discard pile, then discard one card. The aim is to group cards and lower the value of cards left outside those groups, called Deadwood.",
     steps: ["Make a set from at least three cards of the same rank, or a run of at least three consecutive cards in one suit.", "Aces count as 1 point and face cards as 10. Other unmatched cards count at their rank value.", "After drawing, Knock with 10 or fewer Deadwood points, or reach 0 to finish with Gin."],
     decision: "Check the top discard before drawing: it may complete a group, and the discard you take is visible while your hand stays hidden. Connected ranks or same-suit neighbors can grow into runs; isolated high cards are costly when left unmatched. Compare a safe Knock with the chance to reduce your hand further.",
-    replay: "Each round is a single hand against the AI, not a campaign. The changing deal and discard order create a new set of choices. A round ends by Gin, Knock, or when the stock is exhausted; at exhaustion, the lower Deadwood total wins.",
+    replay: "Each round is a single hand against the AI, not a campaign. The changing deal and discard order create a new set of choices. A round ends by Gin, Knock, or when the stock is exhausted; at exhaustion, the lower Deadwood total wins. If the Deadwood totals are equal when the stock runs out, you win the hand.",
     save: "Round score and preferences are kept in this browser. The current hand is not saved to the cloud. The public game needs no account or purchase.",
     faqTitle: "Gin Rummy questions",
     faq: [
@@ -27,7 +27,7 @@ const COPY = Object.freeze({
     how: "你和 AI 各拿十張牌。每回合從牌庫或棄牌堆頂抽一張，再棄掉一張。目標是組成牌組，並降低未組合牌張的點數；這些牌稱為死牌。",
     steps: ["三張以上同點數牌可組成套牌；三張以上同花色且連續的點數可組成順子。", "A 計 1 點，J、Q、K 各計 10 點；其他未組合牌按牌面點數計算。", "抽牌後，死牌總點數不超過 10 點可 Knock；降至 0 點則以 Gin 結束。"],
     decision: "抽牌前先看棄牌堆頂：它可能補成牌組，拿走棄牌堆頂的動作可見，但你的手牌仍是隱藏的。相連點數或同花色鄰牌有機會延伸成順子；孤立的高點數牌若未組合，代價較高。衡量現在安全 Knock，還是繼續降低死牌。",
-    replay: "每回合是一手對戰 AI 的牌局，沒有戰役進度。不同的發牌與棄牌順序會帶來新的取捨。牌局以 Gin、Knock 或牌庫耗盡結束；牌庫耗盡時比較雙方死牌，點數較低者獲勝。",
+    replay: "每回合是一手對戰 AI 的牌局，沒有戰役進度。不同的發牌與棄牌順序會帶來新的取捨。牌局以 Gin、Knock 或牌庫耗盡結束；牌庫耗盡時比較雙方死牌，點數較低者獲勝。牌庫耗盡時，若雙方死牌點數相同，這手由玩家獲勝。",
     save: "回合分數與偏好只保存在目前瀏覽器；手牌不會雲端儲存。免費公開遊戲不需帳號或購買。",
     faqTitle: "金拉米常見問題",
     faq: [
@@ -45,7 +45,7 @@ const COPY = Object.freeze({
     how: "你和 AI 各拿十张牌。每回合从牌库或弃牌堆顶抽一张，再弃掉一张。目标是组合牌组，并降低未组合牌张的点数；这些牌称为死牌。",
     steps: ["三张以上相同点数牌可组成套牌；三张以上同花色且点数连续的牌可组成顺子。", "A 计 1 点，J、Q、K 各计 10 点；其他未组合牌按牌面点数计算。", "抽牌后，死牌总点数不超过 10 点可 Knock；降至 0 点则以 Gin 结束。"],
     decision: "抽牌前先看弃牌堆顶：它可能补成牌组，拿走弃牌堆顶的动作可见，但你的手牌仍是隐藏的。相连点数或同花色邻牌有机会延伸成顺子；孤立的高点数牌若未组合，代价较高。衡量现在安全 Knock，还是继续降低死牌。",
-    replay: "每回合是一手对战 AI 的牌局，没有战役进度。不同的发牌与弃牌顺序会带来新的取舍。牌局以 Gin、Knock 或牌库耗尽结束；牌库耗尽时比较双方死牌，点数较低者获胜。",
+    replay: "每回合是一手对战 AI 的牌局，没有战役进度。不同的发牌与弃牌顺序会带来新的取舍。牌局以 Gin、Knock 或牌库耗尽结束；牌库耗尽时比较双方死牌，点数较低者获胜。牌库耗尽时，如果双方死牌点数相同，这手由玩家获胜。",
     save: "回合分数与偏好只保存在当前浏览器；手牌不会云端保存。免费公开游戏不需要账号或购买。",
     faqTitle: "金拉米常见问题",
     faq: [
@@ -63,7 +63,7 @@ const COPY = Object.freeze({
     how: "あなたとAIはそれぞれ10枚で始めます。毎ターン、山札か捨て札の一番上から1枚引き、手札から1枚捨てます。役を作り、役に入らないカードの点数（デッドウッド）を減らしましょう。",
     steps: ["同じランク3枚以上でセット、同じスートで3つ以上連続するランクでランを作ります。", "Aは1点、J・Q・Kは各10点です。役に入らない他のカードはランクの点数になります。", "引いた後、デッドウッドが10点以下ならノック、0点ならジンで手を終えられます。"],
     decision: "引く前に捨て札の一番上を確認しましょう。役に加えられる一方、取ったことは相手に見えますが、手札は隠れたままです。近いランクや同じスートの隣接カードはランに育つ可能性があります。高得点の孤立札を残すか、今ノックするかを比べましょう。",
-    replay: "各ラウンドはAIとの一局で、キャンペーン進行はありません。配られる手札と捨て札の順が変わるため、判断も毎回変わります。ジン、ノック、山札切れで終了し、山札切れではデッドウッドの低い側が勝ちます。",
+    replay: "各ラウンドはAIとの一局で、キャンペーン進行はありません。配られる手札と捨て札の順が変わるため、判断も毎回変わります。ジン、ノック、山札切れで終了し、山札切れではデッドウッドの低い側が勝ちます。山札が切れた時にデッドウッドの点数が同じなら、プレイヤーの勝ちです。",
     save: "ラウンドのスコアと設定はこのブラウザーに保存されます。進行中の手札はクラウド保存されません。無料の公開ゲームで、アカウントや購入は不要です。",
     faqTitle: "ジン・ラミーのよくある質問",
     faq: [
@@ -81,7 +81,7 @@ const COPY = Object.freeze({
     how: "플레이어와 AI는 각각 카드 10장으로 시작합니다. 매 턴 덱이나 버린 카드 더미 맨 위에서 한 장을 가져온 뒤 한 장을 버립니다. 조합을 만들고 조합되지 않은 카드의 점수인 데드우드를 줄이세요.",
     steps: ["같은 숫자 카드 3장 이상은 세트, 같은 무늬에서 숫자가 3개 이상 연속되면 런입니다.", "A는 1점, J·Q·K는 각각 10점입니다. 조합되지 않은 나머지 카드는 숫자만큼 계산합니다.", "뽑은 뒤 데드우드가 10점 이하면 노크할 수 있고, 0점이면 진으로 끝납니다."],
     decision: "뽑기 전에 버린 카드 더미 맨 위를 살펴보세요. 조합에 보탤 수 있지만, 그 카드를 가져간 것은 보이지만 손패는 계속 숨겨집니다. 가까운 숫자나 같은 무늬의 이웃 카드는 런으로 자랄 수 있습니다. 고립된 높은 점수 카드를 남길지, 지금 노크할지 비교하세요.",
-    replay: "각 라운드는 AI와 한 판이며 캠페인 진행은 없습니다. 매번 다른 패와 버린 카드 순서가 새로운 선택을 만듭니다. 진, 노크 또는 덱 소진으로 끝나며, 덱이 비면 데드우드가 낮은 쪽이 승리합니다.",
+    replay: "각 라운드는 AI와 한 판이며 캠페인 진행은 없습니다. 매번 다른 패와 버린 카드 순서가 새로운 선택을 만듭니다. 진, 노크 또는 덱 소진으로 끝나며, 덱이 비면 데드우드가 낮은 쪽이 승리합니다. 덱이 비었을 때 양쪽의 데드우드 점수가 같으면 플레이어가 이깁니다.",
     save: "라운드 점수와 설정은 현재 브라우저에 저장됩니다. 진행 중인 패는 클라우드에 저장되지 않습니다. 무료 공개 게임이며 계정이나 구매가 필요 없습니다.",
     faqTitle: "진 러미 자주 묻는 질문",
     faq: [
@@ -99,7 +99,7 @@ const COPY = Object.freeze({
     how: "Tú y la IA empezáis con diez cartas cada uno. En cada turno, toma una carta del mazo o la carta superior del descarte y luego descarta una. El objetivo es formar combinaciones y reducir el valor de las cartas que quedan fuera, llamadas cartas muertas.",
     steps: ["Un grupo reúne al menos tres cartas del mismo valor; una escalera tiene al menos tres valores consecutivos del mismo palo.", "El as vale 1 y las figuras valen 10. Las demás cartas sin combinar cuentan su valor.", "Después de robar, puedes plantarte con 10 puntos o menos de cartas muertas; con 0 terminas con Gin."],
     decision: "Mira la carta superior del descarte antes de robar: puede completar una combinación, y la carta que tomas del descarte queda a la vista, aunque tu mano sigue oculta. Los valores cercanos o cartas vecinas del mismo palo pueden crecer como escalera. Compara dejar cartas altas aisladas con plantarte ahora.",
-    replay: "Cada ronda es una mano contra la IA; no hay campaña. El reparto y el orden de los descartes cambian las decisiones. La ronda termina con Gin, al plantarte o al agotarse el mazo; entonces gana quien tenga menos cartas muertas.",
+    replay: "Cada ronda es una mano contra la IA; no hay campaña. El reparto y el orden de los descartes cambian las decisiones. La ronda termina con Gin, al plantarte o al agotarse el mazo; entonces gana quien tenga menos puntos en cartas muertas. Si ambos tienen los mismos puntos de cartas muertas al agotarse el mazo, ganas la mano.",
     save: "La puntuación de la ronda y las preferencias se guardan en este navegador. La mano actual no se guarda en la nube. El juego público es gratis y no requiere cuenta ni compra.",
     faqTitle: "Preguntas sobre Gin Rummy",
     faq: [
@@ -117,7 +117,7 @@ const COPY = Object.freeze({
     how: "Você e a IA começam com dez cartas cada. Em cada turno, compre uma carta do monte ou a carta do topo do descarte e depois descarte uma. O objetivo é formar combinações e reduzir o valor das cartas que ficam de fora, chamadas cartas mortas.",
     steps: ["Um grupo tem pelo menos três cartas do mesmo valor; uma sequência tem ao menos três valores consecutivos do mesmo naipe.", "O ás vale 1 ponto e as figuras valem 10. As outras cartas sem combinação contam pelo próprio valor.", "Depois de comprar, bata com 10 pontos ou menos em cartas mortas; com 0, encerre com Gin."],
     decision: "Confira o topo do descarte antes de comprar: a carta pode completar uma combinação, e a carta que você pega do descarte fica visível, mas sua mão continua oculta. Valores próximos ou cartas vizinhas do mesmo naipe podem virar uma sequência. Compare manter cartas altas isoladas com bater agora.",
-    replay: "Cada rodada é uma mão contra a IA, sem campanha. A distribuição e a ordem dos descartes mudam as decisões. A rodada termina com Gin, batida ou quando o monte acaba; nesse caso, vence quem tiver menos cartas mortas.",
+    replay: "Cada rodada é uma mão contra a IA, sem campanha. A distribuição e a ordem dos descartes mudam as decisões. A rodada termina com Gin, batida ou quando o monte acaba; nesse caso, vence quem tiver menos pontos em cartas mortas. Se a pontuação das cartas mortas empatar quando o monte acabar, você vence a mão.",
     save: "A pontuação da rodada e as preferências ficam neste navegador. A mão atual não é salva na nuvem. O jogo público é gratuito e não exige conta nem compra.",
     faqTitle: "Dúvidas sobre Gin Rummy",
     faq: [
@@ -135,7 +135,7 @@ const COPY = Object.freeze({
     how: "Vous et l’IA commencez avec dix cartes chacun. À chaque tour, prenez une carte de la pioche ou la première défaussée, puis défaussez une carte. Formez des combinaisons et réduisez la valeur des cartes isolées, appelées deadwood.",
     steps: ["Un groupe contient au moins trois cartes de même rang ; une suite, au moins trois rangs consécutifs de même couleur.", "L’as vaut 1 point et les figures 10. Les autres cartes non combinées valent leur rang.", "Après avoir pioché, toquez avec 10 points de deadwood ou moins ; à 0, terminez avec Gin."],
     decision: "Regardez la première défausse avant de piocher : elle peut compléter une combinaison, et la carte prise dans la défausse est visible, tandis que votre main reste cachée. Des rangs proches ou des cartes voisines de même couleur peuvent former une suite. Comparez le risque de garder une carte isolée élevée à celui de toquer.",
-    replay: "Chaque manche est une main contre l’IA, sans campagne. La donne et l’ordre des défausses renouvellent les choix. Elle se termine par Gin, un Knock ou lorsque la pioche est épuisée ; dans ce dernier cas, le deadwood le plus faible l’emporte.",
+    replay: "Chaque manche est une main contre l’IA, sans campagne. La donne et l’ordre des défausses renouvellent les choix. Elle se termine par Gin, un Knock ou lorsque la pioche est épuisée ; dans ce dernier cas, le deadwood le plus faible l’emporte. Si les deux scores de deadwood sont égaux à l’épuisement de la pioche, vous remportez la main.",
     save: "Le score de manche et les préférences restent dans ce navigateur. La main en cours n’est pas enregistrée dans le cloud. Le jeu public est gratuit, sans compte ni achat.",
     faqTitle: "Questions sur Gin rami",
     faq: [
@@ -153,7 +153,7 @@ const COPY = Object.freeze({
     how: "Du und die KI beginnen jeweils mit zehn Karten. Ziehe pro Zug eine Karte vom Stock oder vom oberen Ablagestapel und wirf anschließend eine Karte ab. Bilde Melds und senke den Wert der nicht zugeordneten Karten, des sogenannten Deadwood.",
     steps: ["Ein Satz besteht aus mindestens drei Karten gleichen Rangs; eine Folge aus mindestens drei aufeinanderfolgenden Rängen derselben Farbe.", "Das Ass zählt 1 Punkt, Bildkarten zählen jeweils 10. Andere nicht zugeordnete Karten zählen ihren Rangwert.", "Nach dem Ziehen kannst du bei höchstens 10 Deadwood-Punkten klopfen; bei 0 beendest du die Hand mit Gin."],
     decision: "Prüfe vor dem Ziehen die oberste Ablagekarte: Sie kann eine Meld ergänzen, und die genommene Ablagekarte ist sichtbar, während deine Hand verborgen bleibt. Nahe Ränge oder benachbarte Karten derselben Farbe können zu einer Folge werden. Wäge isolierte hohe Karten gegen ein frühes Klopfen ab.",
-    replay: "Jede Runde ist eine einzelne Hand gegen die KI, ohne Kampagne. Neue Karten und Ablagen bringen andere Entscheidungen. Die Hand endet mit Gin, Klopfen oder einem leeren Stock; dann gewinnt das niedrigere Deadwood.",
+    replay: "Jede Runde ist eine einzelne Hand gegen die KI, ohne Kampagne. Neue Karten und Ablagen bringen andere Entscheidungen. Die Hand endet mit Gin, Klopfen oder einem leeren Stock; dann gewinnt das niedrigere Deadwood. Bei gleichem Deadwood-Punktestand nach Aufbrauchen des Stocks gewinnst du die Hand.",
     save: "Rundenstand und Einstellungen bleiben in diesem Browser. Die aktuelle Hand wird nicht in der Cloud gespeichert. Das öffentliche Spiel ist kostenlos und benötigt weder Konto noch Kauf.",
     faqTitle: "Fragen zu Gin Rommé",
     faq: [
@@ -171,7 +171,7 @@ const COPY = Object.freeze({
     how: "Tu e l’IA iniziate con dieci carte ciascuno. A ogni turno pesca una carta dal mazzo o dalla cima degli scarti, poi scartane una. Forma combinazioni e riduci il valore delle carte fuori dalle combinazioni, chiamate carte morte.",
     steps: ["Un gruppo contiene almeno tre carte dello stesso valore; una scala almeno tre valori consecutivi dello stesso seme.", "L’asso vale 1 punto e le figure 10. Le altre carte non abbinate valgono il proprio valore.", "Dopo aver pescato puoi bussare con 10 punti o meno di carte morte; con 0 chiudi con Gin."],
     decision: "Prima di pescare, guarda la carta in cima agli scarti: può completare una combinazione, e la carta presa dagli scarti è visibile, mentre la tua mano resta nascosta. Valori vicini o carte adiacenti dello stesso seme possono formare una scala. Valuta le carte alte isolate rispetto alla possibilità di bussare subito.",
-    replay: "Ogni round è una mano contro l’IA, senza campagna. Distribuzione e ordine degli scarti cambiano le decisioni. La mano finisce con Gin, con una bussata o quando il mazzo si esaurisce; in quel caso vince chi ha meno carte morte.",
+    replay: "Ogni round è una mano contro l’IA, senza campagna. Distribuzione e ordine degli scarti cambiano le decisioni. La mano finisce con Gin, con una bussata o quando il mazzo si esaurisce; in quel caso vince chi ha meno punti nelle carte morte. Se il punteggio delle carte morte è pari quando il mazzo si esaurisce, vinci la mano.",
     save: "Il punteggio del round e le preferenze restano in questo browser. La mano in corso non viene salvata nel cloud. Il gioco pubblico è gratuito e non richiede account o acquisti.",
     faqTitle: "Domande su Gin Rummy",
     faq: [
@@ -189,7 +189,7 @@ const COPY = Object.freeze({
     how: "Вы и ИИ начинаете с десяти карт. В свой ход возьмите карту из колоды или верхнюю карту сброса, затем сбросьте одну карту. Собирайте комбинации и уменьшайте сумму карт вне комбинаций — дедвуд.",
     steps: ["Сет состоит минимум из трёх карт одного ранга; последовательность — минимум из трёх карт одной масти с соседними рангами.", "Туз стоит 1 очко, картинки — по 10. Остальные карты вне комбинаций дают очки по своему рангу.", "После взятия карты можно стучать при дедвуде не больше 10; при 0 рука завершается джином."],
     decision: "Перед взятием проверьте верхнюю карту сброса: она может дополнить комбинацию, а взятая из сброса карта видна, хотя ваша рука остаётся скрытой. Соседние ранги или карты одной масти могут сложиться в последовательность. Сравните риск оставить старшую одиночную карту с возможностью стучать сейчас.",
-    replay: "Каждый раунд — одна раздача против ИИ, без кампании. Новая раздача и порядок сброса меняют решения. Рука заканчивается джином, стуком или пустой колодой; при пустой колоде выигрывает меньший дедвуд.",
+    replay: "Каждый раунд — одна раздача против ИИ, без кампании. Новая раздача и порядок сброса меняют решения. Рука заканчивается джином, стуком или пустой колодой; при пустой колоде выигрывает меньший дедвуд. Если после исчерпания колоды очки дедвуда равны, раздачу выигрываете вы.",
     save: "Счёт раундов и настройки хранятся в этом браузере. Текущая рука в облако не сохраняется. Игра бесплатна и не требует аккаунта или покупки.",
     faqTitle: "Вопросы о джин-рамми",
     faq: [
@@ -207,7 +207,7 @@ const COPY = Object.freeze({
     how: "आप और AI दस-दस पत्तों से शुरू करते हैं। हर चाल में डेक या फेंकी गई गड्डी के ऊपर से एक पत्ता लें, फिर एक पत्ता छोड़ें। मेल बनाते हुए मेल से बाहर के पत्तों का कुल मूल्य घटाएँ; इन्हें डेडवुड कहते हैं।",
     steps: ["एक ही रैंक के कम से कम तीन पत्ते सेट बनाते हैं; एक ही सूट में लगातार कम से कम तीन रैंक रन बनाते हैं।", "इक्का 1 अंक और चित्र वाले पत्ते 10 अंक के होते हैं। बाकी बेमेल पत्ते अपने रैंक के अंक गिने जाते हैं।", "पत्ता लेने के बाद 10 या कम डेडवुड पर नॉक करें; 0 पर जिन से हाथ पूरा होता है।"],
     decision: "पत्ता लेने से पहले फेंकी गई गड्डी का ऊपर वाला पत्ता देखें। वह मेल पूरा कर सकता है, और फेंकी गड्डी से लिया गया पत्ता दिखता है, जबकि आपके हाथ के पत्ते छिपे रहते हैं। पास के रैंक या एक सूट के पड़ोसी पत्ते रन बना सकते हैं। अलग पड़े ऊँचे पत्तों को रखने और अभी नॉक करने के बीच तुलना करें।",
-    replay: "हर राउंड AI के विरुद्ध एक हाथ है, कोई अभियान नहीं। नया बाँट और फेंके गए पत्तों का क्रम अलग फैसले लाते हैं। हाथ जिन, नॉक या डेक खत्म होने पर पूरा होता है; डेक खत्म हो तो कम डेडवुड वाला जीतता है।",
+    replay: "हर राउंड AI के विरुद्ध एक हाथ है, कोई अभियान नहीं। नया बाँट और फेंके गए पत्तों का क्रम अलग फैसले लाते हैं। हाथ जिन, नॉक या डेक खत्म होने पर पूरा होता है; डेक खत्म हो तो कम डेडवुड वाला जीतता है। डेक खत्म होने पर दोनों के डेडवुड अंक बराबर हों तो आप वह हाथ जीतते हैं।",
     save: "राउंड का स्कोर और सेटिंग इसी ब्राउज़र में रहती हैं। मौजूदा हाथ क्लाउड में सेव नहीं होता। सार्वजनिक खेल मुफ़्त है और खाता या खरीदारी नहीं चाहिए।",
     faqTitle: "जिन रमी के सवाल",
     faq: [
@@ -225,7 +225,7 @@ const COPY = Object.freeze({
     how: "تبدأ أنت والذكاء الاصطناعي بعشر بطاقات لكل منكما. في كل دور، اسحب بطاقة من الرزمة أو من أعلى كومة الرمي، ثم ارمِ بطاقة. كوّن مجموعات وخفّض قيمة البطاقات غير الداخلة فيها، وتسمى نقاطها ديدوود.",
     steps: ["تتكون المجموعة من ثلاث بطاقات أو أكثر بالرتبة نفسها؛ وتتكون المتتالية من ثلاث رتب متتابعة أو أكثر من النوع نفسه.", "تساوي الآس نقطة واحدة، وبطاقات الصور عشر نقاط لكل منها. وتُحسب بقية البطاقات غير المجمعة بحسب رتبتها.", "بعد السحب، يمكنك الطرق عند 10 نقاط ديدوود أو أقل؛ وعند 0 تنهي اليد بجِن."],
     decision: "افحص أعلى بطاقة في كومة الرمي قبل السحب: قد تكمل مجموعة، وتظل البطاقة المأخوذة من كومة الرمي ظاهرة، بينما تبقى يدك مخفية. قد تتحول الرتب المتقاربة أو البطاقات المتجاورة من النوع نفسه إلى متتالية. قارن الاحتفاظ ببطاقات عالية منفردة بالطرق الآن.",
-    replay: "كل جولة يد واحدة ضد الذكاء الاصطناعي، من دون حملة. التوزيع وترتيب الرمي يغيران القرارات. تنتهي اليد بجِن أو بالطرق أو عند نفاد الرزمة؛ وعند نفادها يفوز صاحب نقاط الديدوود الأقل.",
+    replay: "كل جولة يد واحدة ضد الذكاء الاصطناعي، من دون حملة. التوزيع وترتيب الرمي يغيران القرارات. تنتهي اليد بجِن أو بالطرق أو عند نفاد الرزمة؛ وعند نفادها يفوز صاحب نقاط الديدوود الأقل. إذا تساوت نقاط الديدوود عند نفاد الرزمة، تفوز أنت باليد.",
     save: "يبقى رصيد الجولة والتفضيلات في هذا المتصفح. لا تُحفظ اليد الحالية في السحابة. اللعبة العامة مجانية ولا تحتاج إلى حساب أو شراء.",
     faqTitle: "أسئلة عن جِن رامي",
     faq: [
