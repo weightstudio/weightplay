@@ -17,7 +17,7 @@ Standard tray|Double tray|Wide strainer|Insulated caddy|Moon enamel|Equipped|Equ
 Balance|Added to collection|Too few diamonds|Currently unavailable|Tea stand restored|Travel|Arrival`,`Deliver the required cups before the ferries depart.
 Pick a stand site, brew the right tea, then tap the ferry order to send Nori. Wash returned cups to replenish the rack.
 Tap or use Tab and Enter. Each service action advances one beat and every busy station works in parallel. Check the ferry windows, travel time and cup freshness.
-On-time orders earn two coins. Meet the shift goal to unlock the next shift, or replay with a different layout for three stars.
+On-time deliveries earn two coins each. Meet the shift’s order target to unlock the next shift. For three stars, deliver every order on time.
 Why can't I send tea?
 Check the tea type, freshness, runner and arrival time shown on the order.
 Can I play without spending diamonds?
@@ -37,7 +37,7 @@ The 3D scene could not start. Retry the shift or return to the map.`),"zh-Hant":
 餘額|已加入收藏|鑽石不足|暫時無法使用|已恢復茶站|路程|送達`,`在渡船離岸前交付指定茶杯，達成本班的訂單目標。
 選好茶站位置、準備相符的茶，再點渡船訂單請水獺送杯。把回收杯洗乾淨就能繼續泡茶。
 點畫面，或以 Tab 和 Enter 操作。每個營業動作前進一拍，忙碌的工位會同時工作。留意兩岸航窗、送杯路程和茶的新鮮時間。
-準時送杯每單賺兩枚金幣。達標開下一班，也能重玩並用其他布局挑戰三星。
+每準時送達一單可得兩枚金幣。完成本班指定單數即可解鎖下一班；所有訂單都準時送達才能拿三星。
 為何不能送茶？
 核對單上茶種、新鮮時間、跑腿是否空閒及預計送達時間。
 一定要花鑽石嗎？
@@ -57,7 +57,7 @@ The 3D scene could not start. Retry the shift or return to the map.`),"zh-Hant":
 余额|已加入收藏|钻石不足|暂时无法使用|已恢复茶站|路程|送达`,`在渡船离岸前交付指定茶杯，达成本班的订单目标。
 选好茶站位置、准备相符的茶，再点击渡船订单请水獭送杯。洗干净回收杯就能继续泡茶。
 点击屏幕，或用 Tab 和 Enter 操作。每个营业动作前进一拍，忙碌的工位同时工作。留意两岸航窗、送杯路程和茶的新鲜时间。
-准时送杯每单赚两枚金币。达标开启下一班，也可试试别的布局来挑战三星。
+每准时送达一单可得两枚金币。完成本班指定单数即可解锁下一班；所有订单都准时送达才能拿三星。
 为什么不能送茶？
 核对订单茶种、新鲜时间、跑腿是否空闲以及预计送达时间。
 一定要花钻石吗？
@@ -77,7 +77,7 @@ The 3D scene could not start. Retry the shift or return to the map.`),"zh-Hant":
 残高|コレクションに追加|ダイヤが足りません|現在利用できません|茶屋を再開しました|所要手番|到着`,`渡し船が出る前に必要なお茶を届け、目標の注文数を満たします。
 茶屋の場所を選んで指定のお茶を淹れ、船の注文を押してカワウソに配達を頼みます。戻った茶器は洗って再利用できます。
 タップするか Tab と Enter で操作します。営業操作ごとに一手進み、作業中の設備は同時に動きます。船の受付時間や移動と鮮度に注意します。
-間に合った注文ごとにコイン二枚を受け取ります。目標で次の便が解放され、配置を変えて星三つを狙えます。
+時間内に届けると、注文1件につきコインが2枚もらえます。目標の件数を達成すると次の営業が解放され、すべての注文を時間内に届けると星3つを獲得できます。
 お茶を届けられないのはなぜ？
 お茶の種類と鮮度、担当が空いているか、到着予定を確認してください。
 ダイヤを使わずに遊べますか？
@@ -97,7 +97,7 @@ The 3D scene could not start. Retry the shift or return to the map.`),"zh-Hant":
 잔액|수집품에 추가됨|다이아몬드가 부족해요|지금 사용할 수 없어요|찻집이 복구되었어요|이동 턴|도착`,`나룻배가 출항하기 전에 필요한 차를 배달해 주문 목표를 달성하세요.
 찻집 자리를 정하고 맞는 차를 우린 뒤 나룻배 주문을 눌러 수달을 보내세요. 돌아온 잔을 씻어 다시 쓸 수 있어요.
 탭하거나 Tab과 Enter로 조작하세요. 영업 행동마다 한 턴이 지나며 여러 설비가 동시에 일합니다. 접수 시간과 이동 시간, 차의 신선도를 확인하세요.
-제시간에 배달한 주문은 동전 두 개를 줍니다. 목표를 달성하면 다음 편이 열리고, 다른 배치로 별 세 개에 도전할 수 있어요.
+제시간에 주문을 배달할 때마다 동전 두 개를 받아요. 목표 주문 수를 채우면 다음 영업이 열리고, 모든 주문을 제시간에 배달해야 별 세 개를 받아요.
 왜 차를 보낼 수 없나요?
 주문의 차 종류, 신선도, 배달원이 비었는지와 도착 예정 시간을 확인하세요.
 다이아몬드 없이 할 수 있나요?
@@ -117,7 +117,7 @@ Bandeja normal|Bandeja doble|Escurridor amplio|Caja térmica|Esmalte lunar|Equip
 Saldo|Añadido a la colección|Faltan diamantes|No disponible ahora|Puesto recuperado|Trayecto|Llegada`,`Entrega las tazas necesarias antes de que zarpen los ferris.
 Elige dónde montar el puesto, prepara el té y pulsa el pedido para que Nori lo lleve. Lava las tazas devueltas para volver a usarlas.
 Toca los controles o usa Tab y Enter. Cada acción de servicio avanza un paso y los puestos ocupados trabajan a la vez. Vigila los horarios, el trayecto y la frescura.
-Cada entrega a tiempo paga dos monedas. Cumple la meta para abrir el siguiente turno o cambia el puesto para conseguir tres estrellas.
+Cada pedido entregado a tiempo da dos monedas. Alcanza la meta del turno para desbloquear el siguiente. Para ganar tres estrellas, entrega todos los pedidos a tiempo.
 ¿Por qué no puedo enviar el té?
 Comprueba el tipo de té, su frescura, si Nori está libre y la llegada prevista en el pedido.
 ¿Puedo jugar sin gastar diamantes?
@@ -137,7 +137,7 @@ Bandeja normal|Bandeja dupla|Escorredor largo|Caixa térmica|Esmalte lunar|Equip
 Saldo|Adicionado à coleção|Diamantes insuficientes|Indisponível no momento|Banca restaurada|Trajeto|Chegada`,`Entregue as xícaras necessárias antes de as balsas partirem.
 Escolha onde montar a banca, prepare o chá do pedido e toque na balsa para mandar Nori. Lave as xícaras devolvidas para reutilizá-las.
 Toque nos controles ou use Tab e Enter. Cada ação de serviço avança um passo, e todas as estações ocupadas trabalham em paralelo. Confira horários, tempo de trajeto e frescor.
-Cada pedido entregue a tempo rende duas moedas. Cumpra a meta para abrir o próximo turno ou teste outro local para buscar três estrelas.
+Cada pedido entregue a tempo rende duas moedas. Cumpra a meta do turno para desbloquear o próximo. Para ganhar três estrelas, entregue todos os pedidos a tempo.
 Por que não consigo enviar o chá?
 Confira o tipo de chá, o frescor, se Nori está livre e a chegada prevista no pedido.
 Posso jogar sem gastar diamantes?
@@ -157,7 +157,7 @@ Plateau standard|Plateau double|Égouttoir large|Boîte isotherme|Émail lunaire
 Solde|Ajouté à la collection|Pas assez de diamants|Indisponible actuellement|Étal rétabli|Trajet|Arrivée`,`Livrez les tasses demandées avant le départ des bacs.
 Choisissez un emplacement, préparez le bon thé et touchez la commande pour envoyer Nori. Lavez les tasses rendues pour les réutiliser.
 Touchez les commandes ou utilisez Tab et Entrée. Chaque action de service passe un tour et les postes occupés travaillent en parallèle. Vérifiez les horaires, les trajets et la fraîcheur.
-Une livraison à temps rapporte deux pièces. L’objectif ouvre le service suivant. Essayez un autre emplacement pour obtenir trois étoiles.
+Chaque commande livrée à temps rapporte deux pièces. Atteignez l’objectif du service pour débloquer le suivant. Pour obtenir trois étoiles, livrez toutes les commandes à temps.
 Pourquoi ne puis-je pas envoyer le thé ?
 Vérifiez le type de thé, sa fraîcheur, la disponibilité de Nori et l’heure d’arrivée prévue.
 Puis-je jouer sans dépenser de diamants ?
@@ -177,7 +177,7 @@ Standardtablett|Doppeltablett|Breites Spülgestell|Warmhaltebox|Mondemaille|Ausg
 Guthaben|Zur Sammlung hinzugefügt|Zu wenige Diamanten|Derzeit nicht verfügbar|Stand wiederhergestellt|Wegzeit|Ankunft`,`Liefere die benötigten Tassen vor der Abfahrt der Fähren.
 Wähle den Standplatz, brühe den richtigen Tee und tippe auf die Bestellung, damit Nori sie ausliefert. Spüle zurückgebrachte Tassen und verwende sie erneut.
 Tippe oder nutze Tab und Enter. Jede Aktion rückt die Schicht um einen Takt vor. Belegte Stationen arbeiten gleichzeitig. Achte auf Fährzeiten, Wege und Frische.
-Eine pünktliche Lieferung bringt zwei Münzen. Erreiche das Ziel oder probiere einen anderen Platz für drei Sterne.
+Jede pünktlich gelieferte Bestellung bringt zwei Münzen. Erreiche das Bestellziel, um die nächste Schicht freizuschalten. Für drei Sterne musst du alle Bestellungen pünktlich liefern.
 Warum kann ich den Tee nicht liefern?
 Prüfe Teesorte, Frische, Noris Verfügbarkeit und die angezeigte Ankunftszeit.
 Kann ich ohne Diamanten spielen?
@@ -197,7 +197,7 @@ Vassoio standard|Vassoio doppio|Scolapiatti largo|Custodia termica|Smalto lunare
 Saldo|Aggiunto alla collezione|Diamanti insufficienti|Al momento non disponibile|Banco ripristinato|Tragitto|Arrivo`,`Consegna le tazze richieste prima che partano i traghetti.
 Scegli il posto per il banco, prepara il tè giusto e tocca l’ordine per mandare Nori. Lava le tazze restituite per riutilizzarle.
 Tocca lo schermo o usa Tab e Invio. Ogni azione fa passare un passo e le postazioni occupate lavorano insieme. Controlla fermate, tragitti e freschezza.
-Gli ordini puntuali fruttano due monete. Raggiungi l’obiettivo per aprire il turno successivo o prova un altro posto per ottenere tre stelle.
+Ogni ordine consegnato in tempo vale due monete. Raggiungi l’obiettivo del turno per sbloccare il successivo. Per ottenere tre stelle, consegna tutti gli ordini in tempo.
 Perché non posso inviare il tè?
 Controlla il tipo di tè, la freschezza, se Nori è libero e l’arrivo previsto.
 Posso giocare senza spendere diamanti?
@@ -217,7 +217,7 @@ Impossibile avviare la scena 3D. Riprova il turno o torna alla mappa.`),words.ru
 Баланс|Добавлено в коллекцию|Не хватает алмазов|Сейчас недоступно|Стойка восстановлена|Путь|Прибытие`,`Доставьте нужные чашки до отплытия паромов.
 Выберите место для стойки, заварите нужный чай и нажмите на заказ, чтобы отправить Нори. Мойте вернувшиеся чашки и используйте их снова.
 Нажимайте на экран или используйте Tab и Enter. Каждое действие продвигает смену на ход, занятые станции работают одновременно. Следите за расписанием, дорогой и свежестью.
-За своевременную доставку дают две монеты. Выполните цель, чтобы открыть следующую смену, или смените место ради трёх звёзд.
+За каждый заказ, доставленный вовремя, дают две монеты. Выполните цель смены, чтобы открыть следующую. Чтобы получить три звезды, доставьте вовремя все заказы.
 Почему не получается отправить чай?
 Проверьте вид чая, свежесть, свободен ли Нори и когда он прибудет.
 Можно играть без алмазов?
@@ -237,7 +237,7 @@ Impossibile avviare la scena 3D. Riprova il turno o torna alla mappa.`),words.ru
 शेष|संग्रह में जुड़ा|हीरे कम हैं|अभी उपलब्ध नहीं|दुकान लौट आई|रास्ता|पहुँच`,`नाव निकलने से पहले ज़रूरी प्याले पहुँचाएँ।
 दुकान की जगह चुनें, सही चाय बनाएँ और नोरी को भेजने के लिए ऑर्डर दबाएँ। वापस आए प्यालों को धोकर फिर इस्तेमाल करें।
 नियंत्रण दबाएँ या Tab और Enter का उपयोग करें। हर काम से एक चाल बढ़ती है और व्यस्त जगहों पर काम साथ चलता है। नाव का समय, दूरी और चाय की ताज़गी देखें।
-समय पर ऑर्डर पहुँचाने से दो सिक्के मिलते हैं। लक्ष्य पूरा करके अगली पाली खोलें या तीन तारों के लिए नई जगह आज़माएँ।
+समय पर पहुँचाए गए हर ऑर्डर पर दो सिक्के मिलते हैं। अगली पाली खोलने के लिए मौजूदा पाली का लक्ष्य पूरा करें। तीन सितारों के लिए सभी ऑर्डर समय पर पहुँचाएँ।
 चाय क्यों नहीं भेज पा रहा हूँ?
 चाय का प्रकार, ताज़गी, नोरी के खाली होने और पहुँचने का समय देखें।
 क्या हीरे खर्च किए बिना खेल सकते हैं?
@@ -257,7 +257,7 @@ Impossibile avviare la scena 3D. Riprova il turno o torna alla mappa.`),words.ru
 الرصيد|أضيف إلى المجموعة|لا يوجد ما يكفي من الألماس|غير متاح الآن|استُعيد الكشك|زمن الطريق|الوصول`,`سلّم الأكواب المطلوبة قبل مغادرة العبّارات.
 اختر موقع الكشك وحضّر الشاي المناسب واضغط الطلب لإرسال نوري. اغسل الأكواب العائدة لتستخدمها من جديد.
 اضغط الأزرار أو استخدم Tab وEnter. كل إجراء يقدّم دوراً واحداً وتعمل المحطات المشغولة معاً. راقب المواعيد والطريق ونضارة الشاي.
-يربح كل طلب يصل في موعده قطعتين. حقق الهدف لفتح الوردية التالية أو جرّب موقعاً آخر لنيل ثلاث نجوم.
+تحصل على قطعتين نقديتين عن كل طلب يصل في موعده. حقق هدف الوردية لفتح الوردية التالية. للحصول على ثلاث نجوم، سلّم جميع الطلبات في موعدها.
 لماذا لا يمكنني إرسال الشاي؟
 تحقق من نوع الشاي ونضارته وتفرغ نوري ووقت الوصول المعروض على الطلب.
 هل أستطيع اللعب دون إنفاق الألماس؟
