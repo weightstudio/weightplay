@@ -212,6 +212,156 @@
   const frameScriptUrl = document.currentScript?.src || new URL('/src/game-screen-frame.js?wp-media=1f5fb70d6860bab9', location.origin).href;
   const sharedAssetBase = new URL('.', frameScriptUrl);
 
+  // A single Result layout for authored, generated and multi-purpose dialogs.
+  // Assign slots in place: moving or cloning native nodes would break delegated
+  // input, focus, live reward updates and games that replace their action row.
+  function installResultLayout() {
+    const roots = '.wp-result-art[data-outcome], [data-wp-result-outcome]';
+    const heading = '[data-result-title], #resultTitle, #result-title, #resultHeading, #logicResultTitle, #zooReportTitle, [data-wp-result-title]';
+    const actions = '[data-wp-result-actions], [data-wp-illustrated-actions="result"], .result-actions, .resultActions, #resultActions, .logic-result-actions, .settlement-actions, .modal-actions, .main-actions, .actionbar, [class$="-actions"], [id$="Actions"], .actions';
+    const control = 'button, a[href], [role="button"]';
+    const artwork = 'img[src*="/game-results/"], .result-art:empty, .outcome-art, .result-icon:empty, .result-mascot, .result-mark:empty';
+    const bindings = new WeakMap();
+
+    // Map only unambiguous navigation trios. Never infer a destination from
+    // translated button text or add a stage to a game that doesn't have one.
+    function navigationSlot(button) {
+      const name = button.dataset.resultAction || button.dataset.settlementAction
+        || button.dataset.wpIcon || button.querySelector('[data-wp-button-art]')?.dataset.wpButtonArt || button.id;
+      const key = name.toLowerCase().replaceAll('-', '').replace(/^result|(?:button|btn)$/g, '');
+      if (['stages', 'stage', 'map', 'tostages', 'stagefromresult', 'menu'].includes(key)) return 'stages';
+      if (['next', 'nextstage', 'nextmission', 'nextzone'].includes(key)) return 'next';
+      if (['replay', 'retry', 'again'].includes(key)) return 'replay';
+      return null;
+    }
+
+    function bind(root) {
+      const old = bindings.get(root);
+      const outcome = root.dataset.wpResultOutcome || root.dataset.outcome;
+      if (!root.matches(roots) || !['win', 'loss', 'draw', 'report'].includes(outcome)) {
+        old?.clear();
+        return;
+      }
+      const title = root.querySelector(heading) || root.querySelector('h2, h1, h3, [role="heading"]');
+      const groups = Array.from(root.querySelectorAll(actions)).filter(node => Array.from(node.children).some(child => child.matches(control)));
+      const buttons = Array.from(root.querySelectorAll(control));
+      const footer = groups.find(node => node.matches('#resultActions, .result-actions, [data-wp-result-actions]'))
+        || groups.at(-1) || buttons.at(-1)?.parentElement;
+      if (!title || !footer) { old?.clear(); return; }
+
+      // The frame can be marked on either the backdrop or the card. Find the
+      // smallest common panel, never a heading-only wrapper or a gameplay scene.
+      let card = title.parentElement;
+      while (card !== root && !card.contains(footer)) card = card.parentElement;
+      const panel = card.closest('dialog, .result-card, [data-wp-frame-result-card], [data-wp-result-card]');
+      if (panel && root.contains(panel)) card = panel;
+      const items = Array.from(footer.children).filter(node => node.matches(control));
+      const paths = new Set();
+      for (const node of [title, footer]) {
+        if (node === card) continue;
+        for (let parent = node.parentElement; parent && parent !== card; parent = parent.parentElement) paths.add(parent);
+      }
+      const parts = new Map();
+      parts.set(title, 'title');
+      paths.forEach(node => parts.set(node, 'flow'));
+      if (footer !== card) parts.set(footer, 'actions');
+      const isAction = node => node.matches(control) && !node.matches('[data-wp-return], [data-wp-frame-return], #retrySave, #saveAgain');
+      const row = items.filter(isAction);
+      // Some legacy dialogs put the first decision outside their secondary group.
+      if (footer.matches('.result-secondary')) {
+        parts.set(footer, 'flow');
+        row.unshift(...Array.from(card.children).filter(isAction));
+      }
+      row.forEach(node => parts.set(node, 'button'));
+      for (const parent of [card, ...paths]) for (const node of parent.children) {
+        if (parts.has(node) || node.matches('[data-wp-result-get-icon], script, style, template')) continue;
+        if (node.matches(artwork) || node.matches('img[alt=""]:not([id]), canvas[aria-hidden="true"]')) parts.set(node, 'art');
+        else if (node.matches('img, .result-character, .result-guide, .result-icon')) parts.set(node, 'extra');
+        else parts.set(node, 'detail');
+      }
+      // A card may have a separate decorative portrait outside its content.
+      for (const image of root.querySelectorAll('img[src*="/game-results/"]')) parts.set(image, 'art');
+      if (card !== root) {
+        for (const node of root.children) {
+          if (node.matches('img[alt=""], .result-character, .result-guide, .result-mascot')) parts.set(node, 'art');
+        }
+      }
+
+      const slots = Array.from(parts.values()).filter(part => ['detail', 'extra', 'title'].includes(part)).length;
+      const visible = row.filter(node => !node.matches('[hidden], .is-hidden, .hidden'));
+      const destinations = visible.map(navigationSlot);
+      const standard = visible.length === 3 && destinations.every(Boolean) && new Set(destinations).size === 3;
+      const write = (node, name, value) => {
+        if (node.getAttribute(name) !== value) node.setAttribute(name, value);
+      };
+      const set = (node, name, value) => {
+        if (node.style.getPropertyValue(name) !== String(value)) node.style.setProperty(name, value);
+      };
+      const release = node => {
+        node.removeAttribute('data-wp-result-slot');
+        node.removeAttribute('data-wp-result-destination');
+      };
+      if (old && old.card !== card) old.clear();
+      else old?.parts.forEach((_, node) => {
+        if (!parts.has(node)) release(node);
+      });
+      write(card, 'data-wp-result-layout', outcome);
+      if (card !== root) write(root, 'data-wp-result-backdrop', '');
+      parts.forEach((part, node) => write(node, 'data-wp-result-slot', part));
+      row.forEach(node => {
+        const destination = standard && destinations[visible.indexOf(node)];
+        if (destination) write(node, 'data-wp-result-destination', destination);
+        else node.removeAttribute('data-wp-result-destination');
+      });
+      set(card, '--wp-result-lines', slots);
+      set(card, '--wp-result-columns', Math.max(1, Math.min(3, visible.length)));
+      bindings.set(root, { card, parts, clear() {
+        card.removeAttribute('data-wp-result-layout');
+        root.removeAttribute('data-wp-result-backdrop');
+        parts.forEach((_, node) => release(node));
+        card.style.removeProperty('--wp-result-lines');
+        card.style.removeProperty('--wp-result-columns');
+        bindings.delete(root);
+      } });
+    }
+
+    const watched = new WeakSet();
+    function register(root) {
+      if (!watched.has(root)) {
+        watched.add(root);
+        // Watch only the Result subtree for replaced controls or content. Live
+        // Battle updates (HUD counters, board cells, effects) stay off this path.
+        const local = new MutationObserver(records => {
+          if (records.some(record => {
+            if (record.type === 'attributes') return record.target === root || record.target.matches(control);
+            return [...record.addedNodes, ...record.removedNodes].some(node => node.nodeType === 1);
+          })) bind(root);
+        });
+        local.observe(root, {subtree: true, childList: true, attributeFilter: ['class', 'hidden']});
+      }
+      bind(root);
+    }
+    const discover = () => document.querySelectorAll(roots).forEach(register);
+    const changes = new MutationObserver(records => {
+      const dirty = new Set(records.map(record => record.target));
+      dirty.forEach(node => {
+        if (bindings.has(node) || node.matches(roots)) register(node);
+      });
+    });
+    changes.observe(document.documentElement, {
+      subtree: true, attributeFilter: ['data-outcome', 'data-wp-result-outcome', 'data-wp-result-screen', 'open']
+    });
+    // Existing entry animation covers result templates inserted already settled.
+    document.addEventListener('animationstart', event => {
+      if (!event.animationName.startsWith("wp-result-card-")) return;
+      const root = event.target.closest(roots);
+      if (root && !bindings.has(root)) register(root);
+    }, true);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', discover, {once: true});
+    else discover();
+  }
+  installResultLayout();
+
   function ensureBattleCanvasRuntime() {
     if (document.body?.dataset.wpBattleLayout === "native"
         || document.querySelector("[data-wp-standard-battle-screen]")) return;

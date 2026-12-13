@@ -2001,147 +2001,243 @@ html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) dialog:modal {
 }
 }
 
-/* Result surfaces. Keep the outcome on the game's existing card or backdrop.
-   Only settled win/loss screens participate. Draws and pause dialogs keep their skin. */
-@media (forced-colors: none) {
-  @layer wp-frame-contract {
-    html body .wp-result-art:is([data-outcome="win"], [data-outcome="loss"]) {
-      /* Some legacy frames load the icon sheet only after entering Battle. */
-      --wp-result-artwork: var(--wp-result-image, url("/assets/game-results/victory.webp?wp-media=1f5fb70d6860bab9"));
+/* Result slots are assigned in-place by the shared frame. The game retains
+   visibility, score/reward DOM, handlers, availability and the Battle canvas. */
+@layer wp-frame-contract {
+  html body [data-wp-result-backdrop] {
+    background: radial-gradient(ellipse, #07163899, #03091cde) !important;
+    align-content: safe center !important;
+    justify-items: center !important;
+    &::before, &::after { content: none !important; }
+  }
+  html body [data-wp-result-slot="art"] { display: none !important; }
+  html body [data-wp-result-layout]:not([hidden], .hidden, .is-hidden, dialog:not([open])) {
+    --wp-result-edge: #a9bfff;
+    --wp-result-ink: #e2edff;
+    --wp-result-sky: #151e51;
+    --wp-result-wash: #32386d;
+    --wp-result-height: clamp(76px, 15svh, 142px);
+    --wp-result-gap: clamp(6px, 1.4svh, 12px);
+    --wp-result-artwork: none;
+    --wp-atlas-result-edge: var(--wp-result-edge);
+    &[data-wp-result-layout="win"] {
       --wp-result-edge: #ffcf70;
       --wp-result-ink: #fff2bd;
       --wp-result-sky: #0c285e;
       --wp-result-wash: #214882;
-      --wp-result-height: clamp(74px, 15svh, 142px);
-      --wp-atlas-result-edge: var(--wp-result-edge);
+      --wp-result-artwork: url("/assets/game-results/victory.webp?wp-media=1f5fb70d6860bab9");
+    }
+    &[data-wp-result-layout="loss"] { --wp-result-artwork: url("/assets/game-results/defeat.webp?wp-media=1f5fb70d6860bab9"); }
+    &:is([data-wp-result-layout="draw"], [data-wp-result-layout="report"]) {
+      --wp-result-height: 58px;
+      --wp-result-wash: #214882;
+      --wp-result-edge: #8fd5ff;
+      --wp-result-sky: #112e5c;
+    }
 
-      &[data-outcome="loss"] {
-        --wp-result-artwork: var(--wp-result-image, url("/assets/game-results/defeat.webp?wp-media=1f5fb70d6860bab9"));
-        --wp-result-edge: #a9bfff;
-        --wp-result-ink: #e2edff;
-        --wp-result-sky: #151e51;
-        --wp-result-wash: #32386d;
+    /* Reserve a final row for decisions. Empty tracks collapse without gaps
+       when a game omits a hint, hides a warning or awards no bonuses. */
+    box-sizing: border-box !important;
+    display: grid !important;
+    grid-template-areas: none !important;
+    grid-template-columns: repeat(var(--wp-result-columns), minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(var(--wp-result-lines), max-content) minmax(0, 1fr) auto !important;
+    grid-auto-flow: row !important;
+    gap: 0 8px !important;
+    place-content: start stretch !important;
+    place-items: stretch !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    padding: clamp(10px, 1.8svh, 16px) !important;
+    overflow: auto !important;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    border: 1px solid var(--wp-result-edge) !important;
+    border-radius: 18px !important;
+    color: #f5f8ff !important;
+    background: radial-gradient(ellipse at 35% 0, var(--wp-result-wash), transparent 78%),
+      linear-gradient(155deg, #142c57, #0b1835 85%) !important;
+    box-shadow: inset 0 0 0 1px var(--wp-result-edge), inset 0 3px 0 #ffffff12,
+      0 0 0 2px #071530, 0 14px 32px #01071a80 !important;
+    &.result-card[role="dialog"] {
+      box-shadow: inset 0 0 0 1px var(--wp-result-edge), 0 12px 24px #03081fb3, 0 0 0 100vmax #030b21b8 !important;
+    }
+    &:is(dialog) { max-width: calc(100% - 20px) !important; }
+    &::before, &::after { content: none !important; }
+    & :is(.result-stars, #resultStars, #starText)[data-wp-result-slot="detail"] {
+      min-height: 40px !important;
+    }
+    & [data-wp-result-slot="flow"]:not([hidden], .hidden, .is-hidden) {
+      display: contents !important;
+      &::before, &::after { content: none !important; }
+    }
+
+    & :where([data-wp-result-slot]:not([data-wp-result-slot="button"], [data-wp-result-slot="art"])) {
+      grid-area: auto / 1 / auto / -1 !important;
+      order: 0 !important;
+      box-sizing: border-box !important;
+      position: static !important;
+      min-width: 0 !important;
+      justify-self: center !important;
+      align-self: center !important;
+      width: 100% !important;
+      max-width: 560px !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      margin: 0 0 var(--wp-result-gap) !important;
+      overflow-wrap: anywhere !important;
+    }
+    & [data-wp-result-slot="title"] {
+      order: -1 !important;
+      min-height: var(--wp-result-height) !important;
+      padding: 6px min(49%, 1.35 * var(--wp-result-height)) 6px clamp(12px, 4vw, 22px) !important;
+      align-content: center !important;
+      align-items: center !important;
+      text-align: left !important;
+      text-wrap: balance;
+      font-size: clamp(20px, min(3.35svh, 6.5vw), 30px) !important;
+      font-weight: 850 !important;
+      line-height: 1.18 !important;
+      color: var(--wp-result-ink) !important;
+      text-shadow: 0 2px 3px #030e35 !important;
+      border-radius: 12px !important;
+      border: 1px solid #bedaff61 !important;
+      background: linear-gradient(to left,
+          transparent min(38%, var(--wp-result-height)),
+          var(--wp-result-sky) min(74%, 1.88 * var(--wp-result-height))),
+        var(--wp-result-artwork) right center / contain no-repeat var(--wp-result-sky) !important;
+      box-shadow: inset 0 1px 0 #ffffff24, 0 3px 8px #020c2752 !important;
+      &::before, &::after { content: none !important; }
+    }
+    &:is([data-wp-result-layout="draw"], [data-wp-result-layout="report"]) [data-wp-result-slot="title"] {
+      padding-inline: 12px !important;
+      text-align: center !important;
+    }
+    & [data-wp-result-slot="extra"] img, & .result-art > img {
+      max-width: 100% !important;
+      height: auto !important;
+      max-height: clamp(42px, 9svh, 84px) !important;
+      object-fit: contain !important;
+    }
+    & [data-wp-result-slot="extra"] {
+      width: auto !important;
+      max-width: 100% !important;
+      max-height: clamp(42px, 9svh, 84px) !important;
+      object-fit: contain !important;
+    }
+    & :is(p, span, strong)[data-wp-result-slot="detail"]:not(.stars, .result-stars, #starText) {
+      color: #f4f9ff !important;
+      line-height: 1.45 !important;
+    }
+    & :is(#resultAdvice, #resultDetail, #bestText)[data-wp-result-slot="detail"] { color: #c4dcff !important; }
+    & #resultStats.stats > * {
+      background: #071939a8 !important;
+      box-shadow: inset 0 0 0 1px #98c5ff40 !important;
+      color: #c8defd !important;
+    }
+    & [data-wp-result-slot="actions"]:not([hidden], .hidden, .is-hidden) {
+      grid-row: -2 !important;
+      position: static !important;
+      display: grid !important;
+      grid-template: auto / repeat(var(--wp-result-columns), minmax(0,1fr)) !important;
+      gap: 8px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      place-items: center stretch !important;
+      background: none !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    & [data-wp-result-slot="button"] {
+      grid-area: auto !important;
+      position: relative !important;
+      inset: auto !important;
+      align-self: center !important;
+      justify-self: stretch !important;
+      margin: 0 !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+      &:not(.wp-play-art-button) { border-radius: 9px !important; }
+    }
+    & [data-wp-result-slot="actions"]:has([data-wp-result-destination]) {
+      reading-flow: grid-rows;
+    }
+    & [data-wp-result-destination="stages"] { order: 1 !important; }
+    & [data-wp-result-destination="next"] { order: 2 !important; }
+    & [data-wp-result-destination="replay"] { order: 3 !important; }
+    & > [data-wp-result-slot="flow"] > [data-wp-result-slot="button"],
+    & > [data-wp-result-slot="button"] { grid-row: -2 !important; }
+    /* Plain legacy buttons share the frame finish. I11 metal and illustrated
+       controls continue to use the Play UI owner. */
+    &:not([data-wp-interface-version^="11"] *) button[data-wp-result-slot="button"]:not([data-wp-illustrated-actions] > *, [data-wp-metal-button]) {
+      border-radius: 9px !important;
+      &.wp-play-art-button {
+        gap: 3px !important;
+        & .wp-play-button-fallback { display: block !important; }
+        & img[data-wp-button-art] {
+          width: 18px !important;
+          height: 18px !important;
+          object-fit: contain;
+        }
       }
-
-      /* A separate modal backdrop must not repeat the artwork at full-screen scale. */
-      &:has(> :is(.result-card, .resultCard, .logic-result-card, #resultCard, .arcade-panel,
-          .dialog-card, .modal-card, .mf-dialog, .result-layout, .result-content, .expedition-panel,
-          [data-wp-result-card], [data-wp-frame-result-card]) > :is(h2, .result-heading, [class$="-result-heading"])) {
-        background: radial-gradient(ellipse, #07163899, #03091cde) !important;
+      box-sizing: border-box !important;
+      height: auto !important;
+      min-height: calc(44px * var(--wp-battle-canvas-inverse-scale, 1)) !important;
+      padding: 6px 5px !important;
+      border: 2px solid #5672a3 !important;
+      background: var(--wp-ui-button-image, linear-gradient(#36588e, #112345)) !important;
+      box-shadow: inset 0 2px #fff2, 0 3px #06122b !important;
+      color: #f5f8ff !important;
+      font-size: clamp(13px, 3.4vw, 15px) !important;
+      line-height: 1.16 !important;
+      font-weight: 750 !important;
+      white-space: normal !important;
+      text-shadow: none !important;
+      &:enabled:is([data-wp-frame-action="primary"], .primary, .primary-btn, .primary-action, .result-primary, .is-primary) {
+        background: var(--wp-ui-gold, #f0bd6c) !important;
+        border-color: #ffd681 !important;
+        color: #332004 !important;
       }
-      &:has(> .arcade-panel > #resultStats.stats + .result-actions) {
-        align-content: safe center !important;
-        overflow-y: auto !important;
-      }
-
-      /* Style only cards with a known title slot. Custom compositions keep their own geometry. */
-      &:has(> :is(h2, .result-heading, [class$="-result-heading"])),
-      & > :is(.result-card, .resultCard, .logic-result-card, #resultCard, .arcade-panel,
-          .dialog-card, .modal-card, .mf-dialog, .result-layout, .result-content, .expedition-panel,
-          [data-wp-result-card], [data-wp-frame-result-card]):has(> :is(h2, .result-heading, [class$="-result-heading"])) {
-        border-color: var(--wp-result-edge) !important;
-        border-radius: 18px !important;
-        background: radial-gradient(ellipse at 35% 0, var(--wp-result-wash), transparent 78%),
-          linear-gradient(155deg, #142c57, #0b1835 85%) !important;
-        box-shadow: inset 0 0 0 1px var(--wp-result-edge), inset 0 3px 0 #ffffff12,
-          0 0 0 2px #071530, 0 14px 32px #01071a80 !important;
-        color: #f5f8ff !important;
-
-        /* Arcade games use a full-height panel even for a single score line. */
-        &.arcade-panel:has(> #resultStats.stats + .result-actions) {
-          height: fit-content !important;
-          max-height: calc(100% - 16px) !important;
-          overflow-y: auto !important;
-          width: min(540px, calc(100% - 24px)) !important;
-          margin: auto !important;
-          align-self: center !important;
-          padding: clamp(12px, 2svh, 20px) !important;
-          gap: clamp(8px, 1.8svh, 16px) !important;
-
-          & > #resultCopy { margin: 0 !important; line-height: 1.5; }
-          & > #resultStats > * {
-            background: #071939a8 !important;
-            box-shadow: inset 0 0 0 1px #98c5ff40 !important;
-            color: #c8defd !important;
-          }
-        }
-
-        /* Fixed character / stars grids reserve only a single track for the title. */
-        &:has(> img, > .result-stars, > #resultStars) {
-          --wp-result-height: 48px;
-        }
-        &:is(dialog) { box-sizing: border-box !important; max-width: calc(100% - 20px) !important; }
-        & > :is(.result-heading, [class$="-result-heading"]) {
-          margin-block-end: clamp(6px, 1.4svh, 14px) !important;
-        }
-        & > :is(.result-heading, [class$="-result-heading"]) ~ .result-actions {
-          margin-top: clamp(8px, 1.7svh, 16px) !important;
-        }
-
-        /* Use the existing heading as the banner. Preserve games with a separate art slot. */
-        & > :is(.result-heading, [class$="-result-heading"]),
-        &:not(:has(> :is(.result-art:empty, .result-hero, .result-mascot, .outcome-art,
-          .result-identity, img[src*="/game-results/"]))) > h2 {
-          box-sizing: border-box;
-          width: 100% !important;
-          max-width: 560px !important;
-          margin-inline: auto !important;
-          border-radius: 12px !important;
-          border: 1px solid #bedaff61 !important;
-          background: linear-gradient(to left,
-              transparent min(38%, var(--wp-result-height)),
-              var(--wp-result-sky) min(74%, 1.88 * var(--wp-result-height))),
-            var(--wp-result-artwork) right center / contain no-repeat var(--wp-result-sky) !important;
-          box-shadow: inset 0 1px 0 #ffffff24, 0 3px 8px #020c2752 !important;
-          min-height: var(--wp-result-height) !important;
-          padding: 5px min(44%, 1.28 * var(--wp-result-height)) 5px clamp(12px, 4vw, 22px) !important;
-          align-content: center !important;
-          align-items: center !important;
-          text-align: left !important;
-          text-wrap: balance;
-        }
-        & > :is(.result-heading, [class$="-result-heading"]) > h2 {
+      &:disabled { opacity: .55 !important; filter: saturate(.45); }
+      &:focus-visible { outline: 2px solid #9eeaff !important; outline-offset: 2px !important; }
+      &:enabled:active { filter: brightness(.85); }
+    }
+    @media (max-width: 480px) {
+      & button.wp-icon-leading[data-wp-result-slot="button"]:not(.wp-play-art-button) {
+        padding-inline: clamp(1px, 4vw - 12px, 4px) !important;
+        gap: 2px !important;
+        font-size: clamp(12px, 3.45vw, 14px) !important;
+        line-height: 1.15 !important;
+        &::before {
+          width: clamp(14px, 4.25vw, 16px) !important;
+          height: clamp(14px, 4.25vw, 16px) !important;
           margin: 0 !important;
-          padding: 0 !important;
-          max-width: 100% !important;
-          background: none !important;
         }
-        & > h2, & > :is(.result-heading, [class$="-result-heading"]) > h2 {
-          font-size: clamp(20px, min(3.35svh, 7vw), 30px) !important;
-          font-weight: 850 !important;
-          line-height: 1.18 !important;
-          color: var(--wp-result-ink) !important;
-          text-shadow: 0 2px 3px #030e35 !important;
-          overflow-wrap: anywhere !important;
-        }
-        & > :is(#resultCopy, #resultText, #resultBody, #resultStats) {
-          color: #f4f9ff !important;
-        }
-        & > :is(#resultAdvice, #resultDetail, #bestText) {
-          color: #c4dcff !important;
-        }
-        & > .result-art:empty:not(img) {
-          margin-inline: auto !important;
-          border: 1px solid #bedaff61 !important;
-          border-radius: 12px !important;
-          aspect-ratio: 2;
-          width: min(100%, 32svh) !important;
-          height: auto !important;
-          background: var(--wp-result-sky) var(--wp-result-artwork) center / contain no-repeat !important;
-        }
-        /* Avoid stacking a decorative portrait on the star. */
-        & > .result-heading > canvas[aria-hidden="true"] { visibility: hidden; }
-      }
-
-      & img[src*="/game-results/"] { object-fit: contain !important; }
-      & :is(.dungeon-result-hero, #resultBanner) {
-        background: linear-gradient(to left, transparent 32%, var(--wp-result-sky) 67%),
-          var(--wp-result-artwork) right center / contain no-repeat var(--wp-result-sky) !important;
-      }
-
-      @media (max-height: 500px) {
-        --wp-result-height: 48px;
       }
     }
+    @media (max-height: 500px) { --wp-result-height: 48px; }
+    @media (forced-colors: active) {
+      &, & [data-wp-result-slot="title"] {
+        background: Canvas !important;
+        color: CanvasText !important;
+        border-color: CanvasText !important;
+        text-shadow: none !important;
+        box-shadow: none !important;
+      }
+    }
+  }
+  html body [data-wp-result-layout]:is(.result-card, .resultCard, .logic-result-card),
+  html body [data-wp-result-backdrop] [data-wp-result-layout] {
+    inset: 0 !important;
+    width: min(540px, 100% - 16px) !important;
+    height: fit-content !important;
+    margin: auto !important;
+    align-self: safe center !important;
   }
 }

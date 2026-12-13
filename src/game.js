@@ -1213,7 +1213,7 @@ function startLevel(levelIndex) {
   menuCoinLine.classList.add("hidden");
   menuTabs.classList.add("hidden");
   overlay.classList.remove("settlement-screen", "equipment-screen");
-  overlay.removeAttribute("data-wp-result-screen");
+  clearSettlementLayout();
   overlay.removeAttribute("role");
   overlay.classList.add("hidden");
   window.WonderCrashFrame?.activate("battle");
@@ -1895,7 +1895,14 @@ function buildWinText(drops, wasChallenge) {
   return t("victory_stage_clear") + ` ` + t("hud_stage") + ` ${state.level.id} ${unlockText}`;
 }
 
+function clearSettlementLayout() {
+  overlay.classList.remove("wp-result-art");
+  delete overlay.dataset.outcome;
+  overlay.removeAttribute("data-wp-result-screen");
+}
+
 function decorateSettlement(won) {
+  actionGuide?.stop();
   overlay.classList.add('wp-result-art');overlay.dataset.outcome=won?'win':'loss';
   for(const [action,icon] of [['stages','map'],['next','next'],['replay','retry']]) { const node=profilePanel.querySelector(`[data-settlement-action="${action}"]`);if(node)window.WeightPlayPlayUI.illustrateButton(node,icon,node.textContent.trim()); }
 }
@@ -1940,7 +1947,8 @@ function renderSettlement(drops, wasChallenge, diamondReward = 0, saveConfirmed 
     : "";
   const rewards = [coinItem, diamondItem, talentItem, dropItems, unlockItem].filter(Boolean).join("");
   return `
-    <div class="settlement-panel">
+    <div class="settlement-panel" data-wp-result-card>
+      <h2 id="wonderResultTitle" data-wp-result-title>${t(wasChallenge ? "victory_challenge_success" : "victory_stage_clear")}</h2>
       <div class="settlement-body" tabindex="0">
       <div class="settlement-row">
         <strong>${t("settlement_title")}</strong>
@@ -1984,10 +1992,10 @@ function handleSettlementAction(action) {
 function renderDefeatActions() {
   settlementDecisionPending = false;
   return `
-    <div class="settlement-panel">
+    <div class="settlement-panel" data-wp-result-card>
+      <h2 id="wonderResultTitle" data-wp-result-title>${t("defeat_title")}</h2>
       <div class="settlement-body" tabindex="0">
       <div class="settlement-row">
-        <strong>${t("defeat_title")}</strong>
         <span>${t("defeat_desc", { lvl: state.level.id, coins: state.coins })}</span>
       </div>
       ${renderSkillReport(false)}
@@ -2688,7 +2696,7 @@ function showMainMenu(tab = activeMenuTab) {
   setPauseBattleAccessibility(false);
   setBattleShellActive(false);
   window.WonderCrashFrame?.moveOverlay("stage");
-  overlay.removeAttribute("data-wp-result-screen");
+  clearSettlementLayout();
   overlay.removeAttribute("role");
   wonderMain.classList.add("hidden");
   wonderStageBack.classList.remove("hidden");
@@ -2935,7 +2943,7 @@ function clearFloatingMessage() {
 function showUpgradeChoices() {
   window.WonderCrashFrame?.moveOverlay("battle");
   overlay.classList.remove("equipment-screen", "settlement-screen");
-  overlay.removeAttribute("data-wp-result-screen");
+  clearSettlementLayout();
   overlay.removeAttribute("role");
   state.running = false;
   syncPassiveAccessibility();
@@ -2978,7 +2986,7 @@ function chooseUpgrade(id) {
   prepareNextWave();
   upgradeGrid.classList.add("hidden");
   overlay.classList.add("hidden");
-  overlay.removeAttribute("data-wp-result-screen");
+  clearSettlementLayout();
   overlay.removeAttribute("role");
   state.running = true;
   window.WonderCrashFrame?.activate("battle");
@@ -3000,7 +3008,7 @@ function showPauseMenu(returnIntent = false) {
   pauseReturnIntent = returnIntent;
   window.WonderCrashFrame?.moveOverlay("battle");
   overlay.classList.remove("equipment-screen", "settlement-screen");
-  overlay.removeAttribute("data-wp-result-screen");
+  clearSettlementLayout();
   overlay.removeAttribute("role");
   state.running = false;
   syncPassiveAccessibility();
@@ -3033,7 +3041,7 @@ function resumeBattle() {
   setPauseBattleAccessibility(false);
   (__wpNotifyMeasurement(), pausePanel.classList.add("hidden"));
   overlay.classList.add("hidden");
-  overlay.removeAttribute("data-wp-result-screen");
+  clearSettlementLayout();
   overlay.removeAttribute("role");
   document.body.classList.add("wonder-tutorial-hidden");
   setBattleShellActive(true);
@@ -4141,11 +4149,14 @@ window.addEventListener("wonder:locale-change", () => {
       overlayText.textContent = t("upgrade_wave_complete", { wave: state.waveIndex + 1 });
       renderUpgradeChoices();
     } else if (state.gameOver) {
+      const heading = profilePanel.querySelector("[data-wp-result-title]");
+      if (heading) heading.textContent = t("defeat_title");
       overlay.querySelector("h1").textContent = t("defeat_title");
       overlayText.textContent = t("defeat_desc", { lvl: state.level.id, coins: state.coins });
       startBtn.textContent = t("btn_play_again");
     } else if (state.won) {
-      // In case we are on win screen, winLevel updates innerHTML of profilePanel
+      const heading = profilePanel.querySelector("[data-wp-result-title]");
+      if (heading) heading.textContent = t(state.level.id === highestUnlocked ? "victory_challenge_success" : "victory_stage_clear");
       overlay.querySelector("h1").textContent = state.level.id === highestUnlocked ? t("victory_challenge_success") : t("victory_stage_clear");
       // To prevent complex drops state replication, we can keep the text updated
       overlayText.textContent = t("victory_stage_clear") + ` ` + t("hud_stage") + ` ${state.level.id}`;
