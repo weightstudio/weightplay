@@ -85,3 +85,19 @@ export function drop(stage, state, mouth, turn = null, useTool = false) {
   const stars = next.outcome === 'win' ? (next.mistakes === 0 ? 3 : next.throws > 0 ? 2 : 1) : 0;
   return { next, path, events, col, matched, stars };
 }
+
+// Preview and results are derived from the same immutable shot. Do not simulate a
+// second set of collision rules in the HUD, including capped and pair bonuses.
+export function routeSummary(stage, state, shot) {
+  const flips = shot.events.filter(e => e.kind === 'hinge').map(e => e.index);
+  const hits = shot.path.filter(p => p.index !== undefined).map(p => p.index);
+  return {
+    target: stage.beds[state.blooms],
+    waterDelta: shot.next.water - state.water,
+    gained: shot.events.reduce((n,e) => n + (e.gain || 0), 0),
+    flips, hits,
+    walls: shot.events.filter(e => e.kind === 'wall').length,
+    activated: !state.usedTool && shot.next.usedTool,
+    spare: shot.next.throws - (stage.beds.length - shot.next.blooms),
+  };
+}
