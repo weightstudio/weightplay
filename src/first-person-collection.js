@@ -5,7 +5,12 @@
   const pinKey = 'weightplayExplorerPinV1';
   const sources = ['weightplayCastleV1', 'weightplay-prismtide-v1', 'weightplay:skymeadow-keeper:v1', pinKey];
   const milestones = [1, 5, 15, 30, 45, 60];
-  const badges = ['map', 'rune-stone', 'charm', 'crest', 'star-medal', 'trophy'];
+  // Literal public URLs let Publish attach the media revision to every stamp.
+  const badges = [
+    '/assets/game-icons/map.webp?wp-media=1f5fb70d6860bab9', '/assets/game-icons/rune-stone.webp?wp-media=1f5fb70d6860bab9',
+    '/assets/game-icons/charm.webp?wp-media=1f5fb70d6860bab9', '/assets/game-icons/crest.webp?wp-media=1f5fb70d6860bab9',
+    '/assets/game-icons/star-medal.webp?wp-media=1f5fb70d6860bab9', '/assets/game-icons/trophy.webp?wp-media=1f5fb70d6860bab9'
+  ];
   const strings = {
     en:['Explorer passport','Clear different stages in each game to earn stamps.','Close','Stages cleared','Play','Display stamp','On display','Stamps','Could not save'],
     'zh-Hant':['探險護照','通過不同關卡，為每個世界集章。','關閉','已通關','前往遊戲','展示這枚章','展示中','印章','儲存失敗'],
@@ -71,7 +76,7 @@
     return n;
   }
   function icon(index) {
-    const img=el('img','');img.alt='';img.src='/Assets/game-icons/'+badges[index]+'.webp';return img;
+    const img=el('img','');img.alt='';img.src=badges[index] || badges[0];return img;
   }
   function decorateEntry(entry,{locale,state}) {
     const t=copy(locale),button=entry.querySelector('button'), [face,label]=button.children;

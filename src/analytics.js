@@ -206,7 +206,7 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
     if (collectionScriptPromises.has(domain)) return collectionScriptPromises.get(domain);
     const promise = new Promise(resolve => {
       const script = document.createElement("script");
-      script.src = `/src/${domain}-collection.js?v=20261214-halls2`;
+      script.src = `/src/${domain}-collection.js?v=20261214-halls3`;
       script.async = true; script.dataset.weightplayCollectionModule = domain;
       script.onload = () => resolve(collectionModules.get(domain) || null);
       script.onerror = () => resolve(null);
