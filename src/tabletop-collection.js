@@ -19,7 +19,6 @@
     ar: { title:"خزانة مقتنيات ألعاب الطاولة", intro:"أكمل ألعاب طاولة مختلفة واجمع تذكارات صغيرة.", empty:"لم تُفتح أي مقتنيات بعد. أكمل لعبة طاولة مختلفة لتبدأ.", progress:"ألعاب طاولة مختلفة مكتملة", locked:"مقفل", owned:"في خزانتك", equipped:"مجهز", equip:"تجهيز", display:"للعرض فقط", trophy:"كأس الخزانة", close:"إغلاق", cardback:"ظهر البطاقات", table:"سمة الطاولة", trophyDesc:"كأس صغير للاحتفاء بمجموعتك من ألعاب الطاولة.", back1:"شبكة منتصف الليل", back1d:"مينا أزرق داكن وخطوط نحاسية دقيقة.", back2:"زهرة الكاكي", back2d:"بتلات كاكي دافئة على خلفية عاجية ناعمة.", table1:"غرفة الجوز", table1d:"سطح جوز هادئ بحافة منسوجة رقيقة.", table2:"يشم ضوء القمر", table2d:"لباد يشمي بارد تحت حافة هادئة مضاءة بالقمر." }
   };
 
-  const fields = Object.fromEntries(locales.map(l => [l, l]));
   const localized = key => Object.fromEntries(locales.map(l => [l, text[l][key]]));
   const items = [
     { id:"tabletop:cardback-midnight-lattice", type:"cardBack", unlock:{kind:"uniqueGames",count:1}, name:localized("back1"), description:localized("back1d") },
@@ -29,92 +28,382 @@
     { id:"tabletop:trophy-curio-cabinet", type:"displayOnly", unlock:{kind:"uniqueGames",count:5}, name:localized("trophy"), description:localized("trophyDesc") }
   ];
 
-  const style = `
-    .wpc-tabletop{--wpc-ink:#f5ecd9;--wpc-muted:#c8b99f;--wpc-gold:#e2bd76;color:var(--wpc-ink);font:500 16px/1.45 system-ui,sans-serif;background:radial-gradient(ellipse at 50% 0,#493322,#211812 62%);border:1px solid #80613e;border-radius:18px;padding:clamp(14px,3vw,24px);box-shadow:inset 0 0 0 4px #332316,0 12px 32px #0008;max-height:100%;overflow:auto;box-sizing:border-box}
-    .wpc-tabletop *{box-sizing:border-box}.wpc-tabletop__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.wpc-tabletop h2{font-size:clamp(1.25rem,4vw,1.75rem);line-height:1.2;margin:0;color:#ffe1a3}.wpc-tabletop__intro{color:var(--wpc-muted);margin:8px 0 16px;max-width:65ch}.wpc-tabletop__close,.wpc-tabletop__equip{font:inherit;color:inherit;background:#513b29;border:1px solid #a7875c;border-radius:10px;min-height:44px;padding:9px 14px;cursor:pointer}.wpc-tabletop__close{flex:none}.wpc-tabletop button:focus-visible{outline:3px solid #ffe1a3;outline-offset:2px}.wpc-tabletop__progress{color:#e9d7b9;margin:0 0 12px;font-size:.94rem}.wpc-tabletop__empty{border:1px dashed #9a7751;border-radius:12px;padding:14px;color:#ead9bf;background:#180f0a66;margin:10px 0 16px}.wpc-tabletop__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.wpc-tabletop__item{min-width:0;border:1px solid #795a3b;border-radius:14px;padding:13px;background:linear-gradient(145deg,#5a402b,#302116 70%);box-shadow:0 4px 10px #10090566;display:flex;flex-direction:column;gap:9px}.wpc-tabletop__item[aria-disabled=true]{opacity:.78}.wpc-tabletop__preview{height:76px;border-radius:10px;border:1px solid #b39160;display:grid;place-items:center;font-size:2rem;background:repeating-linear-gradient(45deg,#183349,#183349 7px,#25445b 7px,#25445b 14px)}.wpc-tabletop__preview--back2{background:radial-gradient(circle,#e9955e 0 12%,transparent 13%),repeating-conic-gradient(#eee0c7 0 20deg,#d77b4d 20deg 40deg)}.wpc-tabletop__preview--table1{background:repeating-linear-gradient(0deg,#68452e,#68452e 8px,#765437 8px,#765437 10px)}.wpc-tabletop__preview--table2{background:radial-gradient(ellipse,#29756d,#12473f 68%,#bda26e 70%,#12473f 74%)}.wpc-tabletop__preview--trophy{background:linear-gradient(140deg,#62482b,#332315)}.wpc-tabletop__item h3{font-size:1.04rem;margin:0;color:#ffe4b2}.wpc-tabletop__kind{color:#dfc99f;font-size:.82rem}.wpc-tabletop__desc{margin:0;color:#e5d6c0;font-size:.91rem;flex:1}.wpc-tabletop__status{font-size:.85rem;color:#e8c98e;font-weight:700}.wpc-tabletop__equip{width:100%;background:#d2aa67;color:#21170d;border-color:#f1d49b;font-weight:750}.wpc-tabletop__equip[disabled]{cursor:default;opacity:.68}.wpc-tabletop[dir=rtl] .wpc-tabletop__head{flex-direction:row-reverse}.wpc-tabletop[dir=rtl] .wpc-tabletop__item{text-align:right}@media(max-width:520px){.wpc-tabletop__grid{grid-template-columns:1fr}.wpc-tabletop__item{display:grid;grid-template-columns:68px 1fr;column-gap:11px}.wpc-tabletop__preview{height:68px;grid-row:span 3}.wpc-tabletop__desc,.wpc-tabletop__status,.wpc-tabletop__item .wpc-tabletop__equip{grid-column:2}.wpc-tabletop__item h3{align-self:end}}
-    /* A light, gallery-like cabinet keeps the collection readable on phones. */
-    .wpc-tabletop{--wpc-ink:#263e34;--wpc-muted:#596e61;--wpc-gold:#9b7140;color:var(--wpc-ink);background:#f7f3e8;border:1px solid #d9c7a5;border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:0 18px 55px #101c1680}
-    .wpc-tabletop__head{align-items:center;gap:16px}.wpc-tabletop h2{color:#203f32;font-size:clamp(1.35rem,4vw,1.9rem);letter-spacing:.01em}
-    .wpc-tabletop__close{color:#315044;background:#fffdf7;border:1px solid #c8d3c7;border-radius:999px;padding:8px 17px;font-weight:700}
-    .wpc-tabletop__intro{color:var(--wpc-muted);margin:8px 0 18px;max-width:54ch}
-    .wpc-tabletop__progress{display:inline-flex;align-items:center;min-height:36px;margin:0 0 16px;padding:7px 13px;border-radius:999px;background:#e4eee3;color:#315b42;font-size:.88rem;font-weight:750}
-    .wpc-tabletop__empty{margin:0 0 18px;padding:12px 15px;border:1px solid #e3d5ba;border-radius:12px;background:#fffaf0;color:#705f49;font-size:.9rem}
-    .wpc-tabletop__grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px}
-    .wpc-tabletop__item,.wpc-tabletop__item[aria-disabled=true]{display:flex;flex-direction:column;gap:6px;opacity:1;min-width:0;padding:10px 10px 12px;border:1px solid #e4ddce;border-radius:16px;background:#fffdf8;box-shadow:0 3px 10px #354d3610}
-    .wpc-tabletop__preview{height:118px;flex:none;border:1px solid #d4c7ad;border-radius:10px;font-size:2rem;color:#fff5da}
-    .wpc-tabletop__item h3{align-self:auto;margin:6px 2px 0;color:#294435;font-size:1rem;line-height:1.3}
-    .wpc-tabletop__kind{margin:0 2px;color:#907449;font-size:.76rem;font-weight:750;letter-spacing:.04em}
-    .wpc-tabletop__desc{margin:2px 2px 0;color:#65776b;font-size:.85rem;line-height:1.45;flex:1}
-    .wpc-tabletop__status{margin:4px 2px 2px;color:#7d6847;font-size:.8rem;font-weight:750}
-    .wpc-tabletop__equip{width:100%;min-height:42px;margin-top:3px;border:1px solid #2e7653;border-radius:10px;background:#2e7653;color:#fff;font-weight:750}
-    .wpc-tabletop__equip[disabled]{opacity:1;border-color:#e1e6dd;background:#eef1eb;color:#6d7d70}
-    /* Match the actual equipped card and table materials. */
-    .wpc-tabletop__preview--back1{background:repeating-linear-gradient(45deg,#162746 0 7px,#d5b66b 7px 9px,#21395d 9px 16px)}
-    .wpc-tabletop__preview--back2{background:radial-gradient(circle at 50% 50%,#f1bd78 0 13%,transparent 14%),repeating-conic-gradient(#f7ead4 0 18deg,#c76b48 18deg 36deg)}
-    .wpc-tabletop__preview--table1{background:repeating-linear-gradient(0deg,#4e301e 0 8px,#67452d 8px 10px,#51331f 10px 18px)}
-    .wpc-tabletop__preview--table2{background:radial-gradient(ellipse at 50% 38%,#25756a,#145044 70%,#b79a62 72%,#173f37 77%)}
-    .wpc-tabletop button:focus-visible{outline:3px solid #267450;outline-offset:2px}
-    @media(max-width:520px){.wpc-tabletop{padding:16px}.wpc-tabletop__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.wpc-tabletop__item{display:flex;gap:5px;padding:8px}.wpc-tabletop__preview{height:88px}.wpc-tabletop__desc{font-size:.8rem}.wpc-tabletop__equip{min-height:40px;padding:7px}}
-    @media(max-width:300px){.wpc-tabletop__grid{grid-template-columns:1fr}}
-    @media(prefers-reduced-motion:reduce){.wpc-tabletop *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-  `;
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const pickLocale = locale => text[locale] ? locale : (String(locale||"en").startsWith("zh") ? "zh-Hant" : String(locale||"en").startsWith("pt") ? "pt-BR" : String(locale||"en").split("-")[0] in text ? String(locale).split("-")[0] : "en");
-  const uniqueCount = state => {
-    const g = state && state.eventGames;
-    if (Array.isArray(g)) return new Set(g.map(x => typeof x === "string" ? x : x && (x.gameId || x.id)).filter(Boolean)).size;
-    if (g && typeof g === "object") return Object.keys(g).filter(k => g[k]).length;
-    return 0;
+  // The inventory contract retains its original order. Walk the shelf by unlock threshold.
+  const shelf = [...items].sort((a,b) => a.unlock.count - b.unlock.count);
+  const copy = {
+    en:["Next","Preview","Unfinished","Completed","Previous","Next","Could not save. Try again.","Cabinet complete"],
+    "zh-Hant":["下一件","預覽","未完成","已完成","上一頁","下一頁","儲存失敗，請再試一次。","全數收藏"],
+    "zh-Hans":["下一件","预览","未完成","已完成","上一页","下一页","保存失败，请重试。","全部集齐"],
+    ja:["次の報酬","試着","未クリア","クリア済み","前のページ","次のページ","保存できません。もう一度お試しください。","すべて収集済み"],
+    ko:["다음 보상","미리보기","미완료","완료","이전 페이지","다음 페이지","저장하지 못했습니다. 다시 시도하세요.","수집 완료"],
+    es:["Siguiente","Vista previa","Pendientes","Completados","Anterior","Siguiente","No se pudo guardar. Inténtalo de nuevo.","Colección completa"],
+    "pt-BR":["Próximo","Prévia","Pendentes","Concluídos","Anterior","Próxima","Não foi possível salvar. Tente novamente.","Coleção completa"],
+    fr:["À suivre","Aperçu","À finir","Terminés","Page précédente","Page suivante","Échec de la sauvegarde. Réessayez.","Collection complète"],
+    de:["Als Nächstes","Vorschau","Offen","Abgeschlossen","Vorherige Seite","Nächste Seite","Speichern fehlgeschlagen. Bitte erneut versuchen.","Sammlung komplett"],
+    it:["Prossimo","Anteprima","Da finire","Completati","Indietro","Avanti","Salvataggio non riuscito. Riprova.","Collezione completa"],
+    ru:["Далее","Просмотр","Осталось","Пройдено","Назад","Вперёд","Не удалось сохранить. Повторите попытку.","Коллекция собрана"],
+    hi:["अगला","झलक","बाकी","पूरे हुए","पिछला पृष्ठ","अगला पृष्ठ","सेव नहीं हुआ। फिर कोशिश करें।","संग्रह पूरा हुआ"],
+    ar:["التالي","معاينة","غير مكتملة","مكتملة","السابق","التالي","تعذر الحفظ. حاول مجددًا.","اكتملت المجموعة"]
   };
-  const escAttr = esc;
+  const tools = {
+    en:["Find a game","Reset preview","No matches"],
+    "zh-Hant":["搜尋遊戲","重設試搭","查無遊戲"],
+    "zh-Hans":["搜索游戏","重置搭配","未找到游戏"],
+    ja:["ゲームを検索","試着をリセット","該当なし"],
+    ko:["게임 검색","미리보기 초기화","검색 결과 없음"],
+    es:["Buscar juego","Restablecer vista previa","Sin resultados"],
+    "pt-BR":["Buscar jogo","Redefinir prévia","Nenhum resultado"],
+    fr:["Rechercher un jeu","Réinitialiser l’aperçu","Aucun résultat"],
+    de:["Spiel suchen","Vorschau zurücksetzen","Keine Treffer"],
+    it:["Cerca gioco","Ripristina anteprima","Nessun risultato"],
+    ru:["Найти игру","Сбросить примерку","Ничего не найдено"],
+    hi:["गेम खोजें","पूर्वावलोकन रीसेट करें","कोई परिणाम नहीं"],
+    ar:["ابحث عن لعبة","إعادة ضبط المعاينة","لا توجد نتائج"]
+  };
+  const style = `
+    .wpc-tabletop,.wpc-tabletop *{box-sizing:border-box}
+    .wpc-tabletop{font:500 15px/1.42 system-ui,sans-serif;color:#263e34;background:#faf6e9;overflow-wrap:anywhere;--pad:clamp(12px,2.7vw,24px);padding:0 var(--pad) var(--pad)}
+    .wpc-tabletop :is(p,h2,h3){margin:0;line-height:1.35;color:inherit}
+    .wpc-tabletop :is(button,a){touch-action:manipulation;min-height:44px;cursor:pointer;font:inherit;font-weight:700;color:inherit;transition:box-shadow .16s,transform .16s}
+    .wpc-tabletop button{padding:6px 12px;border-radius:10px;border:1px solid #b8c4b9;background:#fffdf7}
+    .wpc-tabletop :is(button,a):focus-visible{outline:3px solid #bd671c;outline-offset:2px}
+    .wpc-tabletop :is(button:enabled,a):active{transform:scale(.96)}
+    .wpc-tabletop button:disabled{opacity:.6;cursor:default}
+    .wpc-tabletop__head,.wpc-tabletop__row,.wpc-tabletop__pages{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .wpc-tabletop__head{position:sticky;top:0;z-index:2;margin-inline:calc(-1 * var(--pad));padding:10px var(--pad);background:#163f36;color:#fff4d9;box-shadow:0 3px 0 #d3ae6b}
+    .wpc-tabletop__head h2{font-size:clamp(19px,4vw,26px)}
+    .wpc-tabletop .wpc-tabletop__close{color:#fff7e2;background:#215246;border-color:#7da590;flex:none;max-width:42%}
+    .wpc-tabletop__head strong{color:#ffe3a8;white-space:nowrap;direction:ltr;margin-inline-end:auto}
+    .wpc-tabletop__intro{font-size:14px;padding:16px 0 8px}
+    .wpc-tabletop__row{font-size:14px;flex-wrap:wrap;margin:0 0 10px;color:#556b5e}
+    .wpc-tabletop__row b{color:#82541a}
+    .wpc-tabletop__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1.5vw,12px)}
+    .wpc-tabletop .wpc-tabletop__item{display:grid;grid-template-rows:auto 1fr;justify-items:center;align-items:center;gap:6px;padding:6px 4px;min-width:0;border:2px solid #dbd3c1;font-size:13px;scroll-margin-top:82px}
+    .wpc-tabletop .wpc-tabletop__item[aria-pressed=true]{border-color:#24715b;background:#e4f4e9;box-shadow:inset 0 0 0 1px #24715b}
+    .wpc-tabletop__item[data-equipped=true] .wpc-tabletop__status{color:#12624b}
+    .wpc-tabletop__sample{width:92%;height:54px;display:grid;place-items:center;border-radius:6px}
+    .wpc-tabletop__sample img{height:100%;max-width:100%;object-fit:contain}
+    .wpc-tabletop__sample[data-kind=cardBack]{width:38px;border:2px solid #fff8ec;box-shadow:0 0 0 1px #bb9458}
+    .wpc-tabletop__sample[data-kind=table]{border-radius:50%;border:2px solid #ba9c61}
+    .wpc-tabletop [data-pattern="1"]{background:repeating-linear-gradient(45deg,#162746 0 7px,#d5b66b 7px 9px,#21395d 9px 16px)}
+    .wpc-tabletop [data-pattern="3"]{background:radial-gradient(circle at 50% 50%,#f1bd78 0 13%,transparent 14%),repeating-conic-gradient(#f7ead4 0 18deg,#c76b48 18deg 36deg)}
+    .wpc-tabletop [data-pattern="2"]{background:repeating-linear-gradient(0deg,#4e301e 0 8px,#67452d 8px 10px,#51331f 10px 18px)}
+    .wpc-tabletop [data-pattern="4"]{background:radial-gradient(ellipse at 50% 38%,#25756a,#145044 70%,#b79a62 72%,#173f37 77%)}
+    .wpc-tabletop__detail{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:16px;margin:14px 0 0;padding:14px;background:#fffcf5;border:1px solid #dbd3c1;border-radius:14px}
+    .wpc-tabletop__preview{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;background:#1b5349;border:2px solid #c3a16a;border-radius:12px;min-height:158px;align-self:stretch}
+    .wpc-tabletop__preview img{width:min(76%,118px);height:auto}
+    .wpc-tabletop__card{position:absolute;height:65%;max-height:106px;aspect-ratio:5/7;border:3px solid #fff7eb;box-shadow:0 0 0 1px #d3ae6b,0 4px 8px #0005;border-radius:7px;background:#20394a;transform:translateX(var(--shift)) rotate(var(--turn));animation:wpc-deal .25s ease-out both}
+    @keyframes wpc-deal{from{transform:translateY(28%) rotate(-10deg);opacity:.5}}
+    .wpc-tabletop__detail h3{font-size:18px;line-height:1.3;margin-block:5px}
+    .wpc-tabletop__detail small{color:#815622;font-weight:700}
+    .wpc-tabletop__detail p{font-size:14px;color:#536a5a}
+    .wpc-tabletop .wpc-tabletop__equip,.wpc-tabletop .wpc-tabletop__filter[aria-pressed=true]{background:#22644e;color:#fff;border-color:#22644e}
+    .wpc-tabletop .wpc-tabletop__equip{margin-top:10px;min-width:106px}
+    .wpc-tabletop__detail strong{display:block;margin-top:8px;font-size:14px;color:#19664e}
+    .wpc-tabletop__live:not(:empty){margin-top:8px;padding:7px 12px;background:#e5efde;border-radius:8px}
+    .wpc-tabletop__live[data-error=true]{background:#ffede2;color:#8e2911}
+    .wpc-tabletop__pages{margin:12px 0;flex-wrap:wrap}
+    .wpc-tabletop__find{display:flex;gap:6px;margin:0 0 10px}
+    .wpc-tabletop__find input{min-width:0;flex:1;border-radius:12px;border:1px solid #91a99d;padding:8px 12px;background:#fffefa;color:#163f36;font:500 16px system-ui;min-height:44px;scroll-margin-top:88px}
+    .wpc-tabletop__find input:focus-visible{outline:3px solid #bd671c}
+    .wpc-tabletop__find input::-webkit-search-cancel-button{display:none}
+    .wpc-tabletop__find button{min-width:44px;font-size:20px}
+    .wpc-tabletop__detail>div{min-width:0}
+    .wpc-tabletop__detail button{max-width:100%}
+    .wpc-tabletop .wpc-tabletop__reset{display:block;width:100%;padding:4px;font-size:14px;margin-top:6px;color:#195642}
+    .wpc-tabletop__detail .wpc-tabletop__preview{min-height:135px}
+    .wpc-tabletop__item[data-draft=true]{box-shadow:inset 0 -5px #b97525}
+    .wpc-tabletop__item[data-draft=true] .wpc-tabletop__sample{outline:2px dashed #b97525;outline-offset:2px}
+    .wpc-tabletop__live:not(:empty){animation:wpc-saved .48s ease-out}
+    @keyframes wpc-saved{from{background:#ffda86;transform:translateY(-4px)}}
+    .wpc-tabletop__preview img{animation:wpc-lift .32s ease-out}
+    @keyframes wpc-lift{from{opacity:.5;transform:translateY(10px) scale(.83)}}
+    .wpc-tabletop__games a{animation:wpc-show .18s ease-out}
+    @keyframes wpc-show{from{opacity:.5;transform:translateY(4px)}}
+    .wpc-tabletop__pages div{display:flex;align-items:center;gap:6px;margin-inline-start:auto;direction:ltr;font-size:13px}
+    .wpc-tabletop__pages button{min-width:44px;font-size:14px;padding-inline:9px;scroll-margin-top:82px}
+    .wpc-tabletop__pages div button{font-size:22px}
+    .wpc-tabletop__games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    .wpc-tabletop__games a{display:flex;align-items:center;gap:8px;text-decoration:none;border-radius:10px;padding:6px;background:#fffdf7;border:1px solid #d9d2c1;scroll-margin-top:82px}
+    .wpc-tabletop__games img{width:64px;aspect-ratio:1;object-fit:cover;border-radius:7px}
+    .wpc-tabletop__item .wpc-tabletop__status{direction:ltr;unicode-bidi:isolate}
+    @media(hover:hover){.wpc-tabletop :is(button:enabled,a):hover{box-shadow:0 3px 9px #2d4c3930;border-color:#31795f}}
+    @media(max-width:660px){
+      .wpc-tabletop__games a{flex-direction:column;text-align:center;font-size:13px}
+      .wpc-tabletop__games img{width:100%;max-width:100px}
+      .wpc-tabletop__detail{grid-template-columns:37% 1fr;gap:10px;padding:10px}
+      .wpc-tabletop__preview{min-height:115px}
+      .wpc-tabletop__card{height:auto;width:38%;max-width:68px}
+      .wpc-tabletop__item .wpc-tabletop__status{font-size:12px}
+      .wpc-tabletop__head strong{font-size:13px}
+      .wpc-tabletop__sample{height:44px}
+      .wpc-tabletop__sample[data-kind=cardBack]{width:30px}
+    }
+    @media(max-width:340px){.wpc-tabletop .wpc-tabletop__item{padding-inline:2px}.wpc-tabletop__detail{grid-template-columns:34% 1fr}}
+    @media(prefers-reduced-motion:reduce){.wpc-tabletop *{transition:none!important;animation:none!important}.wpc-tabletop :is(button:enabled,a):active{transform:none}}
+    @media(forced-colors:active){.wpc-tabletop button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-5px}.wpc-tabletop [data-pattern]{forced-color-adjust:none}}
+  `;
+  const node = (tag, part, value) => {
+    const el = document.createElement(tag);
+    if (part) el.className = "wpc-tabletop__" + part;
+    if (value != null) el.textContent = value;
+    return el;
+  };
+  const button = (part, value, action) => {
+    const el = node("button", part, value);
+    el.type = "button";
+    el.addEventListener("click", action);
+    return el;
+  };
+  function trophy() {
+    const img = node("img");
+    img.src = "/Assets/game-icons/trophy.webp?wp-media=1f5fb70d6860bab9";
+    img.alt = "";
+    img.width = img.height = 64;
+    return img;
+  }
+  function decorateEntry(entry, {locale, state}) {
+    const control = entry.querySelector("button");
+    if (!control) return;
+    const t = text[locale] || text.en;
+    const count = Math.min(state.eventGames.length, items.length);
+    const label = control.children[1], emblem = control.firstElementChild;
+    if (!label || !emblem) return;
+    if (!emblem.querySelector("img")) {
+      const icon = trophy();
+      icon.width = icon.height = 40;
+      emblem.replaceChildren(icon);
+    }
+    label.textContent = t.title + " · " + count + "/" + items.length;
+    control.setAttribute("aria-label", label.textContent);
+  }
+
+  function gameShelf(host, locale, completed, view) {
+    const lobby = window.WONDER_LOBBY;
+    if (!lobby || !window.WonderI18n?.localizedPath) return;
+    const registry = new Map(lobby.games.map(g => [g.id, g]));
+    const general = new Set(lobby.audiences.generalGameIds);
+    const games = lobby.audiences.tabletopGameIds.map(id => registry.get(id)).filter(g =>
+      g?.status === "playable" && general.has(g.id) && !g.internalOnly && /^[a-z0-9-]+$/.test(g.id));
+    if (!games.length) return;
+    function title(game) {
+      const name = window.WEIGHTPLAY_GAME_TITLES?.[game.id] || game.title;
+      return name?.[locale] || window.WonderI18n.getLocalized(name);
+    }
+    const normalize = str => str.normalize("NFKC").toLocaleLowerCase(locale).replace(/[\s-]+/g,"");
+    const groups = [games.filter(g => !completed.has(g.id)), games.filter(g => completed.has(g.id))];
+    const [, , unfinished, done, prev, next] = copy[locale];
+    view.group ??= groups[0].length ? 0 : 1;
+    view.page ??= 0;
+    const find = node("div","find"), search = node("input");
+    search.type = "search";
+    search.placeholder = tools[locale][0];
+    search.setAttribute("aria-label", search.placeholder);
+    search.value = view.query || "";
+    const clear = button("clear","×",() => {
+      search.value = "";
+      update();
+      search.focus({preventScroll:true});
+    });
+    clear.setAttribute("aria-label",search.placeholder+" ×");
+    function update() {
+      view.query = search.value;
+      view.page = 0;
+      show();
+    }
+    search.addEventListener("input",update);
+    search.addEventListener("keydown",event => {
+      if (event.key === "Escape" && search.value && !event.isComposing) {
+        event.preventDefault();
+        event.stopPropagation();
+        clear.click();
+      }
+    });
+    find.append(search,clear);
+    const controls = node("div","pages"), pager = node("div"), counter = node("span");
+    const list = node("div","games");
+    const filters = [unfinished,done].map((title,i) => {
+      const b = button("filter", title + " · " + groups[i].length, () => { view.group = i; view.page = 0; show(); });
+      b.disabled = !groups[i].length;
+      return b;
+    });
+    const back = button("prev","‹", () => { view.page--; show(); });
+    const forward = button("next","›", () => { view.page++; show(); });
+    back.setAttribute("aria-label", prev);
+    forward.setAttribute("aria-label", next);
+    counter.setAttribute("aria-live","polite");
+    pager.append(back,counter,forward);
+    controls.append(...filters,pager);
+    host.append(controls,find,list);
+    function show() {
+      const q = normalize(search.value);
+      clear.hidden = !search.value;
+      const results = groups.map(group => group.filter(g => !q || normalize(title(g)).includes(q) || normalize(g.id).includes(q)));
+      filters.forEach((b,i) => {
+        b.setAttribute("aria-pressed",String(i === view.group));
+        b.textContent = [unfinished,done][i] + " · " + results[i].length;
+      });
+      const active = results[view.group], pages = Math.ceil(active.length/3);
+      const page = view.page = Math.max(0,Math.min(view.page,pages-1));
+      const focused = document.activeElement;
+      back.disabled = page === 0;
+      forward.disabled = page >= pages - 1;
+      if (focused === forward && forward.disabled) back.focus({preventScroll:true});
+      if (focused === back && back.disabled) forward.focus({preventScroll:true});
+      counter.textContent = pages ? (page + 1) + " / " + pages : tools[locale][2];
+      list.replaceChildren();
+      for (const game of active.slice(page*3,page*3+3)) {
+        const link = node("a");
+        link.href = window.WonderI18n.localizedPath(locale, "/games/" + game.id + "/");
+        link.dataset.wpTabletopGameId = game.id;
+        const src = game.art?.background;
+        if (src) {
+          const img = node("img");
+          img.alt = "";
+          img.src = window.WEIGHTPLAY_INTERFACE7_POSTER_DELIVERIES?.["/" + src.replace(/^\/+/, "")] || src;
+          link.append(img);
+        }
+        link.append(node("span",null,title(game)));
+        list.append(link);
+      }
+    }
+    show();
+  }
+
+  // A successful save re-renders the collection through the host. Restore only
+  // the originating selection, never a saved preview or an unconfirmed theme.
+  const pending = new WeakMap();
   function render(root, ctx) {
     if (!root) return;
-    const c = ctx || {}, loc = pickLocale(c.locale), t = text[loc], state = c.state || {};
-    const rtl = c.rtl === true || loc === "ar";
-    const count = Math.max(0, Number.isFinite(Number(c.progress)) ? Number(c.progress) : uniqueCount(state));
-    const owned = new Set(Array.isArray(c.unlockedIds) ? c.unlockedIds : []);
+    const loc = locales.includes(ctx.locale) ? ctx.locale : "en", t = text[loc];
+    const [next, previewLabel, , , , , failed, full] = copy[loc];
+    const state = ctx.state || {}, completed = new Set(state.eventGames || []);
+    const count = ctx.progress ?? completed.size, owned = new Set(ctx.unlockedIds);
     const equipped = state.equipped || {};
-    const css = document.createElement("style"); css.textContent = style;
-    const shell = document.createElement("section"); shell.className = "wpc-tabletop"; shell.setAttribute("dir", rtl ? "rtl" : "ltr"); shell.setAttribute("aria-label", t.title);
-    const header = document.createElement("div"); header.className = "wpc-tabletop__head";
-    const h = document.createElement("h2"); h.textContent = t.title; h.id = "wpc-tabletop-title";
-    const close = document.createElement("button"); close.type = "button"; close.className = "wpc-tabletop__close"; close.textContent = t.close; close.setAttribute("aria-label", t.close); close.addEventListener("click", () => c.onClose && c.onClose());
-    header.append(h, close);
-    const intro = document.createElement("p"); intro.className = "wpc-tabletop__intro"; intro.textContent = t.intro;
-    const p = document.createElement("p"); p.className = "wpc-tabletop__progress"; p.textContent = `${t.progress}: ${count}`;
-    const grid = document.createElement("div"); grid.className = "wpc-tabletop__grid"; grid.setAttribute("role", "list");
-    const unlockedTotal = items.filter(i => owned.has(i.id)).length;
-    const empty = document.createElement("p"); empty.className = "wpc-tabletop__empty"; empty.textContent = t.empty; empty.hidden = unlockedTotal !== 0;
-    const previewClass = ["back1","back2","table1","table2","trophy"];
-    items.forEach((item, ix) => {
-      const have = owned.has(item.id), isLocked = !have, isEquipable = item.type === "cardBack" || item.type === "table";
-      const isEquipped = item.type === "cardBack" ? equipped.cardBack === item.id : item.type === "table" ? equipped.table === item.id : false;
-      const card = document.createElement("article"); card.className = "wpc-tabletop__item"; card.setAttribute("role", "listitem");
-      const preview = document.createElement("div"); preview.className = `wpc-tabletop__preview wpc-tabletop__preview--${previewClass[ix]}`; preview.setAttribute("aria-hidden","true"); preview.textContent = item.type === "displayOnly" ? "🏆" : "";
-      const title = document.createElement("h3"); title.textContent = item.name[loc];
-      const kind = document.createElement("div"); kind.className = "wpc-tabletop__kind"; kind.textContent = item.type === "cardBack" ? t.cardback : item.type === "table" ? t.table : t.display;
-      const desc = document.createElement("p"); desc.className = "wpc-tabletop__desc"; desc.textContent = item.description[loc];
-      const status = document.createElement("div"); status.className = "wpc-tabletop__status"; status.textContent = have ? (isEquipped ? t.equipped : t.owned) : `${t.locked} · ${Math.min(count,item.unlock.count)}/${item.unlock.count}`; status.setAttribute("aria-live","polite");
-      card.setAttribute("aria-disabled", String(isLocked));
-      card.append(preview,title,kind,desc,status);
-      if (isEquipable) {
-        const btn = document.createElement("button"); btn.type="button"; btn.className="wpc-tabletop__equip"; btn.textContent = isEquipped ? t.equipped : t.equip; btn.disabled = !have || isEquipped;
-        btn.setAttribute("aria-label", `${isEquipped ? t.equipped : t.equip}: ${item.name[loc]}`);
-        btn.addEventListener("click", () => { if (have && c.onEquip) { c.onEquip(item.type === "cardBack" ? {cardBack:item.id} : {table:item.id}); if (c.announce) c.announce(`${item.name[loc]} — ${t.equipped}`); } });
-        card.append(btn);
-      } else {
-        const label=document.createElement("div"); label.className="wpc-tabletop__status"; label.textContent=t.display; card.append(label);
-      }
-      grid.append(card);
+    const nextItem = shelf.find(i => !owned.has(i.id));
+    const restored = pending.get(root), view = restored?.view || {};
+    const draft = new Map();
+    pending.delete(root);
+    const css = node("style",null,style), shell = node("section");
+    shell.className = "wpc-tabletop";
+    shell.dir = ctx.rtl || loc === "ar" ? "rtl" : "ltr";
+    shell.setAttribute("aria-label",t.title);
+    const header = node("div","head");
+    header.append(node("h2",null,t.title),node("strong",null,owned.size + " / " + items.length),
+      button("close",t.close,() => ctx.onClose()));
+    const row = node("div","row");
+    row.append(node("span",null,t.progress + " · " + count),node("b",null,nextItem ? next + " · " + nextItem.name[loc] : full));
+    const grid = node("div","grid"), detail = node("div","detail"), live = node("div","live");
+    live.setAttribute("role","status");
+    live.setAttribute("data-wpc-live","");
+    const kind = item => item.type === "cardBack" ? t.cardback : item.type === "table" ? t.table : t.display;
+    const selected = item => item.type !== "displayOnly" && owned.has(item.id) && equipped[item.type] === item.id;
+    const tabs = shelf.map(item => {
+      const have = owned.has(item.id), using = selected(item);
+      const tab = button("item",null,() => {
+        if (pending.has(root)) return;
+        if (item.type !== "displayOnly") {
+          if (using) draft.delete(item.type);
+          else draft.set(item.type,item);
+        }
+        preview(item);
+      });
+      tab.dataset.equipped = String(using);
+      const swatch = node("span","sample");
+      swatch.dataset.pattern = item.unlock.count;
+      swatch.dataset.kind = item.type;
+      if (item.type === "displayOnly") swatch.append(trophy());
+      const ratio = count + "/" + item.unlock.count;
+      const status = using ? t.equipped : have ? t.owned : t.locked + " " + ratio;
+      tab.setAttribute("aria-label",[previewLabel,item.name[loc],kind(item),status].join(" · "));
+      tab.title = item.name[loc];
+      tab.append(swatch,node("span","status", using ? "✓ " + t.equipped : have ? "✓ " + item.unlock.count : ratio));
+      return tab;
     });
-    root.replaceChildren(css,shell); shell.append(header,intro,p,empty,grid);
+    grid.append(...tabs);
+    shell.append(header,node("p","intro",t.intro),row,grid,detail,live);
+    root.replaceChildren(css,shell);
+    function preview(item, initial = false) {
+      const using = selected(item), have = owned.has(item.id);
+      const display = item.type === "displayOnly";
+      tabs.forEach((tab,i) => {
+        tab.setAttribute("aria-pressed",String(shelf[i] === item));
+        tab.dataset.draft = String(draft.get(shelf[i].type) === shelf[i]);
+      });
+      const surface = node("div","preview"), info = node("div");
+      surface.setAttribute("aria-hidden","true");
+      const pattern = type => item.type === type ? item : draft.get(type) || items.find(i => i.type === type && selected(i));
+      surface.dataset.pattern = pattern("table")?.unlock.count || "";
+      if (item.type === "displayOnly") surface.append(trophy());
+      else for (const side of [-1,0,1]) {
+        const card = node("span","card");
+        card.style.setProperty("--turn",side*14+"deg");
+        card.style.setProperty("--shift",side*51+"%");
+        card.dataset.pattern = pattern("cardBack")?.unlock.count || "";
+        surface.append(card);
+      }
+      info.append(node("small",null,previewLabel+" · "+kind(item)),node("h3",null,item.name[loc]),node("p",null,item.description[loc]));
+      const changes = initial && !using && !display ? [item] : Array.from(draft.values());
+      const locked = changes.find(i => !owned.has(i.id));
+      const composition = changes.map(i => i.name[loc]).join(" + ");
+      const frame = node("div");
+      frame.append(surface);
+      if (draft.size) {
+        frame.append(button("reset",tools[loc][1],() => {
+          if (pending.has(root)) return;
+          draft.clear();
+          const current = shelf.find(selected) || shelf[0];
+          preview(current,true);
+          tabs[shelf.indexOf(current)].focus({preventScroll:true});
+        }));
+      }
+      if (!display && changes.some(i => i !== item)) {
+        info.append(node("strong",null,composition));
+      }
+      if (changes.length && !locked && !display) {
+        const save = button("equip",t.equip,async () => {
+          if (pending.has(root)) return;
+          save.disabled = true;
+          const transaction = {item,view,composition};
+          pending.set(root,transaction);
+          let ok = false;
+          try { ok = await ctx.onEquip(Object.fromEntries(changes.map(i => [i.type,i.id]))); }
+          catch { /* Storage may be unavailable. Leave the selection unchanged. */ }
+          if (pending.get(root) === transaction) pending.delete(root);
+          if (!ok && shell.isConnected) {
+            live.textContent = failed;
+            live.dataset.error = "true";
+            save.disabled = false;
+            save.focus({preventScroll:true});
+          }
+        });
+        save.setAttribute("aria-label",t.equip+" · "+composition);
+        info.append(save);
+      } else {
+        const blocked = display ? !have && item : locked;
+        info.append(node("strong",null,blocked ? t.locked+" · "+count+"/"+blocked.unlock.count : "✓ "+(using?t.equipped:t.owned)));
+      }
+      detail.replaceChildren(frame,info);
+      live.textContent = "";
+      live.dataset.error = "false";
+    }
+    preview(restored?.item || shelf.find(selected) || shelf.find(i => owned.has(i.id)) || nextItem || shelf.at(-1), true);
+    if (restored && selected(restored.item)) {
+      tabs[shelf.indexOf(restored.item)].focus({preventScroll:true});
+      live.textContent = restored.composition + " · " + t.equipped;
+    }
+    const populate = () => { if (shell.isConnected) gameShelf(shell,loc,completed,view); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",populate,{once:true});
+    else populate();
   }
-  const registration = { id:"tabletop", items, render };
-  let registered = false;
+  const registration = {id:"tabletop",items,render,decorateEntry};
   function register() {
     const api = window.WeightPlayCollections;
-    if (!registered && api && typeof api.register === "function") { api.register(registration); registered = true; }
+    if (api?.register) {
+      window.removeEventListener?.("WeightPlayCollectionsReady",register);
+      api.register(registration);
+    }
   }
-  register();
-  window.addEventListener("WeightPlayCollectionsReady", register);
+  if (window.WeightPlayCollections?.register) register();
+  else window.addEventListener("WeightPlayCollectionsReady",register);
 })();

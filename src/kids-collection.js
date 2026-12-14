@@ -33,110 +33,441 @@
   };
 
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  const labels = {
+    lineUp:text('Group photo','排好合照','排好合照','集合写真','단체 사진','Foto de grupo','Foto em grupo','Photo de groupe','Gruppenfoto','Foto di gruppo','Общее фото','समूह फ़ोटो','صورة جماعية'),
+    drag:text('Drag a sticker here or tap it, then tap the page.','把貼紙拖來，或點貼紙再點頁面。','把贴纸拖来，或点贴纸再点页面。','ここにドラッグするか、シールとページを順にタップ。','스티커를 끌거나 스티커와 페이지를 차례로 눌러요.','Arrastra una pegatina o toca la pegatina y la página.','Arraste um adesivo ou toque nele e na página.','Glisse un autocollant ou touche-le puis touche la page.','Sticker hierher ziehen oder erst Sticker, dann Seite antippen.','Trascina un adesivo o tocca prima l’adesivo e poi la pagina.','Перетащи наклейку или нажми на неё, а затем на страницу.','स्टिकर खींचें या पहले स्टिकर, फिर पेज पर टैप करें।','اسحب الملصق أو انقر عليه ثم على الصفحة.'),
+    undo:text('Undo','復原','撤销','元に戻す','실행 취소','Deshacer','Desfazer','Annuler','Rückgängig','Annulla','Отменить','पूर्ववत करें','تراجع'),
+    redo:text('Redo','重做','重做','やり直す','다시 실행','Rehacer','Refazer','Rétablir','Wiederholen','Ripeti','Повторить','फिर करें','إعادة'),
+    rotate:text('Tilt sticker','旋轉貼紙','旋转贴纸','シールを回す','스티커 돌리기','Girar pegatina','Girar adesivo','Tourner','Sticker drehen','Ruota adesivo','Повернуть','स्टिकर घुमाएँ','تدوير الملصق'),
+    try:text('Try another game','找新遊戲','找新游戏','別のゲームで遊ぶ','새 게임 찾기','Probar otro juego','Experimentar outro jogo','Découvrir un jeu','Neues Spiel entdecken','Prova un altro gioco','Новая игра','नया खेल आज़माएँ','جرّب لعبة أخرى'),
+    retry:text('Save again','重新儲存','重新保存','再保存','다시 저장','Volver a guardar','Salvar novamente','Réessayer','Erneut speichern','Salva di nuovo','Сохранить ещё раз','फिर से सहेजें','حاول الحفظ مجددًا'),
+    error:text('Not saved','尚未儲存','尚未保存','未保存','저장 안 됨','Sin guardar','Não salvo','Non enregistré','Nicht gespeichert','Non salvato','Не сохранено','सहेजा नहीं गया','لم يتم الحفظ'),
+    plain:text('Plain page','空白頁','空白页','無地','기본 페이지','Página lisa','Página lisa','Page unie','Leere Seite','Pagina vuota','Пустая страница','सादा पन्ना','صفحة فارغة'),
+    hint:text('Drag to move or use the arrow keys.','拖曳或按方向鍵移動。','拖动或按方向键移动。','ドラッグか矢印キーで移動。','드래그하거나 방향키로 움직여요.','Arrastra o usa las flechas.','Arraste ou use as setas.','Fais glisser ou utilise les flèches.','Ziehen oder Pfeiltasten nutzen.','Trascina o usa le frecce.','Перетащи или нажми стрелки.','खींचें या तीर कुंजियाँ दबाएँ।','اسحب أو استخدم مفاتيح الأسهم.'),
+  };
+  function decorateEntry(entry,{locale,state}) {
+    if (!entry.querySelector('.kca-lobby-style')) {
+      const style=document.createElement('style');
+      style.className='kca-lobby-style';
+      style.textContent=`.kids-lobby-page .lobby-shell>p:has(a[href*="/categories/kids-puzzles/"]){order:10;margin:14px auto}
+.kids-lobby-page .lobby-shell>p a[href*="/categories/kids-puzzles/"]{color:#255452;background:#fffdf5;display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:16px;font-weight:750}
+.kids-lobby-page .kids-age-filter{margin:4px 0 10px;grid-template-columns:1.27fr repeat(3,minmax(0,1fr))}
+.kids-lobby-page .kids-age-filter .filter-copy{min-width:0;overflow-wrap:anywhere}
+.kids-lobby-page .kids-age-filter button.active{background:#226956;color:white;border-color:#faffde;box-shadow:0 4px 0 #134c40}
+.kids-lobby-page .kids-age-filter button.active :is(.filter-label,.filter-hint){color:white}
+.kids-lobby-page .kids-age-filter button:not([data-age-filter=all]) .filter-label{font-size:19px;font-weight:900}
+.kids-lobby-page .kids-age-filter button{min-height:48px}
+.kids-lobby-page .kids-age-filter .filter-hint{font-size:11px}
+.kids-lobby-page .kids-back-link{min-height:44px;white-space:normal;line-height:1.12}
+.kids-lobby-page .kids-lobby-hero .lobby-kicker{display:none}
+.kids-lobby-page .kids-lobby-hero .lobby-hero-copy{top:63px}
+.kids-lobby-page .kids-lobby-hero .brand-lockup{padding:3px 7px;border-radius:12px;width:max-content;max-width:100%;background:#0b354564}
+.kids-lobby-page .kids-age-filter button:not([data-age-filter=all]) .filter-label{direction:ltr;unicode-bidi:isolate}
+@media (max-height:500px) and (min-width:660px){
+  .kids-lobby-page .kids-lobby-hero .lobby-hero-copy{top:59px}
+  .kids-lobby-page.lobby-page .kids-lobby-hero .sound-toggle{right:118px!important;top:8px!important;bottom:auto!important}
+}
+.kids-lobby-page #gameGrid .game-card-body{min-height:52px;padding:6px 9px}
+.kids-lobby-page #gameGrid .game-card .game-card-play-tag{display:none!important}
+.kids-lobby-page #gameGrid .game-card .favorite-toggle{min-width:44px;min-height:44px}
+.kids-lobby-page #gameGrid .game-card:focus-visible{outline:4px solid #216052;outline-offset:2px}
+.kids-lobby-page [data-weightplay-collection-entry=kids]{order:2;margin:0 0 10px!important}
+.kids-lobby-page [data-weightplay-collection-entry=kids]>button{min-height:58px!important;padding:5px 12px!important;gap:10px!important;background:linear-gradient(105deg,#fffdf0,#fff1c3)!important;border:2px solid #fffefa!important;border-radius:16px!important;color:#604621!important;box-shadow:0 3px #e7bf78!important;cursor:pointer}
+.kids-lobby-page [data-weightplay-collection-entry=kids]>button:active{transform:translateY(2px)}
+.kids-lobby-page .kca-emblem{flex:0 0 42px!important;height:42px!important;background:#fff!important;overflow:hidden}
+.kids-lobby-page .kca-emblem img{width:100%;height:100%;object-fit:contain}
+.kids-lobby-page .kca-count{display:flex;align-items:center;gap:4px;direction:ltr;font-size:15px;font-weight:850;color:#68451d}
+.kids-lobby-page .kca-track{display:flex;gap:3px;direction:ltr;margin-bottom:2px}
+.kids-lobby-page .kca-track i{width:8px;height:8px;border-radius:50%;border:1px solid #a48553;background:#fff}
+.kids-lobby-page .kca-track i.earned{background:#198055;border-color:#105c39}
+.kids-lobby-page .kca-count{flex-direction:column;line-height:1.1;gap:3px}
+.kids-lobby-page .kca-emblem{background:#ffedc4 url('/assets/animal-word-trails-clue-cards.webp?wp-media=1f5fb70d6860bab9') 33.333% 0/400% 300%!important;border:2px solid white}
+.kids-lobby-page .kca-emblem[data-animal=panda]{background:#ffdeaa!important}
+.kids-lobby-page .kca-emblem[data-animal=turtle]{background-position:100% 100%!important}
+.kids-lobby-page .kca-emblem[data-animal=whale]{background-position:66.667% 50%!important}
+.kids-lobby-page .kca-emblem[data-animal=penguin]{background-position:66.667% 100%!important}
+.kids-lobby-page .kca-entryTitle{min-width:0;overflow-wrap:anywhere;font-size:clamp(14px,3vw,18px)}
+@media(max-width:440px){
+  .kids-lobby-page .lobby-shell{padding-inline:8px}
+  .kids-lobby-page .kids-lobby-hero{height:143px}
+  .kids-lobby-page .kids-lobby-hero .lobby-kicker{display:none}
+  .kids-lobby-page .kids-lobby-hero .lobby-hero-copy{top:62px}
+  .kids-lobby-page .kids-lobby-hero .lobby-mascot{display:none}
+  .kids-lobby-page .kids-age-filter button[data-age-filter=all] .filter-label{font-size:12px;white-space:normal;line-height:1.1}
+  .kids-lobby-page .kids-age-filter button{padding-inline:1px}
+  .kids-lobby-page .kids-age-filter .filter-hint{font-size:10px;overflow-wrap:anywhere;white-space:normal}
+  .kids-lobby-page .lobby-shell>.library-tabs button{font-size:12px;overflow-wrap:anywhere}
+}
+@media (min-width:660px) and (max-height:500px){
+  .kids-lobby-page .lobby-shell{display:grid;grid-template-columns:1.2fr 1fr;column-gap:10px}
+  .kids-lobby-page .lobby-shell>*{grid-column:1/-1}
+  .kids-lobby-page .lobby-shell>.kids-age-filter,.kids-lobby-page .lobby-shell>.lobby-search-row{grid-column:1}
+  .kids-lobby-page .lobby-shell>[data-weightplay-collection-entry=kids],.kids-lobby-page .lobby-shell>.library-tabs{grid-column:2}
+  .kids-lobby-page [data-weightplay-collection-entry=kids]>button{height:100%;min-height:48px!important;padding-block:2px!important}
+  .kids-lobby-page .kca-entryTitle{font-size:14px}
+}`;
+      entry.append(style);
+    }
+    const button=entry.querySelector('button'), [emblem,title]=button.children;
+    const count=Math.min(5,new Set(state.eventGames).size);
+    title.classList.add('kca-entryTitle');
+    title.textContent=(copy[locale]||copy.en).title;
+    emblem.classList.add('kca-emblem');
+    const animal=items.filter(i=>i.type==='sticker')[Math.max(0,count-1)];
+    emblem.dataset.animal=animal.art;
+    emblem.innerHTML=animal.art==='panda'?'<img src="/assets/weightplay-character-drum-belly-panda-block-v1.webp?wp-media=1f5fb70d6860bab9" alt="">':'';
+    let meter=button.querySelector('.kca-count');
+    if(!meter){
+      meter=document.createElement('bdi');
+      meter.className='kca-count';
+      meter.setAttribute('aria-hidden','true');
+      meter.innerHTML='<span class="kca-track"></span><span></span>';
+      button.lastElementChild.before(meter);
+    }
+    meter.firstElementChild.innerHTML=Array.from({length:5},(_,i)=>'<i class="'+(i<count?'earned':'')+'"></i>').join('');
+    meter.lastElementChild.textContent=count+'/5';
+    button.setAttribute('aria-label',title.textContent+' · '+count+'/5');
+  }
   const register = () => {
     if (!window.WeightPlayCollections || typeof window.WeightPlayCollections.register !== 'function') return false;
     window.WeightPlayCollections.register({
-      id: 'kids', items,
-      render(root, ctx) {
-        const locale = locales.includes(ctx.locale) ? ctx.locale : (String(ctx.locale || '').toLowerCase().startsWith('zh') ? (String(ctx.locale).toLowerCase().includes('hant') || String(ctx.locale).toLowerCase().includes('tw') ? 'zh-Hant' : 'zh-Hans') : 'en');
-        const t = key => copy[locale][key] || copy.en[key];
-        const rtl = Boolean(ctx.rtl) || locale === 'ar';
-        const state = ctx.state || {};
-        let currentPage = 0;
-        let selectedId = null;
-        let nextKey = 0;
-        const byId = new Map(items.map(item => [item.id, item]));
-        const uniqueGames = new Set([...(Array.isArray(state.eventGames) ? state.eventGames : []), ...(Array.isArray(ctx.progress?.eventGames) ? ctx.progress.eventGames : [])]).size;
-        const own = new Set(Array.isArray(ctx.unlockedIds) ? ctx.unlockedIds : (Array.isArray(state.ownedItemIds) ? state.ownedItemIds : []));
-        const pages = Array.isArray(state.layout?.pages) && state.layout.pages.length ? state.layout.pages.map(p => ({ pageId: p.pageId || `page-${Math.random().toString(36).slice(2,7)}`, stickers: Array.isArray(p.stickers) ? p.stickers.map(s => ({ ...s })) : [], decorationId: p.decorationId || null })) : [0,1,2].map((_,i) => ({ pageId: `kids-page-${i+1}`, stickers: [], decorationId: null }));
-        const ownedStickers = items.filter(i => i.type === 'sticker' && own.has(i.id));
-        const decorations = items.filter(i => i.type === 'page-decoration');
-        const unlockCount = item => own.has(item.id) || uniqueGames >= item.unlock.count;
-        const announce = value => { if (typeof ctx.announce === 'function') ctx.announce(value); };
-        const localized = dict => dict[locale] || dict.en;
-
-        root.innerHTML = `<style>
-          .kca{--ink:#23435a;--blue:#4bb8eb;--yellow:#ffd95a;--pink:#ff91bd;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;direction:${rtl?'rtl':'ltr'};max-width:980px;margin:auto;padding:clamp(12px,3vw,24px);box-sizing:border-box;background:linear-gradient(145deg,#fffaf0,#effbff 65%,#f2fff4);border:2px solid #c7e6d5;border-radius:24px;box-shadow:0 16px 40px #06263855}
-          .kca *{box-sizing:border-box}.kca button{font:inherit;touch-action:manipulation}.kca-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.kca-title{margin:0;font-size:clamp(1.35rem,4vw,2rem);font-weight:850;color:#1e526e}.kca-sub{margin:3px 0 14px;color:#496d7e;font-size:1rem}.kca-close{margin-inline-start:auto;border:0;background:#e8f7ff;border-radius:16px;padding:11px 16px;min-height:46px;color:#21485d;font-weight:750;cursor:pointer}
-          .kca-boardrow{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:8px 0}.kca-nav{border:0;border-radius:18px;background:#fff0a9;color:#594e22;padding:12px 16px;min-height:48px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #eed276}.kca-nav:disabled{opacity:.45;cursor:default}.kca-pageno{text-align:center;font-weight:800;font-size:1.05rem}.kca-pageno bdi{direction:ltr;unicode-bidi:isolate;display:inline-block}.kca-page{position:relative;overflow:hidden;min-height:clamp(220px,45vw,340px);border:5px solid #ffffff;border-radius:28px;padding:18px;background:radial-gradient(circle at 20% 20%,#fff9cf 0 7%,transparent 8%),linear-gradient(145deg,#e6faff,#e8f8d8 66%,#d1f0ff);box-shadow:0 5px 18px #31658c27,inset 0 0 0 2px #b3e3f1;touch-action:none}
-          .kca-page[data-decoration="kids:decor:meadow"]{background:linear-gradient(180deg,#c9f1ff,#f3ffe0 64%,#c5ed9c)}.kca-page[data-decoration="kids:decor:stars"]{background:radial-gradient(circle at 17% 25%,#fff5aa 0 2px,transparent 3px),radial-gradient(circle at 75% 18%,#fff5aa 0 2px,transparent 3px),radial-gradient(circle at 58% 70%,#fff5aa 0 2px,transparent 3px),linear-gradient(145deg,#667dd1,#a5b4f0);background-size:auto,auto,auto,cover}
-          .kca-page:before{content:"";position:absolute;inset:auto -8% -30% -8%;height:48%;background:#a6e5ad;border-radius:50% 50% 0 0;opacity:.5;pointer-events:none}.kca-page[data-decoration="kids:decor:stars"]:before{opacity:0}.kca-prompt{position:absolute;inset:10px;display:grid;place-items:center;text-align:center;color:#548096;font-weight:750;pointer-events:none}.kca-sticker{position:absolute;display:grid;place-items:center;width:82px;height:110px;padding:0;border:0;border-radius:22px;background:transparent;cursor:grab;touch-action:none;user-select:none;transform:translate(-50%,-50%) rotate(var(--rotation,0deg));z-index:2}.kca-art{display:block;width:100%;height:100%;overflow:hidden;border:3px solid #fff;border-radius:21px;background-color:#f2dfb7;box-shadow:0 4px 12px #224b5e38}.kca-art-fox{background-image:url('/assets/animal-word-trails-clue-cards.webp?wp-media=1f5fb70d6860bab9');background-size:400% 300%;background-position:33.333% 0}.kca-art-whale{background-image:url('/assets/animal-word-trails-clue-cards.webp?wp-media=1f5fb70d6860bab9');background-size:400% 300%;background-position:66.667% 50%}.kca-art-penguin{background-image:url('/assets/animal-word-trails-clue-cards.webp?wp-media=1f5fb70d6860bab9');background-size:400% 300%;background-position:66.667% 100%}.kca-art-turtle{background-image:url('/assets/animal-word-trails-clue-cards.webp?wp-media=1f5fb70d6860bab9');background-size:400% 300%;background-position:100% 100%}.kca-art-panda{display:grid;place-items:center}.kca-art-panda img{width:100%;height:100%;object-fit:contain}.kca-sticker:focus-visible .kca-art,.kca-sticker.is-selected .kca-art{outline:4px solid #ffb834;outline-offset:1px;z-index:3}.kca-footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.kca-muted{color:#507184;font-size:.95rem}.kca-danger,.kca-done{border:0;border-radius:17px;padding:12px 17px;min-height:48px;font-weight:850;cursor:pointer}.kca-danger{background:#ffe0e5;color:#a43655}.kca-done{background:#40bb85;color:#fff;box-shadow:0 3px 0 #25875c}.kca-shelf{margin-top:14px;padding:16px;border-radius:24px;background:#f1fbff;border:2px solid #d6f1fb}.kca-shelf h3{margin:0 0 10px;font-size:1.15rem}.kca-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}.kca-card{position:relative;border:2px solid #d7ebf0;background:white;border-radius:19px;padding:12px;min-height:112px;text-align:center;color:var(--ink)}.kca-card.unlocked{cursor:pointer}.kca-card.unlocked:hover,.kca-card.unlocked:focus-visible{border-color:#50bfe7;box-shadow:0 0 0 3px #50bfe733}.kca-card.locked{background:#f2f4f5;color:#6f8188}.kca-icon{display:grid;place-items:center;width:92px;height:122px;margin:0 auto 7px;overflow:hidden;border:2px solid #f3e4c4;border-radius:19px;background:#f6e9cc}.kca-icon.is-locked{font-size:38px;color:#72828a;background:#edf2f2}.kca-icon .kca-art{width:100%;height:100%;border:0;border-radius:17px;box-shadow:none}.kca-name{font-weight:800;display:block}.kca-description{font-size:.82rem;display:block;margin-top:3px;color:#557280}.kca-lock{font-size:.78rem;display:block;margin-top:5px}.kca-style{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px}.kca-style button{border:2px solid #d8eaf1;background:white;border-radius:14px;min-height:44px;padding:7px 12px;cursor:pointer}.kca-style button[aria-pressed="true"]{border-color:#35ae7b;background:#e1fff0}.kca-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-          /* A little scrapbook, with the page and sticker shelf as the focus. */
-          .kca{--ink:#35445e;max-width:1040px;padding:clamp(14px,2.5vw,26px);border:1px solid #f1d8c4;border-radius:28px;background:linear-gradient(145deg,#fff9ef,#fff5ee 54%,#f3efff);box-shadow:0 22px 60px #342b4d55}
-          .kca-head{align-items:flex-start;gap:8px 14px}.kca-head>div{flex:1 1 210px}.kca-title{color:#493b67;letter-spacing:-.025em}.kca-sub{color:#6d6680;line-height:1.45;margin:4px 0 8px}.kca-close{margin-inline-start:auto;min-height:44px;padding:9px 17px;border:1px solid #e5d9f2;background:#fff;color:#5d4c78;box-shadow:0 3px 0 #e5d9f2}
-          .kca-boardrow{margin:12px 0 8px;gap:8px}.kca-nav{min-height:44px;padding:9px 14px;border:1px solid #f4d69c;border-radius:14px;background:#ffedbf;color:#70552f;box-shadow:0 3px 0 #edcf91}.kca-pageno{color:#6b5a81;font-size:.95rem}.kca-page{min-height:clamp(220px,38vw,330px);border:7px solid #fff;border-radius:18px;background:linear-gradient(155deg,#e9f8fa,#effbe8 65%,#d9f4e7);box-shadow:0 5px 0 #e9dbe4,0 12px 24px #705b7830,inset 0 0 0 1px #c9e7df}.kca-prompt{inset:18px;color:#688395;line-height:1.5}.kca-footer{gap:6px 12px;margin:13px 2px}.kca-muted{color:#756f80;font-size:.84rem;line-height:1.4}.kca-footer [data-saved]{margin-inline-start:auto;color:#648877;white-space:nowrap}.kca-danger{border-radius:14px;background:#ffe1e4;color:#9c4760}
-          .kca-shelf{margin-top:16px;padding:16px;border:1px solid #e8d9f0;border-radius:20px;background:#f8f3ff;box-shadow:inset 0 1px #fff}.kca-shelf h3{margin:0 0 12px;color:#59496f;font-size:1.05rem}.kca-cards{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}.kca-card{min-width:0;min-height:0;padding:10px 8px;border:1px solid #e9dded;border-radius:16px;background:#fff;box-shadow:0 3px 0 #e8ddeb;color:#514664}.kca-card.unlocked:hover,.kca-card.unlocked:focus-visible,.kca-card[aria-pressed="true"]{border-color:#a885d1;box-shadow:0 0 0 3px #c6a7e34d,0 3px 0 #d7c2e8}.kca-card.locked{background:#f5f2f7;color:#81798a;box-shadow:none}.kca-icon{width:78px;height:104px;margin-bottom:8px;border:3px solid white;border-radius:15px;box-shadow:0 3px 9px #7f6a8730}.kca-icon.is-locked{background:#ebe6ef;border-color:#f7f3f9;color:#918597;font-size:28px;box-shadow:none}.kca-icon .kca-art{border-radius:12px}.kca-name{line-height:1.25}.kca-description{line-height:1.35;color:#797283}.kca-lock{line-height:1.35;color:#8b778d}.kca-style{margin-top:16px;padding-top:12px;border-top:1px dashed #ddcce8;color:#655675}.kca-style button{border-color:#e6d9eb;border-radius:12px;color:#5c5067}.kca-style button[aria-pressed="true"]{border-color:#9f79c9;background:#eee3fa}
-          @media(max-width:520px){.kca{padding:14px;border-radius:22px}.kca-head{flex-wrap:nowrap}.kca-head>div{flex-basis:0}.kca-title{font-size:1.25rem}.kca-sub{font-size:.86rem}.kca-close{padding:8px 12px}.kca-boardrow{gap:5px}.kca-nav{padding:9px 5px;font-size:.85rem}.kca-page{min-height:220px;padding:10px}.kca-sticker{width:72px;height:96px}.kca-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.kca-icon{width:70px;height:94px}.kca-card{padding:9px 7px}.kca-description{font-size:.75rem}.kca-lock{font-size:.72rem}.kca-shelf{padding:12px}}
-          @media(prefers-reduced-motion:reduce){.kca *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-        </style><section class="kca" aria-label="${esc(t('title'))}"><header class="kca-head"><div><h2 class="kca-title">${esc(t('title'))}</h2><p class="kca-sub">${esc(t('subtitle'))}</p></div><button class="kca-close" type="button" data-action="close">${esc(t('done'))}</button></header><div class="kca-boardrow"><button class="kca-nav" type="button" data-action="prev" aria-label="${esc(t('previous'))}">‹ ${esc(t('previous'))}</button><div class="kca-pageno" aria-live="polite"></div><button class="kca-nav" type="button" data-action="next" aria-label="${esc(t('next'))}">${esc(t('next'))} ›</button></div><div class="kca-page" tabindex="0" aria-label="${esc(t('page'))}" role="application"></div><div class="kca-footer"><span class="kca-muted">${esc(t('instruction'))}</span><button class="kca-danger" type="button" data-action="remove" hidden>${esc(t('remove'))}</button><span class="kca-muted" data-saved>${esc(t('saved'))}</span></div><div class="kca-shelf"><h3>${esc(t('all'))}</h3><div class="kca-cards" data-stickers></div><div class="kca-style"><strong>${esc(t('decor'))}</strong><button type="button" data-decoration="">${esc(t('select'))}: ◻️</button>${decorations.map(d=>`<button type="button" data-decoration="${esc(d.id)}" aria-label="${esc(localized(d.name))}" aria-pressed="false">${d.emoji} ${esc(localized(d.name))}</button>`).join('')}</div></div><div class="kca-live" aria-live="polite" data-live></div></section>`;
-        const shell = root.querySelector('.kca');
-        const board = root.querySelector('.kca-page');
-        const live = root.querySelector('[data-live]');
-        const persist = () => {
-          if (typeof ctx.onLayout === 'function') ctx.onLayout({ pages: pages.map(p => ({ pageId: p.pageId, stickers: p.stickers.map(s => ({ itemId:s.itemId, x:s.x, y:s.y, rotation:s.rotation || 0 })), decorationId:p.decorationId || null })) });
-          root.querySelector('[data-saved]').textContent = t('saved');
-        };
-        const say = msg => { live.textContent = msg; announce(msg); };
-        const renderPage = () => {
-          currentPage = (currentPage + pages.length) % pages.length;
-          const page = pages[currentPage];
-          board.dataset.decoration = page.decorationId || '';
-          root.querySelector('.kca-pageno').innerHTML = `${esc(t('page'))} <bdi dir="ltr">${currentPage + 1} / ${pages.length}</bdi>`;
-          root.querySelector('[data-action="prev"]').disabled = pages.length < 2;
-          root.querySelector('[data-action="next"]').disabled = pages.length < 2;
-          board.innerHTML = page.stickers.length ? '' : `<div class="kca-prompt">${esc(ownedStickers.length ? t('place') : t('empty'))}</div>`;
-          for (const entry of page.stickers) {
-            const item = byId.get(entry.itemId); if (!item || !own.has(item.id)) continue;
-            const el = document.createElement('button'); el.type='button'; el.className=`kca-sticker${selectedId === entry.itemId ? ' is-selected' : ''}`; el.dataset.sticker = item.id;
-            el.setAttribute('aria-label', `${localized(item.name)} · ${t('onPage')}`); el.setAttribute('aria-pressed', selectedId === item.id ? 'true' : 'false');
-            el.style.left=`${Math.max(12,Math.min(88,entry.x))}%`; el.style.top=`${Math.max(23,Math.min(77,entry.y))}%`; el.style.setProperty('--rotation',`${entry.rotation||0}deg`); el.innerHTML=stickerArt(item);
-            board.appendChild(el);
+      id: 'kids', items, decorateEntry,
+      render(root,ctx){
+        const locale=locales.includes(ctx.locale)?ctx.locale:'en';
+        const t=k=>copy[locale][k]||labels[k]?.[locale]||copy.en[k];
+        const rtl=ctx.rtl||locale==='ar';
+        const state=ctx.state||{};
+        const cleared=new Set(state.eventGames||[]);
+        const byId=new Map(items.map(i=>[i.id,i]));
+        const owned=new Set(ctx.unlockedIds||items.filter(i=>cleared.size>=i.unlock.count).map(i=>i.id));
+        const animals=items.filter(i=>i.type==='sticker');
+        const total=animals.filter(i=>owned.has(i.id)).length;
+        const next=animals.find(i=>!owned.has(i.id));
+        const clone=pages=>pages.map(p=>({...p,stickers:p.stickers.map(s=>({...s}))}));
+        let pages=clone(state.layout?.pages||['meadow','stars'].map(pageId=>({pageId,stickers:[],decorationId:null})));
+        let current=0,selected=null,drag=null,revision=0;
+        const page=()=>pages[current];
+        const onPage=id=>page().stickers.find(s=>s.itemId===id);
+        const art=i=>'<span class="kca-art kca-art-'+i.art+'" aria-hidden="true">'+(i.art==='panda'?'<img draggable="false" src="/assets/weightplay-character-drum-belly-panda-block-v1.webp?wp-media=1f5fb70d6860bab9" alt="">':'')+'</span>';
+        const lock=i=>t('locked').replace('{n}',i.unlock.count);
+        const progress=i=>'<bdi dir="ltr">'+Math.min(cleared.size,i.unlock.count)+'/'+i.unlock.count+'</bdi>';
+        const button=(id,title,symbol)=>'<button type="button" data-action="'+id+'" title="'+esc(title)+'" aria-label="'+esc(title)+'">'+symbol+'</button>';
+        const shelf=animals.map(i=>{
+          const can=owned.has(i.id),name=i.name[locale];
+          return '<button class="kca-card '+(can?'unlocked':'locked')+'" data-item="'+i.id+'" type="button" '+(can?'':'disabled')+' aria-label="'+esc(can?name:name+' · '+lock(i))+'" title="'+esc(can?i.description[locale]:lock(i))+'"><span class="kca-icon">'+art(i)+(can?'<bdi hidden class="kca-used">✓</bdi>':progress(i))+'</span><span class="kca-name">'+esc(name)+'</span></button>';
+        }).join('');
+        const decor=[null,...items.filter(i=>i.type==='page-decoration')].map(i=>{
+          const can=!i||owned.has(i.id),name=i?i.name[locale]:t('plain'),label=esc(can?name:name+' · '+lock(i));
+          return '<button type="button" data-decoration="'+(i?.id||'')+'" title="'+label+'" aria-label="'+label+'" '+(can?'':'disabled')+'><span>'+(can?(i?.emoji||'□'):progress(i))+'</span></button>';
+        }).join('');
+        root.innerHTML=`<style>.kca{font:600 14px/1.35 system-ui,sans-serif;--ink:#283d5d;color:var(--ink);border:3px solid #fff;padding:clamp(10px,2vw,20px);background:linear-gradient(140deg,#fff8db,#fffef8 40%,#f2f8fd);border-radius:20px;display:grid;gap:10px;min-width:0;overflow-wrap:anywhere}
+.kca *{box-sizing:border-box}
+.kca [hidden]{display:none!important}
+.kca button,.kca a{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
+.kca button{border:1px solid #e9d5ae;min-height:44px;min-width:44px;background:#fff;border-radius:14px;box-shadow:0 3px #e7d8b7;font-weight:800;padding:5px}
+.kca button:disabled{cursor:default;box-shadow:none;background:#eeeeea;border-color:#e2e2dc;color:#637285}
+.kca button:not(:disabled):active:not(.kca-sticker){transform:translateY(2px);box-shadow:none}
+.kca :is(button,a,div):focus-visible{outline:3px solid #2367c2;outline-offset:1px}
+.kca-head,.kca-boardrow,.kca-tools,.kca-style,.kca-footer,.kca-next{display:flex;align-items:center;gap:6px}
+.kca-head,.kca-boardrow,.kca-footer{justify-content:space-between}
+.kca-title{margin:0;font-size:clamp(16px,3vw,23px);color:#2c405e;line-height:1.15}
+.kca .kca-close{font-size:14px;background:#23674e;border-color:#185037;color:white;box-shadow:0 3px #164930;padding-inline:12px;flex:none;max-width:40%}
+.kca-boardrow{justify-content:center}
+.kca-boardrow button{font-size:25px;line-height:1}
+.kca-boardrow button[data-action=prev]{margin-inline-start:0}
+.kca-pageno{font-weight:850;text-align:center;min-width:64px}
+.kca-tools{margin-inline-start:auto;flex-wrap:wrap;justify-content:end;gap:4px}
+.kca-tools button{font-size:22px;line-height:1}
+.kca-work{min-width:0;display:grid;gap:9px;align-content:start}
+.kca-page{container-type:size;position:relative;overflow:hidden;isolation:isolate;height:clamp(210px,33dvh,370px);border:4px solid #fff;border-radius:17px;background:radial-gradient(#91c8ca 1px,transparent 1px) 0 0/16px 16px,#ddf4ef;box-shadow:0 2px 8px #25475a36;touch-action:none}
+.kca-page[data-decoration="kids:decor:meadow"],.kca-style button[data-decoration="kids:decor:meadow"]{background:#ade098 url('/assets/animal-honey-shield-background-block-meadow-v1.webp?wp-media=1f5fb70d6860bab9') center/cover}
+.kca-page[data-decoration="kids:decor:stars"],.kca-style button[data-decoration="kids:decor:stars"]{background:#333a80 url('/assets/animal-starlight-trails-bg.webp?wp-media=1f5fb70d6860bab9') center/cover}
+.kca .kca-sticker{position:absolute;display:grid;place-items:center;width:clamp(44px,min(22cqw,29cqh),100px);aspect-ratio:3/4;min-height:0;padding:0;border:none;background:none;box-shadow:none;cursor:grab;touch-action:none;user-select:none;transform:translate(-50%,-50%) rotate(var(--rotation,0deg));z-index:1}
+.kca-sticker.is-selected{z-index:2}
+.kca-sticker.is-selected .kca-art,.kca-card[aria-pressed=true] .kca-art{outline:3px solid #ffbd30;outline-offset:0}
+.kca-sticker.is-drag{z-index:3;cursor:grabbing;filter:drop-shadow(0 10px 5px #12213a61);opacity:.91}
+.kca-sticker.is-drop .kca-art{animation:kca-stick .26s ease-out}
+@keyframes kca-stick{0%{transform:scale(1.13)}55%{transform:scale(.93)}100%{transform:scale(1)}}
+.kca-art{display:block;width:100%;height:100%;overflow:hidden;border:3px solid #fff;border-radius:18%;background:#ffedc4 url('/assets/animal-word-trails-clue-cards.webp?wp-media=1f5fb70d6860bab9') 33.333% 0/400% 300%;box-shadow:0 3px 6px #20315945;pointer-events:none}
+.kca-art-whale{background-position:66.667% 50%}.kca-art-penguin{background-position:66.667% 100%}.kca-art-turtle{background-position:100% 100%}
+.kca-art-panda{background:#ffdeaa;display:grid;place-items:center}.kca-art-panda img{width:100%;height:100%;object-fit:contain}
+.kca-prompt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;pointer-events:none}
+.kca-prompt .kca-art{width:62px;height:82px;transform:rotate(-9deg)}
+.kca-prompt strong{font-size:14px;max-width:90%;background:#fffdf1eb;padding:6px 12px;border-radius:13px;text-wrap:balance}
+.kca-style{gap:6px;flex-wrap:wrap}
+.kca-style button{width:55px;height:44px;color:#173f53;font-size:16px;position:relative;background-color:#ddf4ef}
+.kca-style button:disabled{filter:grayscale(.7)}
+.kca-style button span{display:inline-block;border-radius:12px;padding:2px 4px;background:#fff;direction:ltr;font-size:12px}
+.kca-style button[aria-pressed=true]{outline:3px solid #eaa30c}
+.kca-style .kca-danger{width:auto;max-width:100%;padding:4px 8px;margin-inline-start:auto;background:#ffe7e4;color:#88272b;font-size:13px}
+.kca-shelf{padding:10px;background:#f1ebff;border-radius:17px;min-width:0;display:grid;gap:10px;align-content:start}
+.kca-shelf h3{margin:0;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:850;color:#493762}
+.kca-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1.7vw,10px)}
+.kca .kca-card{position:relative;display:grid;align-content:start;gap:5px;min-width:0;padding:0;background:none;border:none;box-shadow:none}
+.kca .kca-card.unlocked .kca-icon{touch-action:none;cursor:grab;user-select:none}
+.kca .kca-floating{position:fixed;pointer-events:none;width:56px;height:74px;z-index:10;transform:translate(-50%,-70%) rotate(-6deg);opacity:.9}
+.kca-page.is-target{outline:3px solid #168458;outline-offset:-3px}
+.kca .kca-lineup{background:#23674e;border-color:#185037;color:#fff;box-shadow:0 2px #164930;font-size:13px;padding-inline:10px;max-width:58%}
+.kca .kca-shelf h3{gap:6px}
+.kca-shelf h3 bdi{margin-inline-end:auto}
+.kca.is-empty .kca-boardrow,.kca.is-empty .kca-style{display:none}
+.kca.is-empty .kca-page{height:clamp(124px,23dvh,200px);touch-action:pan-y}
+.kca.is-empty .kca-prompt{flex-direction:row;padding:10px}
+.kca.is-empty .kca-prompt .kca-art{flex:none}
+.kca.is-empty [data-next]{grid-row:1}
+.kca-card .kca-icon{position:relative;aspect-ratio:3/4;width:100%;display:block}
+.kca-card .kca-art{width:100%;height:100%;border-width:2px}
+.kca-card:disabled .kca-art{filter:grayscale(.85);opacity:.7}
+.kca-card .kca-name{text-align:center;font-size:12px;line-height:1.2;overflow-wrap:anywhere}
+.kca-card bdi{position:absolute;inset:auto 0 2px;margin:auto;background:#293c5d;color:white;width:max-content;min-width:22px;border-radius:14px;padding:1px 4px;font-size:12px}
+.kca-card bdi.kca-used{background:#21674e}
+.kca .kca-next{border:2px solid #b9dfcb;border-radius:14px;padding:7px;background:white;text-decoration:none;color:#235944;font-size:13px;gap:10px}
+.kca-next img{width:50px;height:50px;border-radius:9px;object-fit:cover}
+.kca-next b{display:block;font-size:14px}.kca-next span{flex:1;min-width:0}
+.kca-footer{gap:6px;font-size:12px;color:#4b5c75;flex-wrap:wrap}
+.kca-footer [data-saved]{font-weight:800;color:#206449}.kca-footer [data-retry]{color:#9d2931}
+@media(max-width:365px){.kca{padding:8px;gap:8px}.kca-tools{gap:2px}.kca-boardrow{gap:3px;flex-wrap:wrap}.kca-pageno{min-width:44px}.kca-style button{width:44px}.kca-shelf{padding:6px}.kca-card .kca-name{font-size:11px}}
+@media(min-width:710px){
+ .kca{grid-template-columns:minmax(0,1fr) minmax(218px,32%);gap:14px}
+ .kca-head,.kca-footer{grid-column:1/-1}.kca-page{height:clamp(236px,49dvh,420px)}
+ .kca-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.kca-shelf{padding:13px}
+}
+@media(max-height:510px) and (min-width:640px){
+ .kca{grid-template-columns:minmax(0,1fr) minmax(220px,36%);gap:6px;padding:7px}
+ .kca-head,.kca-footer{grid-column:1/-1}.kca-page{height:clamp(154px,45dvh,218px)}
+ .kca-shelf{padding:8px;gap:8px}.kca-cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ .kca-work{gap:7px}.kca .kca-close{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){.kca .kca-sticker .kca-art{animation:none}}
+</style>
+          <section class="kca${total?'':' is-empty'}" dir="${rtl?'rtl':'ltr'}" aria-label="${esc(t('title'))}">
+            <header class="kca-head"><h2 class="kca-title">${esc(t('title'))}</h2><button type="button" class="kca-close wpc-kids__close" data-action="close">${esc(t('done'))}</button></header>
+            <div class="kca-work">
+              <div class="kca-boardrow">${button('prev',t('previous'),rtl?'›':'‹')}<div class="kca-pageno" aria-live="polite"></div>${button('next',t('next'),rtl?'‹':'›')}
+                <div class="kca-tools">${button('undo',t('undo'),'↶')}${button('redo',t('redo'),'↷')}${button('rotate',t('rotate'),'⟳')}</div>
+              </div>
+              <div class="kca-page" role="group" tabindex="0" aria-label="${esc(t('page'))}" aria-describedby="kcaHint"></div>
+              <div class="kca-style" role="group" aria-label="${esc(t('decor'))}">${decor}<button type="button" class="kca-danger" data-action="remove">${esc(t('remove'))}</button></div>
+            </div>
+            <section class="kca-shelf"><h3>${esc(t('all'))}<bdi dir="ltr">${total}/${animals.length}</bdi>${total>1?'<button type="button" class="kca-lineup" data-action="lineup">'+esc(t('lineUp'))+'</button>':''}</h3>
+              <div class="kca-cards" data-stickers>${shelf}</div><div data-next></div>
+            </section>
+            <div class="kca-footer"><span id="kcaHint" role="status" data-live></span><span data-saved role="status"></span><button type="button" data-retry hidden>${esc(t('retry'))}</button></div>
+          </section>`;
+        // The shared dialog reuses its content node on every visit. Bind only to this instance.
+        const shell=root.querySelector('.kca'),get=s=>shell.querySelector(s);
+        root.parentElement.scrollTop=0;
+        const board=get('.kca-page'),live=get('[data-live]'),saved=get('[data-saved]'),retry=get('[data-retry]');
+        const action=id=>get('[data-action="'+id+'"]');
+        const say=text=>{live.textContent=text;};
+        const undo=[],redo=[];
+        if(next){
+          const prompt=get('[data-next]');
+          prompt.textContent=lock(next);
+          // Only offer an uncompleted game from the currently visible, age-filtered Kids grid.
+          const match=[...document.querySelectorAll('#gameGrid > .game-card.playable[data-status="playable"]')].find(card=>card.getClientRects().length&&!cleared.has(card.dataset.gameId));
+          const game=window.WONDER_LOBBY?.games.find(g=>g.id===match?.dataset.gameId&&g.status==='playable'&&!g.internalOnly);
+          if(game?.href){
+            const dest=new URL(game.href,document.baseURI),image=match.querySelector('.game-card-fg');
+            if(dest.origin===location.origin&&dest.pathname.endsWith('/games/'+game.id+'/')){
+              const link=document.createElement('a');
+              link.href=window.WonderI18n?.localizedPath(locale,dest.pathname)||dest.pathname;
+              link.className='kca-next';link.dataset.wpKidsGameId=game.id;
+              link.innerHTML='<span>'+(total?esc(lock(next)):'')+'<b>'+esc(t('try'))+' · '+esc(match.querySelector('h2')?.textContent)+'</b></span>'+(rtl?'‹':'›');
+              if(image){const img=document.createElement('img');img.src=image.currentSrc||image.src;img.alt='';link.prepend(img);}
+              prompt.replaceChildren(link);
+            }
           }
-          root.querySelector('[data-action="remove"]').hidden = !selectedId || !page.stickers.some(s=>s.itemId===selectedId);
-          root.querySelectorAll('[data-decoration]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.decoration === (page.decorationId || '') ? 'true':'false'));
+        }else get('[data-next]').hidden=true;
+        const snapshot=()=>({pages:clone(pages),current,selected});
+        const persist=async()=>{
+          const version=++revision;
+          if(document.activeElement===retry)board.focus({preventScroll:true});
+          retry.hidden=true;saved.textContent='…';
+          let ok=false;
+          try{ok=await ctx.onLayout({pages:clone(pages)});}catch{/* unavailable storage */}
+          if(version!==revision||!shell.isConnected)return;
+          saved.textContent=ok?'✓ '+t('saved'):t('error');
+          retry.hidden=!!ok;
         };
-        const stickerArt = item => item.art === 'panda' ? '<span class="kca-art kca-art-panda"><img src="/assets/weightplay-character-drum-belly-panda-block-v1.webp?wp-media=1f5fb70d6860bab9" alt=""></span>' : `<span class="kca-art kca-art-${item.art}" aria-hidden="true"></span>`;
-        const renderShelf = () => {
-          const shelf = root.querySelector('[data-stickers]');
-          shelf.innerHTML = items.filter(i=>i.type==='sticker').map(item=>{
-            const unlocked=unlockCount(item), progress=Math.min(uniqueGames,item.unlock.count);
-            return `<button type="button" class="kca-card ${unlocked?'unlocked':'locked'}" data-item="${esc(item.id)}" ${unlocked?'':'disabled'} aria-label="${esc(localized(item.name))}${unlocked?'':`. ${t('locked').replace('{n}',item.unlock.count)}`}" aria-pressed="${selectedId===item.id}"><span class="kca-icon ${unlocked?'':'is-locked'}">${unlocked?stickerArt(item):'🔒'}</span><span class="kca-name">${esc(localized(item.name))}</span><span class="kca-description">${esc(localized(item.description))}</span>${unlocked?`<span class="kca-lock">${selectedId===item.id?t('selected').replace('{name}',localized(item.name)):t('select')}</span>`:`<span class="kca-lock">${esc(t('locked').replace('{n}',item.unlock.count))} ${progress}/${item.unlock.count}</span>`}</button>`;
-          }).join('') || `<p>${esc(t('empty'))}</p>`;
-          root.querySelectorAll('[data-decoration]').forEach(button=>{ const id=button.dataset.decoration; const item=byId.get(id); if(item){button.disabled=!unlockCount(item);button.title=unlockCount(item)?localized(item.description):t('locked').replace('{n}',item.unlock.count);} });
+        const update=()=>{
+          const activeButton=document.activeElement;
+          shell.querySelectorAll('[data-item]').forEach(b=>{
+            b.setAttribute('aria-pressed',String(selected===b.dataset.item));
+            const used=b.querySelector('.kca-used');if(used)used.hidden=!onPage(b.dataset.item);
+          });
+          board.querySelectorAll('[data-sticker]').forEach(b=>{
+            const active=selected===b.dataset.sticker;b.classList.toggle('is-selected',active);b.setAttribute('aria-pressed',String(active));
+          });
+          shell.querySelectorAll('button[data-decoration]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.decoration===(page().decorationId||''))));
+          action('remove').disabled=action('rotate').disabled=!onPage(selected);
+          action('undo').disabled=!undo.length;action('redo').disabled=!redo.length;
+          // Disabling the last Undo, Redo or Remove loses the dialog's key events.
+          if(shell.contains(activeButton)&&activeButton.disabled)board.focus({preventScroll:true});
         };
-        const place = (itemId, x, y) => {
-          const page=pages[currentPage]; let found=page.stickers.find(s=>s.itemId===itemId);
-          if (!found) { found={itemId,x,y,rotation:0}; page.stickers.push(found); } else { found.x=x;found.y=y; }
-          selectedId=itemId;persist();renderPage();renderShelf();say(t('added'));
+        const position=(el,x,y)=>{
+          el.style.left='clamp(14%,'+x+'%,86%)';
+          el.style.top='clamp(23%,'+y+'%,77%)';
         };
-        root.addEventListener('click', event => {
-          const button=event.target.closest('button'); if(!button||!root.contains(button))return;
-          if(button.dataset.action==='close'){ctx.onClose?.();return;}
-          if(button.dataset.action==='prev'){currentPage--;renderPage();return;}
-          if(button.dataset.action==='next'){currentPage++;renderPage();return;}
-          if(button.dataset.action==='remove'){const page=pages[currentPage]; page.stickers=page.stickers.filter(s=>s.itemId!==selectedId);selectedId=null;persist();renderPage();renderShelf();say(t('removed'));return;}
-          if(button.dataset.item){const item=byId.get(button.dataset.item);if(!item||!unlockCount(item))return;selectedId=selectedId===item.id?null:item.id;renderPage();renderShelf();if(selectedId)say(t('selected').replace('{name}',localized(item.name)));return;}
-          if(button.hasAttribute('data-decoration')){const id=button.dataset.decoration;if(id&&!unlockCount(byId.get(id)))return;pages[currentPage].decorationId=id||null;persist();renderPage();return;}
-          if(button.dataset.sticker){selectedId=button.dataset.sticker;renderPage();renderShelf();return;}
+        const draw=(drop=null)=>{
+          const focus=board.contains(document.activeElement)&&document.activeElement.dataset.sticker;
+          board.dataset.decoration=page().decorationId||'';
+          get('.kca-pageno').setAttribute('aria-label',t('page')+' '+(current+1)+' / '+pages.length);
+          get('.kca-pageno').innerHTML='<bdi dir="ltr">'+(current+1)+' / '+pages.length+'</bdi>';
+          board.innerHTML=page().stickers.length?'':'<div class="kca-prompt">'+(!total?art(next):'')+'<strong>'+esc(total?t('drag'):lock(next))+'</strong></div>';
+          for(const s of page().stickers){
+            const i=byId.get(s.itemId);if(!i||!owned.has(i.id))continue;
+            const el=document.createElement('button');
+            el.type='button';el.className='kca-sticker';el.dataset.sticker=i.id;
+            el.setAttribute('aria-label',i.name[locale]+' · '+t('onPage'));
+            position(el,s.x,s.y);el.style.setProperty('--rotation',(s.rotation||0)+'deg');
+            el.innerHTML=art(i);board.append(el);
+            if(drop===i.id)el.classList.add('is-drop');
+            if(focus===i.id)el.focus({preventScroll:true});
+          }
+          if(focus&&!onPage(focus))board.focus({preventScroll:true});
+          update();
+        };
+        function commit(change,message,drop=null){
+          const before=snapshot();
+          change();undo.push({before,after:snapshot()});if(undo.length>32)undo.shift();redo.length=0;
+          draw(drop);say(message);void persist();
+        }
+        function restore(from,to,label){
+          if(!from.length)return;
+          const step=from.pop(),state=from===undo?step.before:step.after;
+          to.push(step);pages=clone(state.pages);current=state.current;selected=state.selected;
+          draw();say(t(label));void persist();
+        }
+        const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+        function place(id,x,y){
+          if(!owned.has(id))return;
+          x=clamp(x,14,86);y=clamp(y,23,77);
+          const old=onPage(id);
+          if(old&&Math.abs(old.x-x)<.1&&Math.abs(old.y-y)<.1)return;
+          commit(()=>{
+            selected=id;
+            const s=old||{itemId:id,rotation:0};
+            if(old)page().stickers.splice(page().stickers.indexOf(s),1);
+            page().stickers.push(Object.assign(s,{x,y}));
+          },t('added'),id);
+          window.WeightPlayAudio?.play('board.move');
+        }
+        function remove(){
+          if(!onPage(selected))return;
+          commit(()=>{page().stickers=page().stickers.filter(s=>s.itemId!==selected);selected=null;},t('removed'));
+        }
+        const select=id=>{
+          selected=id;update();
+          say(!id?t('place'):onPage(id)?t('hint'):t('selected').replace('{name}',byId.get(id).name[locale]));
+        };
+        shell.addEventListener('click',e=>{
+          const b=e.target.closest('button');if(!b||b.disabled||drag)return;
+          const id=b.dataset.action;
+          if(id==='close'){ctx.onClose();return;}
+          if(b===retry){void persist();return;}
+          if(id==='prev'||id==='next'){
+            current=(current+(id==='prev'?-1:1)+pages.length)%pages.length;
+            selected=null;draw();say(total?t('place'):lock(next));return;
+          }
+          if(id==='undo')return restore(undo,redo,id);
+          if(id==='redo')return restore(redo,undo,id);
+          if(id==='remove')return remove();
+          if(id==='lineup'){
+            // Fit both rows inside the printable area, keeping each page independent.
+            const friends=animals.filter(i=>owned.has(i.id));
+            const top=friends.length===2?2:Math.ceil(friends.length/2);
+            const group=friends.map((i,index)=>{
+              const first=index<top,columns=first?top:friends.length-top;
+              const x=50+((first?index:index-top)-(columns-1)/2)*30;
+              return {itemId:i.id,x,y:friends.length===2?50:first?27:73,rotation:x<50?-6:x>50?6:0};
+            });
+            if(JSON.stringify(group)===JSON.stringify(page().stickers))return;
+            commit(()=>{page().stickers=group;selected=null;},t('lineUp'));
+            board.querySelectorAll('[data-sticker]').forEach(el=>el.classList.add('is-drop'));
+            window.WeightPlayAudio?.play('board.move');
+            return;
+          }
+          if(id==='rotate'){
+            const s=onPage(selected);
+            if(s)commit(()=>{s.rotation=s.rotation>=20?-20:(s.rotation||0)+10;},t('rotate'),selected);
+            return;
+          }
+          if(b.hasAttribute('data-decoration')){
+            const decoration=b.dataset.decoration||null;
+            if(page().decorationId!==decoration)commit(()=>{page().decorationId=decoration;},decoration?byId.get(decoration).name[locale]:t('plain'));
+            return;
+          }
+          if(b.dataset.item)return select(selected===b.dataset.item?null:b.dataset.item);
+          if(b.dataset.sticker)select(b.dataset.sticker);
         });
-        let pointerStart=null;
-        board.addEventListener('pointerdown', event=>{
-          const el=event.target.closest('[data-sticker]');if(!el)return;
-          selectedId=el.dataset.sticker;pointerStart={x:event.clientX,y:event.clientY,id:selectedId};
+        const cancel=()=>{
+          if(!drag)return;
+          const {el,entry,controller,ghost}=drag;drag=null;controller.abort();
+          ghost?.remove();board.classList.remove('is-target');
+          if(el){position(el,entry.x,entry.y);el.classList.remove('is-drag');}
+          update();
+        };
+        shell.addEventListener('pointerdown',e=>{
+          if(drag||!e.isPrimary||e.button!==0)return;
+          const tray=e.target.closest('.kca-icon')?.closest('.unlocked');
+          if(!tray&&!board.contains(e.target))return;
+          const el=e.target.closest('[data-sticker]'),id=tray?.dataset.item||el?.dataset.sticker||selected;
+          if(!id)return;
+          const entry=onPage(id),rect=board.getBoundingClientRect();
+          const controller=new AbortController(),options={signal:controller.signal};
+          drag={pointer:e.pointerId,id,el,tray,entry,rect,x:e.clientX,y:e.clientY,controller};
+          window.addEventListener('blur',cancel,options);
+          window.addEventListener('resize',cancel,options);
+          window.addEventListener('popstate',cancel,options);
+          document.addEventListener('visibilitychange',cancel,options);
+          (tray||board).setPointerCapture(e.pointerId);
+          if(el)select(id);
         });
-        board.addEventListener('pointerup', event=>{
-          if(!selectedId)return;
-          const moved=pointerStart && pointerStart.id===selectedId && Math.hypot(event.clientX-pointerStart.x,event.clientY-pointerStart.y)>7;
-          pointerStart=null;
-          if(event.target.closest('[data-sticker]') && !moved)return;
-          const rect=board.getBoundingClientRect();const x=Math.max(12,Math.min(88,(event.clientX-rect.left)/rect.width*100));const y=Math.max(23,Math.min(77,(event.clientY-rect.top)/rect.height*100));
-          const page=pages[currentPage];const existing=page.stickers.find(s=>s.itemId===selectedId);
-          if(existing){existing.x=x;existing.y=y;persist();renderPage();}else place(selectedId,x,y);
+        const coords=e=>{
+          const {rect,el,entry,x,y}=drag;
+          return [el?entry.x+(e.clientX-x)*100/rect.width:(e.clientX-rect.left)*100/rect.width,
+            el?entry.y+(e.clientY-y)*100/rect.height:(e.clientY-rect.top)*100/rect.height];
+        };
+        const inside=(e,r)=>e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+        shell.addEventListener('pointermove',e=>{
+          if(drag?.pointer!==e.pointerId||(!drag.el&&!drag.tray))return;
+          if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5&&!drag.moved)return;
+          drag.moved=true;
+          if(drag.tray){
+            if(!drag.ghost){
+              drag.ghost=drag.tray.querySelector('.kca-art').cloneNode(true);
+              drag.ghost.classList.add('kca-floating');shell.append(drag.ghost);
+            }
+            drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';
+            board.classList.toggle('is-target',inside(e,drag.rect));
+          }else{
+            drag.el.classList.add('is-drag');position(drag.el,...coords(e));
+          }
         });
-        board.addEventListener('keydown', event=>{if((event.key==='Enter'||event.key===' ')&&selectedId){event.preventDefault();const item=byId.get(selectedId);const placed=pages[currentPage].stickers.some(s=>s.itemId===selectedId);if(!placed)place(selectedId,50,48);else {selectedId=null;renderPage();renderShelf();}}});
-        shell.addEventListener('keydown',event=>{if(event.key==='Delete'||event.key==='Backspace'){if(selectedId&&pages[currentPage].stickers.some(s=>s.itemId===selectedId)){event.preventDefault();pages[currentPage].stickers=pages[currentPage].stickers.filter(s=>s.itemId!==selectedId);selectedId=null;persist();renderPage();renderShelf();say(t('removed'));}}});
-        renderShelf();renderPage();
-        if (!Array.isArray(state.layout?.pages) || !state.layout.pages.length) persist();
+        shell.addEventListener('pointerup',e=>{
+          if(drag?.pointer!==e.pointerId)return;
+          const {id,rect,el,moved,tray}=drag;
+          if(tray&&moved){
+            // Captured pointer releases also produce a click on the source button.
+            const swallow=ev=>{if(ev.detail){ev.stopPropagation();ev.preventDefault();}};
+            tray.addEventListener('click',swallow,{once:true});
+            setTimeout(()=>tray.removeEventListener('click',swallow),0);
+          }
+          if(!inside(e,rect)||el&&!moved)return cancel();
+          const point=coords(e);cancel();place(id,...point);
+        });
+        for(const type of ['lostpointercapture','pointercancel'])shell.addEventListener(type,e=>{if(drag?.pointer===e.pointerId)cancel();});
+        shell.addEventListener('keydown',e=>{
+          if(drag||e.altKey||e.metaKey||e.ctrlKey)return;
+          if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();remove();return;}
+          if(!selected||!board.contains(e.target))return;
+          const s=onPage(selected);
+          if(e.target===board&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!s)place(selected,50,50);else select(null);return;}
+          const dir={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowDown:[0,5],ArrowUp:[0,-5]}[e.key];
+          if(dir&&s){e.preventDefault();place(selected,s.x+dir[0],s.y+dir[1]);}
+        });
+        draw();say(total?t('place'):t('progress').replace('{n}',cleared.size));
       }
     });
     return true;

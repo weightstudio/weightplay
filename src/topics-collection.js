@@ -143,7 +143,7 @@
   ],
   "zh-Hans": [
     "事件背景",
-    "十月出口刷新单月纪录",
+    "十月出口刷新单月记录",
     "海关初步统计显示，台湾出口金额达到新的月度高点。",
     "财政部门在 2026 年 11 月 9 日公布海关初步统计。台湾 10 月出口为 967.6 亿美元，较上年同期增加 58.9%。",
     "《硅光校准》把出货增加改编成虚构工坊的检验挑战。玩家切换光路，测量反相标记，再用同一组接线验收所有案例。工坊和接线故障均为虚构。"
@@ -500,6 +500,7 @@
 };
   const glowtideNews = {"en":["Festival","Winter lights open across New Taipei","The main display lit up together with seven other areas.","On November 13, 2026, New Taipei opened a winter festival by lighting its main display and seven supporting areas.","In this fictional festival, lighting a tower changes which paths arriving groups take."],"zh-Hant":["節慶","一個晚上，點亮多處燈區","主燈和七處響應燈區同晚亮起。","2026 年 11 月 13 日，新北冬季活動開幕，主燈和七處響應燈區同步點亮。","虛構夜祭把這個情境變成點燈分流，哪座燈塔亮起，就會改變新來隊伍走的路。"],"zh-Hans":["节庆","一个晚上，点亮多处灯区","主灯和七处响应灯区同晚亮起。","2026 年 11 月 13 日，新北冬季活动开幕，主灯和七处响应灯区同步点亮。","虚构夜祭把这一情境变成点灯分流，哪座灯塔亮起，就会改变新来队伍走的路。"],"ja":["祭り","新北の冬を照らす一斉点灯","主灯と七つの会場が同じ夜に点灯しました。","2026年11月13日、新北市の冬の催しで主灯と七つの会場が一斉に点灯しました。","架空の祭りでは、点灯する塔によって来場者が選ぶ道が変わります。"],"ko":["축제","신베이 곳곳을 밝힌 겨울 조명","메인 조명과 일곱 곳의 조명이 같은 밤에 켜졌습니다.","2026년 11월 13일 신베이의 겨울 행사가 메인 조명과 일곱 곳의 조명을 켜며 시작했습니다.","게임 속 축제에서는 켠 등탑이 새 관람객의 길을 바꿉니다."],"es":["Festival","Nueva Taipéi enciende sus luces de invierno","La instalación principal se iluminó junto a otras siete zonas.","El 13 de noviembre de 2026, Nueva Taipéi inauguró su festival de invierno al iluminar su instalación principal y siete zonas más.","En el festival ficticio, cada torre encendida cambia la ruta de los recién llegados."],"pt-BR":["Festival","Nova Taipé acende suas luzes de inverno","A instalação principal acendeu junto com outras sete áreas.","Em 13 de novembro de 2026, Nova Taipé abriu seu festival de inverno iluminando a instalação principal e mais sete áreas.","Na festa fictícia, as torres acesas mudam o caminho dos visitantes que chegam."],"fr":["Fête","Nouveau Taipei allume ses lumières d’hiver","L’installation principale et sept autres zones se sont allumées le même soir.","Le 13 novembre 2026, le festival d’hiver de Nouveau Taipei a débuté avec l’allumage de l’installation principale et de sept autres zones.","Dans le festival fictif, une tour allumée change le chemin des nouveaux groupes."],"de":["Fest","Neu-Taipeh schaltet die Winterlichter ein","Die Hauptinstallation und sieben weitere Bereiche leuchteten am selben Abend.","Am 13. November 2026 eröffnete Neu-Taipeh sein Winterfest mit Licht an der Hauptinstallation und in sieben weiteren Bereichen.","Im fiktiven Fest ändern die Lichter den Weg der ankommenden Gruppen."],"it":["Festa","Nuova Taipei accende le luci d’inverno","L’installazione principale e altre sette zone si sono accese la stessa sera.","Il 13 novembre 2026, Nuova Taipei ha inaugurato la festa invernale illuminando l’installazione principale e altre sette zone.","Nella festa immaginaria, la luce cambia il percorso dei nuovi gruppi."],"ru":["Фестиваль","В Новом Тайбэе зажглись зимние огни","Главная инсталляция и ещё семь площадок зажглись в один вечер.","13 ноября 2026 года на открытии зимнего фестиваля в Новом Тайбэе зажглись главная инсталляция и семь других площадок.","На вымышленном фестивале огни меняют путь прибывающих групп."],"hi":["उत्सव","न्यू ताइपे में सर्दियों की रोशनी जली","मुख्य रोशनी और सात अन्य इलाके एक ही शाम जगमगाए।","13 नवंबर 2026 को न्यू ताइपे में शीत उत्सव की शुरुआत मुख्य रोशनी और सात अन्य इलाकों को जगमगाकर हुई।","खेल के काल्पनिक उत्सव में रोशनी नए समूहों का रास्ता बदलती है।"],"ar":["مهرجان","أضواء الشتاء تضيء تايبيه الجديدة","أُضيء العرض الرئيسي وسبع مناطق أخرى في الأمسية نفسها.","في 13 نوفمبر 2026 افتتحت تايبيه الجديدة مهرجانها الشتوي بإضاءة العرض الرئيسي وسبع مناطق أخرى.","في المهرجان الخيالي تغيّر الأبراج المضاءة مسار الوافدين."]};
   const items = [
+    {"id":"topics:stamp-overprint","gameId":"stamp-overprint","kind":"news","eventDate":"2026-11-20","unlock":{"kind":"gameClear","gameId":"stamp-overprint"},"image":"/games/stamp-overprint/art/poster.webp?wp-media=1f5fb70d6860bab9","cover":true,"news":{"en":["Stamps","A printing error takes centre stage","A rare US stamp travelled to Taipei.","Taipei’s world stamp exhibition opened with collections from 69 countries. Among them was the Inverted Jenny, a famous misprint.","In the game, align two plates and choose when to press before the ink dries."],"zh-Hant":["集郵","印錯的郵票，成了展場明星","一枚罕見的美國郵票來到臺北。","臺北世界郵展開幕，展出來自 69 國的郵集。美國知名的錯體郵票「倒置的珍妮」也在其中。","遊戲裡換你掌印。對齊兩塊印版，看準油墨乾燥的時機再壓印。"],"zh-Hans":["集邮","印错的邮票成了展场明星","一枚罕见的美国邮票来到台北。","台北世界邮展开幕，展出来自 69 国的邮集。美国著名的错体邮票“倒置的珍妮”也在其中。","游戏里由你掌印。对齐两块印版，看准油墨干燥的时机再压印。"],"ja":["切手","印刷ミスから生まれた主役","米国の珍しい切手が台北に到着。","台北で開幕した世界切手展に69か国のコレクションが集まった。有名なエラー切手「逆さまのジェニー」も並んだ。","ゲームでは2枚の版を合わせ、インクの乾き具合を見ながら刷るタイミングを決めよう。"],"ko":["우표","인쇄 실수가 전시의 주인공으로","미국의 희귀 우표가 타이베이에 왔다.","타이베이 세계우표전시회에 69개국의 소장품이 모였다. 거꾸로 인쇄된 유명 우표 ‘뒤집힌 제니’도 전시됐다.","게임에서는 두 인쇄판을 맞추고 잉크가 마르는 속도를 보며 찍을 때를 정한다."],"es":["Filatelia","Una errata se lleva el protagonismo","Un sello poco común llegó a Taipéi.","La exposición mundial de Taipéi abrió con colecciones de 69 países. Entre ellas destacó el Jenny invertido, un famoso error de impresión de EE. UU.","En el juego, alinea dos planchas y decide cuándo imprimir según se seca la tinta."],"pt-BR":["Filatelia","Um erro de impressão vira destaque","Um selo raro chegou a Taipé.","A exposição mundial de Taipé abriu com coleções de 69 países. Entre as peças estava o Jenny Invertido, famoso selo americano com erro de impressão.","No jogo, alinhe duas chapas e escolha o momento de imprimir conforme a tinta seca."],"fr":["Philatélie","Une erreur en vedette","Un timbre rare est arrivé à Taipei.","L’exposition mondiale de Taipei a réuni des collections de 69 pays. On y trouve le fameux Jenny inversé, un timbre américain mal imprimé.","Dans le jeu, aligne les deux plaques et surveille le séchage de l’encre avant de presser."],"de":["Briefmarken","Ein Fehldruck im Rampenlicht","Eine seltene US-Marke kam nach Taipeh.","Die Weltausstellung in Taipeh zeigte Sammlungen aus 69 Ländern. Darunter war die berühmte Fehldruckmarke Inverted Jenny.","Richte im Spiel zwei Druckplatten aus und achte beim Drucken darauf, wie die Farbe trocknet."],"it":["Filatelia","Un errore da collezione","Un raro francobollo americano è arrivato a Taipei.","La mostra mondiale di Taipei ha riunito collezioni di 69 paesi. Tra i pezzi esposti il celebre errore di stampa Jenny capovolto.","Nel gioco allinea due lastre e scegli quando stampare osservando come asciuga l’inchiostro."],"ru":["Марки","Опечатка в центре внимания","В Тайбэй привезли редкую марку из США.","На всемирной выставке в Тайбэе собрали коллекции из 69 стран. Там показали и «Перевёрнутую Дженни» — знаменитую марку с ошибкой печати.","В игре совместите две формы и выберите момент для печати, пока сохнет краска."],"hi":["डाक टिकट","छपाई की भूल बनी आकर्षण","अमेरिका का दुर्लभ टिकट ताइपे पहुँचा।","ताइपे की विश्व डाक टिकट प्रदर्शनी में 69 देशों के संग्रह आए। इनमें गलत छपाई के लिए मशहूर इनवर्टेड जेनी भी था।","खेल में दोनों प्लेटों को मिलाएँ और स्याही के सूखने के हिसाब से छपाई का समय चुनें।"],"ar":["طوابع","خطأ في الطباعة يخطف الأنظار","طابع أمريكي نادر يصل إلى تايبيه.","افتُتح معرض الطوابع العالمي في تايبيه بمجموعات من 69 دولة. ومن بينها طابع جيني المقلوبة الشهير بخطأ طباعته.","في اللعبة، حاذِ لوحي الطباعة واختر وقت الضغط بحسب جفاف الحبر."]}},
     {"id":"topics:rally-darts","gameId":"rally-darts","kind":"news","eventDate":"2026-11-18","unlock":{"kind":"gameClear","gameId":"rally-darts"},"image":"/games/rally-darts/art/story.webp?wp-media=1f5fb70d6860bab9","cover":true,"news":{"en":["Sport","A close finish at the Grand Slam of Darts","Wattimena reached the quarter-finals after a 10–8 win.","On 18 November 2026, Jermaine Wattimena beat defending champion Luke Littler 10–8 in the Grand Slam of Darts last 16. That close match inspired the race to leave yourself one good finishing dart.","Pick a sector and ring, then throw. Leave a score you can finish with one double."],"zh-Hant":["體育","飛鏢大滿貫的十六強拉鋸","瓦蒂梅納以 10 比 8 獲勝，晉級八強。","2026 年 11 月 18 日，英國飛鏢大滿貫十六強賽由瓦蒂梅納以 10 比 8 擊敗衛冕冠軍利特勒。這場拉鋸啟發了遊戲中的追分和最後一鏢取捨。","選靶區和靶環，再投擲。預留下一鏢可用雙倍收尾的分數。"],"zh-Hans":["体育","飞镖大满贯的十六强拉锯","瓦蒂梅纳以 10 比 8 获胜，晋级八强。","2026 年 11 月 18 日，英国飞镖大满贯十六强赛由瓦蒂梅纳以 10 比 8 击败卫冕冠军利特勒。这场拉锯启发了游戏中的追分与最后一镖取舍。","选靶区和靶环，再投掷。预留下一镖可用双倍收尾的分数。"],"ja":["スポーツ","ダーツのグランドスラムで接戦","ワティメナが 10 対 8 で勝ち、準々決勝へ進みました。","2026 年 11 月 18 日、ダーツのグランドスラムでジェルメイン・ワティメナが前回王者ルーク・リトラーに 10 対 8 で勝ちました。接戦が、最後の一投を用意するこのゲームの着想です。","エリアとリングを選んで投げます。次の一投でダブルにできる点を残しましょう。"],"ko":["스포츠","그랜드 슬램 다트에서 나온 접전","와티메나가 10 대 8로 이겨 8강에 올랐습니다.","2026년 11월 18일, 저메인 와티메나가 그랜드 슬램 다트 16강에서 디펜딩 챔피언 루크 리틀러를 10 대 8로 꺾었습니다. 접전에서 마지막 한 발이 중요했던 점을 게임에 담았습니다.","구역과 링을 골라 던지세요. 다음 한 번으로 더블 마무리를 할 수 있게 점수를 남기세요."],"es":["Deporte","Un duelo ajustado en el Grand Slam de Dardos","Wattimena pasó a cuartos tras ganar por 10 a 8.","El 18 de noviembre de 2026, Jermaine Wattimena venció 10 a 8 al campeón defensor Luke Littler en octavos del Grand Slam de Dardos. El duelo inspiró la carrera por preparar el último tiro.","Elige sector y anillo y lanza. Deja una puntuación que puedas cerrar con un doble."],"pt-BR":["Esporte","Um duelo apertado no Grand Slam de Dardos","Wattimena avançou às quartas após vencer por 10 a 8.","Em 18 de novembro de 2026, Jermaine Wattimena venceu o atual campeão Luke Littler por 10 a 8 nas oitavas do Grand Slam de Dardos. A disputa apertada inspirou a preparação para o último dardo.","Escolha setor e anel e arremesse. Deixe uma pontuação que possa zerar com um duplo."],"fr":["Sport","Un match serré au Grand Slam de fléchettes","Wattimena a atteint les quarts après une victoire 10 à 8.","Le 18 novembre 2026, Jermaine Wattimena a battu le tenant du titre Luke Littler 10 à 8 en huitièmes du Grand Slam de fléchettes. Ce match serré a inspiré le choix du dernier lancer.","Choisissez secteur et anneau, puis lancez. Gardez un score que vous pourrez finir avec un double."],"de":["Sport","Knappes Duell beim Grand Slam of Darts","Wattimena erreichte das Viertelfinale mit einem 10:8-Sieg.","Am 18. November 2026 bezwang Jermaine Wattimena Titelverteidiger Luke Littler im Achtelfinale des Grand Slam of Darts mit 10 zu 8. Die knappe Partie inspirierte das Spiel um den letzten Wurf.","Wähle Feld und Ring und wirf. Lass genug Punkte für ein Doppel-Finish übrig."],"it":["Sport","Una sfida serrata al Grand Slam di freccette","Wattimena ha raggiunto i quarti dopo la vittoria per 10 a 8.","Il 18 novembre 2026 Jermaine Wattimena ha battuto il campione in carica Luke Littler 10 a 8 negli ottavi del Grand Slam di freccette. Il duello ha ispirato il gioco sull’ultimo tiro.","Scegli settore e anello, poi lancia. Lascia un punteggio che puoi chiudere con un doppio."],"ru":["Спорт","Упорный матч Большого шлема по дартсу","Уоттимена вышел в четвертьфинал после победы 10:8.","18 ноября 2026 года Джермейн Уоттимена выиграл у действующего чемпиона Люка Литтлера 10:8 в 1/8 финала Большого шлема по дартсу. Напряжённая игра подсказала идею решающего броска.","Выберите сектор и кольцо и бросьте. Оставьте счёт, который можно закрыть одним удвоением."],"hi":["खेल","ग्रैंड स्लैम ऑफ डार्ट्स में कड़ा मुकाबला","वाट्टीमेना 10–8 की जीत के बाद क्वार्टर फ़ाइनल पहुँचे।","18 नवंबर 2026 को जर्मेन वाट्टीमेना ने ग्रैंड स्लैम ऑफ डार्ट्स के अंतिम 16 में चैंपियन ल्यूक लिटलर को 10–8 से हराया। कड़े मुकाबले ने आखिरी थ्रो की तैयारी का विचार दिया।","खाना और घेरा चुनकर फेंकें। उतने अंक छोड़ें जिन्हें एक डबल से पूरा कर सकें।"],"ar":["رياضة","مباراة متقاربة في غراند سلام للسهام","بلغ واتيمينا ربع النهائي بعد فوزه بنتيجة 10 مقابل 8.","في 18 نوفمبر 2026، تغلّب جيرمين واتيمينا على حامل اللقب لوك ليتلر بنتيجة 10 مقابل 8 في دور الستة عشر من غراند سلام للسهام. ألهمت المباراة المتقاربة فكرة التحضير للرمية الأخيرة.","اختر القطاع والحلقة وارمِ. اترك رصيدًا يمكن إنهاؤه برمية مزدوجة."]}},
     {"id":"topics:ember-rounds","gameId":"ember-rounds","kind":"news","eventDate":"2026-11-17","unlock":{"kind":"gameClear","gameId":"ember-rounds"},"image":"/games/ember-rounds/art/story.webp?wp-media=1f5fb70d6860bab9","cover":true,"news":{"en":["Weather","Northeast winds expected to strengthen over Taiwan","The November 17 forecast pointed to a cooler end to the week.","On November 17, 2026, Taiwan’s weather forecasters expected a passing front on November 18, followed by stronger northeast winds and cooler conditions around November 20 and 21. Later temperatures depended on location.","In this fictional mountain village, cold bands sweep across heaters. Move through a gap, then re-light heaters with heat pulses while their warm circles recharge your gear."],"zh-Hant":["氣象","鋒面過後，台灣東北風預料增強","11 月 17 日的預報指出，當週後半將較冷。","2026 年 11 月 17 日，台灣氣象預報指出，18 日鋒面通過後，東北季風將增強，20 至 21 日天氣較冷。各地預估的降溫幅度不同。","在遊戲的虛構山村，寒流會橫掃暖站。找缺口穿過陣風，打出熱脈衝重啟暖站，再利用發亮的暖區補充能量。"],"zh-Hans":["气象","锋面过后，台湾东北风预计增强","11 月 17 日的预报显示，当周后半段将更冷。","2026 年 11 月 17 日，台湾气象预报指出，18 日锋面通过后，东北季风将增强，20 至 21 日天气较冷。各地预计的降温幅度不同。","在游戏的虚构山村，寒流会横扫暖站。找缺口穿过阵风，释放热脉冲重启暖站，再利用发亮的暖区补充能量。"],"ja":["気象","台湾で北東の季節風が強まる見通し","11月17日の予報では、週後半は冷える見込みだった。","2026年11月17日、台湾では18日に前線が通過し、北東の季節風が強まって20日から21日にかけて冷えると予報された。気温は地域によって異なる。","架空の山村では寒波が暖房台を横切る。切れ目から風をかわし、熱パルスで台を灯して暖かい輪で充電しよう。"],"ko":["날씨","대만의 북동 계절풍이 강해질 전망","11월 17일 예보는 주 후반의 기온 하락을 예상했다.","2026년 11월 17일 대만에서는 18일 전선이 지나 북동 계절풍이 강해지고, 20일에서 21일 사이 더 추워질 것으로 예보됐다. 지역마다 예상 기온이 달랐다.","가상의 산골 마을에서는 한파가 난방기를 휩쓴다. 틈으로 바람을 피하고 열파로 난방기를 켠 뒤 따뜻한 원에서 장비를 충전한다."],"es":["Tiempo","Se preveían vientos del noreste más fuertes en Taiwán","El pronóstico del 17 de noviembre apuntaba a un fin de semana más frío.","El 17 de noviembre de 2026 se pronosticó el paso de un frente por Taiwán el día 18, vientos del noreste más fuertes y temperaturas más bajas hacia los días 20 y 21. El descenso previsto variaba según el lugar.","En la aldea ficticia, las bandas de aire frío cruzan las estaciones. Esquiva la ráfaga por el hueco, reenciéndelas con pulsos y recarga en los círculos cálidos."],"pt-BR":["Tempo","Previsão apontava ventos de nordeste mais fortes em Taiwan","A previsão de 17 de novembro indicava frio no fim da semana.","Em 17 de novembro de 2026, a previsão para Taiwan indicava a passagem de uma frente no dia 18, seguida de ventos de nordeste mais fortes. Havia expectativa de temperaturas mais baixas nos dias 20 e 21, com diferenças regionais.","Na vila fictícia, faixas de ar frio atravessam estações. Desvie pela abertura, reacenda as estações com pulsos e recarregue nos círculos quentes."],"fr":["Météo","Le vent du nord-est devait se renforcer à Taïwan","Le bulletin du 17 novembre annonçait une fin de semaine plus fraîche.","Le 17 novembre 2026, les prévisionnistes de Taïwan attendaient le passage d’un front le 18, suivi d’un renforcement du vent du nord-est et d’un refroidissement autour des 20 et 21 novembre. Les températures prévues variaient selon la région.","Dans le village imaginaire, des bandes d’air froid traversent les bornes. Passez par une brèche, rallumez les bornes avec des pulsations et rechargez dans leurs cercles chauds."],"de":["Wetter","Nordostwind sollte sich in Taiwan verstärken","Die Prognose vom 17. November kündigte ein kühleres Wochenende an.","Am 17. November 2026 erwarteten Wetterfachleute in Taiwan für den 18. den Durchzug einer Front. Stärkerer Nordostwind und kühlere Tage um den 20. und 21. folgten in der Prognose. Je nach Ort galten unterschiedliche Werte.","Im erfundenen Bergdorf ziehen Kaltluftbänder über die Stationen. Lauf durch ihre Lücken, entzünde Stationen mit Impulsen und lade dich in den warmen Kreisen auf."],"it":["Meteo","Venti di nord-est in rinforzo previsti a Taiwan","Le previsioni del 17 novembre indicavano temperature in calo a fine settimana.","Il 17 novembre 2026 le previsioni per Taiwan indicavano il passaggio di un fronte il giorno seguente, venti di nord-est più forti e temperature più basse intorno al 20 e al 21. Il calo previsto variava tra le località.","Nel villaggio immaginario le raffiche attraversano le stazioni. Passa nel varco, riaccendi le stazioni con gli impulsi e ricaricati nei cerchi caldi."],"ru":["Погода","В Тайване ожидалось усиление северо-восточного ветра","Прогноз от 17 ноября обещал похолодание к концу недели.","17 ноября 2026 года синоптики Тайваня ожидали прохождение фронта 18-го, усиление северо-восточного ветра и похолодание примерно 20 и 21 ноября. Ожидаемые температуры различались по районам.","В вымышленной деревне полосы холодного воздуха идут через станции. Пройдите через разрыв, зажгите станции тепловыми импульсами и зарядитесь в тёплых кругах."],"hi":["मौसम","ताइवान में उत्तर-पूर्वी हवाएँ तेज होने का अनुमान","17 नवंबर के अनुमान में सप्ताह के अंत में अधिक ठंड की संभावना थी।","17 नवंबर 2026 को ताइवान में अनुमान था कि 18 नवंबर को एक मौसम प्रणाली गुजरेगी, उत्तर-पूर्वी हवाएँ तेज होंगी और 20 व 21 नवंबर के आसपास ठंड बढ़ेगी। अनुमानित तापमान जगह के अनुसार अलग था।","काल्पनिक गाँव में ठंडी पट्टियाँ ताप केंद्रों से गुजरती हैं। खाली जगह से बचकर निकलें, गर्मी की तरंग से केंद्र जलाएँ और गरम घेरे में चार्ज करें।"],"ar":["الطقس","توقع اشتداد الرياح الشمالية الشرقية في تايوان","أشارت توقعات 17 نوفمبر إلى طقس أبرد في نهاية الأسبوع.","في 17 نوفمبر 2026، توقع خبراء الطقس في تايوان عبور جبهة يوم 18، يتبعها اشتداد الرياح الشمالية الشرقية وانخفاض درجات الحرارة قرب يومي 20 و21. واختلفت الحرارة المتوقعة حسب المنطقة.","في القرية الخيالية تجتاح موجات البرد محطات التدفئة. اعبر الفجوات، وأعد إضاءتها بنبضات الحرارة، واشحن جهازك داخل الدوائر الدافئة."]}},
     {"id":"topics:folio-relay","gameId":"folio-relay","kind":"news","eventDate":"2026-11-15","unlock":{"kind":"gameClear","gameId":"folio-relay"},"image":"/games/folio-relay/art/cover.webp?wp-media=1f5fb70d6860bab9","cover":true,"news":{"en":["Inspired by the news","An online story archive reopens in stages","Readers could return on November 15 while some features remained offline.","A volunteer-run archive for fan works resumed access on November 15 after going offline on October 29. The team restored the main archive first and temporarily limited features such as importing from other sites.","In Folio Relay, an imaginary night library has its own backlog. Move a shuttle between three tracks and choose what to send directly or hold on a repair shelf."],"zh-Hant":["新聞靈感","網路創作檔案庫分階段恢復服務","11 月 15 日恢復讀取，部分附加功能仍暫停。","由志工營運的同人創作檔案庫自 10 月 29 日暫停服務，11 月 15 日先恢復主要功能。從其他網站匯入作品等功能當時仍暫停。","《書潮復航》的夜間閱覽館與書頁都是虛構的。開館後得處理積件，你要移動三軌閘車，選擇直送或放上修補架。"],"zh-Hans":["新闻灵感","网络创作档案库分阶段恢复服务","11 月 15 日恢复访问，部分附加功能仍暂停。","由志愿者运营的同人创作档案库从 10 月 29 日起暂停服务，11 月 15 日先恢复了主要功能。从其他网站导入作品等功能当时仍暂停。","《书潮复航》的夜间阅览馆和书页属于虚构。开馆后要处理积件，你需要在三条轨道间移动闸车并选择直送或暂存修补。"],"ja":["ニュースから","オンライン作品アーカイブが段階的に再開","11月15日に閲覧が戻った。一部の機能は引き続き停止。","ファン作品を扱うボランティア運営のアーカイブは10月29日に停止し、11月15日に主な機能を再開した。他サイトからの作品取り込みなどは一時停止のままだった。","書架のリレーでは架空の夜間図書館に本が殺到する。三つのレーンで台車を切り替え、直送か修復棚かを選ぼう。"],"ko":["뉴스에서 받은 영감","온라인 창작물 보관소가 단계적으로 재개","11월 15일에 읽기 기능을 다시 열었으며 일부 기능은 계속 중단됐다.","자원봉사자가 운영하는 팬 창작물 보관소는 10월 29일에 서비스를 중단했다가 11월 15일에 주요 기능을 복구했다. 외부 사이트에서 작품을 가져오는 등의 기능은 당시 중단 상태였다.","책물결 릴레이에서는 가상의 야간 도서관에 밀린 책을 처리한다. 세 선로 사이로 운반차를 옮기고 직송할 책과 수리 선반에 둘 책을 고르자."],"es":["Inspiración de las noticias","Un archivo de relatos en línea reabre por etapas","El 15 de noviembre volvió el acceso de lectura. Algunas funciones siguieron desactivadas.","Un archivo de obras de fans gestionado por voluntarios suspendió el servicio el 29 de octubre y recuperó el acceso principal el 15 de noviembre. La importación de obras de otros sitios siguió desactivada temporalmente.","En Relevo de Páginas, una biblioteca nocturna ficticia acumula libros. Mueve un carro por tres vías y elige si envías cada libro directamente o lo llevas al estante de reparación."],"pt-BR":["Inspirado nas notícias","Um arquivo de histórias na internet reabre em etapas","A leitura voltou em 15 de novembro. Alguns recursos ficaram indisponíveis.","Um arquivo de obras de fãs, mantido por voluntários, saiu do ar em 29 de outubro e restabeleceu o acesso principal em 15 de novembro. A importação de obras de outros sites continuou temporariamente suspensa.","No Revezamento de Páginas, uma biblioteca noturna fictícia tem livros acumulados. Mova o carro entre três trilhos e decida quais livros vão direto e quais passam pela prateleira de reparo."],"fr":["Inspiré de l’actualité","Une archive de récits en ligne rouvre par étapes","La consultation a repris le 15 novembre. Certaines fonctions restaient indisponibles.","Une archive de créations de fans gérée par des bénévoles a interrompu son service le 29 octobre. L’accès principal a repris le 15 novembre, tandis que des fonctions telles que l’importation de textes externes restaient provisoirement indisponibles.","Dans Le Relais des Pages, une bibliothèque nocturne imaginaire doit traiter ses livres en attente. Déplace la navette entre trois voies et choisis l’envoi direct ou l’étagère de réparation."],"de":["Inspiration aus den Nachrichten","Ein Onlinearchiv für Geschichten öffnet schrittweise","Am 15. November war Lesen wieder möglich. Einige Funktionen blieben abgeschaltet.","Ein ehrenamtlich betriebenes Fanwerk-Archiv ging am 29. Oktober offline und stellte den Hauptzugang am 15. November wieder her. Funktionen wie der Import von Werken anderer Webseiten blieben zunächst abgeschaltet.","In Buchseiten-Staffel warten Bücher in einer erfundenen Nachtbibliothek. Bewege den Wagen zwischen drei Gleisen und wähle Direktversand oder Reparaturregal."],"it":["Ispirato alle notizie","Un archivio di racconti online riapre per gradi","Il 15 novembre è tornato l’accesso in lettura. Alcune funzioni sono rimaste sospese.","Un archivio di opere dei fan gestito da volontari ha sospeso il servizio il 29 ottobre e ripristinato l’accesso principale il 15 novembre. Funzioni come l’importazione da altri siti sono rimaste temporaneamente sospese.","In Staffetta di Pagine si accumulano libri in una biblioteca notturna inventata. Sposta la navetta tra tre binari e scegli l’invio diretto oppure lo scaffale di riparazione."],"ru":["Вдохновлено новостями","Интернет-архив историй открывается поэтапно","15 ноября чтение вновь стало доступно. Некоторые функции остались отключены.","Архив фанатских работ, которым управляют волонтёры, ушёл на перерыв 29 октября. Основной доступ вернулся 15 ноября. Импорт работ с других сайтов и некоторые другие функции оставались временно отключены.","В «Эстафете страниц» книги копятся в вымышленной ночной библиотеке. Перемещайте тележку между тремя путями и решайте, что отправить сразу, а что починить на полке."],"hi":["ख़बर से प्रेरणा","कहानियों का ऑनलाइन संग्रह चरणों में खुला","१५ नवंबर को पढ़ने की सुविधा लौटी। कुछ सुविधाएँ कुछ समय के लिए बंद रहीं।","स्वयंसेवकों के चलाए प्रशंसक रचनाओं के संग्रह ने २९ अक्टूबर को सेवा रोक दी थी। मुख्य संग्रह १५ नवंबर को लौट आया। दूसरी साइटों से रचनाएँ लाने जैसी सुविधाएँ तब बंद रहीं।","पन्नों की रिले में एक काल्पनिक रात्रि पुस्तकालय में किताबें जमा हो गई हैं। तीन पटरियों के बीच गाड़ी ले जाएँ और तय करें कि किताब सीधे भेजें या मरम्मत की शेल्फ़ पर रखें।"],"ar":["من وحي الأخبار","أرشيف للقصص عبر الإنترنت يعود على مراحل","عادت القراءة في ١٥ نوفمبر وظلت بعض الميزات متوقفة.","توقف أرشيف لأعمال المعجبين يديره متطوعون في ٢٩ أكتوبر. عاد الوصول إلى الأرشيف الرئيسي في ١٥ نوفمبر، مع بقاء ميزات مثل استيراد الأعمال من مواقع أخرى معطلة مؤقتاً.","في تتابع الصفحات تتراكم الكتب في مكتبة ليلية خيالية. حرّك العربة بين ثلاثة مسارات واختر بين الإرسال المباشر أو رف الإصلاح."]}},
@@ -512,6 +513,7 @@
     { id:'topics:silicon-shift', gameId:'silicon-shift', kind:'news', eventDate:'2026-11-09', unlock:{kind:'gameClear',gameId:'silicon-shift'}, image:'/games/silicon-shift/art/cover.webp?wp-media=1f5fb70d6860bab9', cover:true, news:siliconShiftNews },
     { id:'topics:tidegate-relay', gameId:'tidegate-relay', kind:'news', eventDate:'2026-11-08', unlock:{kind:'gameClear',gameId:'tidegate-relay'}, image:'/games/tidegate-relay/assets/cover.webp?wp-media=1f5fb70d6860bab9', cover:true, news:tidegateNews },
     { id:'topics:rainline-chase', gameId:'rainline-chase', kind:'news', eventDate:'2026-11-07', unlock:{kind:'gameClear',gameId:'rainline-chase'}, image:'/games/rainline-chase/assets/story.webp?wp-media=1f5fb70d6860bab9', cover:true, news:rainlineNews },
+    {"id":"topics:tomorrow-share","gameId":"tomorrow-share","kind":"news","eventDate":"2026-11-05","unlock":{"kind":"gameClear","gameId":"tomorrow-share"},"image":"/games/tomorrow-share/assets/cover.webp?wp-media=1f5fb70d6860bab9","cover":true,"news":{"en":["Budget","What can wait until tomorrow?","Canada set out its priorities for 2026.","The federal budget presented in Ottawa proposed investment in energy and critical minerals alongside plans to diversify trade.","On fictional islands, spend coins on urgent needs or build a station that helps next season."],"zh-Hant":["預算","今天的錢，要留多少給明天？","加拿大公布 2026 年預算。","加拿大聯邦政府在渥太華提出新預算，計畫投資能源和關鍵礦產，並拓展貿易夥伴。","在虛構群島上，每枚金幣都有兩種用法。先解決眼前需求，還是蓋一座下季能幫上忙的服務站？"],"zh-Hans":["预算","今天的钱，要留多少给明天？","加拿大公布 2026 年预算。","加拿大联邦政府在渥太华提出新预算，计划投资能源和关键矿产，并拓展贸易伙伴。","在虚构群岛上，你要用金币解决眼前需求，还是建一座下季能帮上忙的服务站？"],"ja":["予算","明日のためにいくら残す？","カナダが2026年の予算案を発表。","連邦政府がオタワで示した案は、エネルギーや重要鉱物への投資と貿易先の多様化を掲げた。","架空の島々で、コインを今の支援に使うか、来季に役立つ施設を建てるか選ぼう。"],"ko":["예산","내일을 위해 얼마나 남길까?","캐나다가 2026년 예산안을 발표했다.","오타와에서 공개한 연방 예산안에는 에너지와 핵심 광물 투자, 교역 상대 다변화 계획이 담겼다.","가상의 섬에서 동전으로 당장 필요한 일을 돕거나 다음 계절을 위한 시설을 짓는다."],"es":["Presupuesto","¿Cuánto guardar para mañana?","Canadá presentó su presupuesto de 2026.","El plan federal anunciado en Ottawa propone invertir en energía y minerales críticos y diversificar el comercio.","En islas ficticias, usa monedas para atender urgencias o construir un puesto para la próxima temporada."],"pt-BR":["Orçamento","Quanto guardar para amanhã?","O Canadá apresentou o orçamento de 2026.","O plano federal divulgado em Ottawa propõe investir em energia e minerais críticos e diversificar o comércio.","Nas ilhas fictícias, gaste moedas para atender urgências ou criar um posto para a próxima estação."],"fr":["Budget","Combien garder pour demain ?","Le Canada a présenté son budget 2026.","Le projet fédéral annoncé à Ottawa propose d’investir dans l’énergie et les minéraux critiques et de diversifier les échanges.","Sur des îles fictives, utilise tes pièces pour les urgences ou construis un poste pour la saison suivante."],"de":["Haushalt","Wie viel bleibt für morgen?","Kanada stellte den Haushalt für 2026 vor.","Der in Ottawa vorgelegte Entwurf sieht Investitionen in Energie und kritische Mineralien sowie vielfältigere Handelsbeziehungen vor.","Hilf auf erfundenen Inseln sofort mit Münzen oder baue eine Station für die nächste Saison."],"it":["Bilancio","Quanto tenere per domani?","Il Canada ha presentato il bilancio 2026.","Il piano federale presentato a Ottawa propone investimenti in energia e minerali critici e una diversificazione degli scambi.","Su isole immaginarie puoi spendere monete per le urgenze o costruire una stazione per la prossima stagione."],"ru":["Бюджет","Сколько оставить на завтра?","Канада представила бюджет на 2026 год.","В Оттаве правительство предложило вложить средства в энергетику и важнейшие минералы и расширить круг торговых партнёров.","На вымышленных островах можно потратить монеты на срочные нужды или построить станцию на следующий сезон."],"hi":["बजट","कल के लिए कितना बचाएँ?","कनाडा ने 2026 का बजट पेश किया।","ओटावा में पेश संघीय योजना में ऊर्जा और महत्वपूर्ण खनिजों में निवेश और व्यापार के नए साझेदार तलाशने का प्रस्ताव है।","काल्पनिक द्वीपों पर सिक्कों से तुरंत मदद करें या अगले मौसम के लिए सेवा केंद्र बनाएँ।"],"ar":["الميزانية","كم ندّخر للغد؟","كشفت كندا عن ميزانية 2026.","تقترح الخطة الفدرالية التي عُرضت في أوتاوا الاستثمار في الطاقة والمعادن الحيوية وتنويع الشركاء التجاريين.","في جزر خيالية، أنفق العملات على الاحتياجات العاجلة أو ابنِ محطة للموسم القادم."]}},
     { id:'topics:gilded-gathering', gameId:'gilded-gathering', kind:'news', eventDate:'2026-11-04', unlock:{kind:'gameClear',gameId:'gilded-gathering'}, image:'/games/gilded-gathering/assets/cover.webp?wp-media=1f5fb70d6860bab9', cover:true, news:gatheringNews },
     { id:'topics:flying-tram', gameId:'flying-tram', unlock:{kind:'gameClear',gameId:'flying-tram'}, image:'/games/flying-tram/assets/cover-block-v1.webp?wp-media=1f5fb70d6860bab9', cover:true, news },
     { id:'topics:traffic-jam-diner', gameId:'traffic-jam-diner', unlock:{kind:'gameClear',gameId:'traffic-jam-diner'}, image:'/assets/traffic-jam-diner-cover-v3.png.webp?wp-media=1f5fb70d6860bab9', cover:true, news:trafficNews },
@@ -536,6 +538,47 @@
     hi:['खेलों के पीछे की घटनाएँ संक्षेप में पढ़ें। पढ़ना सबके लिए खुला है; कहानी संग्रह करने के लिए खेल पूरा करें।','खेल की कलाकृति','जल्द आ रहा है'],
     ar:['قراءات قصيرة عن خلفيات ألعابنا. اقرأ بحرية وأكمل اللعبة لتجمع قصتها.','رسوم اللعبة','قريباً']
   };
+  const searchCopy = {
+    en:['Find story or game','Clear search','No matches'],
+    'zh-Hant':['搜尋故事或遊戲','清除搜尋','查無結果'],
+    'zh-Hans':['搜索故事或游戏','清除搜索','没有结果'],
+    ja:['記事・ゲームを検索','検索をクリア','該当なし'],
+    ko:['이야기 또는 게임 검색','검색 지우기','결과 없음'],
+    es:['Buscar historia o juego','Borrar búsqueda','Sin resultados'],
+    'pt-BR':['Buscar história ou jogo','Limpar busca','Nenhum resultado'],
+    fr:['Rechercher un récit ou un jeu','Effacer la recherche','Aucun résultat'],
+    de:['Geschichte oder Spiel suchen','Suche löschen','Keine Treffer'],
+    it:['Cerca storia o gioco','Cancella ricerca','Nessun risultato'],
+    ru:['Найти историю или игру','Очистить поиск','Ничего не найдено'],
+    hi:['कहानी या गेम खोजें','खोज मिटाएँ','कोई परिणाम नहीं'],
+    ar:['ابحث عن قصة أو لعبة','مسح البحث','لا نتائج']
+  };
+  const libraryLabels={"en":["All","Previous story","Next story"],"zh-Hant":["全部","上一篇","下一篇"],"zh-Hans":["全部","上一篇","下一篇"],"ja":["すべて","前の記事","次の記事"],"ko":["전체","이전 이야기","다음 이야기"],"es":["Todo","Anterior","Siguiente"],"pt-BR":["Tudo","Anterior","Próxima"],"fr":["Tout","Précédent","Suivant"],"de":["Alle","Zurückblättern","Weiterblättern"],"it":["Tutte","Precedente","Successiva"],"ru":["Все","Назад","Далее"],"hi":["सभी","पिछली कहानी","अगली कहानी"],"ar":["الكل","القصة السابقة","القصة التالية"]};
+  // These three games persist completed runs without requesting a shared
+  // round reward. Reflect their successful saves in the lobby only. Never
+  // treat a launch, tutorial, active run or article view as a completion.
+  const sources=['weightplay:tomorrow-share:v1','weightplay:gilded-gathering:v1','weightplay.smallwood-lives.v2'];
+  function collected(state) {
+    const ids=new Set(state.eventGames);
+    function stored(key){try{return JSON.parse(localStorage.getItem(key));}catch{return null;}}
+    function cleared(save,valid){
+      return save?.clears && !Array.isArray(save.clears) && Object.entries(save.clears).some(([n,r])=>
+        /^(?:[1-9]|[1-5][0-9]|60)$/.test(n) && Number.isInteger(r?.stars) && r.stars<=3 && valid(r));
+    }
+    const budget=stored(sources[0]),hall=stored(sources[1]),life=stored(sources[2]);
+    if(budget?.schema===1 && cleared(budget,r=>r.stars>=2 && Number.isInteger(r.cash) && r.cash>=0 && r.cash<=100))ids.add('tomorrow-share');
+    if(hall?.version===1 && cleared(hall,r=>r.stars>=1 && Number.isSafeInteger(r.cost) && r.cost>=0 && Number.isInteger(r.routeLength) && r.routeLength>0 && r.routeLength<=1000))ids.add('gilded-gathering');
+    if(life?.schema===2 && Number.isSafeInteger(life.total) && life.total>0 && Array.isArray(life.history) &&
+      life.history.some(r=>r?.finished===true && typeof r.id==='string' && typeof r.cause==='string'))ids.add('smallwood-lives');
+    return items.filter(item=>ids.has(item.gameId)).map(item=>item.id);
+  }
+  function decorateEntry(entry,{state}){
+    const button=entry.querySelector('button'),label=button.children[1];
+    const total=collected(state).length;
+    if(!label.dataset.original)label.dataset.original=label.textContent;
+    label.textContent=label.dataset.original+'　'+total+'/'+items.length;
+    button.setAttribute('aria-label',label.textContent);
+  }
   const css = `
     .wpt-news{box-sizing:border-box;color:#23314d;background:#faf7ef;border:1px solid #e3d5b9;border-radius:22px;padding:clamp(16px,3vw,28px);font:500 16px/1.5 system-ui,sans-serif}
     .wpt-news *{box-sizing:border-box}.wpt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;border-bottom:2px solid #24314b;padding-bottom:14px}.wpt-eyebrow{display:block;color:#b84f3e;font-size:.75rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.wpt-head h2{margin:2px 0;font-size:clamp(1.35rem,4vw,1.9rem);line-height:1.2;color:#24314b}.wpt-head p{margin:5px 0 0;color:#657087;font-size:.9rem}.wpt-close,.wpt-back{flex:none;border:1px solid #bdc3ca;background:white;color:#25344d;border-radius:999px;min-height:44px;padding:8px 16px;font:700 .9rem/1.2 system-ui,sans-serif;cursor:pointer}.wpt-news button:focus-visible,.wpt-news a:focus-visible{outline:3px solid #e1684d;outline-offset:3px}
@@ -559,6 +602,48 @@
     .wpt-game-panel .wpt-shot img{max-height:260px;width:100%;object-fit:contain;border:0;border-radius:4px}
     .wpt-game-panel .wpt-play{width:100%}.wpt-game-title{margin-block:8px 12px}
     @media(max-width:600px){.wpt-grid{grid-template-columns:1fr}.wpt-card:first-child{display:block}.wpt-head{gap:8px}.wpt-game-panel{padding:14px}.wpt-news{padding:14px}.wpt-head h2{font-size:1.6rem}}
+    .wpt-news [hidden]{display:none!important}
+    .wpt-news :is(.wpt-tools,.wpt-turn){display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+    .wpt-news :is(.wpt-tools,.wpt-turn) button{min-height:44px;padding:8px;border:1px solid #b8c6ba;background:#fffdf6;color:#224339;border-radius:7px;cursor:pointer;font:700 14px/1.3 system-ui;flex:1 1 auto}
+    .wpt-news .wpt-tools button[aria-pressed=true]{color:#fff;background:#194f42;border-color:#194f42}
+    .wpt-news button:disabled{opacity:.6;cursor:default}
+    .wpt-news .wpt-card[data-owned=true] .wpt-status{color:#126046;font-weight:800}
+    .wpt-news .wpt-status{font-size:14px}
+    .wpt-news .wpt-card[data-owned=true] .wpt-shot{position:relative}
+    .wpt-news .wpt-card[data-owned=true] .wpt-shot:after{content:'✓';position:absolute;inset-block-start:8px;inset-inline-end:8px;border:2px solid #fff;border-radius:50%;background:#195949;color:white;font-size:22px;text-align:center;width:34px;line-height:34px}
+    .wpt-news .wpt-meter{width:100%;height:9px;display:block;accent-color:#24584b}
+    .wpt-news .wpt-story .wpt-back{display:block;margin-bottom:12px}
+    .wpt-news .wpt-read{width:100%}
+    .wpt-news{min-height:min(94dvh,900px)}
+    .wpt-search:focus-within{box-shadow:0 0 0 2px #32756a}
+    .wpt-news .wpt-search input:focus-visible{outline:none}
+    .wpt-search{display:flex;align-items:center;gap:6px;padding-inline-start:12px;border:1px solid #879d91;background:white;border-radius:9px}
+    .wpt-search input{width:100%;min-width:0;padding:0;border:0;background:none;color:#193c32;font:500 16px/1.3 system-ui;height:44px}
+    .wpt-search button{border:0;min-width:44px;min-height:44px;font:700 22px system-ui;color:#174e40;background:transparent;cursor:pointer}
+    .wpt-search output{color:#275440;white-space:nowrap;font-size:14px;padding-inline-end:6px}
+    .wpt-news .wpt-grid{margin-top:2px}
+    .wpt-news .wpt-card{display:grid;grid-template-columns:minmax(80px,30%) 1fr;gap:12px;align-items:start;padding-block:16px;grid-column:auto}
+    .wpt-news .wpt-card__body{padding:0;min-width:0}
+    .wpt-news .wpt-card .wpt-shot{margin:0}
+    .wpt-news .wpt-card .wpt-shot img{aspect-ratio:1;border-radius:8px}
+    .wpt-news .wpt-card .wpt-date{display:inline;margin-inline-start:7px}
+    .wpt-news .wpt-card h3{font-size:1.12rem;line-height:1.32;margin:5px 0 9px}
+    .wpt-news .wpt-card p{margin:0 0 7px}
+    .wpt-news .wpt-card .wpt-status{margin:6px 0 0;text-align:center;line-height:1.25}
+    .wpt-news .wpt-shot figcaption{font-size:12px;line-height:1.3}
+    .wpt-news .wpt-name{display:block;margin:0 0 6px;color:#315e54;font-size:14px;font-weight:700}
+    .wpt-news .wpt-head{align-items:center;padding-block:8px;position:sticky;top:0;z-index:2;background:#fbf8ef}
+    .wpt-news :is(button,a,input){scroll-margin-block:85px}
+    .wpt-news .wpt-intro{margin:8px 0;font-size:14px}
+    @media(max-height:520px){.wpt-news .wpt-head{position:static}}
+    .wpt-news .wpt-head h2{font-size:clamp(20px,4vw,28px)}
+    .wpt-news .wpt-head p{margin-top:3px;font-size:14px}
+    .wpt-news .wpt-turn{position:sticky;bottom:0;background:#fbf8ef;padding-block:6px;border-top:1px solid #ccc5b5}
+    .wpt-news .wpt-turn button{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+    @media(max-width:740px){.wpt-news .wpt-grid{grid-template-columns:1fr}}
+    @media(max-height:500px){.wpt-news .wpt-turn{position:static}}
+    .wpt-news :focus-visible{outline:3px solid #3776bd;outline-offset:2px}
+    @media(prefers-reduced-motion:no-preference){.wpt-story:not([hidden]) h3{animation:wpt-reveal .2s ease-out}@keyframes wpt-reveal{from{opacity:.45;transform:translateY(4px)}}}
   `;
   function localeKey(locale) { return copy[locale] ? locale : /^zh/i.test(locale || '') ? 'zh-Hant' : /^pt/i.test(locale || '') ? 'pt-BR' : String(locale || 'en').split('-')[0] in copy ? String(locale).split('-')[0] : 'en'; }
   function element(tag, cls, text) { const node = document.createElement(tag); if (cls) node.className = cls; if (text != null) node.textContent = text; return node; }
@@ -578,16 +663,62 @@
     const style = element('style'); style.textContent = css;
     const shell = element('section', 'wpt-news'); shell.dir = locale === 'ar' ? 'rtl' : 'ltr'; shell.setAttribute('aria-label', t[0]);
     const head = element('header', 'wpt-head'); const headings = element('div');
-    headings.append(element('h2', '', t[0]), element('p', '', e[0]));
+    headings.append(element('h2', '', t[0]));
     const close = element('button', 'wpt-close', t[2]); close.type = 'button'; close.addEventListener('click', () => c.onClose?.()); head.append(headings, close);
     const grid = element('div', 'wpt-grid'); const story = element('article', 'wpt-story'); story.hidden = true;
+    const labels=libraryLabels[locale], tools=element('div','wpt-tools');
+    const meter=element('progress','wpt-meter');meter.max=items.length;meter.value=owned.size;meter.setAttribute('aria-label',t[3]);
+    const filters=[labels[0],t[3],t[4]], counts=[items.length,owned.size,items.length-owned.size];
+    const [placeholder,clearText,noMatch]=searchCopy[locale];
+    const search=element('div','wpt-search'),input=element('input'),clear=element('button','','×');
+    const result=element('output'),empty=element('p','wpt-empty',noMatch);
+    input.placeholder=placeholder;input.setAttribute('aria-label',placeholder);
+    input.enterKeyHint='search';input.autocomplete='off';
+    clear.type='button';clear.setAttribute('aria-label',clearText);
+    result.setAttribute('aria-live','polite');
+    search.append(input,result,clear);
+    const list=element('div','wpt-list');list.append(element('p','wpt-intro',e[0]),tools,search,meter,empty,grid);
+    const scroller=root.closest('.wpc-panel')||root;
+    let filtered=items,offset=0;
+    const cardByItem=new Map();
+    const terms=new Map();
+    const normalize=value=>value.normalize('NFKC').toLocaleLowerCase(locale).trim();
+    let group=0;
+    function applyFilter(){
+      const query=normalize(input.value);
+      filtered=items.filter(item=>(!group||owned.has(item.id)===(group===1)) && terms.get(item).includes(query));
+      for(const [item,node] of cardByItem)node.hidden=!filtered.includes(item);
+      result.textContent=query?filtered.length+' / '+counts[group]:'';
+      clear.hidden=!input.value;empty.hidden=!!filtered.length;
+    }
+    input.oninput=applyFilter;
+    input.onkeydown=event=>{
+      if(event.isComposing)return;
+      if(event.key==='Escape'&&input.value){event.stopPropagation();clear.click();}
+      if(event.key==='Enter'&&filtered.length===1)cardByItem.get(filtered[0]).querySelector('.wpt-read').click();
+    };
+    clear.onclick=()=>{input.value='';applyFilter();input.focus();};
+    filters.forEach((label,index)=>{
+      const button=element('button','',label+' '+counts[index]);
+      button.type='button';button.disabled=!counts[index];button.setAttribute('aria-pressed',String(index===0));
+      button.onclick=()=>{
+        for(const b of tools.children)b.setAttribute('aria-pressed',String(b===button));
+        group=index;applyFilter();
+        scroller.scrollTop=0;
+      };
+      tools.append(button);
+    });
     items.forEach(item => {
       const article = item.news[locale];
       const game = window.WONDER_LOBBY?.games?.find(entry => entry.id === item.gameId);
       const gameName = game?.title?.[locale] || game?.title?.en || item.gameId;
-      const card = element('article', 'wpt-card'); card.dataset.gameId = item.gameId; const cardBody = element('div', 'wpt-card__body');
-      cardBody.append(element('span', 'wpt-tag', article[0]), date(item), element('h3', '', article[1]), element('p', '', article[2]), element('p', 'wpt-status', owned.has(item.id) ? t[3] : `${t[4]} · ${t[5]}`));
-      const read = element('button', 'wpt-read', t[6]); read.type = 'button'; read.setAttribute('aria-label', `${t[6]}: ${article[1]}`); cardBody.append(read); card.append(picture(item, gameName), cardBody); grid.append(card);
+      const card = element('article', 'wpt-card'); card.dataset.gameId = item.gameId; card.dataset.owned=String(owned.has(item.id));cardByItem.set(item,card); const cardBody = element('div', 'wpt-card__body');
+      terms.set(item,normalize([gameName,game?.title?.en,item.eventDate,...article.slice(0,4)].join(' ')));
+      const artwork=picture(item,gameName);
+      if(owned.has(item.id))artwork.append(element('p','wpt-status',t[3]));
+      const name=element('span','wpt-name',gameName);name.dataset.runtimeLocalize='off';
+      cardBody.append(element('span','wpt-tag',article[0]),date(item),element('h3','',article[1]),name);
+      const read = element('button', 'wpt-read', t[6]); read.type = 'button'; read.setAttribute('aria-label', `${t[6]}: ${article[1]}`); cardBody.append(read); card.append(artwork, cardBody); grid.append(card);
       read.addEventListener('click', () => {
         const back = element('button', 'wpt-back', t[7]); back.type = 'button';
         const storyTitle = element('h3', '', article[1]); storyTitle.tabIndex = -1;
@@ -600,11 +731,31 @@
         const gameTitle = element('p', 'wpt-game-title', gameName); gameTitle.dataset.runtimeLocalize = 'off';
         panel.append(figure, gameTitle, element('p', '', article[4]), play);
         story.replaceChildren(back, element('p', 'wpt-tag', article[0]), date(item), storyTitle, element('p', 'wpt-lead', article[2]), element('p', '', article[3]), panel);
-        back.addEventListener('click', () => { story.hidden = true; grid.hidden = false; read.focus(); });
-        grid.hidden = true; story.hidden = false; storyTitle.focus();
+        const index=filtered.indexOf(item), turns=element('nav','wpt-turn');
+        for(const step of [-1,1]){
+          const target=filtered[index+step];
+          const btn=element('button','',labels[step===-1?1:2]);
+          btn.type='button';btn.disabled=!target;
+          btn.onclick=()=>cardByItem.get(target)?.querySelector('.wpt-read')?.click();
+          if(step===1)turns.append(element('span','',(index+1)+'/'+filtered.length));
+          turns.append(btn);
+        }
+        story.append(turns);
+        storyTitle.after(element('p','wpt-status',owned.has(item.id)?'✓ '+t[3]:t[5]));
+        if(!list.hidden)offset=scroller.scrollTop;
+        back.addEventListener('click', () => {
+          story.hidden=true;list.hidden=false;
+          scroller.scrollTop=offset;
+          read.focus({preventScroll:true});
+          const r=read.getBoundingClientRect(),view=scroller.getBoundingClientRect();
+          if(r.top<view.top+head.offsetHeight||r.bottom>view.bottom)read.scrollIntoView({block:'center'});
+        });
+        list.hidden=true;story.hidden=false;
+        scroller.scrollTop=0;storyTitle.focus({preventScroll:true});
       });
     });
-    root.replaceChildren(style, shell); shell.append(head, grid, story);
+    applyFilter();
+    root.replaceChildren(style, shell); shell.append(head, list, story);
   }
   let registered = false;
   function register() {
@@ -612,7 +763,7 @@
     if (registered || typeof api?.register !== 'function') return;
     // register() emits the ready event synchronously; fence re-entry first.
     registered = true;
-    if (!api.register({ id: 'topics', items, render })) registered = false;
+    if (!api.register({ id: 'topics', items, render, decorateEntry, sources, collected })) registered = false;
   }
   register(); window.addEventListener('WeightPlayCollectionsReady', register);
 })();

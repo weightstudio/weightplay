@@ -95,6 +95,8 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
   // one domain through a canonical lobby launch marker; no collection balance
   // can be exchanged with the Block World store or the global wallet.
   const collectionDomainConfig = {
+    // A read-only projection of completed stages. Never issue a second reward.
+    "first-person": { derived: true, fresh: () => ({ eventGames: [], counts: {} }) },
     tabletop: { key: "weightplayTabletopCollectionV1", version: 1, fresh: () => ({ version: 1, eventIds: [], eventGames: [], equipped: {} }) },
     kids: { key: "weightplayKidsStickerAlbumV1", version: 1, fresh: () => ({ version: 1, eventIds: [], eventGames: [], layout: { pages: [{ pageId: "meadow", stickers: [], decorationId: null }, { pageId: "stars", stickers: [], decorationId: null }] } }) },
     topics: { key: "weightplayTopicsCollectionV1", version: 1, fresh: () => ({ version: 1, eventIds: [], eventGames: [] }) },
@@ -124,6 +126,7 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
   const topicCollectionLabels = { en:"Open the story collection", "zh-Hant":"打開熱梗故事集", "zh-Hans":"打开热梗故事集", ja:"話題のストーリー集を開く", ko:"화제의 이야기 모음 열기", es:"Abrir colección de historias", "pt-BR":"Abrir coleção de histórias", fr:"Ouvrir la collection d’histoires", de:"Geschichtensammlung öffnen", it:"Apri la raccolta di storie", ru:"Открыть коллекцию историй", hi:"कहानियों का संग्रह खोलें", ar:"افتح مجموعة القصص" };
   function emptyCollection(domain) { return collectionDomainConfig[domain].fresh(); }
   function readCollection(domain) {
+    if (collectionDomainConfig[domain]?.derived) return collectionModules.get(domain)?.readProgress() ?? emptyCollection(domain);
     const spec = collectionDomainConfig[domain];
     try {
       const value = JSON.parse(localStorage.getItem(spec.key) || "null");
@@ -170,9 +173,12 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
   }
   function unlockedCollectionIds(domain, state = readCollection(domain)) {
     const module = collectionModules.get(domain), count = state.eventGames.length;
+    if (collectionDomainConfig[domain]?.derived) return module?.unlocked(state) || [];
+    if (domain === "topics" && module?.collected && currentLobbyDomain() === domain) return module.collected(state);
     return module ? module.items.filter(item => domain === "topics" ? item.unlock?.kind === "gameClear" && state.eventGames.includes(item.gameId) : item.unlock?.kind === "uniqueGames" && count >= Number(item.unlock.count)).map(item => item.id) : [];
   }
   async function writeCollection(domain, mutate) {
+    if (collectionDomainConfig[domain]?.derived) return false;
     return withCollectionLock(domain, async () => {
       const spec = collectionDomainConfig[domain];
       const state = readCollection(domain);
@@ -186,6 +192,7 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
   }
   function registerCollectionModule(module) {
     if (!module || !collectionDomainConfig[module.id] || !Array.isArray(module.items) || typeof module.render !== "function") return false;
+    if (collectionDomainConfig[module.id].derived && (typeof module.readProgress !== "function" || typeof module.unlocked !== "function")) return false;
     if (module.items.some(item => !item.id?.startsWith(`${module.id}:`) || (module.id === "topics" ? item.unlock?.kind !== "gameClear" || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(item.gameId || "") : item.unlock?.kind !== "uniqueGames" || !Number.isInteger(Number(item.unlock.count))))) return false;
     collectionModules.set(module.id, module);
     ensureCollectionLauncher();
@@ -199,13 +206,14 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
     if (collectionScriptPromises.has(domain)) return collectionScriptPromises.get(domain);
     const promise = new Promise(resolve => {
       const script = document.createElement("script");
-      script.src = `/src/${domain === "kids" ? "kids-collection" : domain === "topics" ? "topics-collection" : "tabletop-collection"}.js?v=${domain === "topics" ? "20261106-topic-newsroom-v1" : "20261028-topic-stories-v1"}`;
+      script.src = `/src/${domain}-collection.js?v=20261214-halls2`;
       script.async = true; script.dataset.weightplayCollectionModule = domain;
       script.onload = () => resolve(collectionModules.get(domain) || null);
       script.onerror = () => resolve(null);
       document.head.append(script);
     });
     collectionScriptPromises.set(domain, promise);
+    promise.then(loaded => { if (!loaded) collectionScriptPromises.delete(domain); });
     return promise;
   }
   function currentLobbyDomain() {
@@ -215,8 +223,8 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
     // The tabletop module may be loaded for the whole General lobby, but its
     // launcher and modal belong only to the Cards & Board hall.
     const requestedHall = new URLSearchParams(location.search).get("hall");
-    const hall = document.body.dataset.gameHall || (requestedHall === "tabletop" || requestedHall === "topics" ? requestedHall : "games");
-    return audience === "general" && (hall === "tabletop" || hall === "topics") ? hall : null;
+    const hall = document.body.dataset.gameHall || (requestedHall === "tabletop" || requestedHall === "topics" || requestedHall === "first-person" ? requestedHall : "games");
+    return audience === "general" && (hall === "tabletop" || hall === "topics" || hall === "first-person") ? hall : null;
   }
   function publicLobbyGame(id) {
     const lobby = window.WONDER_LOBBY, game = lobby?.games?.find(value => value?.id === id);
@@ -246,8 +254,14 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
     const surface = card || anchor?.closest?.('#gameGrid > [data-game-id]');
     const storyGameId = storyLink?.dataset.wpTopicGameId;
     const validStoryLink = currentLobbyDomain() === "topics" && collectionDialog?.contains(storyLink) && topicGameIds().has(storyGameId) && publicLobbyGame(storyGameId) && collectionModules.get("topics")?.items.some(item => item.gameId === storyGameId);
-    if (!grid || !(validStoryLink || (surface ? grid.contains(surface) : anchor && grid.contains(anchor)))) return;
-    const gameId = validStoryLink ? storyGameId : surface?.dataset.gameId || anchor?.closest?.('[data-game-id]')?.dataset.gameId || new URL(anchor.href, location.href).pathname.match(/(?:^|\/)games\/([^/]+)/i)?.[1];
+    const linked = anchor?.dataset?.wpTabletopGameId || anchor?.dataset?.wpKidsGameId || anchor?.dataset?.wpExplorerGameId;
+    const validLink = linked && collectionDialog?.contains(anchor) && publicLobbyGame(linked) && (
+      (currentLobbyDomain() === "tabletop" && window.WONDER_LOBBY?.audiences?.tabletopGameIds?.includes(linked)) ||
+      (currentLobbyDomain() === "kids" && hallAtLaunch(anchor, linked) === "kids") ||
+      (currentLobbyDomain() === "first-person" && window.WeightPlayGameGenres?.matches(linked, "First Person"))
+    );
+    if (!grid || !(validLink || validStoryLink || (surface ? grid.contains(surface) : anchor && grid.contains(anchor)))) return;
+    const gameId = validLink ? linked : validStoryLink ? storyGameId : surface?.dataset.gameId || anchor?.closest?.('[data-game-id]')?.dataset.gameId || new URL(anchor.href, location.href).pathname.match(/(?:^|\/)games\/([^/]+)/i)?.[1];
     if (!gameId) return;
     const lobbyGame = window.WONDER_LOBBY?.games?.find(value => value?.id === gameId);
     const rawPath = anchor?.href || lobbyGame?.href;
@@ -297,11 +311,16 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
   }
   async function saveCollectionEquipment(domain, patch) {
     if (domain !== "tabletop" || !patch || typeof patch !== "object") return false;
-    const module = collectionModules.get(domain), ids = new Set(unlockedCollectionIds(domain));
+    const module = collectionModules.get(domain);
     const allowed = new Map((module?.items || []).map(item => [item.id, item.type]));
     const entries = Object.entries(patch);
-    if (entries.length !== 1 || !entries.every(([slot, id]) => ["cardBack", "table"].includes(slot) && typeof id === "string" && ids.has(id) && allowed.get(id) === slot)) return false;
-    const saved = await writeCollection(domain, state => { state.equipped = { ...state.equipped, ...patch }; });
+    if (!entries.length || entries.length > 2 || !entries.every(([slot, id]) => ["cardBack", "table"].includes(slot) && typeof id === "string" && allowed.get(id) === slot)) return false;
+    const saved = await writeCollection(domain, state => {
+      // Both slots must still be unlocked when the storage lock is granted.
+      const ids = new Set(unlockedCollectionIds(domain, state));
+      if (!entries.every(([, id]) => ids.has(id))) return false;
+      state.equipped = { ...state.equipped, ...Object.fromEntries(entries) };
+    });
     if (saved) window.dispatchEvent(new CustomEvent("WeightPlayTabletopThemeChanged", { detail: saved.equipped }));
     return Boolean(saved);
   }
@@ -343,17 +362,20 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
     const grid = document.querySelector("#gameGrid");
     const existing = document.querySelector("[data-weightplay-collection-entry]");
     if (domain && !module) ensureCollectionModule(domain).then(loaded => { if (loaded) { ensureCollectionLauncher(); syncCollectionHistory(); } });
+    if (collectionDomain && collectionDomain !== domain) {
+      closeCollection(false);
+      discardInvalidCollectionHistory();
+    }
     if (!domain || !module || !grid) {
-      if (collectionDomain && collectionDomain !== domain) {
-        closeCollection(false);
-        discardInvalidCollectionHistory();
-      }
       existing?.remove();
       return;
     }
-    if (existing?.dataset.weightplayCollectionEntry === domain) return;
+    if (existing?.dataset.weightplayCollectionEntry === domain) {
+      module.decorateEntry?.(existing, { locale: collectionLocale(), state: readCollection(domain) });
+      return;
+    }
     existing?.remove();
-    const locale = collectionLocale(), copy = collectionStrings[locale], entryLabel = domain === "topics" ? topicCollectionLabels[locale] : copy[domain], entry = document.createElement("section");
+    const locale = collectionLocale(), copy = collectionStrings[locale], entryLabel = module.label?.(locale) || (domain === "topics" ? topicCollectionLabels[locale] : copy[domain]), entry = document.createElement("section");
     entry.dataset.weightplayCollectionEntry = domain; entry.setAttribute("aria-label", entryLabel);
     Object.assign(entry.style, { margin: "16px 0 24px", width: "100%" });
     const button = document.createElement("button"); button.type = "button"; button.setAttribute("aria-haspopup", "dialog"); button.setAttribute("aria-label", entryLabel);
@@ -370,6 +392,7 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
     entry.append(button);
     const discovery = document.querySelector("#discoverySnapshot");
     if (discovery?.parentNode) discovery.before(entry); else grid.before(entry);
+    module.decorateEntry?.(entry, { locale, state: readCollection(domain) });
   }
   if (document.body && typeof MutationObserver !== "undefined") {
     new MutationObserver(ensureCollectionLauncher).observe(document.body, { attributes: true, attributeFilter: ["data-game-hall", "data-audience"] });
@@ -377,7 +400,7 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
   function trapCollectionFocus(event) {
     if (event.key === "Escape") { event.preventDefault(); closeCollection(true); return; }
     if (event.key !== "Tab" || !collectionDialog) return;
-    const focusable = [...collectionDialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(node => node.offsetParent !== null);
+    const focusable = [...collectionDialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),summary,[tabindex]:not([tabindex="-1"])')].filter(node => node.offsetParent !== null);
     if (!focusable.length) { event.preventDefault(); collectionDialog.focus(); return; }
     const first = focusable[0], last = focusable.at(-1);
     if (event.shiftKey && (document.activeElement === first || document.activeElement === collectionDialog)) { event.preventDefault(); last.focus(); }
@@ -394,14 +417,18 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
       collectionDialog.addEventListener("click", event => { if (event.target === collectionDialog) closeCollection(true); });
     }
     collectionDomain = domain; collectionOpener = opener || document.activeElement;
-    collectionHistoryState = historyMode === "push" || historyMode === "restore";
+    collectionHistoryState = historyMode === "push" || (historyMode === "restore" && history.state?.weightplayCollectionPushed === true);
     try {
-      if (historyMode === "push") history.pushState({ ...(history.state || {}), weightplayCollection: domain }, "", `${location.pathname}${location.search}#collection`);
-      else if (historyMode === "direct") history.replaceState({ ...(history.state || {}), weightplayCollection: domain }, "", `${location.pathname}${location.search}#collection`);
+      if (historyMode === "push") history.pushState({ ...(history.state || {}), weightplayCollection: domain, weightplayCollectionPushed: true }, "", `${location.pathname}${location.search}#collection`);
+      else if (historyMode === "direct") history.replaceState({ ...(history.state || {}), weightplayCollection: domain, weightplayCollectionPushed: false }, "", `${location.pathname}${location.search}#collection`);
     } catch { collectionHistoryState = false; }
-    renderCollection(); collectionDialog.hidden = false; collectionDialog.style.display = "grid";
+    renderCollection(); collectionDialogContent.parentElement.scrollTop = 0; collectionDialog.hidden = false; collectionDialog.style.display = "grid";
     document.documentElement.style.overflow = "hidden";
-    requestAnimationFrame(() => collectionDialog?.querySelector("button:not([disabled])")?.focus({ preventScroll: true }) || collectionDialog?.focus({ preventScroll: true }));
+    requestAnimationFrame(() => {
+      if (collectionDialog.hidden || collectionDomain !== domain) return;
+      const first = collectionDialog.querySelector("button:not([disabled])");
+      (first || collectionDialog).focus({ preventScroll: true });
+    });
   }
   function renderCollection() {
     if (!collectionDomain || !collectionDialogContent) return;
@@ -415,7 +442,7 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
       onClose: () => closeCollection(true),
       announce: message => { const live = collectionDialogContent.querySelector("[data-wpc-live]"); if (live) live.textContent = String(message || ""); },
     });
-    collectionDialog.setAttribute("aria-label", collectionDomain === "topics" ? topicCollectionLabels[locale] : collectionStrings[locale][collectionDomain]);
+    collectionDialog.setAttribute("aria-label", module.label?.(locale) || (collectionDomain === "topics" ? topicCollectionLabels[locale] : collectionStrings[locale][collectionDomain]));
   }
   function closeCollection(useHistory) {
     if (!collectionDialog || collectionDialog.hidden) return;
@@ -432,37 +459,49 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
     try {
       const state = { ...(history.state || {}) };
       delete state.weightplayCollection;
+      delete state.weightplayCollectionPushed;
       history.replaceState(state, "", `${location.pathname}${location.search}`);
     } catch { /* The collection remains closed even if history is unavailable. */ }
     collectionHistoryState = false;
   }
   function syncCollectionHistory() {
+    // Direct links may arrive before the localized catalog and genre registry.
+    if (document.readyState === "loading") return;
     const domain = currentLobbyDomain();
     const requested = history.state?.weightplayCollection;
-    if (requested && requested === domain && collectionModules.has(domain)) {
+    if (location.hash === "#collection" && requested && requested === domain && collectionModules.has(domain)) {
       if (!collectionDialog || collectionDialog.hidden || collectionDomain !== domain) openCollection(domain, document.querySelector(`[data-weightplay-collection-entry="${domain}"] button`), { historyMode: "restore" });
       return;
     }
     if (collectionDialog && !collectionDialog.hidden) closeCollection(false);
-    // Direct #collection navigation is meaningful only in the tabletop hall;
-    // history entries created by a collection button also carry the domain.
-    if (location.hash === "#collection" && (domain === "tabletop" || domain === "topics") && collectionModules.has(domain)) {
+    if (location.hash === "#collection" && domain && collectionModules.has(domain)) {
       openCollection(domain, document.querySelector(`[data-weightplay-collection-entry="${domain}"] button`), { historyMode: "direct" });
       return;
     }
-    if (location.hash === "#collection" && domain !== "tabletop" && domain !== "topics") discardInvalidCollectionHistory();
+    if (location.hash === "#collection" && !domain && document.body?.classList.contains("lobby-page")) discardInvalidCollectionHistory();
   }
   window.addEventListener("popstate", () => queueMicrotask(() => syncCollectionHistory()));
   window.addEventListener("hashchange", () => queueMicrotask(() => syncCollectionHistory()));
   // A direct #collection can load before the deferred lobby catalog. Refresh
   // once it is parsed so article titles and release-gated game links are current.
   document.addEventListener("DOMContentLoaded", () => {
-    if (collectionDomain === "topics" && collectionDialog && !collectionDialog.hidden) renderCollection();
+    if (currentLobbyDomain()) ensureCollectionLauncher();
+    if (currentLobbyDomain()) syncCollectionHistory();
   }, { once: true });
   window.addEventListener("storage", event => {
     const domains = Object.entries(collectionDomainConfig).filter(([, value]) => event.key === value.key).map(([domain]) => domain);
-    domains.forEach(domain => { if (domain === collectionDomain) renderCollection(); });
+    const active = currentLobbyDomain();
+    if (active && (event.key === null || domains.includes(active) || collectionModules.get(active)?.sources?.includes(event.key))) {
+      ensureCollectionLauncher();
+      if (active === collectionDomain) renderCollection();
+    }
     if (event.key === "weightplayCollectionLaunchV1") refreshTabletopTheme();
+  });
+  window.addEventListener("WeightPlayCollectionsUpdated", () => { if (currentLobbyDomain()) ensureCollectionLauncher(); });
+  window.addEventListener("pageshow", event => {
+    if (!event.persisted || !currentLobbyDomain()) return;
+    ensureCollectionLauncher();
+    if (collectionDomain) renderCollection();
   });
   window.addEventListener("WeightPlayTabletopThemeChanged", refreshTabletopTheme);
   function loadCollectionModules() {

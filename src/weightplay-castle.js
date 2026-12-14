@@ -147,6 +147,38 @@ hi:["सब फिर से बनाएँ","यह दुनिया खा�
 ar:["إعادة بناء الكل","إفراغ هذا العالم؟","أزل كل المباني والشخصيات واستعد {n} كتلة. سيبقى المستوى والأرض والماس والتقدم محفوظاً.","إفراغ واستعادة","استعدت {n} كتلة. يمكنك البناء من جديد!","تغير البناء. أغلق النافذة وحاول مجدداً.","انقر نقراً مزدوجاً على كتلة لاستعادتها."]
 };
 for(const [language,values] of Object.entries(resetCopy)) ["resetAll","resetTitle","resetBody","resetConfirm","resetDone","resetStale","doubleClickHint"].forEach((key,i)=>L[language][key]=values[i]);
+const selectionCopy={
+ en:["Connected blocks","Apply","Focus selection","Preview"],
+ "zh-Hant":["相連同材","套用","聚焦選取物","預覽"],
+ "zh-Hans":["相连同材","应用","聚焦所选物","预览"],
+ ja:["同じ素材のまとまり","適用","選択に注目","プレビュー"],
+ ko:["연결된 같은 재료","적용","선택 영역 확대","미리 보기"],
+ es:["Bloques unidos","Aplicar","Enfocar selección","Vista previa"],
+ "pt-BR":["Blocos ligados","Aplicar","Focar seleção","Prévia"],
+ fr:["Blocs reliés","Appliquer","Centrer la sélection","Aperçu"],
+ de:["Verbundene Blöcke","Anwenden","Auswahl zentrieren","Vorschau"],
+ it:["Blocchi uniti","Applica","Centra selezione","Anteprima"],
+ ru:["Смежные блоки","Применить","В фокусе","Просмотр"],
+ hi:["जुड़े हुए ब्लॉक","लागू करें","चयन पर फ़ोकस","झलक"],
+ ar:["كتل متصلة","تطبيق","تركيز على التحديد","معاينة"]
+};
+for(const [language,values] of Object.entries(selectionCopy))["group","apply","focus","preview"].forEach((key,i)=>L[language][key]=values[i]);
+const workshopCopy={
+ en:["Replace","Cabin","Undo","Redo","Fit view","Select a block, then a material. No cost.","Tap open ground to preview a cabin.","Recover a block or try Replace.","Zoom in","Zoom out"],
+ "zh-Hant":["換材","小屋","復原","重做","全景","點方塊再選建材，不消耗庫存。","點空地預覽小屋，再按放置。","先回收方塊，或選「換材」。","放大","縮小"],
+ "zh-Hans":["换材","小屋","撤销","重做","全景","点方块再选建材，不消耗库存。","点空地预览小屋，再按放置。","先回收方块，或选「换材」。","放大","缩小"],
+ ja:["張り替え","小屋","元に戻す","やり直す","全体表示","ブロックと素材を選んで無料で張り替え。","空き地に触れて小屋を確認します。","ブロックを回収するか張り替えましょう。","拡大","縮小"],
+ ko:["교체","오두막","실행 취소","다시 실행","전체 보기","블록과 재료를 선택해 무료로 바꿔요.","빈 땅을 눌러 오두막을 미리 보세요.","블록을 회수하거나 교체하세요.","확대","축소"],
+ es:["Cambiar","Cabaña","Deshacer","Rehacer","Vista general","Elige un bloque y otro material sin coste.","Toca terreno libre para ver la cabaña.","Recupera un bloque o usa Cambiar.","Acercar","Alejar"],
+ "pt-BR":["Trocar","Cabana","Desfazer","Refazer","Visão geral","Escolha um bloco e outro material sem custo.","Toque no terreno livre para ver a cabana.","Recupere um bloco ou use Trocar.","Ampliar","Reduzir"],
+ fr:["Remplacer","Chalet","Annuler","Rétablir","Vue globale","Choisis un bloc puis un matériau sans frais.","Touche un terrain libre pour voir le chalet.","Récupère un bloc ou choisis Remplacer.","Zoom avant","Zoom arrière"],
+ de:["Ersetzen","Hütte","Rückgängig","Wiederholen","Gesamtansicht","Wähle Block und Material. Der Tausch ist gratis.","Tippe auf freien Boden für die Vorschau.","Hole einen Block zurück oder wähle Ersetzen.","Vergrößern","Verkleinern"],
+ it:["Cambia","Baita","Annulla","Ripeti","Vista intera","Scegli un blocco e un materiale senza costi.","Tocca un terreno libero per vedere la baita.","Recupera un blocco o scegli Cambia.","Ingrandisci","Riduci"],
+ ru:["Замена","Домик","Отменить","Повторить","Общий вид","Выбери блок и материал. Замена бесплатна.","Нажми на свободный участок для просмотра.","Верни блок или выбери замену.","Приблизить","Отдалить"],
+ hi:["बदलें","झोपड़ी","पूर्ववत करें","फिर करें","पूरा दृश्य","बिना खर्च के ब्लॉक और सामग्री चुनें।","झोपड़ी देखने के लिए खाली जगह पर टैप करें।","ब्लॉक वापस लें या बदलें।","बड़ा करें","छोटा करें"],
+ ar:["استبدال","كوخ","تراجع","إعادة","عرض كامل","اختر مكعبًا ثم مادة بديلة مجانًا.","المس أرضًا خالية لمعاينة الكوخ.","استرجع مكعبًا أو اختر الاستبدال.","تكبير","تصغير"]
+};
+for(const [language,values] of Object.entries(workshopCopy))["replace","cabin","undo","redo","fit","replaceHint","cabinHint","noStock","zoomIn","zoomOut"].forEach((key,i)=>L[language][key]=values[i]);
 const LION_ACTIONS=["wiggle","roll","proud"],LION_ACTION_ICONS={wiggle:"↝",roll:"⤿",proud:"✦"};
 const CHARACTER_TYPES=["lion","otter"],CHARACTERS={lion:{actions:LION_ACTIONS,icons:LION_ACTION_ICONS,image:"/assets/lobby-thumbs/w480/assets__weightplay-character-boom-mane-lion-block-v1.webp?wp-media=1f5fb70d6860bab9"},otter:{actions:["wave","float","bubble"],icons:{wave:"↝",float:"≈",bubble:"◇"},image:"/assets/lobby-thumbs/w480/assets__weightplay-character-bubble-fin-otter-block-v1.webp?wp-media=1f5fb70d6860bab9"}};
 function normalizeCharacter(kind,value){if(!CHARACTER_TYPES.includes(kind)||!value||!Number.isInteger(value.x)||!Number.isInteger(value.z)||Math.abs(value.x)>BOARD||Math.abs(value.z)>BOARD)return null;const actions=CHARACTERS[kind].actions;return{x:value.x,y:Number.isFinite(value.y)&&value.y>=0&&value.y<=MAXY+1?Math.round(value.y*100)/100:0,z:value.z,rotation:clean(value.rotation)%4,action:actions.includes(value.action)?value.action:actions[0]}}
@@ -213,8 +245,120 @@ function build(){const z=upgradeWorld();return{...z,built:z.upgraded}}
 function voxelBox(b){const size=b.size||[.94,.94,.94];return{center:[b.x,b.y+.47,b.z],size:clean(b.rotation)%2?[size[2],size[1],size[0]]:size}}
 function overlaps(a,b){return a.center.every((v,i)=>Math.abs(v-b.center[i])<(a.size[i]+b.size[i])/2-.06)}
 function touches(a,b){return a.center.some((v,axis)=>{const gap=Math.abs(v-b.center[axis])-(a.size[axis]+b.size[axis])/2;return gap>=-.08&&gap<=.2&&a.center.every((q,i)=>i===axis||Math.abs(q-b.center[i])<(a.size[i]+b.size[i])/2-.16)})}
-function commitConstruction(b,s){if(!storeWritable()||b.available===false)return false;b.worldLevel=worldLevel(s);b.ownedBlocks=ownedBlocks(s);b.creditedCount=Object.keys(s.completions).length;let oldBuild,oldStore,ready=false;try{oldBuild=localStorage.getItem(BUILD);oldStore=localStorage.getItem(STORE);ready=true;localStorage.setItem(STORE,JSON.stringify(s));localStorage.setItem(BUILD,JSON.stringify(b))}catch{if(ready)for(const [key,value] of [[STORE,oldStore],[BUILD,oldBuild]])try{value==null?localStorage.removeItem(key):localStorage.setItem(key,value)}catch{}return false}window.dispatchEvent(new Event("weightplay:castle-updated"));return true}
-function place(type,x,y,z,rotation=0){const s=read(),material=materials.find(m=>m.id===type);if(!material||![x,y,z].every(Number.isFinite)||Math.abs(x)>landRadius(s)||Math.abs(z)>landRadius(s)||y<0||y>=MAXY)return{placed:false,reason:"invalid"};if(worldLevel(s)<material.level)return{placed:false,reason:"locked",level:material.level};const b=readBuild(),box=voxelBox({x,y,z});if(b.available===false)return{placed:false,reason:"storage-unavailable"};if(b.blocks.length>=MAXBLOCKS)return{placed:false,reason:"full"};if(b.blocks.some(q=>overlaps(box,voxelBox(q)))||placedCharacters(b).some(value=>overlaps(box,characterCollider(value.kind,value))))return{placed:false,reason:"occupied"};if(y>0&&!b.blocks.some(q=>touches(box,voxelBox(q))))return{placed:false,reason:"support"};if(s.castleMaterials<1)return{placed:false,reason:"not-enough"};const id=`block-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,9)}`;b.blocks.push({id,type,x,y,z,rotation:clean(rotation)%4,source:"earned"});s.castleMaterials--;return commitConstruction(b,s)?{placed:true,id,store:s,builder:b}:{placed:false,reason:"storage-unavailable"}}
+function commitConstruction(b,s,restoring=false){const previous=!restoring&&UI?.edit?readBuild():null;if(!storeWritable()||b.available===false)return false;b.worldLevel=worldLevel(s);b.ownedBlocks=ownedBlocks(s);b.creditedCount=Object.keys(s.completions).length;let oldBuild,oldStore,ready=false;try{oldBuild=localStorage.getItem(BUILD);oldStore=localStorage.getItem(STORE);ready=true;localStorage.setItem(STORE,JSON.stringify(s));localStorage.setItem(BUILD,JSON.stringify(b))}catch{if(ready)for(const [key,value] of [[STORE,oldStore],[BUILD,oldBuild]])try{value==null?localStorage.removeItem(key):localStorage.setItem(key,value)}catch{}return false}rememberLayout(previous,b);window.dispatchEvent(new Event("weightplay:castle-updated"));return true}
+// Undo stores only local layout snapshots. Never roll back earnings, unlocks or claims.
+const undoStack=[],redoStack=[];
+function rememberLayout(before,after){
+ if(!UI?.edit||!before||before.available===false)return;
+ const signature=layoutSignature(after);
+ if(signature===layoutSignature(before))return;
+ undoStack.push({layout:before,signature});
+ if(undoStack.length>24)undoStack.shift();
+ redoStack.length=0;
+}
+function restoreLayout(reverse){
+ const from=reverse?redoStack:undoStack,to=reverse?undoStack:redoStack;
+ const entry=from.at(-1),current=readBuild(),store=read();
+ if(!entry||current.available===false||entry.signature!==layoutSignature(current)){
+  undoStack.length=redoStack.length=0;UI.status=t("resetStale");return;
+ }
+ const delta=current.blocks.length-entry.layout.blocks.length;
+ if(store.castleMaterials+delta<0){UI.status=t("need",{n:-delta-store.castleMaterials});return}
+ store.castleMaterials+=delta;
+ if(!commitConstruction(entry.layout,store,true)){UI.status=t("save");return}
+ from.pop();to.push({layout:current,signature:layoutSignature(entry.layout)});
+ UI.selection=null;UI.status=t(reverse?"redo":"undo")+" ✓";
+}
+// Each cabin is composed entirely of ordinary level-one, removable unit blocks.
+function cabinPlan(x,z,rotation){
+ const cells=[];
+ const add=(dx,y,dz,type)=>{
+  for(let i=0;i<rotation;i++)[dx,dz]=[dz,-dx];
+  cells.push({x:x+dx,y,z:z+dz,type,rotation,source:"earned"});
+ };
+ for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){
+  if((dx||dz)&&(dx!==0||dz!==1)){
+   add(dx,0,dz,dx&&dz?"wood":"stone");
+   add(dx,1,dz,dx&&dz?"wood":"glass");
+  }
+  add(dx,2,dz,"roof");
+  if(!dx)add(dx,3,dz,"roof");
+ }
+ return cells;
+}
+const cabinCost=cabinPlan(0,0,0).length;
+// Flood only through matching face-neighbours. Never collect diagonal or isolated decorations.
+function paintPlan(b){
+ const first=b.blocks.find(block=>block.id===UI.selection?.id);
+ if(!first)return {cells:[],cost:0,hint:t("replaceHint")};
+ const byPosition=new Map(b.blocks.filter(q=>q.type===first.type&&!q.size).map(q=>[[q.x,q.y,q.z].join(),q]));
+ const ids=new Set([first.id]),queue=[first];
+ for(const q of queue){
+  if(q.size)continue;
+  for(const step of [-1,1]){
+   for(const key of [[q.x+step,q.y,q.z],[q.x,q.y+step,q.z],[q.x,q.y,q.z+step]]){
+    const neighbour=byPosition.get(key.join());
+    if(neighbour&&!ids.has(neighbour.id)){queue.push(neighbour);ids.add(neighbour.id)}
+   }
+  }
+ }
+ const type=UI.paintType||first.type;
+ return {cells:[],cost:0,ids,type,signature:layoutSignature(b),changed:type!==first.type,
+  hint:t("preview")+" · "+t(first.type)+" → "+t(type)+" × "+ids.size};
+}
+function applyPaint(){
+ const plan=UI.plan,b=readBuild(),s=read();
+ if(!plan.changed||!plan.ids||!materials.some(m=>m.id===plan.type&&m.level<=worldLevel(s)))return;
+ if(plan.signature!==layoutSignature(b)){UI.status=t("resetStale");return}
+ for(const block of b.blocks)if(plan.ids.has(block.id))block.type=plan.type;
+ if(!commitConstruction(b,s)){UI.status=t("save");return}
+ UI.status="✓ "+t(plan.type)+" × "+plan.ids.size;
+ UI.selection.type=plan.type;UI.paintType=null;UI.group=false;
+}
+function preview(b,s){
+ const selected=UI.selection,rotation=clean(UI.toolRotation)%4;
+ if(CHARACTERS[selected?.kind])return {cells:[],cost:0,hint:t(selected.kind)};
+ if(UI.mode==="replace"&&UI.group)return paintPlan(b);
+ if(UI.mode==="replace")return {cells:[],cost:0,hint:t("replaceHint")};
+ const cabin=UI.mode==="cabin",cost=cabin?cabinCost:1;
+ const target=cabin?(selected?.kind==="ground"?faceTarget(selected):null):faceTarget(selected);
+ if(!target)return {cells:[],cost,hint:t(cabin?"cabinHint":s.castleMaterials?"pickFace":"noStock")};
+ const cells=cabin?cabinPlan(target.x,target.z,rotation):[{...target,type:UI.type,rotation,source:"earned"}];
+ let reason;
+ for(const cell of cells){
+  reason=placementError(cell,b,s,cabin);
+  if(reason)break;
+ }
+ if(!reason&&b.blocks.length+cost>MAXBLOCKS)reason="full";
+ if(!reason&&s.castleMaterials<cost)reason="not-enough";
+ const hint=reason==="not-enough"?(cabin?t("need",{n:cost-s.castleMaterials}):t("noStock")):reason?constructionError(reason):t(cabin?"cabin":"faceReady");
+ return {cells,cost,hint,reason};
+}
+function buildCabin(){
+ const b=readBuild(),s=read(),plan=preview(b,s);
+ if(!plan.cells.length||plan.reason){UI.status=plan.hint;return}
+ const stamp=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9);
+ b.blocks.push(...plan.cells.map((cell,i)=>({...cell,id:"cabin-"+stamp+"-"+i})));
+ s.castleMaterials-=plan.cost;
+ if(!commitConstruction(b,s)){UI.status=t("save");return}
+ UI.selection=null;UI.status="✓ "+t("cabin")+" −"+plan.cost;
+}
+function replaceMaterial(type){
+ const b=readBuild(),block=b.blocks.find(q=>q.id===UI.selection?.id);
+ if(!block){UI.status=t("replaceHint");return}
+ if(block.type===type){UI.status=t(type);return}
+ block.type=type;
+ if(!commitConstruction(b,read())){UI.status=t("save");return}
+ UI.selection.type=type;UI.status="✓ "+t(type);
+}
+function placementError({x,y,z},b,s,connectedPlan=false){
+ if(![x,y,z].every(Number.isFinite)||Math.abs(x)>landRadius(s)||Math.abs(z)>landRadius(s)||y<0||y>=MAXY)return "invalid";
+ if(b.available===false)return "storage-unavailable";
+ const box=voxelBox({x,y,z});
+ if(b.blocks.some(q=>overlaps(box,voxelBox(q)))||placedCharacters(b).some(value=>overlaps(box,characterCollider(value.kind,value))))return "occupied";
+ if(y>0&&!connectedPlan&&!b.blocks.some(q=>touches(box,voxelBox(q))))return "support";
+}
+function place(type,x,y,z,rotation=0){const s=read(),material=materials.find(m=>m.id===type);if(!material||![x,y,z].every(Number.isFinite)||Math.abs(x)>landRadius(s)||Math.abs(z)>landRadius(s)||y<0||y>=MAXY)return{placed:false,reason:"invalid"};if(worldLevel(s)<material.level)return{placed:false,reason:"locked",level:material.level};const b=readBuild(),reason=placementError({x,y,z},b,s);if(reason)return{placed:false,reason};if(b.blocks.length>=MAXBLOCKS)return{placed:false,reason:"full"};if(s.castleMaterials<1)return{placed:false,reason:"not-enough"};const id=`block-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,9)}`;b.blocks.push({id,type,x,y,z,rotation:clean(rotation)%4,source:"earned"});s.castleMaterials--;return commitConstruction(b,s)?{placed:true,id,store:s,builder:b}:{placed:false,reason:"storage-unavailable"}}
 // Recover exactly one selected voxel. Neighbouring voxels stay in place.
 function remove(x,y,z){const b=readBuild();if(b.available===false)return{removed:false,reason:"storage-unavailable"};const i=typeof x==="string"?b.blocks.findIndex(q=>q.id===x):b.blocks.findIndex(q=>q.x===x&&q.y===y&&q.z===z);if(i<0)return{removed:false,reason:"invalid"};const removed=b.blocks[i];if(placedCharacters(b).some(value=>{const box=voxelBox(removed);return value.y>0&&Math.abs(box.center[0]-value.x)<.25&&Math.abs(box.center[2]-value.z)<.25&&Math.abs(box.center[1]+box.size[1]/2-value.y)<.015}))return{removed:false,reason:"occupied"};b.blocks.splice(i,1);const s=read();s.castleMaterials++;return commitConstruction(b,s)?{removed:true,store:s}:{removed:false,reason:"storage-unavailable"}}
 function layoutSignature(b){return JSON.stringify({blocks:b.blocks,lion:b.lion||null,otter:b.otter||null})}
@@ -293,6 +437,40 @@ const css=`
 @media(max-width:760px){.wpb-editor .wpb-main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.1fr) minmax(0,.9fr);gap:10px}.wpb-editor .wpb-scene canvas{height:100%;min-height:0}.wpb-editor .wpb-material{height:52px}.wpb-editor .wpb-note{max-width:calc(100% - 20px)}}
 @media(max-width:360px){.wpb-editor .wpb-mats{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .wpb-reset-entry{margin-inline-start:auto;border-color:#b18c79!important;color:#f5d4c6!important}.wpb-danger{border-color:#ffbc9e;background:linear-gradient(#e8a37f,#c67d60)}.wpb-reset-dialog p{line-height:1.6;overflow-wrap:anywhere}
+
+.wpb-editor .wpb-mats[hidden]{display:none!important}
+.wpb-editor .wpb-poses,.wpb-editor .wpb-paint{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.wpb-editor .wpb-paint{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wpb-editor .wpb-poses .wpb-btn,.wpb-editor .wpb-paint .wpb-btn{min-width:0;overflow-wrap:anywhere;line-height:1.2;font-size:14px!important;padding:4px}
+.wpb-editor .wpb-poses [aria-pressed=true],.wpb-editor .wpb-paint [aria-pressed=true]{color:#ffecb8;border-color:#ffda89;box-shadow:inset 0 -3px #f0b85e;background:#275f63}
+.wpb-editor .wpb-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.wpb-editor .wpb-modes button{padding:5px;font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+.wpb-editor .wpb-modes button[aria-pressed=true],.wpb-editor .wpb-material.sel{border-color:#ffd887;background:#275f63;color:#fff2c9;box-shadow:inset 0 -3px #f0b85e}
+.wpb-editor .wpb-editor-stock{padding:1px 4px;gap:6px}
+.wpb-editor .wpb-status{margin-inline-start:4px;flex:1;color:#c6ebe6;font-size:13px;line-height:19px;}
+.wpb-editor .wpb-buildbar{gap:6px}
+.wpb-editor .wpb-tool,.wpb-editor .wpb-buildbar .wpb-btn{min-width:44px;min-height:44px;padding:4px 8px;font-size:14px}
+.wpb-editor .wpb-tool{font-size:23px;line-height:1}
+.wpb-editor .wpb-buildbar .wpb-tool{font-size:23px}
+.wpb-editor .wpb-btn:disabled{opacity:.62}
+.wpb-editor .wpb-scene canvas:focus-visible{outline:3px solid #ffdb82;outline-offset:-4px}
+.wpb-editor .wpb-buildbar [data-a=turn]{min-width:70px;display:flex;align-items:center;justify-content:center;gap:3px}
+.wpb-editor [data-a=remove]{flex:1;overflow-wrap:anywhere}
+.wpb-editor .wpb-camera{position:absolute;display:flex;gap:6px;inset-inline-end:8px;bottom:9px}
+.wpb-editor .wpb-camera .wpb-btn{background:#12343ee8;border:1px solid #87c5bd;box-shadow:0 2px #062128}
+.wpb-editor .wpb-scene{background:radial-gradient(ellipse at 50% 18%,#43878a,#184853 63%,#0c2d36)}
+.wpb-editor .wpb-build-cabin img{width:20px;vertical-align:middle}
+.wpb-editor .wpb-builder{align-content:start;min-width:0;padding:9px}
+.wpb-editor .wpb-material{height:48px}
+.wpb-editor .wpb-character-row{margin-bottom:0;display:flex;align-items:center;gap:8px}
+.wpb-editor .wpb-character-row .wpb-material{width:48px}
+.wpb-editor .wpb-character-row .wpb-reset-entry{font-size:13px;padding:6px;max-width:55%;overflow-wrap:anywhere}
+.wpb-editor .wpb-material.sel{outline-offset:0}
+.wpb-editor .wpb-mats button:focus-visible,.wpb-editor .wpb-btn:focus-visible{outline:3px solid white;outline-offset:1px}
+@media(max-width:760px){.wpb-editor{padding:8px}.wpb-editor .wpb-builder{padding:6px;gap:6px}.wpb-editor .wpb-main{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.wpb-editor .wpb-side{scrollbar-gutter:auto}.wpb-editor .wpb-editor-head{gap:5px;margin-bottom:5px}.wpb-editor .wpb-editor-head h2{font-size:17px}.wpb-editor .wpb-editor-head button{font-size:13px}.wpb-editor .wpb-note{font-size:11px}}
+@media(max-height:490px) and (min-width:560px){.wpb-editor{padding:6px}.wpb-editor .wpb-main{grid-template-columns:minmax(0,1fr) minmax(280px,37%);grid-template-rows:minmax(0,1fr)}.wpb-editor .wpb-mats{grid-template-columns:repeat(5,minmax(0,1fr))}.wpb-editor .wpb-builder{padding:5px;gap:6px}.wpb-editor .wpb-editor-head{margin-bottom:4px}.wpb-editor .wpb-note{inset:4px auto auto 4px;font-size:10px}}
+@media(max-width:345px){.wpb-editor .wpb-status{font-size:12px}.wpb-editor .wpb-buildbar .wpb-btn{padding:3px}}
+@media(prefers-reduced-motion:no-preference){.wpb-editor .wpb-btn:active:not(:disabled){transform:translateY(2px)}.wpb-editor .wpb-status{animation:wpb-reveal .2s ease-out}@keyframes wpb-reveal{from{transform:translateY(3px);opacity:.45}}}
 /* The whole construction surface leaves normal flow in Cards & Board. */
 #weightplayCastle[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.wpb-scene.is-growing{animation:none}}
@@ -307,13 +485,20 @@ function color(hex){return[((hex>>16)&255)/255,((hex>>8)&255)/255,(hex&255)/255]
 class Scene{
 constructor(canvas){this.c=canvas;this.gl=canvas.getContext("webgl",{antialias:true,alpha:true});if(!this.gl)throw Error("WebGL");this.active=true;this.mode=UI?.edit?"editor":"overview";this.yaw=.52;this.pitch=this.mode==="editor"?.62:.5;this.zoom=20;this.target=[0,1,0];this.autoCamera=true;this.needsFit=true;this.ptr=new Map();this.started=performance.now();this.lastFrame=0;this.reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");this.init();this.bind();this.draw();this.observer=new ResizeObserver(()=>this.draw());this.observer.observe(canvas);if(placedCharacters(readBuild()).length&&!this.reducedMotion.matches)this.animate()}
 shader(t,s){const g=this.gl,x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(x));return x}
-init(){const g=this.gl,v=this.shader(g.VERTEX_SHADER,'attribute vec3 p,n,c;attribute vec2 uv;attribute float textured;uniform mat4 m;varying mediump vec3 vc;varying mediump vec2 vuv;varying mediump float vt,light;void main(){light=.48+.52*max(dot(normalize(n),normalize(vec3(.5,1.,.35))),0.);vc=c*light;vuv=uv;vt=textured;gl_Position=m*vec4(p,1.);}'),f=this.shader(g.FRAGMENT_SHADER,'precision mediump float;uniform sampler2D atlas;varying mediump vec3 vc;varying mediump vec2 vuv;varying mediump float vt,light;void main(){gl_FragColor=vec4(mix(vc,texture2D(atlas,vuv).rgb*light,vt),1.);}');this.pr=g.createProgram();g.attachShader(this.pr,v);g.attachShader(this.pr,f);g.linkProgram(this.pr);g.deleteShader(v);g.deleteShader(f);if(!g.getProgramParameter(this.pr,g.LINK_STATUS))throw Error(g.getProgramInfoLog(this.pr));this.buf=g.createBuffer();this.ap=g.getAttribLocation(this.pr,"p");this.an=g.getAttribLocation(this.pr,"n");this.ac=g.getAttribLocation(this.pr,"c");this.au=g.getAttribLocation(this.pr,"uv");this.at=g.getAttribLocation(this.pr,"textured");this.um=g.getUniformLocation(this.pr,"m");this.us=g.getUniformLocation(this.pr,"atlas");this.texture=g.createTexture();g.bindTexture(g.TEXTURE_2D,this.texture);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,MATERIAL_ATLAS.width,8,0,g.RGBA,g.UNSIGNED_BYTE,MATERIAL_ATLAS.data);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);g.enable(g.DEPTH_TEST);g.enable(g.CULL_FACE);g.clearColor(0,0,0,0)}
+init(){const g=this.gl,v=this.shader(g.VERTEX_SHADER,'attribute vec3 p,n,c;attribute vec2 uv;attribute float textured;uniform mat4 m;varying mediump vec3 vc;varying mediump vec2 vuv;varying mediump float vt,light;void main(){light=.60+.40*max(dot(normalize(n),normalize(vec3(.5,1.,.35))),0.);vc=c*light;vuv=uv;vt=textured;gl_Position=m*vec4(p,1.);}'),f=this.shader(g.FRAGMENT_SHADER,'precision mediump float;uniform sampler2D atlas;varying mediump vec3 vc;varying mediump vec2 vuv;varying mediump float vt,light;void main(){gl_FragColor=vec4(mix(vc,texture2D(atlas,vuv).rgb*light,vt),1.);}');this.pr=g.createProgram();g.attachShader(this.pr,v);g.attachShader(this.pr,f);g.linkProgram(this.pr);g.deleteShader(v);g.deleteShader(f);if(!g.getProgramParameter(this.pr,g.LINK_STATUS))throw Error(g.getProgramInfoLog(this.pr));this.buf=g.createBuffer();this.ap=g.getAttribLocation(this.pr,"p");this.an=g.getAttribLocation(this.pr,"n");this.ac=g.getAttribLocation(this.pr,"c");this.au=g.getAttribLocation(this.pr,"uv");this.at=g.getAttribLocation(this.pr,"textured");this.um=g.getUniformLocation(this.pr,"m");this.us=g.getUniformLocation(this.pr,"atlas");this.texture=g.createTexture();g.bindTexture(g.TEXTURE_2D,this.texture);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,MATERIAL_ATLAS.width,8,0,g.RGBA,g.UNSIGNED_BYTE,MATERIAL_ATLAS.data);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);g.enable(g.DEPTH_TEST);g.enable(g.CULL_FACE);g.clearColor(0,0,0,0)}
 cube(a,x,y,z,w,h,d,col,meta={kind:"structure"}){const rotation=meta.kind==="block"?clean(meta.rotation)%4:0,turn=(px,pz)=>rotation===1?[pz,-px]:rotation===2?[-px,-pz]:rotation===3?[-pz,px]:[px,pz];this.boxes?.push({...meta,center:[x,y,z],size:rotation%2?[d,h,w]:[w,h,d]});const index=meta.kind==="block"?materials.findIndex(m=>m.id===meta.type):-1;for(const F of faces){const n=F[0],[nx,nz]=turn(n[0],n[2]);for(const P of F.slice(1)){const [px,pz]=turn((P[0]-.5)*w,(P[2]-.5)*d),u=n[0]?P[2]:P[0],v=n[1]?P[2]:P[1],tu=(Math.max(0,index)*8+.5+u*7)/MATERIAL_ATLAS.width,tv=(.5+v*7)/8;a.push(x+px,y+(P[1]-.5)*h,z+pz,nx,n[1],nz,...col,tu,tv,index>=0?1:0)}}}
 
 camera(){const cp=Math.cos(this.pitch),sp=Math.sin(this.pitch),sy=Math.sin(this.yaw),cy=Math.cos(this.yaw),out=[sy*cp,sp,cy*cp];return{eye:this.target.map((v,i)=>v+out[i]*this.zoom),out,right:[cy,0,-sy],up:[-sy*sp,cp,-cy*sp]}}
 fitCamera(){const radius=landRadius(),blocks=readBuild().blocks,lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity],points=[];const corners=(center,size)=>{for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1])points.push(center.map((v,i)=>v+[x,y,z][i]*size[i]/2))};corners([0,-.31,0],[radius*2+2,.62,radius*2+2]);for(const b of blocks){const box=voxelBox(b);box.center.forEach((v,i)=>{lo[i]=Math.min(lo[i],v-box.size[i]/2);hi[i]=Math.max(hi[i],v+box.size[i]/2)});corners(box.center,box.size)}for(const value of placedCharacters(readBuild())){const box=characterCollider(value.kind,value);corners(box.center,box.size)}this.target=blocks.length?[(lo[0]+hi[0])*.2,Math.max(.5,Math.min(5,(lo[1]+hi[1])*.32)),(lo[2]+hi[2])*.2]:[0,.4,0];const pose=this.camera(),tanV=Math.tan(FOV/2),tanH=tanV*this.c.width/this.c.height,dot=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0);let distance=8;for(const p of points){const v=p.map((q,i)=>q-this.target[i]);distance=Math.max(distance,dot(v,pose.out)+Math.max(Math.abs(dot(v,pose.right))/tanH,Math.abs(dot(v,pose.up))/tanV))}this.zoom=Math.min(140,distance*1.055)}
 
-geometry(){this.boxes=[];const a=[],s=read(),b=readBuild(),radius=landRadius(s),tileA=color(0x386b66),tileB=color(0x2d5a56);for(let x=-radius;x<=radius;x++)for(let z=-radius;z<=radius;z++)this.cube(a,x,-.11,z,.94,.22,.94,(x+z)&1?tileA:tileB,{kind:"ground",x,z});this.cube(a,0,-.42,0,radius*2+2,.4,radius*2+2,color(0x805d35),{kind:"base"});for(const block of b.blocks)this.voxel(a,block);if(b.lion)this.lion(a,b.lion);if(b.otter)this.otter(a,b.otter);if(UI?.edit&&UI.selection){const selected=UI.selection;const live=this.boxes.find(box=>box.kind===selected.kind&&(selected.id?box.id===selected.id:box.center.every((v,i)=>Math.abs(v-selected.center[i])<.001)));if(live&&!CHARACTERS[selected.kind])this.highlight(a,{...live,normal:selected.normal});else if(!live)UI.selection=null}return new Float32Array(a)}
+geometry(){this.boxes=[];const a=[],s=read(),b=readBuild(),radius=landRadius(s),tileA=color(0x438579),tileB=color(0x376f69);for(let x=-radius;x<=radius;x++)for(let z=-radius;z<=radius;z++)this.cube(a,x,-.11,z,.94,.22,.94,(x+z)&1?tileA:tileB,{kind:"ground",x,z});this.cube(a,0,-.42,0,radius*2+2,.4,radius*2+2,color(0x805d35),{kind:"base"});for(const block of b.blocks){
+ const paint=UI?.edit&&UI.plan?.ids?.has(block.id);
+ this.voxel(a,paint?{...block,type:UI.plan.type}:block);
+}if(b.lion)this.lion(a,b.lion);if(b.otter)this.otter(a,b.otter);if(UI?.edit&&UI.selection){const selected=UI.selection;const live=this.boxes.find(box=>box.kind===selected.kind&&(selected.id?box.id===selected.id:box.center.every((v,i)=>Math.abs(v-selected.center[i])<.001)));if(live&&!CHARACTERS[selected.kind]){
+ this.highlight(a,{...live,normal:selected.normal});
+ const plan=UI.plan;
+ if(plan?.cells.length)this.outline(a,plan);
+}else if(!live)UI.selection=null}return new Float32Array(a)}
 voxel(a,b){const box=voxelBox(b),col=materials.find(m=>m.id===b.type)?.color||0xb9aa91;this.cube(a,...box.center,...(b.size||[.94,.94,.94]),color(col),{kind:"block",...b})}
 // Original cuboid rig inspired by the homepage art: stepped flaming mane, square face,
 // cream muzzle, red cape, paw medallion and bright-tipped tail. +Z is Leo's face.
@@ -362,25 +547,48 @@ otter(a,value){const animated=!this.reducedMotion.matches,t=animated?(performanc
  part(.22,.98,-1.22,.14,.14,.14,0x71e1ee);
  this.boxes.push({kind:"otter",...value,...characterCollider("otter",value)});
 }
-animate(){if(this.disposed||!this.active)return;this.raf=requestAnimationFrame(now=>{this.raf=null;if(this.disposed||!this.active)return;if(now-this.lastFrame>40&&document.visibilityState==="visible"&&placedCharacters(readBuild()).length&&!this.reducedMotion.matches){this.lastFrame=now;this.draw()}this.animate()})}
+animate(){if(this.disposed||!this.active||!placedCharacters(readBuild()).length||this.reducedMotion.matches)return;this.raf=requestAnimationFrame(now=>{this.raf=null;if(this.disposed||!this.active)return;if(now-this.lastFrame>40&&document.visibilityState==="visible"&&placedCharacters(readBuild()).length&&!this.reducedMotion.matches){this.lastFrame=now;this.draw()}this.animate()})}
 
 setActive(active){if(this.disposed||this.active===active)return;this.active=active;cancelAnimationFrame(this.raf);this.raf=null;for(const id of this.ptr.keys()){if(this.c.hasPointerCapture(id))this.c.releasePointerCapture(id)}this.ptr.clear();this.lastPinch=0;if(active){this.draw();if(placedCharacters(readBuild()).length&&!this.reducedMotion.matches)this.animate()}}
 
 resize(){const g=this.gl,d=Math.min(devicePixelRatio||1,1.7),w=Math.max(1,Math.floor(this.c.clientWidth*d)),h=Math.max(1,Math.floor(this.c.clientHeight*d));if(this.c.width!==w||this.c.height!==h){this.c.width=w;this.c.height=h;if(this.autoCamera)this.needsFit=true}g.viewport(0,0,w,h)}
 draw(){if(this.disposed||!this.active)return;const g=this.gl;this.resize();if(this.needsFit){this.fitCamera();this.needsFit=false}const ar=this.c.width/this.c.height,eye=this.camera().eye,P=mat4(),V=mat4(),M=mat4();perspective(P,FOV,ar,.1,300);look(V,eye,this.target);mul(M,P,V);const data=this.geometry();g.bindBuffer(g.ARRAY_BUFFER,this.buf);g.bufferData(g.ARRAY_BUFFER,data,g.DYNAMIC_DRAW);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.useProgram(this.pr);const S=48;for(const [loc,off,size] of [[this.ap,0,3],[this.an,3,3],[this.ac,6,3],[this.au,9,2],[this.at,11,1]]){g.enableVertexAttribArray(loc);g.vertexAttribPointer(loc,size,g.FLOAT,false,S,off*4)}g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,this.texture);g.uniform1i(this.us,0);g.uniformMatrix4fv(this.um,false,M);g.drawArrays(g.TRIANGLES,0,data.length/12)}
+outline(a,plan){
+ const col=color(plan.reason?0xff654c:0x75ffdb);
+ for(const cell of plan.cells){
+  const center=[cell.x,cell.y+.47,cell.z],r=.48;
+  for(let axis=0;axis<3;axis++)for(const q of [-r,r])for(const v of [-r,r]){
+   const p=[...center],size=[.048,.048,.048];
+   p[(axis+1)%3]+=q;p[(axis+2)%3]+=v;size[axis]=1;
+   this.cube(a,...p,...size,col,{kind:"detail"});
+  }
+ }
+}
 highlight(a,hit){const face=faces.find(f=>f[0].every((v,i)=>v===hit.normal[i]));if(!face)return;for(const p of face.slice(1)){const point=p.map((v,i)=>hit.center[i]+(v-.5)*hit.size[i]+hit.normal[i]*.012);a.push(...point,...hit.normal,1,.78,.16,0,0,0)}}
 pick(clientX,clientY){const rect=this.c.getBoundingClientRect();if(!rect.width||!rect.height)return null;const norm=v=>{const d=Math.hypot(...v);return v.map(x=>x/d)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],origin=this.camera().eye,forward=norm(this.target.map((v,i)=>v-origin[i])),right=norm(cross(forward,[0,1,0])),up=cross(right,forward),x=((clientX-rect.left)/rect.width*2-1)*Math.tan(FOV/2)*(this.c.width/this.c.height),y=(1-(clientY-rect.top)/rect.height*2)*Math.tan(FOV/2),direction=norm(forward.map((v,i)=>v+x*right[i]+y*up[i]));let best=null,distance=Infinity;
-for(const box of this.boxes||[]){if(["base","detail"].includes(box.kind))continue;let near=-Infinity,far=Infinity,normal=[0,0,0],valid=true;for(let axis=0;axis<3;axis++){const low=box.center[axis]-box.size[axis]/2,high=box.center[axis]+box.size[axis]/2;if(Math.abs(direction[axis])<1e-8){if(origin[axis]<low||origin[axis]>high){valid=false;break}continue}const a=(low-origin[axis])/direction[axis],b=(high-origin[axis])/direction[axis],entry=Math.min(a,b);if(entry>near){near=entry;normal=[0,0,0];normal[axis]=direction[axis]>0?-1:1}far=Math.min(far,Math.max(a,b));if(far<Math.max(near,0)){valid=false;break}}if(valid&&near>=0&&near<distance){distance=near;best={...box,normal}}}return best}
+// Pick the whole ground cell, including the decorative grooves between tiles.
+if(direction[1]<0){
+ const d=-origin[1]/direction[1],x=Math.round(origin[0]+d*direction[0]),z=Math.round(origin[2]+d*direction[2]);
+ if(d>=0&&Math.abs(x)<=landRadius()&&Math.abs(z)<=landRadius()){
+  distance=d;best={kind:"ground",x,z,normal:[0,1,0],center:[x,-.11,z],size:[.94,.22,.94]};
+ }
+}
+for(const box of this.boxes||[]){if(["base","detail","ground"].includes(box.kind))continue;let near=-Infinity,far=Infinity,normal=[0,0,0],valid=true;for(let axis=0;axis<3;axis++){const low=box.center[axis]-box.size[axis]/2,high=box.center[axis]+box.size[axis]/2;if(Math.abs(direction[axis])<1e-8){if(origin[axis]<low||origin[axis]>high){valid=false;break}continue}const a=(low-origin[axis])/direction[axis],b=(high-origin[axis])/direction[axis],entry=Math.min(a,b);if(entry>near){near=entry;normal=[0,0,0];normal[axis]=direction[axis]>0?-1:1}far=Math.min(far,Math.max(a,b));if(far<Math.max(near,0)){valid=false;break}}if(valid&&near>=0&&near<distance){distance=near;best={...box,normal}}}return best}
 bind(){const c=this.c;
-c.addEventListener("pointerdown",e=>{if(!this.active||e.button!==0)return;c.setPointerCapture(e.pointerId);this.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,tap:true});if(this.ptr.size>1){for(const p of this.ptr.values())p.tap=false;const p=[...this.ptr.values()];this.lastPinch=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}});
+this.releasePointers=()=>{
+ for(const id of this.ptr.keys())if(c.hasPointerCapture(id))c.releasePointerCapture(id);
+ this.ptr.clear();this.lastPinch=0;if(UI)UI.mouseTap=null;
+};
+window.addEventListener("blur",this.releasePointers);
+c.addEventListener("pointerdown",e=>{if(!this.active||e.button!==0||this.ptr.size>=2)return;c.setPointerCapture(e.pointerId);this.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,tap:true});if(this.ptr.size>1){for(const p of this.ptr.values())p.tap=false;const p=[...this.ptr.values()];this.lastPinch=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}});
 c.addEventListener("pointermove",e=>{if(!this.active)return;const old=this.ptr.get(e.pointerId);if(!old)return;const now={...old,x:e.clientX,y:e.clientY};if(Math.hypot(now.x-now.sx,now.y-now.sy)>7){now.tap=false;if(UI)UI.mouseTap=null;}this.ptr.set(e.pointerId,now);if(this.ptr.size===1&&!now.tap){this.autoCamera=false;this.yaw-=(now.x-old.x)*.008;this.pitch=Math.max(.2,Math.min(1.15,this.pitch+(now.y-old.y)*.006))}else if(this.ptr.size===2){this.autoCamera=false;const p=[...this.ptr.values()],d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);if(d>1&&this.lastPinch>1)this.zoom=Math.max(6,Math.min(140,this.zoom*this.lastPinch/d));this.lastPinch=d}this.draw()});
-const end=(e,cancel=false)=>{if(!this.active)return;const p=this.ptr.get(e.pointerId),tap=!cancel&&p?.tap&&this.ptr.size===1&&Math.hypot(e.clientX-p.sx,e.clientY-p.sy)<=7;this.ptr.delete(e.pointerId);if(this.ptr.size<2)this.lastPinch=0;if(!tap&&UI)UI.mouseTap=null;if(tap&&UI?.edit){const hit=this.pick(e.clientX,e.clientY),last=UI.mouseTap,now=performance.now(),double=e.pointerType==="mouse"&&hit?.kind==="block"&&last?.id===hit.id&&now-last.time<=450&&Math.hypot(e.clientX-last.x,e.clientY-last.y)<=7;UI.mouseTap=e.pointerType==="mouse"&&hit?.kind==="block"&&!double?{id:hit.id,time:now,x:e.clientX,y:e.clientY}:null;UI.selection=hit;if(double){const z=remove(hit.id);if(z.removed)UI.selection=null;UI.status=z.removed?"✓":constructionError(z.reason)}else UI.status=CHARACTERS[hit?.kind]?"":hit?t("faceReady"):t("pickFace");render()}};
+const end=(e,cancel=false)=>{if(!this.active)return;const p=this.ptr.get(e.pointerId),tap=!cancel&&p?.tap&&this.ptr.size===1&&Math.hypot(e.clientX-p.sx,e.clientY-p.sy)<=7;this.ptr.delete(e.pointerId);if(this.ptr.size<2)this.lastPinch=0;if(!tap&&UI)UI.mouseTap=null;if(tap&&UI?.edit){const hit=this.pick(e.clientX,e.clientY),last=UI.mouseTap,now=performance.now(),double=UI.mode==="place"&&e.pointerType==="mouse"&&hit?.kind==="block"&&last?.id===hit.id&&now-last.time<=450&&Math.hypot(e.clientX-last.x,e.clientY-last.y)<=7;UI.mouseTap=e.pointerType==="mouse"&&hit?.kind==="block"&&!double?{id:hit.id,time:now,x:e.clientX,y:e.clientY}:null;UI.selection=hit;if(CHARACTERS[hit?.kind])UI.mode="place";if(double){const z=remove(hit.id);if(z.removed)UI.selection=null;UI.status=z.removed?"✓ "+t("remove")+" +1":constructionError(z.reason)}else UI.status=CHARACTERS[hit?.kind]?t(hit.kind):"";render()}};
 c.addEventListener("pointerup",e=>end(e));c.addEventListener("pointercancel",e=>end(e,true));c.addEventListener("lostpointercapture",e=>{this.ptr.delete(e.pointerId);if(this.ptr.size<2)this.lastPinch=0});
 c.addEventListener("wheel",e=>{if(!this.active)return;e.preventDefault();if(UI)UI.mouseTap=null;this.autoCamera=false;this.zoom=Math.max(6,Math.min(140,this.zoom*Math.exp(Math.max(-120,Math.min(120,e.deltaY))*.0015)));this.draw()},{passive:false});
-c.addEventListener("keydown",e=>{if(!this.active)return;if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","+","-","=","Enter"].includes(e.key))return;e.preventDefault();if(UI)UI.mouseTap=null;this.autoCamera=false;if(e.key==="ArrowLeft")this.yaw-=.15;if(e.key==="ArrowRight")this.yaw+=.15;if(e.key==="ArrowUp")this.pitch=Math.min(1.15,this.pitch+.08);if(e.key==="ArrowDown")this.pitch=Math.max(.2,this.pitch-.08);if(["+","=","-"].includes(e.key))this.zoom=Math.max(6,Math.min(140,this.zoom+(e.key==="-"?2:-2)));this.draw();if(e.key==="Enter"&&UI?.edit){const r=c.getBoundingClientRect();UI.selection=this.pick(r.left+r.width/2,r.top+r.height/2);UI.status=UI.selection?t("faceReady"):t("pickFace");render();document.querySelector(".wpb-editor canvas")?.focus({preventScroll:true})}})
+c.addEventListener("keydown",e=>{if(!this.active)return;if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","+","-","=","Enter"].includes(e.key))return;e.preventDefault();if(UI)UI.mouseTap=null;this.autoCamera=false;if(e.key==="ArrowLeft")this.yaw-=.15;if(e.key==="ArrowRight")this.yaw+=.15;if(e.key==="ArrowUp")this.pitch=Math.min(1.15,this.pitch+.08);if(e.key==="ArrowDown")this.pitch=Math.max(.2,this.pitch-.08);if(["+","=","-"].includes(e.key))this.zoom=Math.max(6,Math.min(140,this.zoom+(e.key==="-"?2:-2)));this.draw();if(e.key==="Enter"&&UI?.edit){const r=c.getBoundingClientRect();UI.selection=this.pick(r.left+r.width/2,r.top+r.height/2);if(CHARACTERS[UI.selection?.kind])UI.mode="place";UI.status="";render();document.querySelector(".wpb-editor canvas")?.focus({preventScroll:true})}})
 }
 
-dispose(){this.disposed=true;cancelAnimationFrame(this.raf);this.observer?.disconnect();this.ptr.clear();try{this.gl.deleteBuffer(this.buf);this.gl.deleteTexture(this.texture);this.gl.deleteProgram(this.pr);this.gl.getExtension("WEBGL_lose_context")?.loseContext()}catch{}}
+dispose(){window.removeEventListener("blur",this.releasePointers);this.disposed=true;cancelAnimationFrame(this.raf);this.observer?.disconnect();this.ptr.clear();try{this.gl.deleteBuffer(this.buf);this.gl.deleteTexture(this.texture);this.gl.deleteProgram(this.pr);this.gl.getExtension("WEBGL_lose_context")?.loseContext()}catch{}}
 }
 
 let UI=null,scene=null,midnight,editorOverflow=null,worldHallNeedsRender=false;
@@ -406,48 +614,97 @@ function icon(){return `<img src="${CUBE}" alt="">`}
 // Keep half-grid legacy roof/bridge faces aligned; normal unit blocks still attach one grid step away.
 function faceTarget(hit){if(!hit||CHARACTERS[hit.kind])return null;if(hit.kind==="ground")return hit.normal[1]===1?{x:hit.x,y:0,z:hit.z}:null;const coordinates=hit.center.map((v,i)=>Math.round((v-(i===1?.47:0)+hit.normal[i]*(hit.size[i]/2+.53))*100)/100);return{x:coordinates[0],y:coordinates[1],z:coordinates[2]}}
 function constructionError(reason,level){return t(reason==="locked"?"unlockAt":["full","occupied","support","invalid"].includes(reason)?reason:reason==="not-enough"?"need":"save",{n:level||1})}
-function characterActions(){const kind=UI.selection?.kind,value=CHARACTERS[kind]&&readBuild()[kind];if(!value)return"";return CHARACTERS[kind].actions.map(action=>{const label=t(kind+action[0].toUpperCase()+action.slice(1));return`<button class="wpb-btn alt wpb-character-action ${value.action===action?"sel":""}" data-a="character-action" data-action="${action}" title="${label}" aria-label="${label}" aria-pressed="${value.action===action}"><span aria-hidden="true">${CHARACTERS[kind].icons[action]}</span></button>`}).join("")}
+function characterActions(){const kind=UI.selection?.kind,value=CHARACTERS[kind]&&readBuild()[kind];if(!value)return"";return CHARACTERS[kind].actions.map(action=>{const label=t(kind+action[0].toUpperCase()+action.slice(1));return`<button class="wpb-btn alt wpb-character-action ${value.action===action?"sel":""}" data-a="character-action" data-action="${action}" title="${label}" aria-label="${label}" aria-pressed="${value.action===action}"><span aria-hidden="true">${CHARACTERS[kind].icons[action]}</span> ${label}</button>`}).join("")}
 function materialImage(id){return `<img src="${MATERIAL_IMAGES[id]}" alt="" width="96" height="96" draggable="false">`}
 function upgradeCard(s){const next=nextWorldLevel(s),owned=ownedBlocks(s),level=worldLevel(s);return `<section class="wpb-card wpb-upgrade"><h3>${t("level",{n:level})}</h3><strong>${next?t("level",{n:next.level}):t("maxLevel")}</strong><div class="wpb-price">${icon()}<span>${owned}${next?` / ${next.required}`:""}</span></div>${next?`<div class="wpb-progress"><i style="width:${Math.min(100,owned/next.required*100)}%"></i></div><small>${owned<next.required?t("need",{n:next.required-owned}):t("owned")}</small><div class="wpb-actions"><button class="wpb-btn" data-a="upgrade" ${owned<next.required?"disabled":""}>${t("upgrade")}</button></div>`:""}<p class="wpb-progress-help">${t("progressHint")}</p></section>`}
 function levelGuide(s){return `<details class="wpb-level-guide" ${UI.infoOpen?"open":""}><summary>${t("levelInfo")}</summary><table><caption class="wpb-sr">${t("levelInfo")}</caption><thead><tr><th scope="col">${t("levelLabel")}</th><th scope="col" title="${t("owned")}" aria-label="${t("owned")}">${icon()}</th><th scope="col" title="${t("dailyIncome")}" aria-label="${t("dailyIncome")}"><span class="wpb-gem" aria-hidden="true"></span></th><th scope="col">${t("land")}</th></tr></thead><tbody>${worldLevels.map((entry,i)=>`<tr class="${worldLevel(s)===i+1?"is-current":""}"><th scope="row">Lv.${i+1}</th><td>${entry.required}</td><td>${daily[i]}</td><td><bdi>${landSize(i+1)}×${landSize(i+1)}</bdi></td></tr>`).join("")}</tbody></table></details>`}
 function upgradeDialog(){const u=UI.upgrade;if(!u)return "";const unlocked=materials.filter(m=>m.level>u.before&&m.level<=u.after);return `<dialog class="wpb-upgrade-dialog" aria-labelledby="wpbUpgradeTitle"><h2 id="wpbUpgradeTitle">${t(u.completed?"upgraded":"upgradeTitle")}</h2><div class="wpb-upgrade-level">Lv.${u.before} <span aria-hidden="true">→</span> Lv.${u.after}</div><div class="wpb-upgrade-benefits"><div><span class="wpb-gem" aria-hidden="true"></span><span>${t("dailyIncome")}</span><strong>${daily[u.before-1]} → ${daily[u.after-1]}</strong></div><div><span aria-hidden="true">▦</span><span>${t("land")}</span><strong>${landSize(u.before)}×${landSize(u.before)} → ${landSize(u.after)}×${landSize(u.after)}</strong></div></div><h3>${t("unlocks")}</h3><div class="wpb-unlocks">${unlocked.map(m=>`<div title="${t(m.id)}" aria-label="${t(m.id)}">${materialImage(m.id)}</div>`).join("")}</div><p class="wpb-touch-help">${t("progressHint")}</p><p class="wpb-status" role="status">${u.error||""}</p><div class="wpb-dialog-actions">${u.completed?"":`<button class="wpb-btn alt" data-a="dismiss-upgrade">${t("cancel")}</button>`}<button class="wpb-btn" data-a="${u.completed?"dismiss-upgrade":"confirm-upgrade"}">${t(u.completed?"close":"confirm")}</button></div></dialog>`}
 function resetDialog(){const pending=UI.reset;if(!pending)return"";return`<dialog class="wpb-upgrade-dialog wpb-reset-dialog" aria-labelledby="wpbResetTitle" aria-describedby="wpbResetDescription"><h2 id="wpbResetTitle">${t("resetTitle")}</h2><p id="wpbResetDescription">${t("resetBody",{n:pending.count})}</p><p class="wpb-status" role="status">${pending.error||""}</p><div class="wpb-dialog-actions"><button class="wpb-btn alt" data-a="cancel-reset" autofocus>${t("cancel")}</button><button class="wpb-btn wpb-danger" data-a="confirm-reset">${t("resetConfirm")}</button></div></dialog>`}
 function dismissReset(){UI.reset=null;render();document.querySelector('.wpb-editor [data-a="reset"]')?.focus({preventScroll:true})}
+function toolButton(a,glyph,disabled=false){
+ return `<button type="button" class="wpb-btn alt wpb-tool" data-a="${a}" title="${t(a)}" aria-label="${t(a)}" ${disabled?"disabled":""}><span aria-hidden="true">${glyph}</span></button>`;
+}
+function tools(){
+ const selected=UI.selection,actor=CHARACTERS[selected?.kind],editable=actor||selected?.kind==="block";
+ const angle=editable&&UI.mode!=="cabin"?selected.rotation:UI.toolRotation;
+ return `<div class="wpb-buildbar">
+  ${toolButton("undo","↶",!undoStack.length)}${toolButton("redo","↷",!redoStack.length)}
+  <button class="wpb-btn alt" data-a="turn" title="${t(actor?"lionFace":"turn")}" aria-label="${t(actor?"lionFace":"turn")}"><span aria-hidden="true">⟳</span> ${clean(angle)%4*90}°</button>
+  <button class="wpb-btn alt" data-a="remove" ${editable?"":"disabled"}>${t("remove")}</button>
+ </div>
+ ${actor?`<div class="wpb-poses">${characterActions()}</div>`:""}`;
+}
+function modes(s){
+ const mode=UI.mode||"place",plan=UI.plan;
+ return `<div class="wpb-modes">${["place","replace","cabin"].map(k=>`<button class="wpb-btn alt" data-a="mode" data-type="${k}" aria-pressed="${mode===k}">${t(k)}</button>`).join("")}</div>
+ <div class="wpb-editor-stock">${icon()} <strong dir="ltr">${s.castleMaterials}${plan.cells.length&&!plan.reason?" → "+(s.castleMaterials-plan.cost):""}</strong>
+ <span role="status" class="wpb-status" aria-live="polite">${UI.status||plan.hint}</span></div>
+ ${mode==="replace"?`<div class="wpb-paint"><button class="wpb-btn alt" data-a="group" aria-pressed="${!!UI.group}">${UI.group?"✓ ":""}${t("group")}</button><button class="wpb-btn" data-a="apply" ${plan.changed?"":"disabled"}>${t("apply")}${plan.ids?" × "+plan.ids.size:""}</button></div>`:""}
+ ${tools()}
+ ${mode==="cabin"?`<button class="wpb-btn wpb-build-cabin" data-a="build-cabin" ${plan.reason||!plan.cells.length?"disabled":""}>${t("place")} · ${t("cabin")} ${icon()} × ${cabinCost}</button>`:""}`;
+}
 function render(){
  const m=document.querySelector("#weightplayCastle");if(!m)return;
  // Hidden refreshes defer their scene work until Game World returns.
  if(!worldHallActive()){worldHallNeedsRender=true;syncWorldHall();return}
  m.hidden=false;m.inert=false;worldHallNeedsRender=false;
  const mode=UI?.edit?"editor":"overview",camera=scene?.mode===mode?{yaw:scene.yaw,pitch:scene.pitch,zoom:scene.zoom,target:[...scene.target],autoCamera:scene.autoCamera,needsFit:scene.needsFit}:null,active=document.activeElement?.dataset||{},scroll=document.querySelector(".wpb-editor .wpb-side")?.scrollTop||0;
+ if(UI&&(UI.mode!=="replace"||UI.selection?.kind!=="block"))UI.paintType=null;
  if(!UI){UI={type:"stone",selection:null,edit:false,status:"",upgrade:null,toolRotation:0,infoOpen:false};m.className="wpb"}
  const s=read(),r=dailyRewardState(),w=window.WeightPlayWallet?.read?.()||{diamonds:0},level=worldLevel(s);m.dir=loc()==="ar"?"rtl":"ltr";
+ UI.plan=UI.edit?preview(readBuild(),s):null;
  m.innerHTML=`<div class="wpb-head"><div class="wpb-title"><small>WEIGHTPLAY</small><h2 id="wpCastleTitle" data-runtime-localize="off">${t("title")}</h2><p>${t("intro")}</p></div></div>
  <div class="wpb-wallet-row"><span class="wpb-resource" title="${t("diamondBalance")}" aria-label="${t("diamondBalance")} ${w.diamonds}"><span class="wpb-gem" aria-hidden="true"></span><strong>${w.diamonds}</strong></span><span class="wpb-resource" title="${t("available")}" aria-label="${t("available")} ${s.castleMaterials}">${icon()}<strong>${s.castleMaterials}</strong></span><button class="wpb-btn ${r.claimedToday?"is-claimed":""}" data-a="claim" ${r.claimedToday||!r.available||!window.WeightPlayWallet?"disabled":""}>${r.claimedToday?t("claimed"):t("claim",{n:r.amount})}</button></div>
- ${UI.edit?`<dialog class="wpb-editor" aria-labelledby="wpbEditorTitle"><header class="wpb-editor-head"><h2 id="wpbEditorTitle">${t("edit")}</h2><button class="wpb-btn alt" data-a="close" autofocus>${t("close")} ×</button></header>`:""}<div class="wpb-main"><div class="wpb-scene ${UI.growing>Date.now()?"is-growing":""}"><canvas aria-label="${t("title")}" title="${UI.edit?t("doubleClickHint"):t("title")}" tabindex="0"></canvas><div class="wpb-note">${t("level",{n:level})} · ${landSize(level)}×${landSize(level)} · ${t("rotate")}</div></div>
+ ${UI.edit?`<dialog class="wpb-editor" aria-labelledby="wpbEditorTitle"><header class="wpb-editor-head"><h2 id="wpbEditorTitle">${t("edit")}</h2><button class="wpb-btn alt" data-a="close" autofocus>${t("close")} ×</button></header>`:""}<div class="wpb-main"><div class="wpb-scene ${UI.growing>Date.now()?"is-growing":""}"><canvas aria-label="${t("title")}" title="${UI.edit?t("doubleClickHint"):t("title")}" tabindex="0"></canvas><div class="wpb-note">${t("level",{n:level})} · ${landSize(level)}×${landSize(level)} · ${t("rotate")}</div>${UI.edit?`<div class="wpb-camera">${UI.selection?.center?toolButton("focus","◎"):""}${toolButton("zoomOut","−")}${toolButton("fit","⌖")}${toolButton("zoomIn","+")}</div>`:""}</div>
  <div class="wpb-side">${upgradeCard(s)}
- ${UI.edit?`<section class="wpb-card wpb-builder"><p class="wpb-touch-help">${t("pickFace")}</p><div class="wpb-editor-stock">${icon()} <strong>${s.castleMaterials}</strong></div><div class="wpb-mats wpb-character-row">${CHARACTER_TYPES.map(kind=>`<button class="wpb-btn alt wpb-material ${UI.selection?.kind===kind?"sel":""}" data-a="character" data-type="${kind}" title="${t(kind)}" aria-label="${t(kind)}" aria-pressed="${UI.selection?.kind===kind}"><img src="${CHARACTERS[kind].image}" alt="" width="96" height="96" draggable="false">${readBuild()[kind]?`<span class="wpb-character-placed" aria-hidden="true">✓</span>`:""}</button>`).join("")}</div><div class="wpb-mats">${materials.map(({id,level:required})=>{const locked=level<required;return `<button class="wpb-btn alt wpb-material ${UI.type===id&&!CHARACTERS[UI.selection?.kind]?"sel":""} ${locked?"is-locked":""}" data-a="mat" data-type="${id}" title="${t(id)}${locked?` · ${t("unlockAt",{n:required})}`:""}" aria-label="${t(id)}${locked?` · ${t("unlockAt",{n:required})}`:""}" aria-disabled="${locked}">${materialImage(id)}${locked?`<span class="wpb-material-lock"><span aria-hidden="true">🔒</span> Lv.${required}</span>`:""}</button>`}).join("")}</div><div class="wpb-buildbar"><button class="wpb-btn alt" data-a="turn" title="${t(CHARACTERS[UI.selection?.kind]?"lionFace":"turn")}" aria-label="${t(CHARACTERS[UI.selection?.kind]?"lionFace":"turn")}"><span aria-hidden="true">⟳</span> ${clean(UI.selection?.kind==="block"||CHARACTERS[UI.selection?.kind]?UI.selection.rotation:UI.toolRotation)%4*90}°</button><button class="wpb-btn alt" data-a="remove" ${UI.selection?.kind!=="block"&&!CHARACTERS[UI.selection?.kind]?"disabled":""}>${t("remove")}</button>${characterActions()}<button class="wpb-btn alt wpb-reset-entry" data-a="reset" aria-haspopup="dialog" ${!readBuild().blocks.length&&!placedCharacters(readBuild()).length?"disabled":""}>${t("resetAll")}</button></div><div class="wpb-status" role="status" aria-live="polite">${UI.status||""}</div></section>`:`<button class="wpb-btn wpb-edit-entry" data-a="edit" aria-haspopup="dialog">${t("edit")} <span aria-hidden="true">▦</span></button>`}</div></div>${UI.edit?"</dialog>":""}<div class="wpb-badges">${t("owned")} <strong>${ownedBlocks(s)}</strong> · ${t("land")} ${landSize(level)}×${landSize(level)}</div>${levelGuide(s)}${upgradeDialog()}${resetDialog()}`;
+ ${UI.edit?`<section class="wpb-card wpb-builder">${modes(s)}<div class="wpb-mats wpb-character-row">${CHARACTER_TYPES.map(kind=>`<button class="wpb-btn alt wpb-material ${UI.selection?.kind===kind?"sel":""}" data-a="character" data-type="${kind}" title="${t(kind)}" aria-label="${t(kind)}" aria-pressed="${UI.selection?.kind===kind}"><img src="${CHARACTERS[kind].image}" alt="" width="96" height="96" draggable="false">${readBuild()[kind]?`<span class="wpb-character-placed" aria-hidden="true">✓</span>`:""}</button>`).join("")}<button class="wpb-btn alt wpb-reset-entry" data-a="reset" aria-haspopup="dialog" ${!readBuild().blocks.length&&!placedCharacters(readBuild()).length?"disabled":""}>${t("resetAll")}</button></div><div class="wpb-mats" ${UI.mode==="cabin"?"hidden":""}>${materials.map(({id,level:required})=>{const locked=level<required;return `<button class="wpb-btn alt wpb-material ${(UI.mode==="replace"?(UI.group?UI.plan.type:UI.selection?.type):UI.type)===id&&!CHARACTERS[UI.selection?.kind]?"sel":""} ${locked?"is-locked":""}" data-a="mat" data-type="${id}" title="${t(id)}${locked?` · ${t("unlockAt",{n:required})}`:""}" aria-label="${t(id)}${locked?` · ${t("unlockAt",{n:required})}`:""}" aria-disabled="${locked}">${materialImage(id)}${locked?`<span class="wpb-material-lock"><span aria-hidden="true">🔒</span> Lv.${required}</span>`:""}</button>`}).join("")}</div></section>`:`<button class="wpb-btn wpb-edit-entry" data-a="edit" aria-haspopup="dialog">${t("edit")} <span aria-hidden="true">▦</span></button>`}</div></div>${UI.edit?"</dialog>":""}<div class="wpb-badges">${t("owned")} <strong>${ownedBlocks(s)}</strong> · ${t("land")} ${landSize(level)}×${landSize(level)}</div>${levelGuide(s)}${upgradeDialog()}${resetDialog()}`;
  editorScroll(UI.edit||!!UI.upgrade||!!UI.reset);const guide=m.querySelector(".wpb-level-guide");guide?.addEventListener("toggle",()=>{UI.infoOpen=guide.open});
  const dialog=m.querySelector(".wpb-editor");
  if(dialog){dialog.showModal();dialog.querySelector(".wpb-side").scrollTop=scroll;dialog.addEventListener("cancel",e=>{e.preventDefault();closeEditor()});dialog.addEventListener("click",e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeEditor()});const target=[...dialog.querySelectorAll("[data-a]")].find(x=>x.dataset.a===active.a&&x.dataset.type===active.type&&x.dataset.action===active.action);target?.focus({preventScroll:true})}
  const upgrade=m.querySelector(".wpb-upgrade-dialog:not(.wpb-reset-dialog)");if(upgrade){upgrade.showModal();upgrade.addEventListener("cancel",e=>{e.preventDefault();dismissUpgrade()});upgrade.querySelector(`[data-a="${UI.upgrade.completed?"dismiss-upgrade":"confirm-upgrade"}"]`)?.focus({preventScroll:true})}
  const reset=m.querySelector(".wpb-reset-dialog");if(reset){reset.showModal();reset.addEventListener("cancel",e=>{e.preventDefault();dismissReset()});reset.querySelector('[data-a="cancel-reset"]')?.focus({preventScroll:true})}
- scene?.dispose();try{scene=new Scene(m.querySelector("canvas"));if(camera){Object.assign(scene,camera);scene.draw()}}catch{scene=null}
+ // Keep the renderer, camera and character clock alive through toolbar changes.
+ if(camera&&!scene.gl.isContextLost()){
+  scene.setActive(true);
+  m.querySelector("canvas").replaceWith(scene.c);
+  scene.draw();
+  if(!scene.raf&&placedCharacters(readBuild()).length&&!scene.reducedMotion.matches)scene.animate();
+ }else{
+  scene?.dispose();try{scene=new Scene(m.querySelector("canvas"));if(camera){Object.assign(scene,camera);scene.draw()}}catch{scene=null}
+ }
  m.onclick=async e=>{if(!worldHallActive())return;const q=e.target.closest("[data-a]");if(!q||q.disabled)return;const a=q.dataset.a;UI.mouseTap=null;
+ if(a==="mode"){
+  UI.group=false;UI.paintType=null;UI.mode=q.dataset.type;UI.status="";if(UI.mode==="cabin"&&UI.selection?.kind!=="ground")UI.selection=null;render();return
+ }
+ if(a==="group"){UI.group=!UI.group;UI.paintType=null;UI.status="";render();return}
+ if(a==="apply"){applyPaint();render();return}
+ if(a==="focus"&&scene&&UI.selection?.center){
+  scene.autoCamera=false;scene.needsFit=false;scene.target=[...UI.selection.center];scene.zoom=6;
+  if(CHARACTERS[UI.selection.kind]){scene.pitch=.32;scene.yaw=clean(UI.selection.rotation)*Math.PI/2+.35}
+  scene.draw();return
+ }
+ if(a==="build-cabin"){if(UI.mode==="cabin")buildCabin();render();return}
+ if(a==="undo"||a==="redo"){restoreLayout(a==="redo");render();return}
+ if(["zoomIn","zoomOut","fit"].includes(a)&&scene){
+  if(a==="fit"){scene.autoCamera=true;scene.needsFit=true;scene.yaw=.52;scene.pitch=.62}
+  else{scene.autoCamera=false;scene.zoom=Math.max(6,Math.min(140,scene.zoom*(a==="zoomIn"?.8:1.25)))}
+  scene.draw();return
+ }
  if(a==="reset"&&UI.edit){const b=readBuild();if(b.available===false){UI.status=t("save");render();return}UI.reset={signature:layoutSignature(b),count:b.blocks.length};render();return}
  if(a==="cancel-reset"){dismissReset();return}
  if(a==="confirm-reset"&&UI.reset){const z=resetWorld(UI.reset.signature);if(z.reset){UI.reset=null;UI.selection=null;UI.status=t("resetDone",{n:z.recovered});if(scene?.autoCamera)scene.needsFit=true}else UI.reset.error=t(z.reason==="stale"?"resetStale":"save");render();return}
- if(a==="edit"){UI.edit=true;UI.selection=null;UI.status="";render();return}
+ if(a==="edit"){UI.group=false;UI.paintType=null;UI.edit=true;UI.mode="place";UI.selection=null;UI.status="";render();return}
  if(a==="close"){closeEditor();return}
  if(a==="claim"){const z=await claimDailyReward();UI.status=z.claimed?"✓":t("save");render();return}
  if(a==="upgrade"){const current=read(),next=nextWorldLevel(current);if(next&&ownedBlocks(current)>=next.required){UI.upgrade={before:worldLevel(current),after:next.level,completed:false};render()}return}
  if(a==="dismiss-upgrade"){dismissUpgrade();return}
  if(a==="confirm-upgrade"&&UI.upgrade&&!UI.upgrade.completed){const pending=UI.upgrade,z=upgradeWorld(pending.after);if(z.upgraded){UI.upgrade={...pending,completed:true};UI.growing=Date.now()+900;if(scene?.autoCamera)scene.needsFit=true}else UI.upgrade={...pending,error:z.reason==="not-enough"?t("need",{n:Math.max(0,z.required-ownedBlocks(z.store))}):t("save")};render();return}
- if(a==="character"){const kind=q.dataset.type;if(!CHARACTERS[kind])return;const current=readBuild()[kind],target=lionTarget(UI.selection);if(target){const z=setCharacter(kind,{...target,rotation:current?.rotation||0,action:current?.action||CHARACTERS[kind].actions[0]});if(z.saved)UI.selection=characterSelection(kind,z.character);UI.status=z.saved?"":constructionError(z.reason)}else if(current){UI.selection=characterSelection(kind,current);UI.status=""}else UI.status=t("characterPlaceHint");render();return}
- if(a==="character-action"){const kind=UI.selection?.kind,current=readBuild()[kind];if(!CHARACTERS[kind]||!current||!CHARACTERS[kind].actions.includes(q.dataset.action))return;const z=setCharacter(kind,{...current,action:q.dataset.action});if(z.saved)UI.selection=characterSelection(kind,z.character);UI.status=z.saved?"":constructionError(z.reason);render();return}
- if(a==="mat"){const material=materials.find(m=>m.id===q.dataset.type);if(!material)return;if(worldLevel()<material.level){UI.status=t("unlockAt",{n:material.level});render();return}UI.type=material.id;const selected=UI.selection,target=faceTarget(selected);if(!selected){UI.status=t("pickFace");render();return}if(!target){UI.status=t("invalid");render();return}const rotation=clean(UI.toolRotation)%4,z=place(UI.type,target.x,target.y,target.z,rotation);if(z.placed)UI.selection={kind:"block",id:z.id,type:UI.type,...target,rotation,...voxelBox({...target,rotation}),normal:selected.normal};UI.status=z.placed?"✓":constructionError(z.reason,z.level);render();return}
- if(a==="turn"){if(CHARACTERS[UI.selection?.kind]){const kind=UI.selection.kind,current=readBuild()[kind];if(!current)return;const z=setCharacter(kind,{...current,rotation:(current.rotation+1)%4});if(z.saved)UI.selection=characterSelection(kind,z.character);UI.status=z.saved?"":constructionError(z.reason)}else if(UI.selection?.kind==="block"){const z=turnBlock(UI.selection.id);if(z.rotated){UI.toolRotation=z.rotation;UI.selection={...UI.selection,...z.block,...voxelBox(z.block)};UI.status=t("turned",{n:z.rotation*90})}else UI.status=constructionError(z.reason)}else{UI.toolRotation=(clean(UI.toolRotation)+1)%4;UI.status=t("turned",{n:UI.toolRotation*90})}render();return}
+ if(a==="character"){UI.mode="place";const kind=q.dataset.type;if(!CHARACTERS[kind])return;const current=readBuild()[kind],target=lionTarget(UI.selection);if(target){const z=setCharacter(kind,{...target,rotation:current?.rotation||0,action:current?.action||CHARACTERS[kind].actions[0]});if(z.saved)UI.selection=characterSelection(kind,z.character);UI.status=z.saved?"":constructionError(z.reason)}else if(current){UI.selection=characterSelection(kind,current);UI.status=""}else UI.status=t("characterPlaceHint");render();return}
+ if(a==="character-action"){const kind=UI.selection?.kind,current=readBuild()[kind];if(!CHARACTERS[kind]||!current||!CHARACTERS[kind].actions.includes(q.dataset.action))return;const z=setCharacter(kind,{...current,action:q.dataset.action});if(z.saved)UI.selection=characterSelection(kind,z.character);UI.status=z.saved?t(kind+q.dataset.action[0].toUpperCase()+q.dataset.action.slice(1)):constructionError(z.reason);render();return}
+ if(a==="mat"){const material=materials.find(m=>m.id===q.dataset.type);if(!material)return;if(worldLevel()<material.level){UI.status=t("unlockAt",{n:material.level});render();return}UI.type=material.id;if(UI.mode==="replace"){if(UI.group){UI.paintType=UI.type;UI.status=""}else replaceMaterial(UI.type);render();return}const selected=UI.selection,target=faceTarget(selected);if(!selected){UI.status=t("pickFace");render();return}if(!target){UI.status=t("invalid");render();return}const rotation=clean(UI.toolRotation)%4,z=place(UI.type,target.x,target.y,target.z,rotation);if(z.placed)UI.selection={kind:"block",id:z.id,type:UI.type,...target,rotation,...voxelBox({...target,rotation}),normal:selected.normal};UI.status=z.placed?"✓ "+t(UI.type)+" −1":z.reason==="not-enough"?t("noStock"):constructionError(z.reason,z.level);render();return}
+ if(a==="turn"){if(UI.mode==="cabin"&&!CHARACTERS[UI.selection?.kind]){UI.toolRotation=(clean(UI.toolRotation)+1)%4;UI.status="";render();return}if(CHARACTERS[UI.selection?.kind]){const kind=UI.selection.kind,current=readBuild()[kind];if(!current)return;const z=setCharacter(kind,{...current,rotation:(current.rotation+1)%4});if(z.saved)UI.selection=characterSelection(kind,z.character);UI.status=z.saved?"":constructionError(z.reason)}else if(UI.selection?.kind==="block"){const z=turnBlock(UI.selection.id);if(z.rotated){UI.toolRotation=z.rotation;UI.selection={...UI.selection,...z.block,...voxelBox(z.block)};UI.status=t("turned",{n:z.rotation*90})}else UI.status=constructionError(z.reason)}else{UI.toolRotation=(clean(UI.toolRotation)+1)%4;UI.status=t("turned",{n:UI.toolRotation*90})}render();return}
  if(a==="remove"&&CHARACTERS[UI.selection?.kind]){const z=setCharacter(UI.selection.kind,null);if(z.saved)UI.selection=null;UI.status=z.saved?"":constructionError(z.reason);render();return}
- if(a==="remove"&&UI.selection?.kind==="block"){const z=remove(UI.selection.id);if(z.removed)UI.selection=null;UI.status=z.removed?"✓":constructionError(z.reason);render()}
+ if(a==="remove"&&UI.selection?.kind==="block"){const z=remove(UI.selection.id);if(z.removed)UI.selection=null;UI.status=z.removed?"✓ "+t("remove")+" +1":constructionError(z.reason);render()}
  }
 }
 function dismissUpgrade(){UI.upgrade=null;render();const scope=UI.edit?document.querySelector(".wpb-editor"):document.querySelector("#weightplayCastle");(scope?.querySelector('[data-a="upgrade"]:not(:disabled)')||scope?.querySelector(UI.edit?'[data-a="close"]':'[data-a="edit"]'))?.focus({preventScroll:true})}

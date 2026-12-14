@@ -785,6 +785,9 @@
     }
     function syncPlayLayout() {
       playLayoutFrame = 0;
+      // Keep the standard 44px controls outside edge-guard's 20px touch gutter.
+      // This is an inline inset in physical pixels, not a game-specific size.
+      const headerInset = window.matchMedia('(any-pointer: coarse)').matches ? 22 : 12;
       for (const name of ['stage','battle']) {
         const entry=entries[name];
         if (active!==name || !entry?.root.getClientRects().length || !entry.root.offsetWidth) {
@@ -809,7 +812,7 @@
           node.style.setProperty('--wp-frame-header-height',`${56*inverse}px`,'important');
           node.style.setProperty('--wp-play-unit',`${inverse}px`);
           node.style.setProperty('--wp-play-control',`${48*inverse}px`);
-          node.style.setProperty('--wp-frame-header-inset',`${12*inverse}px`);
+          node.style.setProperty('--wp-frame-header-inset',`${headerInset*inverse}px`);
           node.style.setProperty('--wp-frame-header-gap',`${8*inverse}px`);
         }
         // The Stage action lane is a fixed part of the shared composition.

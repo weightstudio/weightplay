@@ -87,6 +87,24 @@ const translationGroups = [
       "ar": "اهزم الأعداء المحددين وعد إلى المخيم.|أنفق الشظايا على المحطة التالية قبل التقدم. المخيم يشفي والفانوس يقوّي الضربة الأولى.|اضغط تقدّم. عندما يستعد العدو للضرب تصدّ ثم اضرب ردًا عليه. يمكنك استخدام T وG وF أيضًا.|اهزم عددًا كافيًا وعد. استعمل الشظايا التي كسبتها في المحطات التالية.|اضغط تقدّم للوصول إلى المحطة الأولى.|اضغط اضرب لهزيمة الشوكة وكسب شظية.|يستعيد نقطتي صحة كلما وصلت.|الضربة الأولى +1، تتجاوز الدرع وتقاطع الضربات القوية.|يبدأ العدو بصحة أقل بنقطة ويضرب أقوى أولًا. تكسب شظية إضافية.|يحمي شظية من الانجراف مع المد.|تجاوز المحطة التالية مرة واحدة. لن تُحسب هزيمتها ولن تكسب شظيتها.|عتاد الدورية العادي.|بعد الصدّ يسبب الهجوم المضاد التالي ضررًا إضافيًا بنقطة.|خذ درعًا عند محطة فيها فانوس. يصدّ الهجوم التالي الذي كان سيصيبك.|في الدورة الأولى يشفي المخيم نقطة صحة إضافية.|ضوء كهرماني أعمق لفانوس الدرب.|هل يمكن نقل علامة؟|لكل محطة علامة واحدة. أعد المحاولة لتغيير ترتيبها.|كيف أحصل على المعدات؟|أكمل الدروب 5 و15 و31 ثم اختر قطعة من المعدات.",
     },
   },
+  {
+    "keys": "burst burstEffect plankEffect turns stop fastHint slopeHint guardHint",
+    "rows": {
+      "zh-Hant": "破陣|每圈一次，耗 1 生命和 1 晶片，穿甲打 4。|漲潮保住 1 晶片，首擊穿甲並多打 1。|回合|站點|把破陣留給鐵角或霧靈。|先補血，再踏上凹坡。|重擊前先招架，再出手反擊。",
+      "zh-Hans": "破阵|每圈一次，耗 1 生命和 1 晶片，穿甲打 4。|涨潮保住 1 晶片，首击穿甲并多打 1。|回合|站点|把破阵留给铁角或雾灵。|先补血，再踏上凹坡。|重击前先招架，再出手反击。",
+      "en": "Surge|Once per lap, pay 1 health and 1 shard to deal 4 through armor.|At high tide save 1 shard. Your first hit ignores armor and deals +1.|Turns|Stop|Save Surge for foes with 4 health.|Heal before the hollow.|Block heavy hits, then counter.",
+      "ja": "突破|各周に1回、体力1と欠片1で防御を無視して4ダメージ。|満潮時に欠片1個を守り、初撃は防御を無視して威力+1。|ターン|地点|体力4の敵に突破を使おう。|くぼみの前に回復しよう。|強打を防いでから反撃しよう。",
+      "ko": "돌파|바퀴마다 한 번, 체력 1과 조각 1로 방어를 무시하고 피해 4를 줍니다.|밀물에 조각 1개를 지키고 첫 타격에 방어 무시와 피해 +1을 얻습니다.|턴|지점|체력이 4인 적에게 돌파를 쓰세요.|움푹 팬 곳에 가기 전에 회복하세요.|강한 공격을 막고 반격하세요.",
+      "es": "Carga|Una vez por vuelta, gasta 1 de vida y 1 esquirla para infligir 4 sin importar la armadura.|Con marea alta salvas 1 esquirla. El primer golpe ignora la armadura e inflige +1.|Turnos|Parada|Reserva Carga para rivales con 4 de vida.|Cúrate antes de la hondonada.|Bloquea el golpe fuerte y contraataca.",
+      "pt-BR": "Carga|Uma vez por volta, gaste 1 de vida e 1 fragmento para causar 4 de dano ignorando a armadura.|Na maré alta, salve 1 fragmento. O primeiro golpe ignora a armadura e causa +1 de dano.|Turnos|Parada|Guarde a carga para inimigos com 4 de vida.|Recupere vida antes da depressão.|Bloqueie o golpe forte e contra-ataque.",
+      "fr": "Percée|Une fois par tour de piste, dépensez 1 vie et 1 éclat pour infliger 4 dégâts sans tenir compte de l’armure.|À marée haute, gardez 1 éclat. Le premier coup traverse l’armure et inflige +1 dégât.|Actions|Étape|Gardez la percée pour les ennemis à 4 PV.|Soignez-vous avant le creux.|Parez le coup lourd puis ripostez.",
+      "de": "Ansturm|Einmal pro Runde für 1 Leben und 1 Splitter 4 Schaden durch die Rüstung hindurch verursachen.|Bei Flut bleibt 1 Splitter erhalten. Der erste Schlag ignoriert Rüstung und verursacht +1 Schaden.|Züge|Station|Spare den Ansturm für Gegner mit 4 Leben auf.|Heile dich vor der Senke.|Blocke schwere Schläge und kontere.",
+      "it": "Carica|Una volta a giro, spendi 1 vita e 1 frammento per infliggere 4 danni ignorando l’armatura.|Con l’alta marea salvi 1 frammento. Il primo colpo ignora l’armatura e infligge +1 danno.|Turni|Tappa|Usa la carica sui nemici con 4 punti vita.|Curati prima della conca.|Para il colpo pesante e contrattacca.",
+      "ru": "Рывок|Раз за круг потратьте 1 ед. здоровья и 1 осколок, чтобы нанести 4 урона сквозь броню.|В прилив сохраняет 1 осколок. Первый удар пробивает броню и наносит на 1 урона больше.|Ходы|Точка|Берегите рывок для врагов с 4 ед. здоровья.|Восстановите здоровье до впадины.|Блокируйте сильный удар и контратакуйте.",
+      "hi": "धावा|हर चक्कर में एक बार 1 जीवन और 1 टुकड़ा खर्च कर कवच के पार 4 क्षति दें।|ज्वार में 1 टुकड़ा बचाएँ। पहला वार कवच को भेदकर 1 अतिरिक्त क्षति देता है।|चालें|पड़ाव|4 जीवन वाले दुश्मन पर धावा बोलें।|गड्ढे से पहले जीवन बढ़ाएँ।|भारी वार रोकें और पलटवार करें।",
+      "ar": "اندفاع|مرة في كل دورة، أنفق نقطة صحة وشظية لتلحق 4 نقاط ضرر تتجاوز الدرع.|عند المد تحافظ على شظية. تتجاوز الضربة الأولى الدرع وتزيد الضرر نقطة واحدة.|الأدوار|محطة|احتفظ بالاندفاع لخصم لديه 4 نقاط صحة.|استعد صحتك قبل المنخفض.|تصدَّ للضربة القوية ثم هاجم."
+    }
+  },
 ];
 
 const descriptions = {
@@ -115,4 +133,3 @@ export const words = Object.fromEntries(Object.keys(routes).map(locale => {
   }
   return [locale, copy];
 }));
-

@@ -33,7 +33,7 @@ export function start(stage, kit = 'base') {
   return {
     stage, kit, hp: stage.maxHealth, shards: stage.laps + 1,
     marks: Array(stage.sites.length).fill(null), lap: 0, site: -1, wins: 0, skipped: false,
-    result: '', reason: '', foe: null, bossCleared: false, turns: 0, ward: false,
+    result: '', reason: '', foe: null, bossCleared: false, turns: 0, ward: false, burstUsed: false,
   };
 }
 
@@ -57,6 +57,9 @@ export function intent(run) {
 
 export function legal(run, action) {
   if (run.result) return false;
+  if (run.foe && action === 'burst') {
+    return run.stage.id >= 6 && !run.burstUsed && !run.foe.counter && run.hp > 1 && run.shards > 0;
+  }
   if (run.foe) return action === 'strike' || (run.stage.id>=4 && action === 'guard' && intent(run).hit > 0 && !run.foe.counter);
   if (action === 'trail') return true;
   const site = preview(run);
@@ -76,6 +79,7 @@ export function legal(run, action) {
 function arrive(run, next, events) {
   if (!next) {
     run.lap++;
+    run.burstUsed = false;
     run.site = -1;
     if (run.lap === run.stage.laps) {
       const cleared = run.wins >= run.stage.required && (!run.stage.boss || run.bossCleared);
@@ -108,7 +112,8 @@ function arrive(run, next, events) {
     run.reason = 'hollow';
   } else if (next.enemy !== '.') {
     const health = foes[next.enemy].health - Number(next.mark === 'lure');
-    run.foe = { code: next.enemy, hp: health, max: health, mark: next.mark, turn: 0, counter: false, lit: next.mark === 'lantern' };
+    run.foe = { code: next.enemy, hp: health, max: health, mark: next.mark, turn: 0, counter: false, lit: next.mark === 'lantern',
+      surge: next.terrain === 't' && next.high && next.mark === 'plank' };
     if (next.enemy === 'b') events.push({ kind: 'boss' });
   }
 }
@@ -123,12 +128,21 @@ function fight(run, action, events) {
     events.push({ kind: 'block', amount: cue.hit });
     return;
   }
-  const damage = 2 + (foe.counter ? 1 + Number(run.kit === 'bracer') : 0) + Number(foe.lit)
-    - (foe.lit ? 0 : (cue.armor ?? 0));
-  events.push({ kind: foe.counter ? 'counter' : 'strike', amount: damage });
+  const burst = action === 'burst';
+  if (burst) {
+    run.shards--;
+    run.hp--;
+    run.burstUsed = true;
+    events.push({ kind: 'spent' });
+  }
+  const opening = foe.lit || foe.surge;
+  const damage = burst ? 4 : 2 + (foe.counter ? 1 + Number(run.kit === 'bracer') : 0)
+    + (opening ? 1 : -(cue.armor ?? 0));
+  events.push({ kind: burst ? 'burst' : foe.counter ? 'counter' : 'strike', amount: damage });
   foe.hp = Math.max(0, foe.hp - damage);
   const interrupted = foe.lit && cue.name === 'heavy';
   foe.lit = false;
+  foe.surge = false;
   foe.counter = false;
   foe.turn++;
   if (foe.hp === 0) {
@@ -189,5 +203,5 @@ export function stars(run) {
 export function previewAction(run,action){
   const draft={...run,marks:run.marks.slice(),foe:run.foe&&{...run.foe}};
   const effects=act(draft,action);
-  return effects?{hp:draft.hp,shards:draft.shards,damage:effects.find(e=>['strike','counter'].includes(e.kind))?.amount??0}:null;
+  return effects?{hp:draft.hp,shards:draft.shards,damage:effects.find(e=>['strike','counter','burst'].includes(e.kind))?.amount??0}:null;
 }
