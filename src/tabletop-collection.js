@@ -162,20 +162,12 @@
     img.width = img.height = 64;
     return img;
   }
-  function decorateEntry(entry, {locale, state}) {
-    const control = entry.querySelector("button");
-    if (!control) return;
-    const t = text[locale] || text.en;
-    const count = Math.min(state.eventGames.length, items.length);
-    const label = control.children[1], emblem = control.firstElementChild;
-    if (!label || !emblem) return;
-    if (!emblem.querySelector("img")) {
-      const icon = trophy();
-      icon.width = icon.height = 40;
-      emblem.replaceChildren(icon);
-    }
-    label.textContent = t.title + " · " + count + "/" + items.length;
-    control.setAttribute("aria-label", label.textContent);
+  function entrySummary(entry, {locale, state}) {
+    return {
+      title: (text[locale] || text.en).title,
+      count: Math.min(state.eventGames.length, items.length), total: items.length,
+      image: trophy()
+    };
   }
 
   function gameShelf(host, locale, completed, view) {
@@ -396,7 +388,7 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",populate,{once:true});
     else populate();
   }
-  const registration = {id:"tabletop",items,render,decorateEntry};
+  const registration = {id:"tabletop",items,render,entrySummary};
   function register() {
     const api = window.WeightPlayCollections;
     if (api?.register) {

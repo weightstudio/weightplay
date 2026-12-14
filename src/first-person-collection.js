@@ -78,29 +78,14 @@
   function icon(index) {
     const img=el('img','');img.alt='';img.src=badges[index] || badges[0];return img;
   }
-  function decorateEntry(entry,{locale,state}) {
-    const t=copy(locale),button=entry.querySelector('button'), [face,label]=button.children;
+  function entrySummary(entry,{locale,state}) {
     const [,world,tier]=(state.pin || '').split(':');
     const featured=games().find(game=>game.id===world);
-    const medal=icon(featured ? milestones.indexOf(Number(tier)) : 0);
-    const inset=el('span','');
-    inset.style.cssText='width:32px;height:32px;display:grid;place-items:center;border-radius:4px';
-    if(featured){
-      inset.style.background='center / cover url("/'+featured.art.background.replace(/^\//,'')+'")';
-      inset.style.placeItems='end';
-    }
-    medal.width=medal.height=featured?19:28;
-    medal.style.filter='drop-shadow(0 1px 2px #052734)';
-    inset.append(medal);face.replaceChildren(inset);
-    const summary=t[0]+'　'+unlocked(state).length+'/'+(games().length*milestones.length);
-    label.textContent=summary;
-    label.style.minWidth='0';label.style.overflowWrap='anywhere';
-    if(featured){
-      const caption=el('small','', (featured.title[locale]||featured.title.en)+' · '+tier);
-      caption.style.cssText='display:block;color:#ffe299;font-size:14px;margin-top:3px';
-      label.append(caption);
-    }
-    button.setAttribute('aria-label',Array.from(label.childNodes,n=>n.textContent).join(' · '));
+    return {
+      title:copy(locale)[0], count:unlocked(state).length, total:games().length*milestones.length,
+      image:icon(featured ? milestones.indexOf(Number(tier)) : 0),
+      detail:featured ? (featured.title[locale]||featured.title.en)+' · '+tier : ''
+    };
   }
   const css=`
     .wpf-book,.wpf-book *{box-sizing:border-box}
@@ -225,5 +210,5 @@
     }
     root.replaceChildren(el('style','',css),book);
   }
-  window.WeightPlayCollections.register({id,items:[],sources,readProgress,unlocked,render,decorateEntry,label:locale=>copy(locale)[0]});
+  window.WeightPlayCollections.register({id,items:[],sources,readProgress,unlocked,render,entrySummary,label:locale=>copy(locale)[0]});
 })();

@@ -9325,3 +9325,54 @@ select,
   .kids-lobby-page .kids-topic-shortcuts button { font-size: 9px; }
   .kids-lobby-page .kids-topic-shortcuts .filter-label { font-size: 9px; }
 }
+
+/* All collection launchers share one grid. Halls supply palette and artwork. */
+.lobby-page [data-weightplay-collection-entry] {
+  --entry-art: 36px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto 12px;
+}
+@media (max-width: 720px) {
+  .lobby-page [data-weightplay-collection-entry] { max-width: calc(100vw - 28px); }
+}
+.lobby-page [data-weightplay-collection-entry] > button {
+  appearance: none;
+  display: grid;
+  grid-template-columns: var(--entry-art) minmax(0, 1fr) auto 16px;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 56px;
+  padding: 0 12px;
+  margin: 0;
+  border: 1px solid var(--lobby-skin-line, #c0cda4);
+  border-radius: 6px;
+  box-shadow: none;
+  background: var(--lobby-skin-panel, #fff9e9);
+  color: var(--hall-text, #244a38);
+  font: 650 14px/1.25 system-ui, sans-serif;
+  text-align: start;
+  cursor: pointer;
+}
+.lobby-page .wpc-entry-icon {
+  display: grid;
+  place-items: center;
+  width: var(--entry-art);
+  height: var(--entry-art);
+  border-radius: 4px;
+  background: var(--lobby-skin-selected, #ffedc4);
+  overflow: hidden;
+}
+.lobby-page .wpc-entry-icon > * {
+  display: block;
+  width: var(--entry-art);
+  height: var(--entry-art);
+  object-fit: contain;
+}
+.lobby-page .wpc-entry-label { min-width: 0; overflow-wrap: anywhere; }
+.lobby-page .wpc-entry-label + bdi { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lobby-page .wpc-entry-arrow { text-align: center; font: 700 24px/1 system-ui, sans-serif; }
+.lobby-page [data-weightplay-collection-entry] > button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.lobby-page [data-weightplay-collection-entry] > button:active { filter: brightness(1.14); }

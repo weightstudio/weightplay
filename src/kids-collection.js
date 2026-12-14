@@ -45,7 +45,7 @@
     plain:text('Plain page','空白頁','空白页','無地','기본 페이지','Página lisa','Página lisa','Page unie','Leere Seite','Pagina vuota','Пустая страница','सादा पन्ना','صفحة فارغة'),
     hint:text('Drag to move or use the arrow keys.','拖曳或按方向鍵移動。','拖动或按方向键移动。','ドラッグか矢印キーで移動。','드래그하거나 방향키로 움직여요.','Arrastra o usa las flechas.','Arraste ou use as setas.','Fais glisser ou utilise les flèches.','Ziehen oder Pfeiltasten nutzen.','Trascina o usa le frecce.','Перетащи или нажми стрелки.','खींचें या तीर कुंजियाँ दबाएँ।','اسحب أو استخدم مفاتيح الأسهم.'),
   };
-  function decorateEntry(entry,{locale,state}) {
+  function entrySummary(entry,{locale,state}) {
     if (!entry.querySelector('.kca-lobby-style')) {
       const style=document.createElement('style');
       style.className='kca-lobby-style';
@@ -71,22 +71,11 @@
 .kids-lobby-page #gameGrid .game-card .game-card-play-tag{display:none!important}
 .kids-lobby-page #gameGrid .game-card .favorite-toggle{min-width:44px;min-height:44px}
 .kids-lobby-page #gameGrid .game-card:focus-visible{outline:4px solid #216052;outline-offset:2px}
-.kids-lobby-page [data-weightplay-collection-entry=kids]{order:2;margin:0 0 10px!important}
-.kids-lobby-page [data-weightplay-collection-entry=kids]>button{min-height:58px!important;padding:5px 12px!important;gap:10px!important;background:linear-gradient(105deg,#fffdf0,#fff1c3)!important;border:2px solid #fffefa!important;border-radius:16px!important;color:#604621!important;box-shadow:0 3px #e7bf78!important;cursor:pointer}
-.kids-lobby-page [data-weightplay-collection-entry=kids]>button:active{transform:translateY(2px)}
-.kids-lobby-page .kca-emblem{flex:0 0 42px!important;height:42px!important;background:#fff!important;overflow:hidden}
-.kids-lobby-page .kca-emblem img{width:100%;height:100%;object-fit:contain}
-.kids-lobby-page .kca-count{display:flex;align-items:center;gap:4px;direction:ltr;font-size:15px;font-weight:850;color:#68451d}
-.kids-lobby-page .kca-track{display:flex;gap:3px;direction:ltr;margin-bottom:2px}
-.kids-lobby-page .kca-track i{width:8px;height:8px;border-radius:50%;border:1px solid #a48553;background:#fff}
-.kids-lobby-page .kca-track i.earned{background:#198055;border-color:#105c39}
-.kids-lobby-page .kca-count{flex-direction:column;line-height:1.1;gap:3px}
-.kids-lobby-page .kca-emblem{background:#ffedc4 url('/assets/animal-word-trails-clue-cards.webp?wp-media=1f5fb70d6860bab9') 33.333% 0/400% 300%!important;border:2px solid white}
-.kids-lobby-page .kca-emblem[data-animal=panda]{background:#ffdeaa!important}
-.kids-lobby-page .kca-emblem[data-animal=turtle]{background-position:100% 100%!important}
-.kids-lobby-page .kca-emblem[data-animal=whale]{background-position:66.667% 50%!important}
-.kids-lobby-page .kca-emblem[data-animal=penguin]{background-position:66.667% 100%!important}
-.kids-lobby-page .kca-entryTitle{min-width:0;overflow-wrap:anywhere;font-size:clamp(14px,3vw,18px)}
+.kids-lobby-page [data-weightplay-collection-entry=kids]{order:2}
+.kids-lobby-page .kca-emblem{background:url('/assets/animal-word-trails-clue-cards.webp?wp-media=1f5fb70d6860bab9') 33.333% 0/400% 300%}
+.kids-lobby-page .kca-emblem[data-animal=turtle]{background-position:100% 100%}
+.kids-lobby-page .kca-emblem[data-animal=whale]{background-position:66.667% 50%}
+.kids-lobby-page .kca-emblem[data-animal=penguin]{background-position:66.667% 100%}
 @media(max-width:440px){
   .kids-lobby-page .lobby-shell{padding-inline:8px}
   .kids-lobby-page .kids-lobby-hero{height:143px}
@@ -103,35 +92,25 @@
   .kids-lobby-page .lobby-shell>*{grid-column:1/-1}
   .kids-lobby-page .lobby-shell>.kids-age-filter,.kids-lobby-page .lobby-shell>.lobby-search-row{grid-column:1}
   .kids-lobby-page .lobby-shell>[data-weightplay-collection-entry=kids],.kids-lobby-page .lobby-shell>.library-tabs{grid-column:2}
-  .kids-lobby-page [data-weightplay-collection-entry=kids]>button{height:100%;min-height:48px!important;padding-block:2px!important}
-  .kids-lobby-page .kca-entryTitle{font-size:14px}
 }`;
       entry.append(style);
     }
-    const button=entry.querySelector('button'), [emblem,title]=button.children;
     const count=Math.min(5,new Set(state.eventGames).size);
-    title.classList.add('kca-entryTitle');
-    title.textContent=(copy[locale]||copy.en).title;
-    emblem.classList.add('kca-emblem');
     const animal=items.filter(i=>i.type==='sticker')[Math.max(0,count-1)];
-    emblem.dataset.animal=animal.art;
-    emblem.innerHTML=animal.art==='panda'?'<img src="/assets/weightplay-character-drum-belly-panda-block-v1.webp?wp-media=1f5fb70d6860bab9" alt="">':'';
-    let meter=button.querySelector('.kca-count');
-    if(!meter){
-      meter=document.createElement('bdi');
-      meter.className='kca-count';
-      meter.setAttribute('aria-hidden','true');
-      meter.innerHTML='<span class="kca-track"></span><span></span>';
-      button.lastElementChild.before(meter);
+    const image=document.createElement(animal.art==='panda'?'img':'span');
+    if(animal.art==='panda'){
+      image.src='/assets/weightplay-character-drum-belly-panda-block-v1.webp?wp-media=1f5fb70d6860bab9';
+      image.alt='';
+    } else {
+      image.className='kca-emblem';
+      image.dataset.animal=animal.art;
     }
-    meter.firstElementChild.innerHTML=Array.from({length:5},(_,i)=>'<i class="'+(i<count?'earned':'')+'"></i>').join('');
-    meter.lastElementChild.textContent=count+'/5';
-    button.setAttribute('aria-label',title.textContent+' · '+count+'/5');
+    return {title:(copy[locale]||copy.en).title,count,total:5,image};
   }
   const register = () => {
     if (!window.WeightPlayCollections || typeof window.WeightPlayCollections.register !== 'function') return false;
     window.WeightPlayCollections.register({
-      id: 'kids', items, decorateEntry,
+      id: 'kids', items, entrySummary,
       render(root,ctx){
         const locale=locales.includes(ctx.locale)?ctx.locale:'en';
         const t=k=>copy[locale][k]||labels[k]?.[locale]||copy.en[k];

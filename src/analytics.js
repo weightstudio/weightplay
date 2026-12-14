@@ -206,7 +206,7 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
     if (collectionScriptPromises.has(domain)) return collectionScriptPromises.get(domain);
     const promise = new Promise(resolve => {
       const script = document.createElement("script");
-      script.src = `/src/${domain}-collection.js?v=20261214-halls3`;
+      script.src = `/src/${domain}-collection.js?v=20261214-halls4`;
       script.async = true; script.dataset.weightplayCollectionModule = domain;
       script.onload = () => resolve(collectionModules.get(domain) || null);
       script.onerror = () => resolve(null);
@@ -357,6 +357,17 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
     } else window.WeightPlayTabletopThemeBridge?.refresh?.();
   }
   let collectionDialog, collectionDialogContent, collectionOpener, collectionDomain, collectionHistoryState = false;
+  function updateCollectionLauncher(entry, module, locale) {
+    const state = readCollection(module.id);
+    const { title, count, total, image, detail } = module.entrySummary(entry, { locale, state });
+    const button = entry.querySelector("button");
+    const [emblem, label, progress] = button.children;
+    emblem.replaceChildren(image);
+    label.textContent = title;
+    progress.textContent = count + "/" + total;
+    button.setAttribute("aria-label", [title, progress.textContent, detail].filter(Boolean).join(" · "));
+    button.title = detail || title;
+  }
   function ensureCollectionLauncher() {
     const domain = currentLobbyDomain(), module = domain && collectionModules.get(domain);
     const grid = document.querySelector("#gameGrid");
@@ -371,28 +382,33 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
       return;
     }
     if (existing?.dataset.weightplayCollectionEntry === domain) {
-      module.decorateEntry?.(existing, { locale: collectionLocale(), state: readCollection(domain) });
+      updateCollectionLauncher(existing, module, collectionLocale());
       return;
     }
     existing?.remove();
     const locale = collectionLocale(), copy = collectionStrings[locale], entryLabel = module.label?.(locale) || (domain === "topics" ? topicCollectionLabels[locale] : copy[domain]), entry = document.createElement("section");
-    entry.dataset.weightplayCollectionEntry = domain; entry.setAttribute("aria-label", entryLabel);
-    Object.assign(entry.style, { margin: "16px 0 24px", width: "100%" });
-    const button = document.createElement("button"); button.type = "button"; button.setAttribute("aria-haspopup", "dialog"); button.setAttribute("aria-label", entryLabel);
-    Object.assign(button.style, { boxSizing: "border-box", width: "100%", minHeight: "76px", padding: "12px 16px", display: "flex", alignItems: "center", gap: "14px", textAlign: "start", border: domain === "kids" ? "2px solid #c9dfa1" : "1px solid #a98454", borderRadius: "20px", background: domain === "kids" ? "linear-gradient(110deg,#fff9db,#e8f5d3)" : "linear-gradient(110deg,#37291f,#614632)", color: domain === "kids" ? "#264c36" : "#fff4df", boxShadow: domain === "kids" ? "0 4px 0 #c8dca4, 0 10px 24px #416c3417" : "0 4px 0 #261b15, 0 10px 24px #271b1629", font: "700 clamp(1rem,2.5vw,1.2rem)/1.3 system-ui,sans-serif", cursor: "pointer" });
-    const emblem = document.createElement("span"); emblem.setAttribute("aria-hidden", "true"); emblem.textContent = domain === "kids" ? "✦" : "♠";
-    Object.assign(emblem.style, { flex: "0 0 50px", height: "50px", display: "grid", placeItems: "center", borderRadius: domain === "kids" ? "16px" : "14px", transform: domain === "kids" ? "rotate(-5deg)" : "rotate(-4deg)", background: domain === "kids" ? "#f5c96a" : "#ead5aa", color: domain === "kids" ? "#875320" : "#4a3024", boxShadow: "inset 0 0 0 2px #ffffff80", font: "700 28px/1 system-ui,sans-serif" });
-    if (domain === "topics") { button.style.background = "linear-gradient(110deg,#343b70,#5c5484)"; button.style.borderColor = "#c8b9e6"; button.style.boxShadow = "0 4px 0 #282b51, 0 10px 24px #211b4029"; }
-    if (domain === "topics") { emblem.textContent = "▤"; emblem.style.background = "#f3d59c"; emblem.style.color = "#514267"; }
-    const label = document.createElement("span"); label.textContent = entryLabel; label.style.flex = "1 1 auto";
-    const arrow = document.createElement("span"); arrow.setAttribute("aria-hidden", "true"); arrow.textContent = "›";
-    Object.assign(arrow.style, { flex: "0 0 36px", height: "36px", display: "grid", placeItems: "center", borderRadius: "50%", background: domain === "kids" ? "#377e59" : "#caa46c", color: domain === "kids" ? "#fff" : "#302218", font: "700 26px/1 system-ui,sans-serif", transform: locale === "ar" ? "scaleX(-1)" : "none" });
-    button.append(emblem, label, arrow);
+    entry.dataset.weightplayCollectionEntry = domain;
+    entry.setAttribute("aria-label", entryLabel);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-haspopup", "dialog");
+    const emblem = document.createElement("span");
+    emblem.className = "wpc-entry-icon";
+    emblem.setAttribute("aria-hidden", "true");
+    const label = document.createElement("span");
+    label.className = "wpc-entry-label";
+    const progress = document.createElement("bdi");
+    progress.dir = "ltr";
+    const arrow = document.createElement("span");
+    arrow.className = "wpc-entry-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "›";
+    button.append(emblem, label, progress, arrow);
     button.addEventListener("click", () => openCollection(domain, button));
     entry.append(button);
     const discovery = document.querySelector("#discoverySnapshot");
     if (discovery?.parentNode) discovery.before(entry); else grid.before(entry);
-    module.decorateEntry?.(entry, { locale, state: readCollection(domain) });
+    updateCollectionLauncher(entry, module, locale);
   }
   if (document.body && typeof MutationObserver !== "undefined") {
     new MutationObserver(ensureCollectionLauncher).observe(document.body, { attributes: true, attributeFilter: ["data-game-hall", "data-audience"] });
@@ -486,7 +502,7 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
   // once it is parsed so article titles and release-gated game links are current.
   document.addEventListener("DOMContentLoaded", () => {
     if (currentLobbyDomain()) ensureCollectionLauncher();
-    if (currentLobbyDomain()) syncCollectionHistory();
+    if (document.body?.classList.contains("lobby-page")) syncCollectionHistory();
   }, { once: true });
   window.addEventListener("storage", event => {
     const domains = Object.entries(collectionDomainConfig).filter(([, value]) => event.key === value.key).map(([domain]) => domain);
@@ -506,8 +522,8 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
   window.addEventListener("WeightPlayTabletopThemeChanged", refreshTabletopTheme);
   function loadCollectionModules() {
     if (document.body?.classList.contains("lobby-page")) {
-      const domain = document.body.dataset.audience === "kids" ? "kids" : "tabletop";
-      ensureCollectionModule(domain).then(() => { ensureCollectionLauncher(); syncCollectionHistory(); });
+      const domain = currentLobbyDomain();
+      if (domain) ensureCollectionModule(domain).then(() => { ensureCollectionLauncher(); syncCollectionHistory(); });
       return;
     }
     const gameId = window.WONDER_SITE?.gameIdFromPath?.() || location.pathname.match(/(?:^|\/)games\/([^/]+)/i)?.[1] || "";

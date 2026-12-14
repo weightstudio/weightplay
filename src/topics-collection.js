@@ -572,12 +572,11 @@
       life.history.some(r=>r?.finished===true && typeof r.id==='string' && typeof r.cause==='string'))ids.add('smallwood-lives');
     return items.filter(item=>ids.has(item.gameId)).map(item=>item.id);
   }
-  function decorateEntry(entry,{state}){
-    const button=entry.querySelector('button'),label=button.children[1];
-    const total=collected(state).length;
-    if(!label.dataset.original)label.dataset.original=label.textContent;
-    label.textContent=label.dataset.original+'　'+total+'/'+items.length;
-    button.setAttribute('aria-label',label.textContent);
+  function entrySummary(entry,{locale,state}){
+    const image = document.createElement('img');
+    image.alt = '';
+    image.src = '/assets/game-icons/guide.webp?wp-media=1f5fb70d6860bab9';
+    return { title: copy[localeKey(locale)][0], count: collected(state).length, total: items.length, image };
   }
   const css = `
     .wpt-news{box-sizing:border-box;color:#23314d;background:#faf7ef;border:1px solid #e3d5b9;border-radius:22px;padding:clamp(16px,3vw,28px);font:500 16px/1.5 system-ui,sans-serif}
@@ -763,7 +762,7 @@
     if (registered || typeof api?.register !== 'function') return;
     // register() emits the ready event synchronously; fence re-entry first.
     registered = true;
-    if (!api.register({ id: 'topics', items, render, decorateEntry, sources, collected })) registered = false;
+    if (!api.register({ id: 'topics', items, render, entrySummary, sources, collected })) registered = false;
   }
   register(); window.addEventListener('WeightPlayCollectionsReady', register);
 })();
