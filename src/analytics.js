@@ -19,8 +19,26 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
     || ["preview", "trial", "qa", "test", "lobbyPreview", "lobby-preview"].some((key) => query.has(key))
     || window.parent !== window;
   let analyticsEnabled = config.enabled !== false;
-  const googleAnalyticsEnabled = () => Boolean(gaMeasurementId) && productionHost && !testContext
+  const preference = "wp.analytics.v1";
+  const kidsPage = /(?:^|\/)kids(?:\/|$)/i.test(location.pathname)
+    || document.body?.dataset?.audience === "kids"
+    || document.querySelector('meta[name="weightplay-audience"]')?.content === "kids";
+  function choice() {
+    if (kidsPage || window.navigator?.globalPrivacyControl === true) return "deny";
+    try {
+      const value = localStorage.getItem(preference);
+      return value == null ? "pending" : value === "allow" ? "allow" : "deny";
+    }
+    catch { return "deny"; }
+  }
+  let consent = choice();
+  const eligible = () => Boolean(gaMeasurementId) && productionHost && !testContext && !kidsPage
     && analyticsEnabled && config.enabled !== false && !window[`ga-disable-${gaMeasurementId}`];
+  const googleAnalyticsEnabled = () => eligible() && consent === "allow";
+  const storageConsent = () => ({
+    analytics_storage: consent === "allow" ? "granted" : "denied",
+    ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+  });
   if (gaMeasurementId && (!productionHost || testContext)) window[`ga-disable-${gaMeasurementId}`] = true;
   const debug = config.debug !== false;
   const countKey = "wonderAnalyticsCounts";
@@ -628,19 +646,48 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
       return { credited: true, amount: 1, currency: "castle-material" };
     } catch { return { credited: false, reason: "storage-unavailable" }; /* Local progression is optional and must never interrupt a game. */ }
   }
-  function loadGoogleAnalytics() {
-    if (!googleAnalyticsEnabled() || document.querySelector("[data-wonder-ga]")) return;
+  let tagReady = false;
+  let pageMeasured = false;
+  function loadGoogleAnalytics(limited = false) {
+    if (!eligible() || (!limited && !googleAnalyticsEnabled()) || tagReady) return;
     try {
       window.dataLayer = window.dataLayer || [];
       window.gtag = window.gtag || function gtag() { window.dataLayer.push(arguments); };
+      window.gtag("consent", "default", storageConsent());
+      window.gtag("set", "ads_data_redaction", true);
+      tagReady = true;
+      if (document.querySelector("[data-wonder-ga]")) return;
       window.gtag("js", new Date());
-      window.gtag("config", gaMeasurementId, { send_page_view: false, anonymize_ip: true });
+      window.gtag("config", gaMeasurementId, { send_page_view: false, anonymize_ip: true,
+        page_location: location.origin + location.pathname, page_referrer: "",
+        allow_google_signals: false, allow_ad_personalization_signals: false });
       const script = document.createElement("script");
       script.async = true;
       script.dataset.wonderGa = "true";
       script.src = `https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`;
       document.head.append(script);
     } catch { /* Blocking the Google tag must not prevent the public game from loading. */ }
+  }
+  // Only a first visit to a General lobby with a working choice panel can
+  // start limited measurement. Never infer location from the UI language.
+  async function measurePendingVisit() {
+    if (!eligible() || consent !== "pending" || pageMeasured ||
+        document.body?.dataset?.audience !== "general" ||
+        !document.querySelector(".general-lobby-page .wp-choice button")) return;
+    try {
+      const response = await fetch("/cdn-cgi/trace", {
+        credentials: "omit", cache: "no-store", redirect: "error", referrerPolicy: "no-referrer",
+        signal: AbortSignal.timeout(1800),
+      });
+      if (!response.ok || !response.headers.get("content-type")?.startsWith("text/plain")) return;
+      const regions = (await response.text()).match(/^loc=.*$/gm);
+      if (regions?.length !== 1 || regions[0] !== "loc=US" ||
+          choice() !== "pending" || consent !== "pending" || !eligible() || pageMeasured) return;
+      loadGoogleAnalytics(true);
+      window.gtag("event", "page_view", { page_location: location.origin + location.pathname,
+        page_referrer: "", send_to: gaMeasurementId });
+      pageMeasured = true;
+    } catch { /* No reliable country signal: wait for explicit permission. */ }
   }
   function loadCastleRuntime() {
     if (!/(?:^|\/)games\/[^/]+\/?$/i.test(location.pathname) || window.WeightPlayCastle || document.querySelector("[data-weightplay-castle-runtime]")) return;
@@ -988,6 +1035,33 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
   loadGoogleAnalytics();
   loadCastleRuntime();
   const game = createGameTracking();
+  let disabledByChoice = false;
+  function refreshConsent() {
+    const next = choice();
+    if (next === consent) return;
+    consent = next;
+    if (next !== "allow") {
+      if (gaMeasurementId && !window[`ga-disable-${gaMeasurementId}`]) {
+        disabledByChoice = true;
+        window[`ga-disable-${gaMeasurementId}`] = true;
+      }
+      // Stop forwarding events even in tabs that already loaded the tag.
+      if (tagReady) window.gtag?.("consent", "update", storageConsent());
+    } else if (productionHost && !testContext) {
+      if (disabledByChoice) delete window[`ga-disable-${gaMeasurementId}`];
+      disabledByChoice = false;
+      if (tagReady) window.gtag?.("consent", "update", storageConsent());
+      loadGoogleAnalytics();
+      if (!pageMeasured && googleAnalyticsEnabled()) {
+        window.gtag?.("event", "page_view");
+        pageMeasured = true;
+      }
+    }
+    game?.collectionChanged();
+  }
+  window.addEventListener("wp-privacy-change", refreshConsent);
+  window.addEventListener("storage", e => { if (!e.key || e.key === preference) refreshConsent(); });
+  window.addEventListener("pageshow", refreshConsent);
   window.WonderAnalytics = {
     track, trackPrivacySafe, completeStage, counts: loadCounts, hasGoogleAnalytics: googleAnalyticsEnabled, game,
     setEnabled(enabled) {
@@ -997,5 +1071,8 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
     },
   };
   track("page_view");
+  pageMeasured = googleAnalyticsEnabled();
+  window.addEventListener("wp-privacy-ready", measurePendingVisit, { once: true });
+  if (document.readyState === "complete") measurePendingVisit();
   window.dispatchEvent(new Event("weightplay:analytics-ready"));
 })();
