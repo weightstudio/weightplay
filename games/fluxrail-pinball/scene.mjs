@@ -70,7 +70,15 @@ function etchedLines(paths, width) {
 }
 
 export function mountTable(host, onLoss, onRestore) {
-  const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:false, powerPreference:'high-performance' });
+  const options = { antialias:true, alpha:false, powerPreference:'high-performance' };
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ ...options, stencil:true });
+  } catch {
+    renderer = new THREE.WebGLRenderer(options);
+  }
+  const gl = renderer.getContext();
+  const keepBall = gl.getContextAttributes()?.stencil === true && gl.getParameter(gl.STENCIL_BITS) > 0;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1;
@@ -435,8 +443,8 @@ export function mountTable(host, onLoss, onRestore) {
   const shadow = solid(scene, new THREE.CircleGeometry(.31,16).rotateX(-Math.PI/2),
     new THREE.MeshBasicMaterial({ color:0x041220, transparent:true, opacity:.46, depthWrite:false }),0,.281,0);
   const drainLight = solid(scene, box, new THREE.MeshBasicMaterial({color:0x6bf0e3, transparent:true, opacity:0}), 0,.39,4.28*Z,1.8,.08,.09);
-  const trailMat = new THREE.MeshBasicMaterial({ color:0x81e4ff, transparent:true, opacity:.22, depthWrite:false });
-  const trail = Array.from({ length:3 }, (_, i) => solid(scene,new THREE.SphereGeometry(.075,9,6),trailMat,0,.4,0,1-i*.10,1-i*.10,1-i*.10));
+  const trailMat = new THREE.MeshBasicMaterial({ color:0x99faff, transparent:true, opacity:.48, depthWrite:false });
+  const trail = Array.from({ length:3 }, (_, i) => solid(scene,new THREE.BoxGeometry(.15,.15,.15),trailMat,0,.4,0,1-i*.10,1-i*.10,1-i*.10));
   const sparkMaterial = new THREE.MeshBasicMaterial({color:0xffe5a9, transparent:true, depthWrite:false});
   const sparks = new THREE.InstancedMesh(new THREE.BoxGeometry(.046,.061,.13),sparkMaterial,14);
   const sparkMarker = new THREE.Object3D();
@@ -494,15 +502,48 @@ export function mountTable(host, onLoss, onRestore) {
   const horn = gear(head, brass,.38,.19,0,.44,.97);
   horn.rotation.x = Math.PI*.5;
   const armPivots = [];
+  let rightSleeve;
   for (const sign of [-1,1]) {
     const arm = new THREE.Group();
     arm.position.set(sign*.89,1.38,0);
     rux.add(arm);
     solid(arm,sculptedBlock,jade,0,-.16,0,.49,.40,.49);
-    solid(arm,sculptedBlock,slate,0,-.54,.04,.43,.54,.43);
+    const sleeve = solid(arm,sculptedBlock,slate,0,-.54,.04,.43,.54,.43);
+    if (sign > 0) rightSleeve = sleeve;
     solid(arm,box,bronze,0,-.51,.259,.44,.19,.12);
     solid(arm,box,hood,0,-.85,.11,.46,.26,.45);
     armPivots.push(arm);
+  }
+
+  // Preserve the one real sphere, including its finish, where it passes Rux.
+  // Both first pass normal cabinet depth. Only the mascot yields those samples.
+  const mascotMaterials = new Map();
+  function mascotMaterial(original) {
+    if (!keepBall) return original;
+    if (!mascotMaterials.has(original)) {
+      const copy = original.clone();
+      copy.stencilWrite = true;
+      copy.stencilRef = 1;
+      copy.stencilFunc = THREE.NotEqualStencilFunc;
+      mascotMaterials.set(original,copy);
+    }
+    return mascotMaterials.get(original);
+  }
+  if (keepBall) {
+    const ballMask = {
+      stencilWrite:true, stencilRef:1, stencilFunc:THREE.AlwaysStencilFunc,
+      stencilZPass:THREE.ReplaceStencilOp,
+    };
+    stripe.material = stripe.material.clone();
+    for (const mesh of [ball,stripe]) {
+      mesh.renderOrder = 1;
+      Object.assign(mesh.material,ballMask);
+    }
+    rux.traverse(mesh => {
+      if (!mesh.isMesh) return;
+      mesh.renderOrder = 2;
+      mesh.material = mascotMaterial(mesh.material);
+    });
   }
 
   let lost = false;
@@ -513,6 +554,7 @@ export function mountTable(host, onLoss, onRestore) {
   let rolling = false;
   const rollAxis = new THREE.Vector3();
   const point = pos(0,.504,0);
+  let hitSide, lastFeedback, contactType;
   let strikeTime = -Infinity, contactLane = '', contactTime = -Infinity;
   let trailCount = 0, trailClock = 0;
   let lastChapter = 0;
@@ -595,12 +637,19 @@ export function mountTable(host, onLoss, onRestore) {
   renderer.domElement.addEventListener('webglcontextrestored', contextRestored);
 
   function respond(event, motionTime) {
-    if (event.type === 'strike') strikeTime = motionTime;
+    if (event.type === 'strike') {
+      strikeTime = motionTime;
+      hitSide = event.side;
+    }
     if (event.lane) {
       contactLane = event.lane;
+      lastFeedback = Boolean(event.feedback);
+      contactType = event.type;
       contactTime = motionTime;
     }
     if (event.point) {
+      sparkMaterial.color.setHex(event.type === 'polarity' || event.type === 'shutter' ? 0xff695e :
+        event.type === 'strike' ? 0x9bffff : event.type === 'target' ? 0xffe06e : 0x8ebfff);
       sparkOrigin.set(event.point.x,.53,event.point.z);
       sparkTime = motionTime;
     }
@@ -637,30 +686,44 @@ export function mountTable(host, onLoss, onRestore) {
       station.position.set(location.x,0,location.z);
       gate.position.x = location.x;
       gate.visible = lane !== 'C' && state.stage.magnetic;
-      const blocked = !!closedBy(state,lane);
+      const reason = closedBy(state,lane);
+      const blocked = !!reason;
+      armLight.scale.x = reason === 'shutter' ? .9 : blocked ? .34 : .56;
       arm.position.y = blocked ? .59 : .91;
-      armLight.position.y = arm.position.y;
       arm.rotation.z = blocked ? 0 : .12;
       const impact = lane === contactLane ? contactKick : 0;
-      rotor.position.y = .82 - impact*.094;
-      rotor.rotation.y = reduced ? 0 : time*.00062 + impact*.58;
+      const bounced = impact > 0 && (contactType === 'polarity' || contactType === 'shutter');
+      const stroke = reduced || bounced ? 0 : impact;
+      // A rejected shot compresses the square brake toward the target.
+      // Keep its ball-facing edge at z=.07 and leave the live opening intact.
+      const shutterHit = bounced && contactType === 'shutter';
+      const recoil = shutterHit && !reduced ? .34 * Math.sin(impact*Math.PI) : 0;
+      arm.scale.z = .14 + recoil;
+      arm.position.z = -.5 * recoil;
+      arm.position.y += bounced && !shutterHit && !reduced ? .10*Math.sin(impact*Math.PI) : 0;
+      armLight.position.y = arm.position.y;
+      rotor.position.y = .82 - stroke*.14;
+      rotor.rotation.y = reduced ? 0 : time*.00062 + stroke*.81;
       const enabled = goal === lane && !blocked;
       const lit = state.stage.order.slice(0,state.index).includes(lane);
       palette.get(lane).emissiveIntensity = .13 + (enabled ? .83 : 0) + (lit ? .64 : 0) + impact*.79;
       ring.visible = goal === lane || lit;
-      ring.scale.setScalar(1 + impact*.15);
+      ring.scale.setScalar(1 + stroke*.24);
       ring.material.uniforms.strength.value = (blocked ? .18 : .44) + impact*.23;
       channel.position.x = location.x;
       bus.visible = enabled || lit;
       bridge.position.x = location.x;
+      bridge.scale.x = 1 + (lastFeedback ? stroke*.19 : 0);
       bridge.visible = state.stage.feedback && lane!=='C';
     }
     for (const [side, {group,ring}] of Object.entries(paddles)) {
       const ready = inReach(state,side);
       group.rotation.y = flipperAngle(state,side);
       const lift = Math.abs(group.rotation.y + (side === 'L' ? .13 : -.13));
-      ring.visible = ready || lift > .01;
-      ring.material.opacity = ready ? .55 : .17 + lift*.27;
+      const contact = side === hitSide ? strikeKick : 0;
+      ring.visible = ready || lift > .01 || contact > 0;
+      ring.material.opacity = contact ? .44+.54*contact : ready ? .69 : .13 + lift*.19;
+      ring.scale.setScalar(1 + (reduced ? 0 : .44*contact));
     }
     if (state.phase === 'ready') {
       const rest = ballRest(state.side);
@@ -683,6 +746,8 @@ export function mountTable(host, onLoss, onRestore) {
     rolling = moving;
     previousBall.set(point.x,point.z);
     ball.position.copy(point);
+    ballMat.emissive.setHex(finish === 'steel' ? 0x4997bd : finish === 'copper' ? 0xcd571f : 0x572db6);
+    ballMat.emissiveIntensity = .28 + (reduced ? 0 : strikeKick*.44);
     ball.visible = !(state.phase === 'drain' && state.elapsed > 120) && (state.phase !== 'complete' || state.won);
     launchInsert.visible = state.phase === 'ready';
     stripe.visible = finish !== 'steel';
@@ -713,9 +778,25 @@ export function mountTable(host, onLoss, onRestore) {
       }
       sparks.instanceMatrix.needsUpdate=true;
     }
-    armPivots[0].rotation.x = -(strikeKick*.66);
-    armPivots[1].rotation.x = -(contactKick*.36);
-    head.rotation.x = reduced ? 0 : -strikeKick*.14;
+    // Rux follows confirmed events, not the reach preview or an empty swing.
+    // Ease out the extra shoulder spread as the ball enters his corner.
+    const clear = reduced ? 0 : clamp(Math.max(point.x+1.65,point.z+4.06)*2,0,1);
+    const punch = clear * (256/27) * (1-strikeKick) * strikeKick**3;
+    const salute = contactType === 'target'
+      ? clear * (256/27) * (1-contactKick) * contactKick**3 : 0;
+    rux.rotation.z = .075*(salute-punch);
+    armPivots[0].rotation.set(reduced ? 0 : -strikeKick*.86 + .85*punch,0,-1.42*punch,'ZXY');
+    // Show the pale inside sleeve beyond the hood on a scored rail only.
+    // Lift, hold and settle entirely inside the existing 280 ms response.
+    const scored = contactType === 'target';
+    const raised = scored ? clear * THREE.MathUtils.smoothstep(
+      Math.min((1-contactKick)*7,contactKick*2.8),0,1) : 0;
+    const bend = reduced ? 0 : -contactKick*(scored ? .83 : .32);
+    armPivots[1].rotation.set(lerp(bend,.32,raised),0,1.92*raised,'ZXY');
+    rightSleeve.material = mascotMaterial(raised > .54 ? ceramic : slate);
+    if (keepBall) mascotMaterials.get(rails.C.armLight.material).emissiveIntensity = rails.C.armLight.material.emissiveIntensity;
+    head.rotation.x = reduced ? 0 : -strikeKick*.19 + contactKick*.12;
+    head.rotation.y = reduced ? 0 : (contactLane === 'L' ? -.19 : contactLane === 'R' ? .19 : 0)*contactKick;
     horn.rotation.y = state.won && !reduced ? time*.004 : 0;
     const elapsed = lastCall ? time-lastCall : 0;
     if (elapsed>0 && elapsed<250) {
@@ -740,6 +821,7 @@ export function mountTable(host, onLoss, onRestore) {
       if (node.isInstancedMesh) node.dispose();
     });
     for (const geometry of geometries) geometry.dispose();
+    for (const item of mascotMaterials.values()) materials.add(item);
     for (const item of materials) item.dispose();
     for (const item of [groundGlow,brass,metal,workFloor,stationShell]) {
       if (!materials.has(item)) item.dispose();
