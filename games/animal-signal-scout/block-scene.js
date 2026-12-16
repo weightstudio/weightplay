@@ -1,1 +1,1 @@
-import"../../src/stage-virtualization-standard.js?v=20260923-interface7-bounded-stage&wp-media=1f5fb70d6860bab9";import"./block-scene-v15-base.js?v=20260926-signal-scout-v17-interface7&wp-media=1f5fb70d6860bab9";import"./interface-7-compat.js?v=i10-69f64ee42940&wp-media=1f5fb70d6860bab9";
+import"../../src/stage-virtualization-standard.js?v=20260923-interface7-bounded-stage&wp-media=f3f1b4ae2aedec93";import"./block-scene-v15-base.js?v=20260926-signal-scout-v17-interface7&wp-media=f3f1b4ae2aedec93";import"./interface-7-compat.js?v=i10-69f64ee42940&wp-media=f3f1b4ae2aedec93";

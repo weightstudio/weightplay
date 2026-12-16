@@ -1,4 +1,4 @@
-@import url('./demon-assault-v4.css?wp-media=1f5fb70d6860bab9');
+@import url('./demon-assault-v4.css?wp-media=f3f1b4ae2aedec93');
 #liveGame{grid-template-rows:52px 40px 47px minmax(0,1fr) 66px 92px}
 #dailyStatusLine{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 18px;background:#233448;border-bottom:1px solid #93aec044;z-index:3;font-size:11px;color:#e4ebf3;min-width:0}
 #dailyState{color:#ffe3a6;white-space:nowrap}#dailyNext{text-align:right;overflow-wrap:anywhere;font-size:10px}
@@ -33,7 +33,7 @@
   content: ""; display: block; height: clamp(76px,17dvh,156px);
   margin: -18px -18px 14px; border-bottom: 1px solid #ff996688;
   background: linear-gradient(0deg,#201e45,transparent 30%),
-    url('/assets/demon-assault-preview-keyart-v1.webp?wp-media=1f5fb70d6860bab9') center 38% / cover;
+    url('/assets/demon-assault-preview-keyart-v1.webp?wp-media=f3f1b4ae2aedec93') center 38% / cover;
 }
 #modalCopy { display: grid; gap: 10px; font-size: 14px; line-height: 1.6; color: #e5edff; overflow-wrap: anywhere; white-space: pre-line; }
 #modalCopy details { background: #0a163488; border: 1px solid #a197e869; border-radius: 10px; }

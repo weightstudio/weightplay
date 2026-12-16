@@ -1,4 +1,4 @@
-import {scheduleCopy} from './activity-schedule-copy.mjs?v=1&wp-media=1f5fb70d6860bab9';
+import {scheduleCopy} from './activity-schedule-copy.mjs?v=1&wp-media=f3f1b4ae2aedec93';
 const rows={
   "zh-Hant": [
     "每日一次",
