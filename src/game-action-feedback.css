@@ -22,7 +22,7 @@
 }
 .wp-source-signal {
   --wp-signal-color: #ffbf55;
-  --wp-signal-icon: url("/assets/game-icons/attack.webp?wp-media=f3f1b4ae2aedec93");
+  --wp-signal-icon: url("/assets/game-icons/attack.webp?wp-media=80c5ab7d5511007f");
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -33,14 +33,14 @@
 }
 .wp-source-signal[data-effect="defense"] {
   --wp-signal-color: #69d9ff;
-  --wp-signal-icon: url("/assets/game-icons/defense.webp?wp-media=f3f1b4ae2aedec93");
+  --wp-signal-icon: url("/assets/game-icons/defense.webp?wp-media=80c5ab7d5511007f");
 }
 .wp-source-signal[data-effect="potion"] {
   --wp-signal-color: #69ffc3;
-  --wp-signal-icon: url("/assets/game-icons/potion.webp?wp-media=f3f1b4ae2aedec93");
+  --wp-signal-icon: url("/assets/game-icons/potion.webp?wp-media=80c5ab7d5511007f");
 }
 .wp-source-signal[data-effect="chain"], .wp-source-signal[data-linked] {
-  --wp-signal-icon: url("/assets/game-icons/chain.webp?wp-media=f3f1b4ae2aedec93");
+  --wp-signal-icon: url("/assets/game-icons/chain.webp?wp-media=80c5ab7d5511007f");
 }
 .wp-source-signal[data-effect="chain"] { --wp-signal-color: #cd9aff }
 .wp-source-signal::after {

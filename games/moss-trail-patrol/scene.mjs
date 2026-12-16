@@ -1,4 +1,4 @@
-import * as THREE from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=f3f1b4ae2aedec93';
+import * as THREE from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=80c5ab7d5511007f';
 
 
 const troopColors = { s: 0xc35de0, r: 0xe37844, m: 0x719ef3, g: 0x9da2cc, b: 0xbe4a79 };

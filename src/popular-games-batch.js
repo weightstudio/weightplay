@@ -1054,7 +1054,7 @@
         returnLink.href = "/";
         returnLink.dataset.wpReturn = "main";
         returnLink.setAttribute("aria-label", "Back to WeightPlay");
-        returnLink.innerHTML = '<span aria-hidden="true">←</span><img src="../../assets/weightplay-logo.png.webp?wp-media=f3f1b4ae2aedec93" alt="">';
+        returnLink.innerHTML = '<span aria-hidden="true">←</span><img src="../../assets/weightplay-logo.png.webp?wp-media=80c5ab7d5511007f" alt="">';
         const settings = document.createElement("div");
         settings.className = "settings-control";
         settings.innerHTML = '<button id="audioMenuBtn" class="header-icon-btn" type="button" aria-label="Settings" aria-expanded="false" aria-controls="audioPopover">⚙</button><div id="audioPopover" class="settings-popover is-hidden" role="group" aria-label="Settings" hidden><strong class="settings-title">Settings</strong><button id="soundBtn" class="settings-row" type="button" data-sound-toggle="true" aria-pressed="true">Sound: On</button><label class="settings-row"><span id="languageLabel">Language</span></label></div>';
@@ -1202,7 +1202,7 @@
       if (preview && !preview.querySelector("img")) {
         preview.textContent = "";
         const image = document.createElement("img");
-        image.src = document.documentElement.dataset.wpEntryPoster || "/assets/interface7-redrawn/hangman.webp?wp-media=f3f1b4ae2aedec93";
+        image.src = document.documentElement.dataset.wpEntryPoster || "/assets/interface7-redrawn/hangman.webp?wp-media=80c5ab7d5511007f";
         image.alt = "";
         image.width = 1254;
         image.height = 1254;
@@ -1233,7 +1233,7 @@
       if (preview && !preview.querySelector("img")) {
         preview.textContent = "";
         const image = document.createElement("img");
-        image.src = document.documentElement.dataset.wpEntryPoster || "/assets/interface7-redrawn/wordle.webp?wp-media=f3f1b4ae2aedec93";
+        image.src = document.documentElement.dataset.wpEntryPoster || "/assets/interface7-redrawn/wordle.webp?wp-media=80c5ab7d5511007f";
         image.alt = "";
         image.width = 1254;
         image.height = 1254;

@@ -11,7 +11,7 @@ const firstPersonTag = "First Person";
 const searchableGenreIds = [...gameGenres.genreIds, firstPersonTag];
 const officialGameTitles = window.WEIGHTPLAY_GAME_TITLES || {};
 // BEGIN GENERATED METEOR ACTIVITY ENTRY
-// Updated by scripts/build-meteor-barrage-locales.mjs?wp-media=f3f1b4ae2aedec93 from activity-owned copy.
+// Updated by scripts/build-meteor-barrage-locales.mjs?wp-media=80c5ab7d5511007f from activity-owned copy.
 const meteorActivityCopy = {
   "en": {
     "title": "Meteor Barrage",
@@ -436,49 +436,49 @@ const weightPlayCharacters = [
   {
     nameKey: "character.spark_paw_fox.name",
     roleKey: "character.spark_paw_fox.role",
-    image: "assets/weightplay-character-spark-paw-fox-block-v1.webp?wp-media=f3f1b4ae2aedec93",
+    image: "assets/weightplay-character-spark-paw-fox-block-v1.webp?wp-media=80c5ab7d5511007f",
     skill: "Reaction",
   },
   {
     nameKey: "character.boom_mane_lion.name",
     roleKey: "character.boom_mane_lion.role",
-    image: "assets/weightplay-character-boom-mane-lion-block-v1.webp?wp-media=f3f1b4ae2aedec93",
+    image: "assets/weightplay-character-boom-mane-lion-block-v1.webp?wp-media=80c5ab7d5511007f",
     skill: "Focus",
   },
   {
     nameKey: "character.moss_shell_turtle.name",
     roleKey: "character.moss_shell_turtle.role",
-    image: "assets/weightplay-character-moss-shell-turtle-block-v1.webp?wp-media=f3f1b4ae2aedec93",
+    image: "assets/weightplay-character-moss-shell-turtle-block-v1.webp?wp-media=80c5ab7d5511007f",
     skill: "Logic",
   },
   {
     nameKey: "character.moon_cap_owl.name",
     roleKey: "character.moon_cap_owl.role",
-    image: "assets/weightplay-character-moon-cap-owl-block-v1.webp?wp-media=f3f1b4ae2aedec93",
+    image: "assets/weightplay-character-moon-cap-owl-block-v1.webp?wp-media=80c5ab7d5511007f",
     skill: "Problem Solving",
   },
   {
     nameKey: "character.bubble_fin_otter.name",
     roleKey: "character.bubble_fin_otter.role",
-    image: "assets/weightplay-character-bubble-fin-otter-block-v1.webp?wp-media=f3f1b4ae2aedec93",
+    image: "assets/weightplay-character-bubble-fin-otter-block-v1.webp?wp-media=80c5ab7d5511007f",
     skill: "Animal Knowledge",
   },
   {
     nameKey: "character.gear_horn_rhino.name",
     roleKey: "character.gear_horn_rhino.role",
-    image: "assets/weightplay-character-gear-horn-rhino-block-v1.webp?wp-media=f3f1b4ae2aedec93",
+    image: "assets/weightplay-character-gear-horn-rhino-block-v1.webp?wp-media=80c5ab7d5511007f",
     skill: "Problem Solving",
   },
   {
     nameKey: "character.drum_belly_panda.name",
     roleKey: "character.drum_belly_panda.role",
-    image: "assets/weightplay-character-drum-belly-panda-block-v1.webp?wp-media=f3f1b4ae2aedec93",
+    image: "assets/weightplay-character-drum-belly-panda-block-v1.webp?wp-media=80c5ab7d5511007f",
     skill: "Focus",
   },
   {
     nameKey: "character.rainbow_hop_rabbit.name",
     roleKey: "character.rainbow_hop_rabbit.role",
-    image: "assets/weightplay-character-rainbow-hop-rabbit-block-v1.webp?wp-media=f3f1b4ae2aedec93",
+    image: "assets/weightplay-character-rainbow-hop-rabbit-block-v1.webp?wp-media=80c5ab7d5511007f",
     skill: "Reaction",
   },
 ];
@@ -549,16 +549,13 @@ let gameStats = initialLobbyData.stats || {
 
 function gameHall(game) {
   if (topicGameIds.has(game?.id)) return "topics";
-  return tabletopGameIds.has(game?.id) ? "tabletop" : "games";
-}
-
-function firstPersonHallIncludes(gameId, status) {
-  return status === "playable" && gameGenres.matches(gameId, firstPersonTag);
+  if (tabletopGameIds.has(game?.id)) return "tabletop";
+  if (!isKidsLobby && game?.status === "playable" && gameGenres.matches(game.id, firstPersonTag)) return "first-person";
+  return "games";
 }
 
 function gameMatchesHall(game, hall = activeHall) {
   if (isKidsLobby) return true;
-  if (hall === "first-person") return firstPersonHallIncludes(game.id, game.status);
   return gameHall(game) === hall;
 }
 
@@ -632,13 +629,13 @@ function createDemonEventPreview() {
   const meteor = meteorActivityCopy[locale] || meteorActivityCopy.en;
   const events = [{
     id: "demon-assault", title: strings.title,
-    image: "/assets/demon-assault-preview-keyart-v1.webp?v=20261013-demon-assault-art-v1&wp-media=f3f1b4ae2aedec93",
+    image: "/assets/demon-assault-preview-keyart-v1.webp?v=20261013-demon-assault-art-v1&wp-media=80c5ab7d5511007f",
     details: { line: strings.line, body: strings.note, blocks: strings.blocks, schedule: activityScheduleCopy[locale] || activityScheduleCopy.en, reward: strings.reward },
     entry: { kind: "activity", path: "/activities/demon-assault/", label: daily[0] },
     renderer: "demon-assault",
   }, {
     id: "meteor-barrage", title: meteor.title, label: meteor.label,
-    image: "/activities/meteor-barrage/poster.webp?wp-media=f3f1b4ae2aedec93", showBlocks: true,
+    image: "/activities/meteor-barrage/poster.webp?wp-media=80c5ab7d5511007f", showBlocks: true,
     details: { line: meteor.line, body: meteor.body, blocks: meteor.blocks, schedule: meteor.schedule, reward: meteor.reward },
     entry: { kind: "activity", path: meteor.path, label: meteor.start }, renderer: null,
   }];
@@ -907,7 +904,7 @@ function createDemonEventPreview() {
     const controller = new AbortController();
     artAbort = controller;
     const isCurrent = () => generation === artGeneration && !artDisposed && section.dataset.motion === "on" && !section.hidden && !document.hidden;
-    import("/src/demon-event-pixi.mjs?wp-media=f3f1b4ae2aedec93")
+    import("/src/demon-event-pixi.mjs?wp-media=80c5ab7d5511007f")
     .then(module => {
       const selected = events[activeIndex];
       const art = openButtons[activeIndex]?.querySelector(".demon-event-art");
@@ -1023,18 +1020,18 @@ function normalizeSearch(value) {
 }
 
 function primaryArt(game) {
-  return game.art?.background || "assets/hero.png.webp?wp-media=f3f1b4ae2aedec93";
+  return game.art?.background || "assets/hero.png.webp?wp-media=80c5ab7d5511007f";
 }
 
 function hallHeroImageSource(hall) {
-  if (hall === "tabletop") return "/assets/tabletop-hall-scene-v1.webp?wp-media=f3f1b4ae2aedec93";
+  if (hall === "tabletop") return "/assets/tabletop-hall-scene-v1.webp?wp-media=80c5ab7d5511007f";
   if (hall === "first-person") {
     const game = lobby.games.find((item) => gameMatchesHall(item, hall));
     if (game) return new URL(game.art?.lobbyScene || primaryArt(game), document.baseURI).href;
   }
   return hall === "topics"
-    ? "/assets/topic-hall-hero-v2.webp?v=20261002-topics-art-v2&wp-media=f3f1b4ae2aedec93"
-    : "/assets/weightplay-general-lobby-block-animals-hero-v1.webp?v=20261002-world-hero-path-v2&wp-media=f3f1b4ae2aedec93";
+    ? "/assets/topic-hall-hero-v2.webp?v=20261002-topics-art-v2&wp-media=80c5ab7d5511007f"
+    : "/assets/weightplay-general-lobby-block-animals-hero-v1.webp?v=20261002-world-hero-path-v2&wp-media=80c5ab7d5511007f";
 }
 
 function lobbyThumbnail(source, width = 480) {
@@ -1852,9 +1849,7 @@ function cardMatchesFilterState(card, state) {
   const ages = card.dataset.age.split(" ");
   const topics = card.dataset.topic ? card.dataset.topic.split("|") : [];
   const skills = card.dataset.skill ? card.dataset.skill.split("|") : [];
-  const matchesHall = state.hall === "first-person"
-    ? firstPersonHallIncludes(card.dataset.gameId, card.dataset.status)
-    : card.dataset.hall === state.hall;
+  const matchesHall = card.dataset.hall === state.hall;
   return (
     (isKidsLobby || state.hall === "all" || matchesHall) &&
     matchesAgeFilter(ages, state.age) &&
@@ -2048,7 +2043,7 @@ function createGameCard(game) {
   if (discoveryLabel) card.setAttribute("aria-label", discoveryLabel);
   const cardArt = game.art || {
     kind: "image",
-    background: game.cover || "assets/hero.png.webp?wp-media=f3f1b4ae2aedec93",
+    background: game.cover || "assets/hero.png.webp?wp-media=80c5ab7d5511007f",
     hideHero: true,
   };
   const comingSoonBadge = isPlayable ? "" : `<span class="coming-soon-art-badge">${i18n.t("action.coming_soon")}</span>`;
@@ -2511,7 +2506,7 @@ function renderLobbyContent({ historyMode = "replace" } = {}) {
     }
   } else {
     featuredGame.href = i18n.localizedPath(i18n.locale(), "/kids/");
-    setLobbyImage(featuredGame.querySelector("img"), "assets/animal-zoo-idle-cover.webp?wp-media=f3f1b4ae2aedec93", { priority: true });
+    setLobbyImage(featuredGame.querySelector("img"), "assets/animal-zoo-idle-cover.webp?wp-media=80c5ab7d5511007f", { priority: true });
     featuredGame.querySelector("strong").textContent = i18n.t("kids.portal.title");
     featuredGame.setAttribute("aria-label", i18n.t("kids.portal.action"));
   }
@@ -2593,7 +2588,7 @@ function discoveryCards(games, { popular = false, visualIdentity = false, priori
       }
       card.innerHTML = `
         <div class="hero-game-art">
-          <img class="hero-game-image" ${lobbyImageAttributes(game.art?.background || "assets/hero.png.webp?wp-media=f3f1b4ae2aedec93", { priority })} alt="" />
+          <img class="hero-game-image" ${lobbyImageAttributes(game.art?.background || "assets/hero.png.webp?wp-media=80c5ab7d5511007f", { priority })} alt="" />
           ${isPlayable && topicGameIds.has(game.id) && game.previewVideo ? `<video class="game-card-preview" data-preview-src="${game.previewVideo}" muted loop playsinline preload="none" aria-hidden="true"></video>` : ""}
           ${hasVisualIdentity ? `<span class="hero-game-art-identity" aria-hidden="true"><strong>${title}</strong><small>${type}</small></span>` : ""}
           ${popular && isKidsLobby ? `<span>${rankText}</span>` : ""}
@@ -3561,7 +3556,7 @@ function setupResponsiveLobbyPresentation() {
   anchor.hidden = true;
   document.querySelector("#filterStatus").append(anchor);
   const script = document.createElement("script");
-  script.src = "/src/lobby-layout.js?v=20261102-first-response1&wp-media=f3f1b4ae2aedec93";
+  script.src = "/src/lobby-layout.js?v=20261102-first-response1&wp-media=80c5ab7d5511007f";
   script.addEventListener("load", setup, { once: true });
   document.head.append(script);
 }
@@ -3702,7 +3697,7 @@ renderLobby();
 loadGameStats();
 if (!document.querySelector('[data-wp-game-entry-loader-bootstrap="true"]')) {
   const entryLoaderScript = document.createElement("script");
-  entryLoaderScript.src = "/src/game-entry-loader.js?v=20261118-discovery-return1&wp-media=f3f1b4ae2aedec93";
+  entryLoaderScript.src = "/src/game-entry-loader.js?v=20261118-discovery-return1&wp-media=80c5ab7d5511007f";
   entryLoaderScript.dataset.wpGameEntryLoaderBootstrap = "true";
   document.head.append(entryLoaderScript);
 }
