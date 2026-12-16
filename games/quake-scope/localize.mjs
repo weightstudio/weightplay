@@ -1,3 +1,4 @@
+import {stripRootLocaleHandoff} from '../../scripts/lib/root-locale-handoff.mjs?wp-media=f3f1b4ae2aedec93';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {identity, routes, words} from './copy.mjs?wp-media=f3f1b4ae2aedec93';
@@ -67,7 +68,7 @@ export function renderEntry(locale) {
   const w = words[locale], [name,genre,description] = identity[locale];
   if (registry[id]?.[locale] !== name) throw Error('Unregistered locale ' + locale);
   const title = name + ' – ' + genre + ' | WeightPlay';
-  return readFileSync(new URL('index.html',import.meta.url),'utf8')
+  return stripRootLocaleHandoff(readFileSync(new URL('index.html',import.meta.url),'utf8'))
     .replace(/<html lang="[^"]+" dir="[^"]+"/,'<html lang="' + locale + '" dir="' + (locale === 'ar' ? 'rtl' : 'ltr') + '"')
     .replace(/<head(?: [^>]*)?>/,'<head data-wp-search-copy="2.0" data-wp-search-locale="' + locale +
       '" data-wp-search-title="' + escape(title) + '" data-wp-search-name="' + escape(name) + '">')
