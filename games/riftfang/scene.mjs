@@ -32,15 +32,19 @@ export function createPitch(host,reduced){
  function resize(){
    const w=host.clientWidth||1,h=host.clientHeight||1
    renderer.setSize(w,h,false)
-   const unit=Math.min(w/10.7,h/11.6)
+   // Leave headroom for the wolf's ears and the monarch's health bar.
+   const unit=Math.min(w/10.7,h/12.8)
    camera.right=w/(2*unit);camera.left=-camera.right
-   camera.top=h/(2*unit);camera.bottom=-camera.top
-   sx=Math.min(3.5,camera.right/5.35);sy=Math.min(2.18,camera.top/5.2)
+   const half=h/(2*unit),rise=Math.max(0,.84-(half-6.4)*.22)
+   camera.top=half+rise;camera.bottom=rise-half
+   sx=Math.min(3.85,camera.right/5.35)
+   sy=Math.min(2.18,(camera.top-2.93)/(4.68*.8),(-camera.bottom-1.06)/(5.25*.8))
    camera.updateProjectionMatrix()
  }
  function point(x,y){
    const r=canvas.getBoundingClientRect()
-   return target(((x-r.left)/r.width*2-1)*camera.right/sx,((y-r.top)/r.height*2-1)*camera.top/(sy*.8))
+   const projectedY=camera.top-(y-r.top)/r.height*(camera.top-camera.bottom)
+   return target(((x-r.left)/r.width*2-1)*camera.right/sx,-projectedY/(sy*.8))
  }
  function render(a,aim,gold){
    used=0
