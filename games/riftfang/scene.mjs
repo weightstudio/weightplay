@@ -1,5 +1,5 @@
-import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=80c5ab7d5511007f';
-import {distance,target,forecast,armored,flight,cooldown} from './model.mjs?wp-media=80c5ab7d5511007f'
+import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=efb476f0600e81dc';
+import {distance,target,forecast,armored,flight,cooldown} from './model.mjs?wp-media=efb476f0600e81dc'
 export function createPitch(host,reduced){
  const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'low-power'})
  const canvas=renderer.domElement

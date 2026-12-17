@@ -1,4 +1,4 @@
-import {LOCALES} from './life-locales.mjs?wp-media=80c5ab7d5511007f';
+import {LOCALES} from './life-locales.mjs?wp-media=efb476f0600e81dc';
 // Fictional vignettes: two alternatives at each age milestone. None changes
 // mortality or claims that all residents share a household's circumstances.
 const STORIES={

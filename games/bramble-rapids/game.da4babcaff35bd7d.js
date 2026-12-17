@@ -1,1 +1,1 @@
-import("./game.mjs?v=i10-b0238faf0b96&wp-media=80c5ab7d5511007f").catch(a=>{console.error("Bramble Rapids bootstrap",a),window.WeightPlayGameEntryLoader?.fail?.(a.message,()=>location.reload())});
+import("./game.mjs?v=i10-b0238faf0b96&wp-media=efb476f0600e81dc").catch(a=>{console.error("Bramble Rapids bootstrap",a),window.WeightPlayGameEntryLoader?.fail?.(a.message,()=>location.reload())});
