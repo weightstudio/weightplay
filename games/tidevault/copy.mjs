@@ -56,7 +56,18 @@ export const words={
     "strike": "Every third strike",
     "guard": "Block first hit",
     "absorb": "Heal on kill",
-    "find": "Open a second chest and surface to keep the relic."
+    "find": "Open a second chest and surface to keep the relic.",
+    "stay": "Keep exploring",
+    "dodge": "Dodge",
+    "interrupt": "Interrupt",
+    "vent": "Vent",
+    "claw": "Pincer",
+    "bolt": "Reef shot",
+    "king": "King crab",
+    "tactic": "Dodge red to boost your next strike by 3 for 2.5 s. Interrupt with a pulse for 2 extra damage.",
+    "chests": "Chests",
+    "sonar": "Sonar",
+    "portal": "Portal"
   },
   "zh-Hant": {
     "start": "開始",
@@ -111,7 +122,18 @@ export const words={
     "strike": "每三擊追加傷害",
     "guard": "首次受擊減傷",
     "absorb": "擊倒時回血",
-    "find": "開第二箱找到遺物，返航後可永久裝備。"
+    "find": "開第二箱找到遺物，返航後可永久裝備。",
+    "stay": "繼續搜寶",
+    "dodge": "閃避",
+    "interrupt": "打斷",
+    "vent": "噴口",
+    "claw": "蟹鉗",
+    "bolt": "礁岩彈",
+    "king": "蟹王",
+    "tactic": "避開紅格，2.5 秒內下一擊傷害 +3。用聲波打斷蓄力，傷害 +2。",
+    "chests": "寶箱",
+    "sonar": "聲納",
+    "portal": "傳送門"
   },
   "zh-Hans": {
     "start": "开始",
@@ -166,7 +188,18 @@ export const words={
     "strike": "每三击追加伤害",
     "guard": "首次受击减伤",
     "absorb": "击倒时回血",
-    "find": "开第二箱找到遗物，返航后可永久装备。"
+    "find": "开第二箱找到遗物，返航后可永久装备。",
+    "stay": "继续搜宝",
+    "dodge": "闪避",
+    "interrupt": "打断",
+    "vent": "喷口",
+    "claw": "蟹钳",
+    "bolt": "礁岩弹",
+    "king": "蟹王",
+    "tactic": "避开红格，2.5 秒内下一击伤害 +3。用声波打断蓄力，伤害 +2。",
+    "chests": "宝箱",
+    "sonar": "声呐",
+    "portal": "传送门"
   },
   "ja": {
     "start": "スタート",
@@ -221,7 +254,18 @@ export const words={
     "strike": "3撃ごとに追加",
     "guard": "初撃の軽減",
     "absorb": "撃破で回復",
-    "find": "2個目の宝箱から遺物を持ち帰ろう。"
+    "find": "2個目の宝箱から遺物を持ち帰ろう。",
+    "stay": "探索を続ける",
+    "dodge": "回避",
+    "interrupt": "中断",
+    "vent": "噴出口",
+    "claw": "ハサミ",
+    "bolt": "礁の弾",
+    "king": "カニ王",
+    "tactic": "赤を避けると2.5秒以内の次の一撃が+3。音波で攻撃を止めると+2。",
+    "chests": "宝箱",
+    "sonar": "ソナー",
+    "portal": "転送門"
   },
   "ko": {
     "start": "시작",
@@ -276,7 +320,18 @@ export const words={
     "strike": "3타마다 추가",
     "guard": "첫 피해 감소",
     "absorb": "처치 시 회복",
-    "find": "두 번째 상자를 열고 귀환해 유물을 얻으세요."
+    "find": "두 번째 상자를 열고 귀환해 유물을 얻으세요.",
+    "stay": "계속 탐색",
+    "dodge": "회피",
+    "interrupt": "차단",
+    "vent": "분출구",
+    "claw": "집게",
+    "bolt": "산호탄",
+    "king": "왕게",
+    "tactic": "빨간 칸 회피 후 2.5초 안에 다음 공격 +3. 음파 차단 시 +2.",
+    "chests": "상자",
+    "sonar": "소나",
+    "portal": "차원문"
   },
   "es": {
     "start": "Jugar",
@@ -331,7 +386,18 @@ export const words={
     "strike": "Cada tercer golpe",
     "guard": "Bloqueo inicial",
     "absorb": "Cura al vencer",
-    "find": "Abre otro cofre y vuelve para guardar la reliquia."
+    "find": "Abre otro cofre y vuelve para guardar la reliquia.",
+    "stay": "Seguir explorando",
+    "dodge": "Esquiva",
+    "interrupt": "Interrupción",
+    "vent": "Géiser",
+    "claw": "Pinza",
+    "bolt": "Disparo de coral",
+    "king": "Cangrejo rey",
+    "tactic": "Esquiva el rojo para sumar 3 al próximo golpe en 2,5 s. Interrumpe con el pulso para sumar 2.",
+    "chests": "Cofres",
+    "sonar": "Sonar",
+    "portal": "Portal"
   },
   "pt-BR": {
     "start": "Jogar",
@@ -386,7 +452,18 @@ export const words={
     "strike": "A cada três golpes",
     "guard": "Bloqueio inicial",
     "absorb": "Cura ao vencer",
-    "find": "Abra outro baú e volte para guardar a relíquia."
+    "find": "Abra outro baú e volte para guardar a relíquia.",
+    "stay": "Explorar mais",
+    "dodge": "Esquiva",
+    "interrupt": "Interrupção",
+    "vent": "Gêiser",
+    "claw": "Pinça",
+    "bolt": "Tiro de coral",
+    "king": "Caranguejo-rei",
+    "tactic": "Desvie do vermelho para dar +3 no próximo golpe em 2,5 s. Interrompa com pulso para +2.",
+    "chests": "Baús",
+    "sonar": "Sonar",
+    "portal": "Portal"
   },
   "fr": {
     "start": "Jouer",
@@ -441,7 +518,18 @@ export const words={
     "strike": "Tous les trois coups",
     "guard": "Premier coup bloqué",
     "absorb": "Soin par victoire",
-    "find": "Ouvrez un second coffre et remontez pour garder la relique."
+    "find": "Ouvrez un second coffre et remontez pour garder la relique.",
+    "stay": "Explorer encore",
+    "dodge": "Esquive",
+    "interrupt": "Interruption",
+    "vent": "Geyser",
+    "claw": "Pince",
+    "bolt": "Tir de corail",
+    "king": "Roi crabe",
+    "tactic": "Évitez le rouge pour infliger +3 au prochain coup sous 2,5 s. Interrompez avec une onde pour +2.",
+    "chests": "Coffres",
+    "sonar": "Sonar",
+    "portal": "Portail"
   },
   "de": {
     "start": "Spielen",
@@ -496,7 +584,18 @@ export const words={
     "strike": "Jeder dritte Schlag",
     "guard": "Erstschlag abwehren",
     "absorb": "Heilung pro Sieg",
-    "find": "Öffne die zweite Truhe und tauche mit dem Relikt auf."
+    "find": "Öffne die zweite Truhe und tauche mit dem Relikt auf.",
+    "stay": "Weitersuchen",
+    "dodge": "Ausweichen",
+    "interrupt": "Unterbrechen",
+    "vent": "Geysir",
+    "claw": "Schere",
+    "bolt": "Korallenschuss",
+    "king": "Königskrabbe",
+    "tactic": "Rot ausweichen für +3 beim nächsten Treffer in 2,5 s. Mit Impuls unterbrechen für +2.",
+    "chests": "Truhen",
+    "sonar": "Sonar",
+    "portal": "Portal"
   },
   "it": {
     "start": "Gioca",
@@ -551,7 +650,18 @@ export const words={
     "strike": "Ogni terzo colpo",
     "guard": "Primo colpo parato",
     "absorb": "Cura a ogni nemico",
-    "find": "Apri il secondo forziere e riemergi per tenere la reliquia."
+    "find": "Apri il secondo forziere e riemergi per tenere la reliquia.",
+    "stay": "Esplora ancora",
+    "dodge": "Schivata",
+    "interrupt": "Interruzione",
+    "vent": "Geyser",
+    "claw": "Chela",
+    "bolt": "Colpo di corallo",
+    "king": "Re granchio",
+    "tactic": "Evita il rosso per +3 al prossimo colpo entro 2,5 s. Interrompi con un impulso per +2.",
+    "chests": "Forzieri",
+    "sonar": "Sonar",
+    "portal": "Portale"
   },
   "ru": {
     "start": "Играть",
@@ -606,7 +716,18 @@ export const words={
     "strike": "Каждый третий удар",
     "guard": "Защита от первого удара",
     "absorb": "Лечение за победу",
-    "find": "Открой второй сундук и вынеси реликвию."
+    "find": "Открой второй сундук и вынеси реликвию.",
+    "stay": "Искать дальше",
+    "dodge": "Уклонение",
+    "interrupt": "Срыв",
+    "vent": "Гейзер",
+    "claw": "Клешня",
+    "bolt": "Выстрел рифа",
+    "king": "Краб-король",
+    "tactic": "Уклонение даёт +3 к следующему удару на 2,5 с. Срыв атаки импульсом даёт +2.",
+    "chests": "Сундуки",
+    "sonar": "Сонар",
+    "portal": "Портал"
   },
   "hi": {
     "start": "खेलें",
@@ -661,7 +782,18 @@ export const words={
     "strike": "हर तीसरा वार",
     "guard": "पहली चोट से बचाव",
     "absorb": "जीत पर उपचार",
-    "find": "दूसरा संदूक खोलकर अवशेष के साथ लौटें।"
+    "find": "दूसरा संदूक खोलकर अवशेष के साथ लौटें।",
+    "stay": "खोज जारी रखें",
+    "dodge": "बचाव",
+    "interrupt": "रोकें",
+    "vent": "फव्वारा",
+    "claw": "पंजा",
+    "bolt": "मूंगा शॉट",
+    "king": "केकड़ा राजा",
+    "tactic": "लाल से बचकर 2.5 सेकंड में अगली चोट पर +3। तरंग से हमला रोकने पर +2।",
+    "chests": "संदूक",
+    "sonar": "सोनार",
+    "portal": "द्वार"
   },
   "ar": {
     "start": "العب",
@@ -716,6 +848,17 @@ export const words={
     "strike": "كل ضربة ثالثة",
     "guard": "صد الضربة الأولى",
     "absorb": "شفاء عند القتل",
-    "find": "افتح صندوقًا ثانيًا وعد للاحتفاظ بالأثر."
+    "find": "افتح صندوقًا ثانيًا وعد للاحتفاظ بالأثر.",
+    "stay": "تابع الاستكشاف",
+    "dodge": "تفادٍ",
+    "interrupt": "مقاطعة",
+    "vent": "فوّارة",
+    "claw": "مخلب",
+    "bolt": "قذيفة المرجان",
+    "king": "ملك السرطانات",
+    "tactic": "تفادَ الأحمر لتحصل على ٣ نقاط إضافية في الضربة التالية خلال ٢٫٥ ثانية. أوقف الهجوم بنبضة لضرر إضافي قدره ٢.",
+    "chests": "صناديق",
+    "sonar": "سونار",
+    "portal": "بوابة"
   }
 }

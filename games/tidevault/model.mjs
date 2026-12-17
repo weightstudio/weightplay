@@ -47,6 +47,7 @@ export function newRun(stage,data,tutorial,trip,variant=Math.floor(Math.random()
   else free.delete(i)
  }
  g.exit=stage.exit;g.surgeAt=5
+ g.dodges=trip?.dodges??0;g.breaks=trip?.breaks??0;g.swing=null;g.cast=0;g.riposte=0;g.frozen=0;g.started=false;g.fallen=[]
  g.items.set(id<=5?45:take(i=>dist(i,52)<=3),'box')
  for(let i=0;i<(stage.boxes??1);i++)g.items.set(take(j=>z(j)<6),'box')
  g.items.set(take(j=>z(j)<5),'heal')
@@ -61,30 +62,37 @@ export function newRun(stage,data,tutorial,trip,variant=Math.floor(Math.random()
    const pos=i===0&&!boss?38:take(j=>z(j)<(boss?3:5))
    const ranged=!boss&&i>0&&i<=stage.ranged
    const life=(boss?20:id>5?7:5)+Math.floor(id/7)+(ranged?0:1)
-   g.enemies.push({pos,prev:pos,boss,ranged,hp:life,max:life,wait:1+i*.27,wind:0,move:0,hit:0,targets:[]})
+   g.enemies.push({pos,prev:pos,boss,ranged,hp:life,max:life,wait:1+i*.27,wind:0,move:0,hit:0,targets:[],cycle:0,slam:0,angle:0})
  }
  for(let i=0;i<stage.traps;i++)g.traps.add(take())
  discover(g);return g
 }
 export function order(g,i){
  if(g.waiting||g.outcome||g.tutorial&&i!==45)return false
+ if(i<0||i>55||g.walls.has(i)){
+  if(i>=0&&i<56)fx(g,i,'blocked')
+  return false
+ }
  g.path=route(g,g.pos,i)
+ if(g.path.length){g.started=true;g.holdGate=false;fx(g,i,'mark')}
  if(i===g.pos&&g.pos===g.exit&&ready(g))g.waiting='exit'
  return !!g.path.length
 }
 function fx(g,pos,type,n=0){if(g.fx.length<32)g.fx.push({pos,type,n,t:.48})}
-function damage(g,n){
+function damage(g,n,source){
+ g.source=source
  n=Math.max(1,n-g.mods[1])
  if(g.slot===1&&g.guard){
-  g.guard=false;n=Math.max(0,n-g.ranks[1]);fx(g,g.pos,'wave')
+  g.guard=false;const absorbed=Math.min(n,g.ranks[1]);n-=absorbed;fx(g,g.pos,'block',absorbed)
   if(!n)return
  }
- g.hp=Math.max(0,g.hp-n);g.events.push('player.hurt');g.hurt=.3;fx(g,g.pos,'hurt',-n)
- if(!g.hp)g.outcome={stars:0}
+ n=Math.min(n,g.hp);g.hp-=n;g.events.push('player.hurt');g.hurt=.3;fx(g,g.pos,'hurt',-n)
+ if(!g.hp)g.outcome={stars:0,source}
 }
 function hit(g,e,n){
- e.hp=Math.max(0,e.hp-n);e.hit=.2;fx(g,e.pos,'hit',-n);g.events.push('magic.hit')
+ n=Math.min(n,e.hp);e.hp-=n;e.hit=.2;fx(g,e.pos,'hit',-n);g.events.push('magic.hit')
  if(!e.hp){
+  g.fallen.push({...e,life:.32,targets:[],wind:0})
   if(g.slot===2&&g.hp<g.max){
    const gain=Math.min(g.max-g.hp,g.ranks[2])
    g.hp+=gain;fx(g,g.pos,'heal',gain);g.events.push('magic.heal')
@@ -94,19 +102,33 @@ function hit(g,e,n){
 export const cooldown=g=>g.kit==='swift'?3:5
 export const power=g=>3+g.mods[0]
 export function pulse(g){
- if(g.cd||g.tutorial||g.waiting)return
- g.cd=cooldown(g);discover(g);fx(g,g.pos,'wave')
- for(const e of [...g.enemies])if(dist(e.pos,g.pos)<=3){
-   e.wind=0;e.targets=[];e.wait=g.kit==='frost'?3:1.4;hit(g,e,power(g)+1)
+ if(g.cd||g.tutorial||g.waiting||g.outcome)return
+ g.started=true
+ const targets=g.enemies.filter(e=>dist(e.pos,g.pos)<=3)
+ const counter=targets.some(e=>e.wind>0)
+ // A missed sonar ping scouts the next ring, with a shorter recovery.
+ g.cd=targets.length?cooldown(g):1
+ g.cast=.38
+ if(!targets.length){
+  for(let i=0;i<56;i++)if(dist(i,g.pos)<=4)g.seen.add(i)
  }
+ fx(g,g.pos,targets.length?'wave':'scan')
+ for(const e of targets){
+  const interrupted=e.wind>0
+  if(interrupted){g.breaks++;fx(g,e.pos,'break')}
+  e.wind=0;e.targets=[];e.wait=g.kit==='frost'?3:1.4
+  e.stun=e.wait
+  hit(g,e,power(g)+1+(interrupted?2:0))
+ }
+ if(counter)g.events.push('feedback.success')
 }
 export function drink(g){
- if(g.hp>=g.max||!g.pots||g.waiting||g.tutorial)return
+ if(g.outcome||g.hp>=g.max||!g.pots||g.waiting||g.tutorial)return
  g.pots--;const n=Math.min(g.max-g.hp,10);g.hp+=n;fx(g,g.pos,'heal',n);g.events.push('magic.heal')
 }
 export function loot(g,k){
  if(k!==2)g.mods[k]=Math.min(k===0?7:3,g.mods[k]+1);if(k===2)g.pots+=2
- g.waiting=false;g.move=0;g.events.push('reward.collect');fx(g,g.pos,'gold',1)
+ g.waiting=false;g.move=0;g.events.push('feedback.success');fx(g,g.pos,'upgrade')
 }
 export function clear(g){
  g.clears.push([g.stage.id,1+Number(!g.enemies.length)+Number(g.found===g.stage.boxes+1)])
@@ -127,63 +149,111 @@ function enter(g){
    if(g.stage.id===1&&g.found===1)g.mods[0]++
    else g.waiting='loot'
   }else if(t==='heal'){g.pots++;fx(g,i,'heal',1)}
-  else if(t==='sonar'){g.sight=14;discover(g);fx(g,i,'wave')}
-  else{for(const e of g.enemies){e.wait=6;e.wind=0;e.targets=[]}fx(g,i,'wave')}
+  else if(t==='sonar'){g.sight=14;discover(g);fx(g,i,'scan')}
+  else{g.frozen=6;for(const e of g.enemies){e.wait=6;e.wind=0;e.targets=[];e.stun=6}fx(g,i,'ice')}
  }
- if(!g.path.length&&g.portals?.has(i)){g.prev=g.pos=g.portals.get(i);g.path=[];discover(g);fx(g,g.pos,'wave')}
- if(g.traps.has(i)&&hot(g))damage(g,4)
+ if(!g.path.length&&g.portals?.has(i)){
+  const end=g.portals.get(i)
+  if(!g.enemies.some(e=>e.pos===end)){fx(g,i,'warp');g.prev=g.pos=end;discover(g);fx(g,end,'warp');g.events.push('water.splash')}
+  else{g.seen.add(end);fx(g,end,'blocked')}
+ }
+ if(g.traps.has(i)&&hot(g))damage(g,4,'vent')
  if(i===g.exit&&!g.path.length&&ready(g)&&!g.outcome){g.waiting='exit';g.path=[];fx(g,i,'wave')}
 }
 export const hot=g=>g.time%3<1.55
 export const ready=g=>g.found>=g.stage.required&&!g.enemies.some(e=>e.boss||g.stage.hunt)
-export function advance(g,dt=STEP){
- if(g.outcome||g.waiting)return
- if(g.tutorial&&!g.path.length)return
- g.time+=dt
- if(g.stage.surge&&g.time>=g.surgeAt){
-  g.surgeAt+=5
-  for(const e of g.enemies)if(!e.wind){e.wait=0;g.seen.add(e.pos)}
-  fx(g,g.exit,'snap')
- }
+export function ageEffects(g,dt){
  for(const p of g.fx)p.t-=dt
  g.fx=g.fx.filter(p=>p.t>0)
- for(const k of ['attack','move','cd','hurt'])g[k]=Math.max(0,g[k]-dt)
- if(!g.move&&g.path.length&&!g.enemies.some(e=>e.pos===g.path[0])){
-  g.prev=g.pos;g.pos=g.path.shift();g.move=.21;enter(g);if(g.waiting)g.move=0
+ for(const e of g.fallen)e.life-=dt
+ g.fallen=g.fallen.filter(e=>e.life>0)
+}
+function arm(g,e){
+ e.lock=g.pos
+ e.pattern=e.ranged?'bolt':e.boss?(e.cycle++%2?'cross':'crush'):'claw'
+ e.wind=e.duration=e.boss?1.18:e.ranged?.94:g.stage.id<6?.9:.78
+ e.targets=[]
+ for(let i=0;i<56;i++){
+  if(g.walls.has(i))continue
+  const d=dist(i,e.pos)
+  const inside=e.pattern==='bolt'?i===e.lock:e.pattern==='cross'
+    ? d<=4&&(x(i)===x(e.pos)||z(i)===z(e.pos))||d===1
+    : d<=(e.boss?2:1)
+  if(inside)e.targets.push(i)
+ }
+ // Only start a pattern which threatens the player at lock-on.
+ if(!e.targets.includes(e.lock))e.targets.push(e.lock)
+}
+function strike(g,e){
+ e.slam=.25
+ if(e.targets.includes(g.pos))damage(g,e.boss?6:e.ranged?3:4,e.pattern)
+ else{
+  g.dodges++;g.riposte=2.5;g.cd=Math.max(0,g.cd-1)
+  fx(g,g.pos,'evade');g.events.push('feedback.success')
+ }
+ fx(g,e.lock,'snap');e.targets=[];e.wait=g.stage.id>30?.62:.85
+}
+function melee(g){
+ if(g.swing){
+  const e=g.swing
+  if(g.move||!g.enemies.includes(e)||dist(g.pos,e.pos)!==1){
+   g.swing=null;g.attack=0
+  }else if(g.attack<=.47){
+   g.swing=null;g.strikes++
+   const critical=g.slot===0&&g.strikes%3===0
+   const bonus=(critical?g.ranks[0]*2:0)+(g.riposte?3:0)
+   if(bonus)fx(g,e.pos,'critical')
+   g.riposte=0
+   hit(g,e,power(g)+bonus)
+  }
+ }
+ if(!g.attack&&!g.move){
+  const target=g.enemies.find(e=>e.pos===g.path[0])||g.enemies.find(e=>dist(e.pos,g.pos)===1&&!e.move)
+  if(target&&!target.move&&dist(target.pos,g.pos)===1){
+   g.attack=.64;g.contact=target.pos;g.swing=target
+  }
+ }
+}
+export function advance(g,dt=STEP){
+ if(g.outcome||g.waiting)return
+ ageEffects(g,dt)
+ if(!g.started)return
+ g.time+=dt
+ const travelling=g.move>0
+ for(const k of ['attack','move','cd','hurt','cast','riposte','frozen'])g[k]=Math.max(0,g[k]-dt)
+ if(travelling&&!g.move){
+  enter(g)
   if(g.waiting||g.outcome)return
  }
+ if(!g.move&&g.path.length&&!g.enemies.some(e=>e.pos===g.path[0])){
+  g.prev=g.pos;g.pos=g.path.shift();g.move=.21
+ }
  if(g.tutorial)return
- const near=g.enemies.find(e=>dist(e.pos,g.pos)===1)
- if(near&&!g.attack){g.attack=.64;g.contact=near.pos;g.strikes++
-  const critical=g.slot===0&&g.strikes%3===0
-  if(critical)fx(g,near.pos,'snap')
-  hit(g,near,power(g)+(critical?g.ranks[0]*2:0))}
- if(g.pos===g.exit&&!g.path.length&&ready(g)&&!g.move){g.waiting='exit';return}
+ if(g.stage.surge&&g.time>=g.surgeAt&&!g.frozen){
+  g.surgeAt=g.time+5
+  for(const e of g.enemies)if(!e.wind&&!e.stun){e.wait=0;g.seen.add(e.pos)}
+  fx(g,g.exit,'scan')
+ }
+ melee(g)
+ if(g.pos===g.exit&&!g.path.length&&ready(g)&&!g.move&&!g.holdGate){g.waiting='exit';return}
  for(const e of g.enemies){
-  e.hit=Math.max(0,e.hit-dt);e.move=Math.max(0,e.move-dt)
+  for(const k of ['hit','move','slam','stun'])e[k]=Math.max(0,(e[k]||0)-dt)
   if(e.wind>0){
    e.wind=Math.max(0,e.wind-dt)
-   if(!e.wind){
-    if(e.targets.includes(g.pos))damage(g,e.boss?6:e.ranged?3:4)
-    fx(g,e.pos,'snap');e.targets=[];e.wait=g.stage.id>30?.62:.85
-   }
+   if(!e.wind)strike(g,e)
    if(g.outcome)return
    continue
   }
   e.wait-=dt
+  if(e.wait>0||e.move||!g.seen.has(e.pos))continue
   const d=dist(e.pos,g.pos)
-  if(e.wait>0||!g.seen.has(e.pos))continue
-  if(d<=(e.ranged?4:e.boss?2:1)){
-   e.wind=g.stage.id<6?.86:e.boss?1:.65;e.targets=e.ranged?[g.pos]:Array.from({length:56},(_,i)=>i).filter(i=>dist(i,e.pos)<=(e.boss?2:1))
-  }else if(d<=5||g.stage.surge){
+  if(d<=(e.ranged?4:e.boss?2:1))arm(g,e)
+  else if(d<=5||g.stage.surge){
    const j=route(g,e.pos,g.pos,true)[0]
-   if(j!=null){e.prev=e.pos;e.pos=j;e.move=.26}
+   if(j!=null&&j!==g.pos&&!(g.move&&j===g.prev)){
+    e.prev=e.pos;e.pos=j;e.move=.26
+   }
    e.wait=.72
   }
  }
 }
-
-
-
-
-

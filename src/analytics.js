@@ -27,7 +27,12 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
     if (kidsPage || window.navigator?.globalPrivacyControl === true) return "deny";
     try {
       const value = localStorage.getItem(preference);
-      return value == null ? "pending" : value === "allow" ? "allow" : "deny";
+      if (value == null) return "pending";
+      if (value === "deny" || value === "allow") return "deny"; // Undated legacy grants require renewal.
+      const record = JSON.parse(value);
+      if (!Number.isSafeInteger(record?.at) || !["allow", "deny"].includes(record.value)) return "deny";
+      const age = Date.now() - record.at;
+      return age >= 0 && age < 180 * 86400000 ? record.value : "deny";
     }
     catch { return "deny"; }
   }
@@ -1036,8 +1041,8 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
   loadCastleRuntime();
   const game = createGameTracking();
   let disabledByChoice = false;
-  function refreshConsent() {
-    const next = choice();
+  function refreshConsent(event) {
+    const next = event?.detail?.failed ? "deny" : choice();
     if (next === consent) return;
     consent = next;
     if (next !== "allow") {

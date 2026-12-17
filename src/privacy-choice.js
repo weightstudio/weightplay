@@ -6,8 +6,8 @@
   if (!policy && !lobby) return;
   const copy = {
     en: ["Allow Google Analytics cookies to help improve games?", "Allow", "Decline", "Privacy"],
-    "zh-Hant": ["允許 Google Analytics 使用 Cookie 分析遊玩情況，協助改善遊戲嗎？", "允許", "拒絕", "隱私政策"],
-    "zh-Hans": ["允许 Google Analytics 使用 Cookie 分析游玩情况，帮助改进游戏吗？", "允许", "拒绝", "隐私政策"],
+    "zh-Hant": ["允許 Google Analytics 使用 Cookie，協助改善遊戲嗎？", "允許", "拒絕", "隱私政策"],
+    "zh-Hans": ["允许 Google Analytics 使用 Cookie，帮助改进游戏吗？", "允许", "拒绝", "隐私政策"],
     ja: ["ゲーム改善のため Google Analytics の Cookie を許可しますか？", "許可", "拒否", "プライバシー"],
     ko: ["게임 개선을 위해 Google Analytics 쿠키를 허용할까요?", "허용", "거부", "개인정보 처리방침"],
     es: ["¿Permites cookies de Google Analytics para mejorar los juegos?", "Permitir", "Rechazar", "Privacidad"],
@@ -19,39 +19,98 @@
     hi: ["गेम सुधारने के लिए Google Analytics की कुकी की अनुमति दें?", "अनुमति दें", "अस्वीकार करें", "गोपनीयता"],
     ar: ["هل تسمح بملفات تعريف ارتباط Google Analytics لتحسين الألعاب؟", "سماح", "رفض", "الخصوصية"],
   };
-  const panel = policy || document.createElement("aside");
+  const panel = policy || document.createElement("dialog");
   const style = document.createElement("style");
   style.textContent = `
     .wp-choice {box-sizing:border-box;grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;
       gap:10px;padding:14px 16px;margin:12px 0;background:#102b3a;color:#f2fcff;border:1px solid #477082;
       border-radius:14px;font:500 15px/1.45 system-ui;scroll-margin-top:24px}
-    .wp-choice span{flex:1 1 240px;overflow-wrap:anywhere}
+    .wp-choice[hidden]{display:none!important}
+    .wp-choice span{flex:1 1 230px;overflow-wrap:anywhere}
+    dialog.wp-choice:not([open]){display:none}
+    dialog.wp-choice[open]{position:fixed;inset:0;z-index:1000;margin:auto;display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));width:min(400px,calc(100% - 32px));
+      max-height:85vh;max-height:85dvh;overflow:auto;padding:24px 20px 12px;gap:10px;
+      border:1px solid #61999e;border-radius:20px;background:linear-gradient(145deg,#183d50,#0b2031);
+      box-shadow:0 18px 70px #00121fa6;font-size:16px}
+    dialog.wp-choice::backdrop{background:#04131fc2}
+    dialog.wp-choice span{grid-column:1/-1;padding-inline-end:26px;margin-bottom:8px;font-weight:600;line-height:1.55}
+    dialog.wp-choice .wp-choice-close{position:absolute;inset-inline-end:4px;top:4px;
+      width:44px;padding:0;border:none;background:transparent;font-size:24px}
+    dialog.wp-choice button:not(.wp-choice-close){min-width:0;height:100%;padding:8px;overflow-wrap:anywhere}
+    dialog.wp-choice a,dialog.wp-choice .wp-choice-later{display:grid;place-items:center;min-height:44px;
+      background:none;color:#c0ebef;border:0;font-size:14px;text-align:center;overflow-wrap:anywhere}
+    dialog.wp-choice button:hover{background-color:#26546a}
+    @media(prefers-reduced-motion:no-preference){
+      dialog.wp-choice[open]{animation:wp-choice-in .19s ease-out}
+      @keyframes wp-choice-in{from{opacity:0;transform:translateY(8px) scale(.97)}}
+    }
     .wp-choice button{min-height:44px;padding:8px 15px;border:1px solid #82c9ce;border-radius:10px;
       color:#ebffff;background:#163a4c;cursor:pointer;font:inherit}
     .wp-choice button[aria-pressed=true]{color:#092531;background:#8ee6da}
     .wp-choice a{color:#adf7ed;text-decoration:underline}
-    .wp-choice :focus-visible{outline:3px solid #ffd275;outline-offset:2px}`;
+    dialog.wp-choice span:focus{outline:none}
+    .wp-choice :is(button,a):focus-visible{outline:3px solid #ffd275;outline-offset:2px}`;
   document.head.append(style);
   panel.className = "wp-choice";
-  if (lobby) lobby.after(panel);
+  panel.dataset.runtimeLocalize = "off";
+  panel.translate = false;
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "wp-choice-close";
+  close.textContent = "×";
+  const closeLabels = ["Close", "關閉", "关闭", "閉じる", "닫기", "Cerrar", "Fechar", "Fermer", "Schließen", "Chiudi", "Закрыть", "बंद करें", "إغلاق"];
+  const errors = ["Could not save. Check browser storage.", "無法儲存，請檢查瀏覽器儲存設定。", "无法保存，请检查浏览器存储设置。", "保存できません。ブラウザの設定をご確認ください。", "저장할 수 없습니다. 브라우저 설정을 확인하세요.", "No se pudo guardar. Revisa el almacenamiento del navegador.", "Falha ao salvar. Verifique o armazenamento do navegador.", "Échec de l’enregistrement. Vérifiez le stockage du navigateur.", "Speichern fehlgeschlagen. Browserspeicher prüfen.", "Salvataggio non riuscito. Controlla la memoria del browser.", "Не удалось сохранить. Проверьте хранилище браузера.", "सहेजा नहीं जा सका। ब्राउज़र की सेटिंग देखें।", "تعذّر الحفظ. تحقق من إعدادات تخزين المتصفح."];
+  let dismissed = false;
+  const later = document.createElement("button");
+  later.type = "button";
+  later.className = "wp-choice-later";
+  const laterLabels = ["Maybe later", "稍後再說", "稍后再说", "あとで", "나중에", "Más tarde", "Mais tarde", "Plus tard", "Später", "Più tardi", "Позже", "बाद में", "لاحقًا"];
+  const snoozeKey = "wp.analytics.later";
+  if (lobby) {
+    try { dismissed = sessionStorage.getItem(snoozeKey) === "1"; } catch {}
+    function postpone() {
+      dismissed = true;
+      try { sessionStorage.setItem(snoozeKey, "1"); } catch {}
+      render();
+    }
+    close.onclick = later.onclick = postpone;
+    panel.addEventListener("cancel", event => { event.preventDefault(); postpone(); });
+  }
+  if (lobby) (document.querySelector(".general-lobby-page") || document.body).append(panel);
   const question = document.createElement("span");
   const link = document.createElement("a");
   link.href = "/privacy.html#privacy-choice";
   let failed = false;
-  const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
+  function read() {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw === "deny") return raw;
+      const record = JSON.parse(raw);
+      const age = Date.now() - record?.at;
+      if (Number.isSafeInteger(record?.at) && age >= 0 && age < 180 * 86400000) return record.value;
+    } catch { /* An undated grant cannot establish current consent. */ }
+    return null;
+  }
   const buttons = ["allow", "deny"].map(value => {
     const button = document.createElement("button");
     button.type = "button";
     button.onclick = () => {
-      try { localStorage.setItem(key, value); failed = read() !== value; }
+      try { localStorage.setItem(key, JSON.stringify({value, at: Date.now()})); failed = read() !== value; }
       catch { failed = true; }
-      window.dispatchEvent(new Event("wp-privacy-change"));
+      window.dispatchEvent(new CustomEvent("wp-privacy-change", {detail: {failed}}));
       render();
     };
     return button;
   });
   panel.append(question, ...buttons);
-  if (!policy) panel.append(link);
+  if (!policy) {
+    question.id = "wp-choice-question";
+    question.tabIndex = -1;
+    question.autofocus = true;
+    panel.setAttribute("aria-labelledby", question.id);
+    panel.append(link, later, close);
+  }
   question.setAttribute("role", "status");
   function render() {
     let lang = document.documentElement.lang;
@@ -66,7 +125,10 @@
     const [prompt, allow, deny, label] = copy[lang];
     const protectedMode = navigator.globalPrivacyControl === true;
     const choice = protectedMode ? "deny" : read();
-    question.textContent = failed ? "Could not save. Check browser storage settings." : prompt;
+    const index = Object.keys(copy).indexOf(lang);
+    later.textContent = laterLabels[index];
+    close.setAttribute("aria-label", closeLabels[index]);
+    question.textContent = failed ? errors[index] : prompt;
     buttons[0].textContent = allow;
     buttons[0].disabled = protectedMode;
     if (protectedMode) question.textContent = "Global Privacy Control · " + deny;
@@ -74,9 +136,14 @@
     link.textContent = label;
     buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(choice === ["allow","deny"][i])));
     if (lobby) {
-      const footer = document.querySelector(".site-footer");
-      if (footer && ["allow","deny"].includes(choice)) footer.before(panel);
-      else lobby.after(panel);
+      const show = !dismissed && (failed || !["allow","deny"].includes(choice));
+      if (show && !panel.hasAttribute("open")) {
+        if (typeof panel.showModal === "function") panel.showModal();
+        else panel.setAttribute("open", "");
+      } else if (!show && panel.hasAttribute("open")) {
+        if (typeof panel.close === "function") panel.close();
+        else panel.removeAttribute("open");
+      }
     }
   }
   render();
