@@ -318,7 +318,7 @@
     ["animal-rain-roost", "Reaction", "Arcade"],
     ["animal-orchard-steward", "Management", "Strategy", "Puzzle"],
     ["animal-grove-dominoes", "Puzzle", "Connection", "Route Planning"],
-    ["pawflow", "Puzzle", "Sequencing", "Connection"],
+    ["pawflow", "Puzzle", "Sequencing", "Tile Clearing"],
     ["block-apex", "Racing", "Action", "Arcade"],
     ["castle-cascade", "Puzzle", "Connection", "Tile Clearing"],
     ["traffic-jam-diner", "Puzzle", "Sequencing", "Route Planning"],

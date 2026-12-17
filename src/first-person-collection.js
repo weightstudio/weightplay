@@ -7,9 +7,9 @@
   const milestones = [1, 5, 15, 30, 45, 60];
   // Literal public URLs let Publish attach the media revision to every stamp.
   const badges = [
-    '/assets/game-icons/map.webp?wp-media=efb476f0600e81dc', '/assets/game-icons/rune-stone.webp?wp-media=efb476f0600e81dc',
-    '/assets/game-icons/charm.webp?wp-media=efb476f0600e81dc', '/assets/game-icons/crest.webp?wp-media=efb476f0600e81dc',
-    '/assets/game-icons/star-medal.webp?wp-media=efb476f0600e81dc', '/assets/game-icons/trophy.webp?wp-media=efb476f0600e81dc'
+    '/assets/game-icons/map.webp?wp-media=aa679c7aece0fd5a', '/assets/game-icons/rune-stone.webp?wp-media=aa679c7aece0fd5a',
+    '/assets/game-icons/charm.webp?wp-media=aa679c7aece0fd5a', '/assets/game-icons/crest.webp?wp-media=aa679c7aece0fd5a',
+    '/assets/game-icons/star-medal.webp?wp-media=aa679c7aece0fd5a', '/assets/game-icons/trophy.webp?wp-media=aa679c7aece0fd5a'
   ];
   const strings = {
     en:['Explorer passport','Clear different stages in each game to earn stamps.','Close','Stages cleared','Play','Display stamp','On display','Stamps','Could not save'],

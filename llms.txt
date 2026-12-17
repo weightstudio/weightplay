@@ -387,15 +387,45 @@ Games with local saves keep progress in the current browser.
 ## Current Playable Games
 
 - Peach Garden Oath: https://weightplay.com/en/games/animal-peach-oath/ — Vertical Idle Squad RPG. Build your squad, equip heroes and win automatic battles to advance through the campaign.
+- Grooveglass Garden: https://weightplay.com/en/games/grooveglass-garden/ — Catch pollen to the beat and share resonance between flower beds. Grow the required blooms before the song ends.
+- Silkline Bastion: https://weightplay.com/en/games/silkline-bastion/ — Stretch silk between posts to stop invading beetles and protect the greenhouse.
+- Switchrail Striker: https://weightplay.com/en/games/switchrail-striker/ — Switch rails to dodge workshop machines, strike from the other track and open the exit.
 - Winddeck Tactics: https://weightplay.com/en/games/winddeck-tactics/ — Move squads and swing the windbridge to escort couriers past mechanical beetles.
+- Spring Workshop: https://weightplay.com/en/games/boughwright/ — Fit a spring arm, break the crystals and fend off crystal beetles.
+- Floatbridge Traverse: https://weightplay.com/en/games/floatbridge-traverse/ — Cross tilting bridges, grip the rail, and shift the counterweight to deliver your cargo.
+- Kelp Surge: https://weightplay.com/en/games/kelp-surge/ — Coat the tidepool, slide to recharge, and bring its pumps back online.
 - Arcstep Vanguard: https://weightplay.com/en/games/arcstep-vanguard/ — Dash through charge gates to power up. Break enemy attacks and protect the relay.
+- Sundrift Hunt: https://weightplay.com/en/games/sundrift-hunt/ — Aim and dodge while sunlight sweeps across the arena. Cool down in moving shade and earn gear by defeating guardians.
+- Axle Circuit: https://weightplay.com/en/games/axle-circuit/ — Drive into the arena, knock parts off rival cars and bring the scraps back to repair yours.
+- Cloudbreak Patrol: https://weightplay.com/en/games/cloudbreak-patrol/ — Steer through cloud gaps, hit stormwings with light pulses, and escort the courier craft.
+- Loop Survey: https://weightplay.com/en/games/loop-survey/ — Survey a looping cavern. Save your discoveries, then rewind to reach the relay when it opens.
+- Reservoir Shift: https://weightplay.com/en/games/reservoir-shift/ — Store rain for dry shifts, then share the reservoir between two nurseries and a waterwheel workshop.
+- Village Expeditions: https://weightplay.com/en/games/grove-expeditions/ — Dodge woodland beasts, bring supplies home, and prepare the village for your next expedition.
+- Harbor Stacks: https://weightplay.com/en/games/harbor-stacks/ — Stack crew and supplies, run two docks and ship crates with the tide.
+- Moss Trail Patrol: https://weightplay.com/en/games/moss-trail-patrol/ — Build along a forest trail, fight through encounters, and use the shards you earn to prepare the road ahead.
+- Pennant Riders: https://weightplay.com/en/games/pennant-riders/ — Charge from the saddle, signal your squads, and break the enemy line.
+- Lunar Relay: https://weightplay.com/en/games/lunar-relay/ — Plan power and match star readings before your observation window closes.
+- Night Ferry Teahouse: https://weightplay.com/en/games/night-ferry-tea/ — Set up your teahouse, brew for both piers, and wash cups before the next ferry.
+- Outpost Tactics: https://weightplay.com/en/games/outpost-tactics/ — Capture outposts, keep supply routes open, and turn that income into your next move.
+- Hill Route Bus: https://weightplay.com/en/games/hill-route-bus/ — Drive a hillside bus, brake smoothly and get passengers to their stops on time.
+- Courtyard Dispatch: https://weightplay.com/en/games/courtyard-dispatch/ — Fit each tour into a time when every stop has room.
+- Pulse Burrow: https://weightplay.com/en/games/pulse-burrow/ — Move to the beat, read enemy warning tiles, and save your drum pulse for the next fight.
+- Trailhouse Renovation: https://weightplay.com/en/games/trailhouse-renovation/ — Salvage scrap, fix the floor and furnish cabins while keeping the paths clear.
+- Magnetwheel Guard: https://weightplay.com/en/games/magnetwheel-guard/ — Catch parts from a rotating wheel and combine them to repel workshop spirits.
+- Gale Watch: https://weightplay.com/en/games/gale-watch/ — Move your crew into cover, power the workshop and scatter wind spirits.
+- Clockwork Boxes: https://weightplay.com/en/games/clockwork-boxes/ — Turn the rings, follow the engraved clues, and open layered boxes.
+- Snow Ramp Leap: https://weightplay.com/en/games/snow-ramp-leap/ — Time your jump, read gusts and land cleanly.
 - Tideword Courier: https://weightplay.com/en/games/tideword-courier/ — Watch what the dockhands do when they use each sign. Build the request from the signs you recognize.
+- Circuit Relay Defense: https://weightplay.com/en/games/circuit-relay-defense/ — Route power to make cells and fire the turrets protecting your relay.
 - Shardplate Hunt: https://weightplay.com/en/games/shardplate-hunt/ — Circle mechanized beasts, break their armor and turn salvaged parts into new gear.
+- Stamp Overprint: https://weightplay.com/en/games/stamp-overprint/ — Align the plates, press each color, and keep wet ink from smearing.
 - Kilnshift Duel: https://weightplay.com/en/games/kilnshift-duel/ — Face clay sentinels in a 3D kiln. Step out of marked lanes, block blows to gather heat, then land a charged strike when their guard opens.
+- Driftbreak Yard: https://weightplay.com/en/games/driftbreak-yard/ — Dismantle floating cargo pods, protect valuable parts and sort them into three salvage docks across 60 shifts.
 - Terrace Drop: https://weightplay.com/en/games/terrace-drop/ — Drop and turn channel blocks to carry spring water to every terrace. Relieve pressure before testing the network.
 - Rally Darts: https://weightplay.com/en/games/rally-darts/ — Aim at the ring, set up a double finish, and beat your rival to zero.
 - Canopy Airwaves: https://weightplay.com/en/games/canopy-airwaves/ — Plan radio shows, staff the studio, and bring a clear signal to listeners across the valley.
 - Beatweir: https://weightplay.com/en/games/beatweir/ — Drive a railcar to the beat, switch tracks for cargo, and keep enough charge for the next gate.
+- Tether Patrol: https://weightplay.com/en/games/tether-patrol/ — Sweep an energized cable across incoming sparks and keep your beacon lit.
 - Streak Prism: https://weightplay.com/en/games/streak-prism/ — Turn the prism to catch incoming starlight, then find a cooling dock before the next streak.
 - Harbor Crane: https://weightplay.com/en/games/harbor-crane/ — Lower cargo onto a moving barge and balance the load before it sails.
 - Bridge Volley: https://weightplay.com/en/games/bridge-volley/ — Drag your squad across the bridge to recruit allies, shoot open cages and dodge the iron beetles.
@@ -459,7 +489,7 @@ Games with local saves keep progress in the current browser.
 - Sum Grid: https://weightplay.com/en/games/sproutsum/ — Arithmetic Crossword. Place number tiles from a limited tray. Make the equations across and down equal their targets.
 - Cargo Slide: https://weightplay.com/en/games/chromadock/ — Sliding block puzzle. Slide crates sideways or lengthwise to clear a route. Fit each crate through the dock of the matching color.
 - Picture Pieces: https://weightplay.com/en/games/glowpiece-gallery/ — Picture assembly. Move picture fragments, join matching seams and restore Orla’s gallery.
-- Leaf Jump: https://weightplay.com/en/games/leafskip/ — Jump and Landing Timing. Time each jump to collect seed packets above the platforms. Jump again in midair when you need more height, then line up a safe landing.
+- Leaf Jump: https://weightplay.com/en/games/leafskip/ — Jump and Landing Timing. Jump between platforms, collect seeds, and jump again in midair to reach safety.
 - Light the Floor: https://weightplay.com/en/games/moonlit-atrium/ — Light coverage logic. Place moon lanterns to light every floor. Match the pillars without letting lanterns shine on each other.
 - Tents and Trees: https://weightplay.com/en/games/starcamp-glade/ — Tent logic puzzle. Give every tree its own tent. Read the counts and leave quiet space between camps.
 - Connect the Islands: https://weightplay.com/en/games/tideweave/ — Bridge logic puzzle. Join numbered islands with single or double bridges. Match each island’s bridge count and connect them all without crossing any bridges.
@@ -470,7 +500,7 @@ Games with local saves keep progress in the current browser.
 - Rhythm Runner: https://weightplay.com/en/games/lantern-stride/ — Rhythm Running Race. Race along forest courses by alternating left and right steps. Adjust your rhythm for fast and slow surfaces, then choose a route at the forks.
 - Lion Tower Defense: https://weightplay.com/en/games/orbit-menders/ — Tower Defense Shooter. Aim the cannon and hold to fire. Save the blast for dense enemy waves and stop them before they reach the tower.
 - River Surfing: https://weightplay.com/en/games/bramble-rapids/ — River Racing. Steer Nori through 60 river races. Read currents, jump marked ramps, collect route flags and time tide gates with three free boards.
-- Billiards: https://weightplay.com/en/games/nori-bankshot/ — Billiards Puzzle. Aim the cue ball, set shot power and pocket the targets. Some billiards tables require a set order or a shot off the cushion.
+- Billiards: https://weightplay.com/en/games/nori-bankshot/ — Billiards Puzzle. Aim, set power and pocket the balls. Later tables add order and cushion shots.
 - Wildlife Evolution: https://weightplay.com/en/games/wildborn/ — Wildlife Survival and Evolution. Forage to grow, hide in tall grass and dash away from predators. Evolve during each life, then carry some of your gains into the next one.
 - Collect Pets: https://weightplay.com/en/games/kindred-habitats/ — Pet Collecting and Care. Read field-guide clues and prepare the right food and approach to earn a companion’s trust. Care for 36 species and unlock six habitats as they grow.
 - Deep Mining: https://weightplay.com/en/games/deep-drill/ — Mining and Drill Upgrades. Choose a mining lane, bring ore back to sell, and upgrade your drill to reach deeper underground regions.
@@ -553,6 +583,7 @@ Games with local saves keep progress in the current browser.
 - Nonogram: https://weightplay.com/en/games/animal-mosaic-clues/ — Nonogram Puzzle. Read the row and column numbers to find groups of filled squares. Deduce which squares to fill and which to leave blank to reveal the picture.
 - Prism Brick Breaker: https://weightplay.com/en/games/animal-prism-breakers/ — Brick Breaker Arcade Game. Use the paddle angle to clear 30 repeatable crystal formations. Some chapter combos create extra orbs directly; mirrors and gravity alter the return path.
 - Stack the Layers: https://weightplay.com/en/games/animal-layer-grove/ — Picture Layer Puzzle. Reorder transparent picture layers to rebuild each scene. Use overlap clues to decide what belongs in front and what goes behind.
+- Storm Evacuation: https://weightplay.com/en/games/storm-evacuation/ — Choose a route, pick up a weapon mod and reach the tram before the storm.
 - Penalty Shootout: https://weightplay.com/en/games/animal-penalty-cup/ — Hold to aim and release your penalty at the right moment. Then switch to goalkeeping and react to the shot cue.
 - Tidal Shell Counting: https://weightplay.com/en/games/animal-tide-tally/ — Tide counting puzzle. Count shells arriving and leaving at Shell Cove, then choose the tide total that remains.
 - Reef Fisher: https://weightplay.com/en/games/animal-reef-fisher/ — Fishing and Line Control. Choose a reef fishing spot and aim your cast. Once a fish bites, keep the line tension in the green band while reeling it in. Collect sea creatures and upgrade your gear.
@@ -653,7 +684,7 @@ Games with local saves keep progress in the current browser.
 - Castle Match-3: https://weightplay.com/en/games/castle-cascade/ — Match-3 Puzzle. Swap neighboring gems to match three or more. Combine special pieces to clear blockers and reach each stage’s goal.
 - Traffic Jam Diner: https://weightplay.com/en/games/traffic-jam-diner/ — Queue Routing Puzzle. Guide customers through one-way lanes, leave room in the waiting bays, and fill snack orders in queue order.
 - Robot Dog Showtime: https://weightplay.com/en/games/robot-dog-showtime/ — Choreography Puzzle. Plan both performers' stage cues, then rehearse their routes and gestures together.
-- Blockmart: https://weightplay.com/en/games/animal-blockmart/ — Convenience Store Management. Lay out shelves and checkout lanes, restock goods and hire staff. Use the proceeds to expand the same shop, with progress saved on this device.
+- Blockmart: https://weightplay.com/en/games/animal-blockmart/ — Convenience Store Management. Stock shelves, hire staff, and grow your shop.
 - Skybound Tram: https://weightplay.com/en/games/flying-tram/ — Flip & Landing Arcade. Fly a tram with a cup of bubble tea aboard. Choose when to gain height, spin for points and steady the cabin for landing.
 - Puppy Haven: https://weightplay.com/en/games/puppy-haven/ — Dog Care & Family. Set out bowls for hungry dogs to find on their own. Pet your dogs, clean the yard and adopt new companions.
 - Purrch Grove: https://weightplay.com/en/games/purrch-grove/ — Cat Care and Play. Learn each cat’s favourite play. Grow trust and build a comfortable climbing home.
@@ -666,7 +697,7 @@ Games with local saves keep progress in the current browser.
 - A Life in Moments: https://weightplay.com/en/games/smallwood-lives/ — Life simulation. Among around eight billion people, you are one of a kind. Follow a life from a randomly selected birthplace. Watch it unfold year by year, then look back on its story.
 - Guide the Lights: https://weightplay.com/en/games/lantern-lasso/ — Ricochet Light Puzzle. Drag to aim and release a line that bounces off the board edges. Collect numbered lights in order and pull switches to open gates.
 - Roll the Block: https://weightplay.com/en/games/mossfold/ — Block Rolling Puzzle. Collect all dewdrops, then place the whole block upright in the square nest. The same rules apply on phone and desktop.
-- Slide to Fill: https://weightplay.com/en/games/glowspool/ — Sliding-fill puzzle. Slide in one direction until you hit an obstacle. Light every open tile while keeping a path around the trail you leave behind.
+- Slide to Fill: https://weightplay.com/en/games/glowspool/ — Sliding-fill puzzle. Slide until you hit an obstacle, and light every tile without blocking your path.
 - Sword Quest: https://weightplay.com/en/games/sunmane-journey/ — Exploration Action RPG. Explore 60 maps across 12 regions. Dodge enemy attacks and shape your build with equipment, runes and branching talents.
 
 ## Game audiences

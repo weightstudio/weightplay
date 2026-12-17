@@ -1,6 +1,6 @@
-import {drawDarkShield} from './demon-assault-shield.mjs?v=20261014-obsidian-shield-1&wp-media=efb476f0600e81dc';
+import {drawDarkShield} from './demon-assault-shield.mjs?v=20261014-obsidian-shield-1&wp-media=aa679c7aece0fd5a';
 // Same approved art, world coordinates and authoritative physics in both renderers.
-import {FALLBACK_ART} from './demon-assault-image-pack.mjs?v=20261014-asset-recovery-2&wp-media=efb476f0600e81dc';
+import {FALLBACK_ART} from './demon-assault-image-pack.mjs?v=20261014-asset-recovery-2&wp-media=aa679c7aece0fd5a';
 export const RENDER_REVISION='asset-recovery-shield-3';
 const names={boss:'demon-assault-boss-v2.webp',sling:'demon-assault-sling-v2.webp'},assetDiagnostics=[];
 export const imageDiagnostics=()=>assetDiagnostics.map(row=>({...row,errors:[...row.errors]}));
