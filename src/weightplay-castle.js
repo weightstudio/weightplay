@@ -108,7 +108,7 @@ const clean=n=>Math.max(0,Math.floor(Number(n)||0));
 function empty(){return{version:2,worldSchema:1,worldLevel:1,ownedBlocks:0,castleMaterials:0,completions:{},badges:[],buildings:["hall"]}}
 function normBuildings(v,legacy=false){const a=Array.isArray(v)?v:[];if(legacy){const old=["tower","garden","library","observatory","gate"].filter(x=>a.includes(x)).length;return["hall",...buildings.slice(0,old).map(x=>x.id)]}const s=new Set(a.map(x=>x==="library"?"bridge":x));return["hall",...buildings.map(x=>x.id).filter(x=>s.has(x))]}
 // Keep the reward store's version 2 readable by game tabs using the previous runtime.
-function read(){try{const s=JSON.parse(localStorage.getItem(STORE)||"null");if(!s||![1,2,3].includes(s.version))return empty();const legacyBuildings=normBuildings(s.buildings,s.version===1),castleMaterials=s.castleMaterials==null?Math.floor(clean(s.starSand)/LEGACY):clean(s.castleMaterials),completions=s.completions&&typeof s.completions==="object"&&!Array.isArray(s.completions)?{...s.completions}:{};let builder=null;try{builder=JSON.parse(localStorage.getItem(BUILD)||localStorage.getItem(PREVIOUSBUILD)||localStorage.getItem(OLDERBUILD)||localStorage.getItem(LEGACYBUILD)||"null")}catch{}let owned=clean(s.ownedBlocks);if(s.worldSchema!==1&&s.version!==3){if(builder?.version===2&&builder.worldLevel){owned=clean(builder.ownedBlocks)+Math.max(0,Object.keys(completions).length-clean(builder.creditedCount))}else{const placed=Array.isArray(builder?.blocks)?builder.blocks.filter(b=>b&&b.source!=="starter").length:0;owned=Math.max(Object.keys(completions).length,castleMaterials+placed+buildings.filter(b=>legacyBuildings.includes(b.id)).reduce((n,b)=>n+b.cost,0))}}return{version:2,worldSchema:1,worldLevel:Math.max(1,Math.min(6,Math.max(clean(s.worldLevel),clean(builder?.worldLevel),legacyBuildings.length))),ownedBlocks:owned,castleMaterials,completions,badges:Array.isArray(s.badges)?[...new Set(s.badges.filter(x=>typeof x==="string"))]:[],buildings:legacyBuildings}}catch{return empty()}}
+function read(){try{const s=JSON.parse(localStorage.getItem(STORE)||"null");if(!s||![1,2,3].includes(s.version))return empty();const legacyBuildings=normBuildings(s.buildings,s.version===1),castleMaterials=s.castleMaterials==null?Math.floor(clean(s.starSand)/LEGACY):clean(s.castleMaterials),completions=s.completions&&typeof s.completions==="object"&&!Array.isArray(s.completions)?{...s.completions}:{};let builder=null;try{builder=JSON.parse(localStorage.getItem(BUILD)||localStorage.getItem(PREVIOUSBUILD)||localStorage.getItem(OLDERBUILD)||localStorage.getItem(LEGACYBUILD)||"null")}catch{}let owned=clean(s.ownedBlocks);if(s.worldSchema!==1&&s.version!==3){if(builder?.version===2&&builder.worldLevel){owned=clean(builder.ownedBlocks)+Math.max(0,Object.keys(completions).length-clean(builder.creditedCount))}else{const placed=Array.isArray(builder?.blocks)?builder.blocks.filter(b=>b&&b.source!=="starter").length:0;owned=Math.max(Object.keys(completions).length,castleMaterials+placed+buildings.filter(b=>legacyBuildings.includes(b.id)).reduce((n,b)=>n+b.cost,0))}}return{...(s.legacyClearObservations==null?{}:{legacyClearObservations:s.legacyClearObservations}),version:2,worldSchema:1,worldLevel:Math.max(1,Math.min(6,Math.max(clean(s.worldLevel),clean(builder?.worldLevel),legacyBuildings.length))),ownedBlocks:owned,castleMaterials,completions,badges:Array.isArray(s.badges)?[...new Set(s.badges.filter(x=>typeof x==="string"))]:[],buildings:legacyBuildings}}catch{return empty()}}
 
 function storeWritable(){try{const old=JSON.parse(localStorage.getItem(STORE)||"null");return !old||[1,2,3].includes(old.version)}catch{return false}}
 function save(s){if(!storeWritable())return false;try{localStorage.setItem(STORE,JSON.stringify(s));window.dispatchEvent(new Event("weightplay:castle-updated"));return true}catch{return false}}
@@ -216,7 +216,13 @@ function creditSnapshot(){
  if(!Number.isSafeInteger(store.ownedBlocks)||!Number.isSafeInteger(store.castleMaterials))throw Error("invalid castle balance");
  return{store,snapshot};
 }
-function creditFirstClear(gameId,completionId="first-completion"){
+// Replayed wins may prove current progress but can never authorize a payment.
+// Keep the check and observation inside the same snapshot as normal settlement.
+function observeLegacyClear(gameId,stageId){
+ if(!Number.isSafeInteger(stageId)||stageId<1)return{credited:false,reason:"invalid"};
+ return creditFirstClear(gameId,"stage-"+stageId,true);
+}
+function creditFirstClear(gameId,completionId="first-completion",observeOnly=false){
  const g=String(gameId||"").trim(),c=String(completionId||"first-completion").trim();
  if(window.__weightPlayTabletopGameIds.has(g.toLowerCase()))return{credited:false,reason:"tabletop-excluded"};
  if(window.__weightPlayCastleBlockRewardExcludedGameIds.has(g.toLowerCase()))return{credited:false,reason:"game-reward-excluded"};
@@ -228,6 +234,27 @@ function creditFirstClear(gameId,completionId="first-completion"){
  // Once a stage-specific receipt exists, that legacy event cannot prove a new
  // first clear and must not add a second block for the same progress.
  if(["animal-bus-jam","animal-carnival-claw","animal-dawn-shutters","animal-echo-orchard","animal-folded-field"].includes(g.toLowerCase())&&c.toLowerCase()==="first-completion"&&Object.keys(s.completions).some(id=>id.toLowerCase().startsWith(`${g.toLowerCase()}:stage-`)))return{credited:false,reason:"ambiguous-legacy-completion",store:s};
+ // A generic grant funds one clear. Preserve it unassigned and record the
+ // first distinct modern observation outside the financial receipt ledger.
+ if(["animal-bus-jam","animal-folded-field","animal-skybridge-rivals","shadow-wolf"].includes(g)){
+  if(c==="first-completion"&&Object.keys(s.completions).some(id=>id.startsWith(g+":stage-")))return{credited:false,reason:"ambiguous-legacy-completion",store:s};
+  if(/^stage-[1-9]\d*$/.test(c)&&Object.hasOwn(s.completions,g+":first-completion")){
+   const seen=s.legacyClearObservations??{};
+   if(typeof seen!=="object"||Array.isArray(seen))return{credited:false,reason:"invalid-castle-store"};
+   if(!Object.hasOwn(seen,g)){
+    try{
+     const raw=snapshot.find(([key])=>key===STORE)[1];
+     const bytes=JSON.stringify({...JSON.parse(raw),legacyClearObservations:{...seen,[g]:c}});
+     if(snapshot.some(([key,value])=>localStorage.getItem(key)!==value))return{credited:false,reason:"storage-unavailable"};
+     localStorage.setItem(STORE,bytes);
+     if(localStorage.getItem(STORE)!==bytes)return{credited:false,reason:"storage-unavailable"};
+    }catch{return{credited:false,reason:"storage-unavailable"}}
+    return{credited:false,reason:"legacy-clear-observed"};
+   }
+   if(!/^stage-[1-9]\d*$/.test(seen[g])||seen[g]===c)return{credited:false,reason:"legacy-clear-observed",store:s};
+  }
+ }
+ if(observeOnly)return{credited:false,reason:"observation-only"};
  if(!Number.isSafeInteger(s.castleMaterials+REWARD)||!Number.isSafeInteger(s.ownedBlocks+REWARD))return{credited:false,reason:"storage-unavailable"};
  s.completions[key]=Date.now();if(!s.badges.includes(g))s.badges.push(g);s.castleMaterials+=REWARD;s.ownedBlocks+=REWARD;
  let bytes;try{bytes=JSON.stringify(s);if(snapshot.some(([key,value])=>localStorage.getItem(key)!==value))return{credited:false,reason:"storage-unavailable"}}catch{return{credited:false,reason:"storage-unavailable"}}
@@ -382,7 +409,7 @@ async function claimDailyReward(){try{return navigator.locks?.request?await navi
 // A game with committed shared Result feedback may dismiss its duplicate notice.
 // Keep ownership of the notice markup here; never dismiss another game's reward.
 function dismissRewardNotice(gameId){const id=String(gameId||"").trim();if(!id)return 0;let removed=0;for(const notice of document.querySelectorAll(".wpb-toast")){if(notice.dataset.wpbRewardGame!==id)continue;notice.remove();removed++}return removed}
-const api=Object.freeze({key:STORE,builderKey:BUILD,builderVersion:12,rewardPerClear:1,read,readBuilder:readBuild,creditFirstClear,dismissRewardNotice,build,upgradeWorld,worldLevel,ownedBlocks,landSize,placeBlock:place,removeBlock:remove,rotateBlock:turnBlock,setCharacter,resetWorld,dailyDiamondBonus,dailyDiamonds,dailyRewardState,claimDailyReward,refresh:()=>render()});window.WeightPlayCastle=api;
+const api=Object.freeze({key:STORE,builderKey:BUILD,builderVersion:12,rewardPerClear:1,read,readBuilder:readBuild,creditFirstClear,observeLegacyClear,dismissRewardNotice,build,upgradeWorld,worldLevel,ownedBlocks,landSize,placeBlock:place,removeBlock:remove,rotateBlock:turnBlock,setCharacter,resetWorld,dailyDiamondBonus,dailyDiamonds,dailyRewardState,claimDailyReward,refresh:()=>render()});window.WeightPlayCastle=api;
 
 const CUBE="/assets/weightplay-block-world-cube-v1.svg?v=20260930-publish-path-v2";
 // The same small original pixel patterns power inventory icons and scene surfaces.

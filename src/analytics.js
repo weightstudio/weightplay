@@ -639,7 +639,29 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
       const clean = value => Math.max(0, Math.floor(Number(value) || 0));
       store.castleMaterials = saved?.castleMaterials == null ? Math.floor(clean(saved?.starSand) / 5) : clean(saved.castleMaterials);
       const completionKey = `${gameId}:${completionId}`;
-      if (store.completions[completionKey]) return { credited: false, reason: "already-claimed" };
+      if (Object.hasOwn(store.completions, completionKey)) return { credited: false, reason: "already-claimed" };
+      // Keep this rule in sync with Castle's creditFirstClear while its script loads.
+      // A legacy grant proves one clear, but not which stage. Count distinct
+      // confirmed clears without rewriting that receipt or paying for it twice.
+      if (["animal-bus-jam", "animal-folded-field", "animal-skybridge-rivals", "shadow-wolf"].includes(gameId)) {
+        if (completionId === "first-completion" && Object.keys(store.completions).some(k => k.startsWith(gameId + ":stage-"))) {
+          return { credited: false, reason: "ambiguous-legacy-completion" };
+        }
+        if (/^stage-[1-9]\d*$/.test(completionId) && Object.hasOwn(store.completions, gameId + ":first-completion")) {
+          const seen = store.legacyClearObservations ?? {};
+          if (!object(seen) || !store.completions[gameId + ":first-completion"]) return { credited: false, reason: "invalid-castle-store" };
+          if (!Object.hasOwn(seen, gameId)) {
+            // A non-monetary observation is not a historical stage receipt.
+            const bytes = JSON.stringify({ ...saved, legacyClearObservations: { ...seen, [gameId]: completionId } });
+            if (localStorage.getItem(key) !== raw) return { credited: false, reason: "storage-unavailable" };
+            localStorage.setItem(key, bytes);
+            if (localStorage.getItem(key) !== bytes) return { credited: false, reason: "storage-unavailable" };
+            return { credited: false, reason: "legacy-clear-observed" };
+          }
+          if (!/^stage-[1-9]\d*$/.test(seen[gameId]) || seen[gameId] === completionId)
+            return { credited: false, reason: "legacy-clear-observed" };
+        }
+      }
       store.completions[completionKey] = Date.now();
       if (!store.badges.includes(gameId)) store.badges.push(gameId);
       store.castleMaterials += 1;
@@ -730,7 +752,8 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
         if (typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 86400) payload[key] = value;
       } else if (typeof value === "number" && Number.isFinite(value)) {
         payload[key] = Math.max(-10000, Math.min(10000, Math.floor(value)));
-      } else if (typeof value === "string" && privacySafeToken.test(value)) payload[key] = value;
+      } else if (typeof value === "string" && (privacySafeToken.test(value)
+        || (key === "interface_version" && /^\d{1,6}\.\d{1,6}$/.test(value)))) payload[key] = value;
     }
     emit(name, payload);
     return rewardResult;
@@ -761,10 +784,21 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
     let stateReader = null, stateQueued = false, stateReady = false, observedRound = null, observedEnded = false;
     let restartRequested = false, inputTask = null, observedReopenKey = null;
     let keyboardKeys = new Set();
+    // The shared frame can remain at v7 while a game implements a later interface.
+    // Read each event's route metadata lazily: the script may load before body.
+    function routeVersions() {
+      const data = document.body?.dataset;
+      const game = data?.wpGameVersion || document.querySelector('meta[name="weightplay-game-version"]')?.content;
+      const ui = data?.wpInterfaceVersion || document.querySelector('meta[name="weightplay-interface-version"]')?.content;
+      return {
+        game_version: /^v?\d{1,12}$/.test(game || "") ? game : undefined,
+        interface_version: /^\d{1,6}(?:\.\d{1,6})?$/.test(ui || "") ? ui : document.documentElement.dataset.wpSharedInterface || "unknown",
+      };
+    }
     const context = () => ({
       game_id: gameId, screen: screen || "none", locale, tracking_version: "2",
       time_model: mode === "state" ? "foreground_running" : "foreground_input",
-      interface_version: document.documentElement.dataset.wpSharedInterface || "unknown",
+      ...routeVersions(),
     });
     const allowed = () => analyticsEnabled && config.enabled !== false && !destroyed;
     const send = (name, params = {}) => {
