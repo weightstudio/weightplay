@@ -34,7 +34,7 @@
 <meta name="twitter:title" content="潮の秘庫 – ダンジョンRPG | WeightPlay">
 <meta name="twitter:description" content="マスをタップしてカニと戦い宝箱を開こう。帰還する？ さらに潜る？">
 <meta name="twitter:image" content="https://weightplay.com/games/tidevault/cover.webp?wp-media=efb476f0600e81dc">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"潮の秘庫","url":"https://weightplay.com/ja/games/tidevault/","description":"マスをタップしてカニと戦い宝箱を開こう。帰還する？ さらに潜る？","image":"https://weightplay.com/games/tidevault/cover.webp?wp-media=efb476f0600e81dc","inLanguage":"ja","genre":"ダンジョンRPG","gamePlatform":"Web browser","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"WeightStudio","url":"https://weightplay.com"}},{"@type":"FAQPage","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"宝箱をタップ","acceptedAnswer":{"@type":"Answer","text":"マスをタップしてカニと戦い宝箱を開こう。帰還する？ さらに潜る？"}},{"@type":"Question","name":"音波","acceptedAnswer":{"@type":"Answer","text":"隣のカニを自動攻撃。赤いマスを避けるか、音波で３マス内の敵を止めよう。"}},{"@type":"Question","name":"帰還","acceptedAnswer":{"@type":"Answer","text":"宝箱を開けて門へ。帰還で真珠を保存。続けるとボーナス、敗北で全て失う。"}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"潮の秘庫","url":"https://weightplay.com/ja/games/tidevault/","description":"マスをタップしてカニと戦い宝箱を開こう。帰還する？ さらに潜る？","image":"https://weightplay.com/games/tidevault/cover.webp?wp-media=efb476f0600e81dc","inLanguage":"ja","genre":"ダンジョンRPG","gamePlatform":"Web browser","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"WeightStudio","url":"https://weightplay.com"}},{"@type":"FAQPage","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"宝箱をタップ","acceptedAnswer":{"@type":"Answer","text":"宝箱をタップ。海図で番人と門を探そう。"}},{"@type":"Question","name":"交戦","acceptedAnswer":{"@type":"Answer","text":"敵の上下左右で戦闘開始。移動は止まり、攻撃は自動。スキルで戦おう。"}},{"@type":"Question","name":"音波","acceptedAnswer":{"@type":"Answer","text":"赤い予告は音波で中断。命中前に防御で反撃。激流で4秒間攻撃速度+70%。"}},{"@type":"Question","name":"帰還","acceptedAnswer":{"@type":"Answer","text":"宝箱と討伐の目標を達成し、帰還して戦利品を保存。次の階で負けると全て失う。"}}]}]}</script>
 <!-- metadata:end -->
   <link rel="stylesheet" href="/src/game-screen-frame.css?wp-media=efb476f0600e81dc" data-wp-entry-required>
   <link rel="stylesheet" href="/src/game-page-info.css?wp-media=efb476f0600e81dc" data-wp-entry-required>
@@ -43,7 +43,7 @@
   <link rel="stylesheet" href="/src/interface9-shared-screens.css?wp-media=efb476f0600e81dc" data-wp-entry-required>
   <link rel="stylesheet" href="/src/game-ui-icons.css?wp-media=efb476f0600e81dc" data-wp-entry-required>
   <link rel="stylesheet" href="/src/tutorial.css?wp-media=efb476f0600e81dc" data-wp-entry-required>
-  <link rel="stylesheet" href="/games/tidevault/style.b9ca4c36cbc91f4b.css?v=2&wp-media=efb476f0600e81dc" data-wp-entry-required>
+  <link rel="stylesheet" href="./style.css?v=3&amp;wp-build=cb5b859db6484db4&wp-media=efb476f0600e81dc" data-wp-entry-required>
   <script src="/src/game-title-registry.js?wp-media=efb476f0600e81dc" data-wp-game-title-registry></script>
   <script src="/src/game-layout-config.js?wp-media=efb476f0600e81dc" data-wp-entry-required></script>
   <script src="/src/weightplay-audio.js?wp-media=efb476f0600e81dc" data-wp-entry-required></script>
@@ -56,7 +56,7 @@
   <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=efb476f0600e81dc"></script>
   <script src="/src/i18n-ja.js?v=20260719-ja1&wp-media=efb476f0600e81dc"></script>
 </head>
-<body class="wp-frame-main-active" data-screen="main" data-game-audience="general" data-game-id="tidevault" data-wp-game-id="tidevault" data-wp-game-version="v2" data-wp-interface-version="11" data-wp-button-skin="metal" data-wp-internal-only="true" data-internal-only="true">
+<body class="wp-frame-main-active" data-screen="main" data-game-audience="general" data-game-id="tidevault" data-wp-game-id="tidevault" data-wp-game-version="v3" data-wp-interface-version="11" data-wp-button-skin="metal" data-wp-internal-only="true" data-internal-only="true">
   <div id="gameFrame" data-wp-frame-root data-wp-stage-tools data-wp-entry-root data-wp-frame="2">
     <div id="mainGroup">
       <section id="mainScreen" data-wp-frame-scene="main">
@@ -76,12 +76,13 @@
       <section id="guideContent" class="game-page-info game-page-info-static" data-wp-game-guide="tidevault" data-wp-guide-renderer="localize.mjs?wp-media=efb476f0600e81dc#renderGuide" data-wp-entry-guide data-wp-preserve-static-guide aria-labelledby="guideTitle">
         <h2 id="guideTitle" data-word="help">遊び方</h2>
         <!-- guide:start -->
-<article class="game-info-section"><h3>宝箱をタップ</h3><p data-wp-intro-faq-source>マスをタップしてカニと戦い宝箱を開こう。帰還する？ さらに潜る？</p></article>
-<article class="game-info-section"><h3>音波</h3><p data-wp-intro-faq-source>隣のカニを自動攻撃。赤いマスを避けるか、音波で３マス内の敵を止めよう。</p></article>
-<article class="game-info-section"><h3>帰還</h3><p data-wp-intro-faq-source>宝箱を開けて門へ。帰還で真珠を保存。続けるとボーナス、敗北で全て失う。</p></article>
+<article class="game-info-section"><h3>宝箱をタップ</h3><p data-wp-intro-faq-source>宝箱をタップ。海図で番人と門を探そう。</p></article>
+<article class="game-info-section"><h3>交戦</h3><p data-wp-intro-faq-source>敵の上下左右で戦闘開始。移動は止まり、攻撃は自動。スキルで戦おう。</p></article>
+<article class="game-info-section"><h3>音波</h3><p data-wp-intro-faq-source>赤い予告は音波で中断。命中前に防御で反撃。激流で4秒間攻撃速度+70%。</p></article>
+<article class="game-info-section"><h3>帰還</h3><p data-wp-intro-faq-source>宝箱と討伐の目標を達成し、帰還して戦利品を保存。次の階で負けると全て失う。</p></article>
 <section class="game-info-section game-info-related-section" data-wp-guide-related-interface="9"><h3>関連ゲーム</h3><div class="game-info-related-cards"><a class="game-info-related-card" data-wp-related-id="ricochet-grove" href="/ja/games/ricochet-grove/"><span class="game-info-related-poster"><img src="/games/ricochet-grove/assets/cover.webp?wp-media=efb476f0600e81dc" alt="" loading="lazy" width="96" height="96"></span><span class="game-info-related-copy"><strong>タネ跳ね</strong></span></a><a class="game-info-related-card" data-wp-related-id="pawaxe" href="/ja/games/pawaxe/"><span class="game-info-related-poster"><img src="/assets/interface7-redrawn/pawaxe.png.webp?wp-media=efb476f0600e81dc" alt="" loading="lazy" width="96" height="96"></span><span class="game-info-related-copy"><strong>斧と相棒</strong></span></a></div></section>
 <!-- guide:end -->
-<article class="game-info-section" data-wp-intro-faq><h3>よくある質問</h3><dl><dt>このゲームでは何をしますか？</dt><dd>マスをタップしてカニと戦い宝箱を開こう。帰還する？ さらに潜る？</dd></dl></article></section>
+<article class="game-info-section" data-wp-intro-faq><h3>よくある質問</h3><dl><dt>このゲームでは何をしますか？</dt><dd>宝箱をタップ。海図で番人と門を探そう。</dd></dl></article></section>
     </div>
     <section id="stageScreen" data-wp-frame-scene="stage" data-wp-stage-art="/games/tidevault/cover.webp?wp-media=efb476f0600e81dc" hidden>
       <header id="stageHeader"><button id="stageBack" type="button" data-wp-return="stage" data-aria-word="back" aria-label="戻る">←</button><strong data-wp-frame-title hidden></strong></header>
@@ -101,9 +102,29 @@
           <div id="world" aria-hidden="true"></div>
           <span id="landingMarker" aria-hidden="true"></span>
           <div id="lessonHost" dir="auto"></div>
-<span id="boost" hidden></span></section><div id="controls"><button id="pulse" data-wp-metal-button><img src="/assets/game-icons/ice-nova.webp?wp-media=efb476f0600e81dc" alt=""><span id="timer"></span></button><button id="drink" data-wp-metal-button><img src="/assets/game-icons/potion.webp?wp-media=efb476f0600e81dc" alt=""><span id="doses"></span></button><p id="fieldNotice" dir="auto"></p>
-            <button id="help" type="button" data-wp-metal-button data-wp-icon="guide" data-aria-word="help" aria-label="遊び方"></button>
-</div>
+          <aside id="seaTop">
+            <div id="heading" dir="auto"></div>
+            <div id="stats"></div>
+            <div id="effects" dir="auto"></div>
+          </aside>
+          <button type="button" id="radar" data-aria-word="map" aria-label="海図"><canvas width="148" height="148" id="mini"></canvas></button>
+          <div id="enemyPanel" hidden>
+            <div><strong id="species"></strong><b id="enemyHP"></b></div>
+            <progress id="enemyLife"></progress>
+            <div class="windLine"><span id="forecast"></span><progress id="wind"></progress></div>
+          </div>
+          <div id="telemetry"><div id="attackTrack" hidden><span id="frequency"></span><progress id="swing"></progress></div>
+          <span id="boost" hidden></span><span id="fieldNotice" dir="auto"></span></div>
+        </section>
+        <div id="controls">
+          <button id="chart" type="button" data-wp-metal-button><img src="/assets/game-icons/map.webp?wp-media=efb476f0600e81dc" alt=""><span data-word="map">海図</span></button>
+          <button id="track" type="button" data-wp-metal-button><img src="/assets/game-icons/next.webp?wp-media=efb476f0600e81dc" alt=""><span></span></button>
+          <button id="pulse" type="button" data-wp-metal-button><img src="/assets/game-icons/ice-nova.webp?wp-media=efb476f0600e81dc" alt=""><span></span></button>
+          <button id="parry" type="button" data-wp-metal-button><img src="/assets/game-icons/defense.webp?wp-media=efb476f0600e81dc" alt=""><span></span></button>
+          <button id="rush" type="button" data-wp-metal-button><img src="/assets/game-icons/overdrive.webp?wp-media=efb476f0600e81dc" alt=""><span></span></button>
+          <button id="drink" type="button" data-wp-metal-button><img src="/assets/game-icons/potion.webp?wp-media=efb476f0600e81dc" alt=""><span></span></button>
+          <button id="help" type="button" data-wp-metal-button data-wp-icon="guide" data-aria-word="help" aria-label="遊び方"></button>
+        </div>
       </main>
       <section id="resultPanel" data-wp-battle-substate="result" role="dialog" aria-labelledby="resultTitle" aria-modal="true" hidden>
         <div id="resultCard" class="pitch-card wp-result-art" data-wp-result-card>
@@ -128,6 +149,6 @@
   <script src="/src/battle-canvas-standard.js?wp-media=efb476f0600e81dc" data-wp-entry-required></script>
   <script src="/src/game-screen-frame.js?wp-media=efb476f0600e81dc" data-wp-entry-required></script>
   <script src="/src/tutorial.js?wp-media=efb476f0600e81dc" data-wp-entry-required></script>
-  <script type="module" src="/games/tidevault/app.7ad50e8b64b10ba4.mjs?v=2&wp-media=efb476f0600e81dc" data-wp-entry-required></script>
+  <script type="module" src="./app.mjs?v=3&amp;wp-build=ac8ac65377daed15&wp-media=efb476f0600e81dc" data-wp-entry-required></script>
 </body>
 </html>
