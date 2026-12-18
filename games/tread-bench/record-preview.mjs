@@ -224,7 +224,8 @@ async function samples() {
       await picture(page,'stage-'+stage+'-opening');
       await play(page,'test-'+stage,{mist:stage>=31});
       if (stage === 60) {
-        assert(await page.locator('#resultNext').isHidden());
+  assert(await page.locator('#resultNext').isVisible());
+  assert(await page.locator('#resultNext').isDisabled());
         await page.reload();
         assert.equal(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).stars[60],SAVE),3);
       }
@@ -261,7 +262,8 @@ async function boundaries() {
   await move(page,52);
   await page.waitForFunction(() => !document.querySelector('#lessonHost .wp-action-guide'));
   await play(page,'tutorial-replay');
-  assert(await page.locator('#resultNext').isHidden());
+  assert(await page.locator('#resultNext').isVisible());
+  assert(await page.locator('#resultNext').isDisabled());
   const previous = await page.evaluate(key => JSON.parse(localStorage.getItem(key)),SAVE);
   assert.deepEqual(previous.stars,{'1':3});
   report.checks.push({tutorialReplay:true,keptEarlierStars:true,entryAtStage2:true});
