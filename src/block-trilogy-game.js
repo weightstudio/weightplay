@@ -151,6 +151,8 @@ function breakerPaddle(value){
 }
 function launchBreaker(){
  if(!running||lessonInputBlocked()||engine.launched||actionGuide.stepId==="move")return false;
+ // Snap the serve origin before accepting a same-event pointer aim/launch.
+ if(C.id==="animal-prism-breakers")for(const ball of engine.balls)ball.x=engine.paddle.x;
  engine.launched=true;
  if(engine.balls.length&&engine.balls.some(ball=>ball.vy!==0))actionGuide.accept("launch",{accepted:true});
  return true;
@@ -261,9 +263,9 @@ function breakerLayout(stage){
   return blocks
 }
 function breakerBreakableBlocks(){return engine.blocks.filter(block=>block.hp>0&&!block.mirror)}
-function breakerHazardPosition(hazard){
+function breakerHazardPosition(hazard,time=engine.time){
   if(!hazard.orbit)return{x:.5,y:.47};
-  const angle=hazard.phase+engine.time*hazard.speed;
+  const angle=hazard.phase+time*hazard.speed;
   return{x:.5+Math.cos(angle)*hazard.orbit,y:.48+Math.sin(angle)*hazard.orbit*.72}
 }
 function breakerSpawnPressureRow(){
@@ -291,15 +293,38 @@ function initBreaker(stage){
   E.controls.querySelector("#launchBall").onclick=launchBreaker;for(const [id,key] of [["moveLeft","keyLeft"],["moveRight","keyRight"]]){const node=$(id);node.onpointerdown=e=>{if(lessonInputBlocked())return;node.setPointerCapture?.(e.pointerId);engine[key]=true;};for(const type of ["pointerup","pointercancel","lostpointercapture"])node.addEventListener(type,()=>{engine[key]=false;});}E.controls.querySelector("#breakerRestart").onclick=()=>initEngine(selected);updateBreakerStats()
 }
 function breakerImpact(x,y,color="#75f7ff",cue="impact.soft",visualManaged=false){if(C.id==="animal-prism-breakers")playPrismCue(cue);const reduced=C.id==="animal-prism-breakers"&&window.PrismBreakerBattleArt?.reducedMotion?.();if(reduced)engine.impactFlash=0;else engine.impactFlash=Math.min(.35,engine.impactFlash+.14);if(visualManaged&&C.id==="animal-prism-breakers")return;if(C.id==="animal-prism-breakers"&&!reduced){engine.particles.splice(0,Math.max(0,engine.particles.length+7-56));for(let index=0;index<7;index++){const spread=(index-3)/3,speed=.0045+(index%3)*.0012;engine.particles.push({x,y,vx:spread*speed,vy:.006+Math.abs(spread)*.002,life:.28+index%3*.055,color,size:1.6+index%2*.8})}}else if(!reduced)for(let index=0;index<7;index++){const spread=(index-3)/3,speed=.0045+(index%3)*.0012;engine.particles.push({x,y,vx:spread*speed,vy:.006+Math.abs(spread)*.002,life:.28+index%3*.055,color,size:1.6+index%2*.8})}}
+// Prism mirrors reflect from the contacted face and remain solid.
+function resolvePrismMirrorFace(ball, bx, by, bw, bh, fromX, fromY){
+  const left=bx-ball.r,right=bx+bw+ball.r,top=by-ball.r,bottom=by+bh+ball.r;
+  const dx=ball.x-fromX, dy=ball.y-fromY, eps=1e-5;
+  const faces=[
+    {axis:"x", pos:left, sign:-1, velocity:dx, old:fromX, ortho:fromY, orthDelta:dy, lo:top, hi:bottom},
+    {axis:"x", pos:right, sign:1, velocity:dx, old:fromX, ortho:fromY, orthDelta:dy, lo:top, hi:bottom},
+    {axis:"y", pos:top, sign:-1, velocity:dy, old:fromY, ortho:fromX, orthDelta:dx, lo:left, hi:right},
+    {axis:"y", pos:bottom, sign:1, velocity:dy, old:fromY, ortho:fromX, orthDelta:dx, lo:left, hi:right}
+  ];
+  const entries=faces.filter(f=>f.velocity*f.sign<0).map(f=>{
+    const t=(f.pos-f.old)/f.velocity,v=f.ortho+f.orthDelta*t;
+    return {...f,t,valid:t>=0&&t<=1&&v>=f.lo-eps&&v<=f.hi+eps}
+  }).filter(f=>f.valid).sort((a,b)=>b.t-a.t);
+  const nearest=faces.slice().sort((a,b)=>Math.abs(ball[a.axis]-a.pos)-Math.abs(ball[b.axis]-b.pos));
+  const face=entries[0]||nearest[0];
+  ball[face.axis]=face.pos+face.sign*eps;
+  const velocity=face.axis==='x'?'vx':'vy';
+  if(ball[velocity]*face.sign>=0)return false;
+  ball[velocity]*=-1;
+  return true;
+}
 function updateBreakerStep(dt){
   if(actionGuide.active&&lessonInputBlocked())return;
   if(!actionGuide.active)engine.time+=dt;
   const shift=(Number(Boolean(engine.keyRight))-Number(Boolean(engine.keyLeft)))*dt*.65;if(shift)breakerPaddle(engine.paddle.x+shift);
-  if(!engine.launched){engine.balls[0].x=engine.paddle.x;return}
+  if(!engine.launched){if(C.id==="animal-prism-breakers")for(const ball of engine.balls)ball.x=engine.paddle.x;else engine.balls[0].x=engine.paddle.x;return}
   const descent=engine.rules.descent;if(descent){descent.elapsed+=dt;if(descent.elapsed>=descent.interval){breakerSpawnPressureRow();if(!running)return}}
   for(const ball of [...engine.balls]){
     if(engine.rules.gravity){const dx=.5-ball.x,dy=.46-ball.y,d2=Math.max(.01,dx*dx+dy*dy);ball.vx+=dx/d2*dt*.0025;ball.vy+=dy/d2*dt*.0018}
     if(engine.rules.wind)ball.vx=Math.max(-.9,Math.min(.9,ball.vx+engine.rules.wind*dt));
+    const preMirrorX=ball.x,preMirrorY=ball.y;
     ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;ball.trail=ball.trail||[];ball.trail.push({x:ball.x,y:ball.y,life:.22});if(ball.trail.length>10)ball.trail.shift();for(const point of ball.trail)point.life-=dt;
     if(ball.x<ball.r){ball.x=ball.r;ball.vx=Math.abs(ball.vx)}if(ball.x>1-ball.r){ball.x=1-ball.r;ball.vx=-Math.abs(ball.vx)}if(ball.y<ball.r){ball.y=ball.r;ball.vy=Math.abs(ball.vy)}
     for(const hazard of engine.rules.hazards){const point=breakerHazardPosition(hazard),dx=(ball.x-point.x)*view.w,dy=(ball.y-point.y)*view.h,radius=(ball.r+hazard.r)*view.w;if(dx*dx+dy*dy<radius*radius){breakerImpact(point.x,point.y,"#ff567d");engine.lives=0;return fail(C.hazardFail||C.fail)}}
@@ -307,6 +332,14 @@ function updateBreakerStep(dt){
     for(const block of engine.blocks){
       if(block.hp<=0)continue;const shift=engine.rules.moving?Math.sin(engine.time*1.4+block.y*.9)*.022:0,bx=.08+block.x*.105+shift,by=.08+block.y*.055,bw=.095,bh=.043,shielded=block.phase&&Math.sin(engine.time*3+block.x)<0;
       if(ball.x+ball.r>bx&&ball.x-ball.r<bx+bw&&ball.y+ball.r>by&&ball.y-ball.r<by+bh){
+        if(C.id==="animal-prism-breakers"&&block.mirror){
+          const x=Math.max(bx,Math.min(bx+bw,ball.x)),y=Math.max(by,Math.min(by+bh,ball.y));
+          if(resolvePrismMirrorFace(ball,bx,by,bw,bh,preMirrorX,preMirrorY)){
+            window.PrismBreakerBattleArt?.impact?.({x,y,block:{x:bx,y:by,w:bw,h:bh},shattered:false,kind:"mirror"});
+            breakerImpact(x,y,"#70edff","impact.soft",window.PrismBreakerBattleArt?.canRender?.()===true);
+          }
+          break;
+        }
         const contactX=Math.max(bx,Math.min(bx+bw,ball.x)),contactY=ball.vy>=0?by:by+bh;let visualManaged=false,impactColor="#70edff",impactCue="impact.soft";if(block.mirror||shielded){ball.vx*=-1;if(C.id==="animal-prism-breakers"){window.PrismBreakerBattleArt?.impact?.({x:contactX,y:contactY,block:{x:bx,y:by,w:bw,h:bh},shattered:false,kind:block.mirror?"mirror":"shield"});visualManaged=window.PrismBreakerBattleArt?.canRender?.()===true}}else{block.hp--;engine.score+=100+engine.combo*10;engine.combo++;engine.bestCombo=Math.max(engine.bestCombo,engine.combo);if(block.hp<=0&&engine.rules.chain){const neighbour=engine.blocks.find(other=>other.hp>0&&!other.mirror&&Math.abs(other.x-block.x)+Math.abs(other.y-block.y)===1);if(neighbour){neighbour.hp--;engine.score+=70;const nx=.08+neighbour.x*.105+(engine.rules.moving?Math.sin(engine.time*1.4+neighbour.y*.9)*.022:0),ny=.08+neighbour.y*.055;window.PrismBreakerBattleArt?.impact?.({x:nx+.0475,y:ny+.0215,block:{x:nx,y:ny,w:.095,h:.043},shattered:neighbour.hp<=0,kind:"chain"});breakerImpact(nx+.0475,ny+.0215,"#ffe46b",neighbour.hp<=0?"impact.glass":"impact.soft",window.PrismBreakerBattleArt?.canRender?.()===true);announce("Prism chain shattered an adjacent crystal!")}}if(block.hp<=0){impactColor="#ffe46b";impactCue="impact.glass"}if(C.id==="animal-prism-breakers"){window.PrismBreakerBattleArt?.impact?.({x:contactX,y:contactY,block:{x:bx,y:by,w:bw,h:bh},shattered:block.hp<=0,kind:"orb"});visualManaged=window.PrismBreakerBattleArt?.canRender?.()===true}if(block.hp<=0&&engine.rules.speedSurge){const speed=Math.hypot(ball.vx,ball.vy),scale=Math.min(1.12,1.18/Math.max(.01,speed));ball.vx*=scale;ball.vy*=scale;announce("Surge crystal accelerated the light orb!")}if(engine.rules.split&&engine.combo>=8+engine.splitAwarded*8&&engine.balls.length<3){engine.splitAwarded++;engine.balls.push({...ball,vx:-ball.vx,vy:ball.vy,trail:[]});announce("Split Spectrum created another light orb!")}}breakerImpact(contactX,contactY,impactColor,impactCue,visualManaged);ball.vy*=-1;ball.y+=ball.vy*.012;break
       }
     }
@@ -317,11 +350,41 @@ function updateBreakerStep(dt){
 }
 function updateBreaker(dt){engine.accum=Math.min(.1,engine.accum+dt);while(engine.accum>=1/120&&running){updateBreakerStep(1/120);engine.accum-=1/120}}
 function updateBreakerStats(){text(E.statA,`${engine.score}`);text(E.statB,`${breakerBreakableBlocks().length}`);text(E.statC,`${engine.lives}`)}
+// Preview only the opening leg; stop at a brick or the first threat.
+function drawPrismServeGuide(w,h){
+  if(C.id!=="animal-prism-breakers"||engine.launched||!engine.rules.hazards.length)return;
+  const rules=engine.rules, dt=1/120;
+  for(const orb of engine.balls){
+    let x=engine.paddle.x,y=orb.y,vx=orb.vx,vy=orb.vy,threat=false;
+    const points=[[x,y]];
+    for(let step=1;step<=60;step++){
+      const time=engine.time+step*dt;
+      if(rules.gravity){const dx=.5-x,dy=.46-y,d2=Math.max(.01,dx*dx+dy*dy);vx+=dx/d2*dt*.0025;vy+=dy/d2*dt*.0018}
+      if(rules.wind)vx=Math.max(-.9,Math.min(.9,vx+rules.wind*dt));
+      x+=vx*dt;y+=vy*dt;
+      if(x<orb.r){x=orb.r;vx=Math.abs(vx)}
+      else if(x>1-orb.r){x=1-orb.r;vx=-Math.abs(vx)}
+      if(y<orb.r){y=orb.r;vy=Math.abs(vy)}
+      points.push([x,y]);
+      threat=rules.hazards.some(mine=>{const p=breakerHazardPosition(mine,time);return Math.hypot((x-p.x)*w,(y-p.y)*h)<(orb.r+mine.r)*w});
+      if(threat||engine.blocks.some(b=>{
+        if(b.hp<=0)return false;
+        const bx=.08+b.x*.105+(rules.moving?Math.sin(time*1.4+b.y*.9)*.022:0),by=.08+b.y*.055;
+        return x+orb.r>bx&&x-orb.r<bx+.095&&y+orb.r>by&&y-orb.r<by+.043
+      }))break;
+    }
+    ctx.save();ctx.globalAlpha=.88;ctx.strokeStyle=threat?"#ff9aaf":"#a3edff";ctx.lineWidth=Math.max(1.5,w*.004);ctx.lineCap="round";ctx.setLineDash(threat?[2,5]:[5,5]);ctx.beginPath();
+    points.forEach(([px,py],i)=>i?ctx.lineTo(w*px,h*py):ctx.moveTo(w*px,h*py));ctx.stroke();
+    if(threat){const cx=x*w,cy=y*h,m=Math.max(4,w*.012);ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(cx-m,cy-m);ctx.lineTo(cx+m,cy+m);ctx.moveTo(cx+m,cy-m);ctx.lineTo(cx-m,cy+m);ctx.stroke()}
+    ctx.restore();
+  }
+}
 function drawBreaker(){
   const w=view.w,h=view.h;ctx.fillStyle="#050d22";ctx.fillRect(0,0,w,h);const grad=ctx.createRadialGradient(w*.5,h*.45,20,w*.5,h*.45,w*.6);grad.addColorStop(0,"#17265f");grad.addColorStop(1,"#050d22");ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);ctx.save();const prismReduced=C.id==="animal-prism-breakers"&&window.PrismBreakerBattleArt?.reducedMotion?.();ctx.globalAlpha=prismReduced ? .2 : .2+.08*Math.sin(engine.time*.8);ctx.strokeStyle="#7a9cff";ctx.lineWidth=1;for(let i=0;i<9;i++){ctx.beginPath();ctx.moveTo((i/8)*w,0);ctx.lineTo(w*.5+(i-4)*18,h);ctx.stroke()}ctx.restore();if(C.id==="animal-prism-breakers"&&window.PrismBreakerBattleArt)window.PrismBreakerBattleArt.drawBackground(ctx,w,h,engine);
   if(engine.rules.gravity)drawSprite(7,w*.41,h*.37,w*.18,h*.18,.72);
   if(engine.rules.descent){const y=engine.rules.descent.dangerY*h,pulse=.65+.3*Math.sin(engine.time*5);ctx.save();ctx.strokeStyle=`rgba(255,77,119,${pulse})`;ctx.shadowColor="#ff355f";ctx.shadowBlur=12;ctx.lineWidth=Math.max(3,h*.006);ctx.setLineDash([12,8]);ctx.beginPath();ctx.moveTo(w*.04,y);ctx.lineTo(w*.96,y);ctx.stroke();ctx.restore()}
   for(const block of engine.blocks){if(block.hp<=0)continue;const shift=engine.rules.moving?Math.sin(engine.time*1.4+block.y*.9)*.022:0,x=(.08+block.x*.105+shift)*w,y=(.08+block.y*.055)*h,bw=.095*w,bh=.043*h,shielded=block.phase&&Math.sin(engine.time*3+block.x)<0,index=block.mirror?2:block.phase?3:block.hp>1?1:0;if(C.id==="animal-prism-breakers"&&window.PrismBreakerBattleArt)window.PrismBreakerBattleArt.drawBlock(ctx,x,y,bw,bh,block,shielded);else drawSprite(index,x-bw*.14,y-bh*.65,bw*1.28,bh*2.3,shielded?.55:1)}
+  drawPrismServeGuide(w,h);
   for(const hazard of engine.rules.hazards){const point=breakerHazardPosition(hazard),cx=point.x*w,cy=point.y*h,radius=hazard.r*w,size=radius*2.9;drawSprite(7,cx-size/2,cy-size/2,size,size,.95);ctx.save();ctx.strokeStyle="#ff557c";ctx.shadowColor="#ff315e";ctx.shadowBlur=14;ctx.lineWidth=Math.max(3,w*.008);ctx.beginPath();ctx.arc(cx,cy,radius*1.18,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(cx-radius*.55,cy-radius*.55);ctx.lineTo(cx+radius*.55,cy+radius*.55);ctx.moveTo(cx+radius*.55,cy-radius*.55);ctx.lineTo(cx-radius*.55,cy+radius*.55);ctx.stroke();ctx.restore()}
   if(engine.balls.length>1)drawSprite(6,w*.44,h*.48,w*.12,h*.12,.65);const px=(engine.paddle.x-engine.paddle.w/2)*w,pw=engine.paddle.w*w,py=.875*h;if(C.id==="animal-prism-breakers"&&window.PrismBreakerBattleArt)window.PrismBreakerBattleArt.drawPaddle(ctx,px,py,pw,Math.max(42,h*.075));else drawSprite(4,px-pw*.12,py,pw*1.24,Math.max(42,h*.075));for(const ball of engine.balls){if(ball.trail?.length){ctx.save();ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();ball.trail.forEach((point,index)=>index?ctx.lineTo(point.x*w,point.y*h):ctx.moveTo(point.x*w,point.y*h));ctx.strokeStyle="rgba(115,241,255,.38)";ctx.lineWidth=Math.max(4,w*.009);ctx.shadowColor="#60eaff";ctx.shadowBlur=14;ctx.stroke();ctx.restore()}if(C.id==="animal-prism-breakers"&&window.PrismBreakerBattleArt)window.PrismBreakerBattleArt.drawBall(ctx,ball.x*w,ball.y*h,Math.max(26,ball.r*w*3.4));else drawSprite(5,ball.x*w-Math.max(13,ball.r*w*1.7),ball.y*h-Math.max(13,ball.r*w*1.7),Math.max(26,ball.r*w*3.4),Math.max(26,ball.r*w*3.4))}if(C.id!=="animal-prism-breakers"||!window.PrismBreakerBattleArt?.reducedMotion?.())for(const particle of engine.particles){const size=(particle.size||2)*(1+particle.life*1.2);ctx.save();ctx.translate(particle.x*w,particle.y*h);ctx.rotate(Math.atan2(particle.vy,particle.vx)+Math.PI/2);ctx.globalAlpha=Math.max(0,particle.life/.45);ctx.fillStyle=particle.color;ctx.shadowColor=particle.color;ctx.shadowBlur=5;ctx.beginPath();ctx.moveTo(0,-size*1.7);ctx.lineTo(size*.65,size);ctx.lineTo(-size*.65,size);ctx.closePath();ctx.fill();ctx.restore()}if(engine.impactFlash>0&&(C.id!=="animal-prism-breakers"||!window.PrismBreakerBattleArt?.reducedMotion?.())){ctx.fillStyle=`rgba(156,245,255,${engine.impactFlash*.07})`;ctx.fillRect(0,0,w,h)}
 }
