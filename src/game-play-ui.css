@@ -232,6 +232,18 @@ html :is(body[data-wp-frame="2"], body [data-wp-frame="2"])[data-wp-play-ui="1"]
   align-self:center!important;
 }
 @media (forced-colors: active) {
+  /* The illustrated guide becomes a localized text button in this mode. */
+  html :is(body[data-wp-frame="2"], body [data-wp-frame="2"])[data-wp-play-ui="1"] .wp-stage-i9-briefing-toggle.wp-play-art-button {
+    flex:0 0 clamp(64px, 25%, 96px)!important;
+    width:auto!important;
+    box-sizing:border-box!important;
+    padding-inline:3px!important;
+    background:ButtonFace!important;
+    border-color:ButtonText!important;
+    color:ButtonText!important;
+    font:700 max(13px, calc(13 * var(--wp-play-unit,1px)))/1.15 system-ui,sans-serif!important;
+    white-space:normal!important;
+  }
   html :is(body[data-wp-frame="2"], body [data-wp-frame="2"])[data-wp-play-ui="1"] [data-wp-stage-selector="1"] .stage-card {
     opacity:1!important;filter:none!important;
   }

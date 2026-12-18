@@ -238,6 +238,18 @@ html body .wp-shell-settings-popover :is(select,button):enabled:active {filter:b
   html body .wp-shell-settings-popover select {
     appearance:auto!important; padding:0 6px!important; background:Field!important; color:FieldText!important;
   }
+  /* Pair system ink with its matching face even when the Stage skin sets
+     a dark image or the header behind the control is translucent. */
+  html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) :is(.wp-frame-return,.wp-frame-settings) {
+    --wp-ui-button-image:ButtonFace;
+    --wp-ui-line:ButtonText;
+    background:ButtonFace!important;
+    border-color:ButtonText!important;
+  }
+  /* A mask needs foreground paint. Keep native contrast adjustment on the
+     control and its focus ring, and use the system ink only on the glyph. */
+  html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) .wp-frame-back-icon,
+  html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) .wp-frame-settings-icon,
   html body [data-wp-preferences] .wp-frame-settings .wp-frame-settings-icon,
   html body [data-wp-preferences] .wp-frame-sound[aria-checked] .wp-frame-sound-icon,
   html body .wp-shell-settings .wp-shell-combined-sound-toggle::before,
