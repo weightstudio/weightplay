@@ -166,6 +166,19 @@
   };
 
   if (gamePath) {
+    // Some standalone entries declare neither the site config nor the frame bootstrap.
+    const ensureSite = () => {
+      if (!/^https?:$/.test(location.protocol) || window.WONDER_SITE || window.__weightPlaySiteConfigRequested
+        || document.querySelector('script[src*="site-config.js?wp-media=aa679c7aece0fd5a"],script[src*="shared-interface-bootstrap.js?wp-media=aa679c7aece0fd5a"]')
+        || document.querySelector('meta[name="weightplay-audience"]')?.content === "kids"
+        || document.body?.dataset?.audience === "kids" || /\/kids\//i.test(path)) return;
+      window.__weightPlaySiteConfigRequested = true;
+      const config = document.createElement("script");
+      config.src = "/src/site-config.js?wp-media=aa679c7aece0fd5a";
+      document.head.append(config);
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ensureSite, {once:true});
+    else ensureSite();
     const state = { root: null, loaded: 0, total: null, retry: null, ready: false, failed: false, engineOwned: false, fadeTimer: 0 };
     const hideLegacyPanel = () => {
       // CSS hides the old renderer; preserve its attributes as engine-ready signals.

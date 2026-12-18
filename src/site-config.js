@@ -6,7 +6,7 @@ if (!window.__weightPlayCastleBlockRewardExcludedGameIds) window.__weightPlayCas
 // END generated Castle Block reward exclusions
 
 window.WONDER_SITE = {
-  version: "v0.48.19",
+  version: "v0.48.20",
   localization: {
     defaultLocale: "en",
     fallbackLocale: "en",
@@ -56,6 +56,16 @@ if (typeof document !== "undefined" && /(?:^|\/)games\/[^/]+(?:\/|$)/i.test(loca
 if (typeof document !== "undefined" && /(?:^|\/)games\/[^/]+(?:\/|$)/i.test(location.pathname)) {
   const ensureGameAnalytics = () => {
     if (!/^https?:$/.test(location.protocol)) return;
+    // Existing collectors still need the shared controls on a direct game visit.
+    const kids = /(?:^|\/)kids(?:\/|$)/i.test(location.pathname)
+      || document.body?.dataset?.audience === "kids"
+      || document.querySelector('meta[name="weightplay-audience"]')?.content === "kids";
+    if (!kids && !window.__wpChoiceRequested && !document.querySelector('script[src*="/privacy-choice.js?wp-media=aa679c7aece0fd5a"]')) {
+      window.__wpChoiceRequested = true;
+      const controls = document.createElement("script");
+      controls.src = new URL("/src/privacy-choice.js?v=20261218-shared&wp-media=aa679c7aece0fd5a", location.origin).href;
+      document.head.append(controls);
+    }
     if (window.WonderAnalytics || window.__weightPlayAnalyticsRequested
       || document.querySelector('script[data-wp-analytics-loader]')) return;
     window.__weightPlayAnalyticsRequested = true;

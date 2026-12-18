@@ -2,8 +2,14 @@
 (() => {
   const key = "wp.analytics.v1";
   const policy = document.getElementById("privacy-choice");
-  const lobby = document.querySelector(".general-lobby-page .lobby-topbar");
-  if (!policy && !lobby) return;
+  if (window.__wpChoiceMounted || window.parent !== window ||
+      /\/kids(?:\/|$)/i.test(location.pathname) || document.body?.dataset?.audience === "kids" ||
+      document.querySelector('meta[name="weightplay-audience"]')?.content === "kids") return;
+  const game = /\/games\/[^/]+(?:\/(?:index\.html)?)?$/i.test(location.pathname);
+  if (!policy && !document.querySelector(".general-lobby-page .lobby-topbar") && !game) return;
+  if (!policy && (/(?:^|\/)(?:internal-test|preview|qa)(?:[./]|$)/i.test(location.pathname) ||
+      ["preview","trial","qa","test","lobbyPreview","lobby-preview"].some(k => new URLSearchParams(location.search).has(k)))) return;
+  window.__wpChoiceMounted = true;
   const copy = {
     en: ["Allow Google Analytics cookies to help improve games?", "Allow", "Decline", "Privacy"],
     "zh-Hant": ["允許 Google Analytics 使用 Cookie，協助改善遊戲嗎？", "允許", "拒絕", "隱私政策"],
@@ -67,7 +73,7 @@
   later.className = "wp-choice-later";
   const laterLabels = ["Maybe later", "稍後再說", "稍后再说", "あとで", "나중에", "Más tarde", "Mais tarde", "Plus tard", "Später", "Più tardi", "Позже", "बाद में", "لاحقًا"];
   const snoozeKey = "wp.analytics.later";
-  if (lobby) {
+  if (!policy) {
     try { dismissed = sessionStorage.getItem(snoozeKey) === "1"; } catch {}
     function postpone() {
       dismissed = true;
@@ -77,7 +83,7 @@
     close.onclick = later.onclick = postpone;
     panel.addEventListener("cancel", event => { event.preventDefault(); postpone(); });
   }
-  if (lobby) (document.querySelector(".general-lobby-page") || document.body).append(panel);
+  if (!policy) document.body.append(panel);
   const question = document.createElement("span");
   const link = document.createElement("a");
   link.href = "/privacy.html#privacy-choice";
@@ -135,7 +141,7 @@
     buttons[1].textContent = deny;
     link.textContent = label;
     buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(choice === ["allow","deny"][i])));
-    if (lobby) {
+    if (!policy) {
       const show = !dismissed && (failed || !["allow","deny"].includes(choice));
       if (show && !panel.hasAttribute("open")) {
         if (typeof panel.showModal === "function") panel.showModal();
