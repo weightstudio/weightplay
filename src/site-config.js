@@ -1,12 +1,12 @@
-// BEGIN generated from src/lobby-data.js?wp-media=4a0520ee58f0bb2d audiences.tabletopGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=4a0520ee58f0bb2d
+// BEGIN generated from src/lobby-data.js?wp-media=1fdf331a79fed355 audiences.tabletopGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=1fdf331a79fed355
 if (!window.__weightPlayTabletopGameIds) window.__weightPlayTabletopGameIds = new Set(["klondike-solitaire","spider-solitaire","freecell-solitaire","pyramid-solitaire","tripeaks-solitaire","golf-solitaire","yukon-solitaire","hearts","spades","gin-rummy","crazy-eights","cribbage","go-fish","war","speed","old-maid","casino","checkers","tic-tac-toe","peg-solitaire","reversi","four-in-a-row","chess","mahjong-solitaire","hearthloop","perchweave","harbor-stacks"]);
 // END generated tabletop classification
-// BEGIN generated from src/lobby-data.js?wp-media=4a0520ee58f0bb2d audiences.castleBlockRewardExcludedGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=4a0520ee58f0bb2d
+// BEGIN generated from src/lobby-data.js?wp-media=1fdf331a79fed355 audiences.castleBlockRewardExcludedGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=1fdf331a79fed355
 if (!window.__weightPlayCastleBlockRewardExcludedGameIds) window.__weightPlayCastleBlockRewardExcludedGameIds = new Set(["animal-crownfall"]);
 // END generated Castle Block reward exclusions
 
 window.WONDER_SITE = {
-  version: "v0.48.40",
+  version: "v0.48.41",
   localization: {
     defaultLocale: "en",
     fallbackLocale: "en",
@@ -28,12 +28,12 @@ window.WONDER_SITE = {
 
 // Every lobby and game that loads the shared site configuration also owns the
 // same anti-selection and anti-double-tap boundary. Individual pages may still
-// include edge-guard.js?wp-media=4a0520ee58f0bb2d explicitly; the guard is idempotent.
+// include edge-guard.js?wp-media=1fdf331a79fed355 explicitly; the guard is idempotent.
 if (typeof document !== "undefined" && !window.__weightPlayEdgeGuardRequested) {
   window.__weightPlayEdgeGuardRequested = true;
   const currentScript = document.currentScript;
   const guard = document.createElement("script");
-  guard.src = new URL("edge-guard.js?wp-media=4a0520ee58f0bb2d", currentScript?.src || document.baseURI).href;
+  guard.src = new URL("edge-guard.js?wp-media=1fdf331a79fed355", currentScript?.src || document.baseURI).href;
   guard.dataset.wpSharedEdgeGuard = "true";
   document.head.append(guard);
 }
@@ -46,7 +46,7 @@ if (typeof document !== "undefined" && /(?:^|\/)games\/[^/]+(?:\/|$)/i.test(loca
   window.__weightPlaySharedInterfaceRequested = true;
   const currentScript = document.currentScript;
   const bootstrap = document.createElement("script");
-  bootstrap.src = new URL("shared-interface-bootstrap.js?v=20261022-registered-poster-fallback1&wp-media=4a0520ee58f0bb2d", currentScript?.src || document.baseURI).href;
+  bootstrap.src = new URL("shared-interface-bootstrap.js?v=20261022-registered-poster-fallback1&wp-media=1fdf331a79fed355", currentScript?.src || document.baseURI).href;
   bootstrap.dataset.wpSharedInterface = "7";
   document.head.append(bootstrap);
 }
@@ -60,17 +60,17 @@ if (typeof document !== "undefined" && /(?:^|\/)games\/[^/]+(?:\/|$)/i.test(loca
     const kids = /(?:^|\/)kids(?:\/|$)/i.test(location.pathname)
       || document.body?.dataset?.audience === "kids"
       || document.querySelector('meta[name="weightplay-audience"]')?.content === "kids";
-    if (!kids && !window.__wpChoiceRequested && !document.querySelector('script[src*="/privacy-choice.js?wp-media=4a0520ee58f0bb2d"]')) {
+    if (!kids && !window.__wpChoiceRequested && !document.querySelector('script[src*="/privacy-choice.js?wp-media=1fdf331a79fed355"]')) {
       window.__wpChoiceRequested = true;
       const controls = document.createElement("script");
-      controls.src = new URL("/src/privacy-choice.js?v=20261218-shared&wp-media=4a0520ee58f0bb2d", location.origin).href;
+      controls.src = new URL("/src/privacy-choice.js?v=20261218-shared&wp-media=1fdf331a79fed355", location.origin).href;
       document.head.append(controls);
     }
     if (window.WonderAnalytics || window.__weightPlayAnalyticsRequested
       || document.querySelector('script[data-wp-analytics-loader]')) return;
     window.__weightPlayAnalyticsRequested = true;
     const script = document.createElement("script");
-    script.src = new URL("/src/analytics.js?wp-media=4a0520ee58f0bb2d", location.origin).href;
+    script.src = new URL("/src/analytics.js?wp-media=1fdf331a79fed355", location.origin).href;
     script.async = true;
     script.dataset.wpAnalyticsLoader = "true";
     document.head.append(script);
