@@ -3,9 +3,9 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync, statSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, resolve, sep} from 'node:path';
-import {loadTestBrowserRuntime} from '../../scripts/lib/test-browser-runtime.mjs?wp-media=aa679c7aece0fd5a';
-import {installLocalTestNetworkPolicy, localTestBrowserArgs, localTestOrigin} from '../../scripts/local-test-network-policy.mjs?wp-media=aa679c7aece0fd5a';
-import {routes} from './copy.mjs?wp-media=aa679c7aece0fd5a';
+import {loadTestBrowserRuntime} from '../../scripts/lib/test-browser-runtime.mjs?wp-media=4a0520ee58f0bb2d';
+import {installLocalTestNetworkPolicy, localTestBrowserArgs, localTestOrigin} from '../../scripts/local-test-network-policy.mjs?wp-media=4a0520ee58f0bb2d';
+import {routes} from './copy.mjs?wp-media=4a0520ee58f0bb2d';
 
 const output = resolve(process.env.TREAD_TEST_OUTPUT || '.');
 assert(output.startsWith(resolve(tmpdir()) + sep), 'Provide TREAD_TEST_OUTPUT in the task temporary directory');
@@ -23,6 +23,7 @@ async function open(options = {}) {
   context = await browser.newContext({
     viewport:{width,height},hasTouch:width < 600,isMobile:width < 600,deviceScaleFactor:1,
     reducedMotion:options.reduced ? 'reduce' : 'no-preference',serviceWorkers:'block',
+    ...(options.record ? {recordVideo:{dir:output,size:{width,height}}} : {}),
   });
   await installLocalTestNetworkPolicy(context);
   await context.route('**/*', route => {
@@ -318,26 +319,13 @@ async function art() {
   }
 }
 async function record() {
-  const page = await open({size:[540,745],stage:6});
+  // Record the rendered controls and sample status alongside the test bench.
+  const began = performance.now();
+  const page = await open({size:[540,745],stage:6,record:true});
   await visible(page,'direct','en',6);
-  await page.evaluate(() => {
-    const canvas = document.querySelector('#world canvas');
-    const stream = canvas.captureStream(30);
-    const recorder = new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp9',videoBitsPerSecond:1800000});
-    const chunks = [];
-    globalThis.treadCapture = new Promise((done,fail) => {
-      recorder.ondataavailable = event => chunks.push(event.data);
-      recorder.onerror = event => fail(event.error);
-      recorder.onstop = () => {
-        stream.getTracks().forEach(track => track.stop());
-        const reader = new FileReader();
-        reader.onload = () => done(String(reader.result).split(',')[1]);
-        reader.readAsDataURL(new Blob(chunks,{type:recorder.mimeType}));
-      };
-    });
-    recorder.start();
-    setTimeout(() => recorder.stop(),6400);
-  });
+  const captureStart = (performance.now() - began) / 1000;
+  const ended = page.waitForTimeout(6650);
+  const video = page.video();
   const initial = await instruments(page);
   await move(page,67);
   await page.waitForFunction(() => document.querySelector('#sampler').value >= 38);
@@ -348,19 +336,22 @@ async function record() {
   await picture(page,'clip-action');
   const cooled = await instruments(page);
   await page.keyboard.up('Space');
-  const encoded = await page.evaluate(() => globalThis.treadCapture);
+  await ended;
   assert(middle.progress > initial.progress && middle.load > initial.load);
   assert(cooled.heat < middle.heat && cooled.air < middle.air);
   const raw = join(output,'bench-raw.webm');
   const delivery = join(output,'battle-preview.webm');
-  writeFileSync(raw,Buffer.from(encoded,'base64'));
-  execFileSync(process.env.WEIGHTPLAY_FFMPEG_EXECUTABLE || 'ffmpeg',['-y','-v','error','-i',raw,'-an','-vf',
-    'crop=min(iw\\,ih):min(iw\\,ih),scale=480:480:flags=lanczos,fps=25','-c:v','libvpx-vp9','-b:v','0','-crf','30',delivery]);
+  await context.close();
+  await video.saveAs(raw);
+  context = null;
+  execFileSync(process.env.WEIGHTPLAY_FFMPEG_EXECUTABLE || 'ffmpeg',['-y','-v','error','-ss',Math.max(0,captureStart-0.65).toFixed(3),'-i',raw,'-t','6.4','-an','-vf',
+    'scale=480:480:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=480:480:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=25','-c:v','libvpx-vp9','-b:v','0','-crf','30',delivery]);
   assert(statSync(delivery).size < 1e6);
-  await page.route(origin + '/__tread_preview.webm',route => route.fulfill({path:delivery,contentType:'video/webm'}));
-  await page.route(origin + '/__tread_video',route => route.fulfill({body:'<!doctype html><video controls muted playsinline></video>',contentType:'text/html'}));
-  await page.goto(origin + '/__tread_video');
-  const playback = await page.evaluate(async () => {
+  const viewer = await open();
+  await viewer.route(origin + '/__tread_preview.webm',route => route.fulfill({path:delivery,contentType:'video/webm'}));
+  await viewer.route(origin + '/__tread_video',route => route.fulfill({body:'<!doctype html><video controls muted playsinline></video>',contentType:'text/html'}));
+  await viewer.goto(origin + '/__tread_video');
+  const playback = await viewer.evaluate(async () => {
     const video = document.querySelector('video');
     video.src = '/__tread_preview.webm';
     await video.play();
@@ -371,7 +362,7 @@ async function record() {
     return {rate:video.playbackRate,duration:video.duration,w:video.videoWidth,h:video.videoHeight,
       total:video.getVideoPlaybackQuality().totalVideoFrames,dropped:video.getVideoPlaybackQuality().droppedVideoFrames};
   });
-  assert(playback.rate===1 && playback.duration>=5 && playback.duration<=8 && playback.w===480 && playback.h===480 && playback.dropped===0);
+  assert(playback.rate===1 && playback.duration>=5 && playback.duration<=8 && playback.w===480 && playback.h===480 && playback.dropped===0, JSON.stringify(playback));
   report.checks.push({stage:6,preview:delivery,bytes:statSync(delivery).size,initial,middle,cooled,playback});
 }
 

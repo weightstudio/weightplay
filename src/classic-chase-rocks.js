@@ -211,7 +211,7 @@
     ui.restart.textContent = tr("restart"); ui.scoreLabel.textContent = tr("score"); ui.bestLabel.textContent = tr("best"); ui.levelLabel.textContent = gameId === "maze" ? tr("level") : tr("wave"); ui.powerLabel.textContent = gameId === "maze" ? tr("power") : tr("shield"); if (ui.livesLabel && ui.livesHud) { ui.livesLabel.textContent = tr("livesStat"); ui.livesHud.hidden = gameId !== "maze"; }
     ui.confirmCopy.textContent = tr("confirm"); ui.stay.textContent = tr("stay"); ui.leave.textContent = tr("leave"); ui.retry.textContent = tr("retry"); ui.home.textContent = tr("home"); ui.controlHint.textContent = gameId === "maze" ? `${gt("hint")} · ${tr("controlsMaze")}` : `${gt("hint")} · ${tr("controlsSpace")}`;
     const poster = document.documentElement.dataset.wpEntryPoster
-      || (gameId === "maze" ? "/assets/interface7-redrawn/maze-chase.webp?wp-media=aa679c7aece0fd5a" : "/assets/interface7-redrawn/space-rocks.webp?wp-media=aa679c7aece0fd5a");
+      || (gameId === "maze" ? "/assets/interface7-redrawn/maze-chase.webp?wp-media=4a0520ee58f0bb2d" : "/assets/interface7-redrawn/space-rocks.webp?wp-media=4a0520ee58f0bb2d");
     if (ui.cover.getAttribute("src") !== poster) ui.cover.src = poster;
     ui.cover.alt = `${gameTitle} original WeightPlay cover`;
     ui.footer.textContent = tr("footer");
@@ -479,7 +479,7 @@
     mainReturn.href = "/";
     mainReturn.dataset.wpReturn = "main";
     mainReturn.setAttribute("aria-label", "Return to WeightPlay");
-    mainReturn.innerHTML = '<span aria-hidden="true">←</span><img src="../../assets/weightplay-logo.png.webp?wp-media=aa679c7aece0fd5a" alt="">';
+    mainReturn.innerHTML = '<span aria-hidden="true">←</span><img src="../../assets/weightplay-logo.png.webp?wp-media=4a0520ee58f0bb2d" alt="">';
     ui.main.prepend(mainReturn);
     window.dispatchEvent(new Event("weightplay:shell-sync"));
   }

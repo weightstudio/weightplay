@@ -521,6 +521,10 @@
       "date": "2026-11-11T00:56:00.361Z",
       "evidence": "canonical-public-catalog"
     },
+    "bloomlight-patrol": {
+      "date": "2026-12-19T02:30:41.751Z",
+      "evidence": "canonical-public-catalog"
+    },
     "boughwright": {
       "date": "2026-11-29T16:55:37.352Z",
       "evidence": "canonical-public-catalog"
@@ -635,6 +639,10 @@
     },
     "deep-drill": {
       "date": "2026-10-24T07:27:34.088Z",
+      "evidence": "canonical-public-catalog"
+    },
+    "deep-hull-rescue": {
+      "date": "2026-12-19T02:36:51.264Z",
       "evidence": "canonical-public-catalog"
     },
     "driftbreak-yard": {
@@ -767,6 +775,10 @@
     },
     "groveward": {
       "date": "2026-11-15T09:01:18.637Z",
+      "evidence": "canonical-public-catalog"
+    },
+    "gust-rig": {
+      "date": "2026-12-19T02:25:58.785Z",
       "evidence": "canonical-public-catalog"
     },
     "hangman": {
@@ -948,6 +960,10 @@
     "pong": {
       "date": "2026-09-07T14:32:28+08:00",
       "evidence": "git:532f250998171934287172eda373ad395d851929"
+    },
+    "price-tag-check": {
+      "date": "2026-12-19T02:36:51.264Z",
+      "evidence": "canonical-public-catalog"
     },
     "prismkin-rescue": {
       "date": "2026-11-11T00:56:00.361Z",
@@ -1211,6 +1227,10 @@
     },
     "trailhouse-renovation": {
       "date": "2026-11-25T17:33:01.676Z",
+      "evidence": "canonical-public-catalog"
+    },
+    "tread-bench": {
+      "date": "2026-12-19T02:37:20.493Z",
       "evidence": "canonical-public-catalog"
     },
     "tripeaks-solitaire": {

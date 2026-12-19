@@ -1,5 +1,5 @@
-import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=aa679c7aece0fd5a';
-import {angleDifference, blocked, waves} from './model.mjs?wp-media=aa679c7aece0fd5a';
+import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=4a0520ee58f0bb2d';
+import {angleDifference, blocked, waves} from './model.mjs?wp-media=4a0520ee58f0bb2d';
 
 const range = 3.72;
 const palette = [0x61ffd7, 0xffcd70, 0xd882ff];

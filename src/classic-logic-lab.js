@@ -952,7 +952,7 @@
       : t("undo");
     const poster = document.documentElement.dataset.wpEntryPoster
       || window.WEIGHTPLAY_INTERFACE7_POSTERS?.[id]
-      || (id === "code-breaker" ? "/assets/interface7-redrawn/code-breaker-voxel-v2.webp?wp-media=aa679c7aece0fd5a" : `/assets/interface7-redrawn/${id}.webp`);
+      || (id === "code-breaker" ? "/assets/interface7-redrawn/code-breaker-voxel-v2.webp?wp-media=4a0520ee58f0bb2d" : `/assets/interface7-redrawn/${id}.webp`);
     const initialEntry = document.documentElement.hasAttribute("data-wp-entry-initial");
     const entryClass = name => initialEntry ? ` ${name}` : "";
     const searchTitle = document.head.dataset.wpSearchLocale === locale ? document.head.dataset.wpSearchTitle : "";
@@ -1731,7 +1731,7 @@
         status: cleared ? text(slidingCampaignCopy.cleared) : locked ? text(slidingCampaignCopy.locked) : fillTemplate(text(slidingCampaignCopy.ready), { stage: data.stage }),
         summary: `${text(data.arc.title)} · ${text(data.arc.rule)}`,
         details,
-        poster: "/assets/interface7-redrawn/sliding-15.webp?wp-media=aa679c7aece0fd5a",
+        poster: "/assets/interface7-redrawn/sliding-15.webp?wp-media=4a0520ee58f0bb2d",
         locked,
         cleared,
         stage: data.stage,
@@ -1762,7 +1762,7 @@
         status: cleared ? text(codeCampaignCopy.cleared) : locked ? text(codeCampaignCopy.locked) : fillTemplate(text(codeCampaignCopy.ready), { stage: data.stage }),
         summary: codeStageBrief(data),
         details: [codeStageRule(data)],
-        poster: "/assets/interface7-redrawn/code-breaker-voxel-v2.webp?wp-media=aa679c7aece0fd5a",
+        poster: "/assets/interface7-redrawn/code-breaker-voxel-v2.webp?wp-media=4a0520ee58f0bb2d",
         locked,
         cleared,
       };

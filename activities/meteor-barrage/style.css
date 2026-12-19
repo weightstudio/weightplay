@@ -88,7 +88,7 @@ button.text-button { background: none; box-shadow: none; border: 0; color: #99eb
 #dialogStats:not(:empty) { border-radius: 12px; background: #071332a6; padding: 12px; font-size: 18px; white-space: pre-line; }
 #dialog[data-kind="wave"] .dialog-content::before {
   content: ""; display: block; margin: -20px -20px 16px; height: clamp(62px,14dvh,132px);
-  background: linear-gradient(transparent 52%,#1b3d70),url('./poster.webp?wp-media=aa679c7aece0fd5a') center 36%/cover;
+  background: linear-gradient(transparent 52%,#1b3d70),url('./poster.webp?wp-media=4a0520ee58f0bb2d') center 36%/cover;
 }
 @media(max-height:550px){
   #dialog[data-kind="wave"] .dialog-content::before { display: none; }

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
-import {advance,newRun,dash,target,readSave,STEP,distance} from './model.mjs?wp-media=aa679c7aece0fd5a'
-import {stages,kits} from './levels.mjs?wp-media=aa679c7aece0fd5a'
-import {routes,words} from './copy.mjs?wp-media=aa679c7aece0fd5a'
+import {advance,newRun,dash,target,readSave,STEP,distance} from './model.mjs?wp-media=4a0520ee58f0bb2d'
+import {stages,kits} from './levels.mjs?wp-media=4a0520ee58f0bb2d'
+import {routes,words} from './copy.mjs?wp-media=4a0520ee58f0bb2d'
 import fs from 'node:fs'
 assert.equal(stages.length,60)
 for(const [locale,path] of Object.entries(routes)){

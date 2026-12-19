@@ -1,15 +1,197 @@
 <!doctype html>
-<html lang="zh-Hant" dir="ltr" data-wp-official-name data-wp-entry-renderer="localize.mjs?wp-media=aa679c7aece0fd5a#renderEntry" data-wp-entry-poster="/games/gust-rig/assets/cover.webp?wp-media=aa679c7aece0fd5a" data-wp-publication-locale-completion>
-<head data-wp-search-copy="2.0" data-wp-search-locale="zh-Hant" data-wp-search-title="風幕雙索 – 平衡益智 | WeightPlay" data-wp-search-name="風幕雙索">
-  <meta charset="utf-8">
+<html lang="zh-Hant" dir="ltr" data-wp-official-name data-wp-entry-renderer="localize.mjs?wp-media=4a0520ee58f0bb2d#renderEntry" data-wp-entry-poster="/games/gust-rig/assets/cover.webp?wp-media=4a0520ee58f0bb2d" data-wp-publication-locale-completion data-wp-entry-initial="1" data-wp-game-entry-loader-active="true" data-wp-shared-interface="7" class="wp-frame-main-flow">
+<head data-wp-search-copy="2.0" data-wp-search-locale="zh-Hant" data-wp-search-title="風幕雙索 – 益智解謎 | WeightPlay" data-wp-search-name="風幕雙索"><meta charset="utf-8"><!-- wp-entry-initial-head:start --><style data-wp-game-entry-loader-style="true" data-wp-game-entry-loader-style-ready="true">.wp-game-entry-loader {
+  /* One loading palette, independent of lobby/game theme variables. */
+  --wp-loading-card: rgb(14 27 46 / 96%);
+  --wp-loading-text: #f6f4ed;
+  --wp-loading-muted: #bdc9d3;
+  --wp-loading-track: rgb(255 255 255 / 18%);
+  --wp-loading-fill-a: #69d6ed;
+  --wp-loading-fill-b: #9cebc7;
+  position: fixed;
+  z-index: 2147483000;
+  inset: 0;
+  display: grid;
+  box-sizing: border-box;
+  place-items: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  color: var(--wp-loading-text, #f6f4ed);
+  background: rgb(6 15 27 / 38%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+
+.wp-game-entry-loader.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wp-game-entry-loader-card {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: min(100%, 360px);
+  box-sizing: border-box;
+  padding: 24px 22px 20px;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 20px;
+  background: var(--wp-loading-card, rgb(14 27 46 / 96%));
+  color: var(--wp-loading-text, #f6f4ed);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 40%), inset 0 1px 0 rgb(255 255 255 / 10%);
+  text-align: center;
+}
+
+.wp-game-entry-loader-title {
+  font: 750 1rem/1.25 system-ui, sans-serif;
+  letter-spacing: .01em;
+}
+
+.wp-game-entry-loader-status {
+  max-width: 34ch;
+  color: var(--wp-loading-muted, #bdc9d3);
+  font: 500 .9rem/1.45 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.wp-game-entry-loader-status[hidden] {
+  display: none;
+}
+
+.wp-game-entry-loader-track {
+  position: relative;
+  display: block;
+  width: min(100%, 260px);
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--wp-loading-track, rgb(255 255 255 / 18%));
+}
+
+.wp-game-entry-loader-track::after {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 34%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--wp-loading-fill-a, #69d6ed), var(--wp-loading-fill-b, #9cebc7));
+  content: "";
+  animation: wp-entry-loader-indeterminate 1.15s ease-in-out infinite;
+}
+
+.wp-game-entry-loader-track[aria-valuenow]::after {
+  width: var(--wp-entry-progress, 0%);
+  animation: none;
+  transition: width 120ms linear;
+}
+
+.wp-game-entry-loader-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.wp-game-entry-loader-button {
+  min-width: 132px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 16px;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 12px;
+  color: var(--wp-loading-text, #f6f4ed);
+  background: rgb(255 255 255 / 8%);
+  font: 700 .9rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.wp-game-entry-loader-button.is-primary {
+  border-color: transparent;
+  color: #071522;
+  background: linear-gradient(110deg, var(--wp-loading-fill-a, #69d6ed), var(--wp-loading-fill-b, #9cebc7));
+}
+
+.wp-game-entry-loader-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+html[data-wp-game-entry-loader-active="true"] :is(#loadingPanel,.loading-panel) {
+  display: none !important;
+}
+
+@keyframes wp-entry-loader-indeterminate {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(320%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-game-entry-loader,
+  .wp-game-entry-loader-track[aria-valuenow]::after {
+    transition: none;
+  }
+
+  .wp-game-entry-loader-track:not([aria-valuenow])::after {
+    width: 100%;
+    animation: none;
+    opacity: .7;
+  }
+}
+
+html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden]){position:relative!important;inset:auto!important;display:block!important;box-sizing:border-box!important;width:min(calc(100% - 2 * var(--wp-main-gutter)),var(--wp-main-width))!important;max-width:var(--wp-main-width)!important;height:auto!important;min-height:0!important;margin:0 auto!important;padding:0!important;overflow:visible!important}html[data-wp-game-entry-loader-active="true"] [data-wp-entry-guide]{visibility:hidden!important}[data-wp-entry-static] .wp-game-entry-loader-button{text-decoration:none}[data-wp-entry-static] [hidden]{display:none!important}</style><script>/* Shared recovery for generated initial entry markup. No game IDs, progress
+   simulation, timers or gameplay state; only pages carrying that markup opt in. */
+(() => {
+  if (!document.documentElement.hasAttribute('data-wp-entry-initial')) return;
+  const gameId = location.pathname.match(/\/games\/([^/]+)/)?.[1];
+  let failed = false;
+  const showFailure = () => {
+    const root = document.querySelector('[data-wp-entry-static]');
+    if (!root?.querySelector('[data-wp-entry-retry]')) return;
+    root.dataset.state = 'error';
+    root.setAttribute('aria-busy', 'false');
+    root.querySelector('.wp-game-entry-loader-title').textContent = root.dataset.errorTitle;
+    const status = root.querySelector('.wp-game-entry-loader-status');
+    status.textContent = root.dataset.errorMessage;
+    status.hidden = false;
+    root.querySelector('.wp-game-entry-loader-track').hidden = true;
+    root.querySelector('[data-wp-entry-retry]').hidden = false;
+  };
+  window.addEventListener('error', event => {
+    if (!document.documentElement.hasAttribute('data-wp-game-entry-loader-active')) return;
+    const node = event.target;
+    if (!(node instanceof HTMLScriptElement || node instanceof HTMLLinkElement)) return;
+    const url = node.src || node.href || '';
+    // A stylesheet with an applied sheet can report an error for an optional
+    // @import (e.g. a blocked font host). Its local rules are already usable.
+    if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
+    if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
+        document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
+        [`/games/${gameId}/diamond-special.js?wp-media=4a0520ee58f0bb2d`, '/src/diamond-special-progression.js?wp-media=4a0520ee58f0bb2d', '/src/diamond-special-progression.css?wp-media=4a0520ee58f0bb2d'].includes(new URL(url, location.origin).pathname)) return;
+    if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
+    failed = true;
+    window.__weightPlayGameEntryPendingFailure = gameId;
+    if (window.WeightPlayGameEntryLoader?.isActive) window.WeightPlayGameEntryLoader.fail();
+    else showFailure();
+  }, true);
+  const observer = new MutationObserver(() => {
+    if (failed) showFailure();
+    if (document.querySelector('[data-wp-entry-retry]')) observer.disconnect();
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script><!-- wp-entry-initial-head:end -->
+
+  <base href="/games/gust-rig/">
+
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="weightplay-game-id" content="gust-rig">
   <meta name="weightplay-audience" content="general">
   <meta name="weightplay-game-version" content="v3">
   <meta name="weightplay-interface-version" content="11">
   <!-- gust-meta:start -->
-<title data-runtime-localize="off">風幕雙索 – 平衡益智 | WeightPlay</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
+<title data-runtime-localize="off">風幕雙索 – 益智解謎 | WeightPlay</title>
+<meta name="robots" content="index,follow">
 <meta name="description" content="調整兩具絞盤，讓慶典氣球迎著側風穿過不同門框。">
 <link rel="canonical" href="https://weightplay.com/zh-tw/games/gust-rig/">
 <link rel="alternate" hreflang="en" href="https://weightplay.com/en/games/gust-rig/">
@@ -28,62 +210,62 @@
 <link rel="alternate" hreflang="x-default" href="https://weightplay.com/en/games/gust-rig/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WeightPlay">
-<meta property="og:title" content="風幕雙索 – 平衡益智 | WeightPlay">
+<meta property="og:title" content="風幕雙索 – 益智解謎 | WeightPlay">
 <meta property="og:description" content="調整兩具絞盤，讓慶典氣球迎著側風穿過不同門框。">
-<meta property="og:image" content="https://weightplay.com/games/gust-rig/assets/cover.webp?wp-media=aa679c7aece0fd5a">
+<meta property="og:image" content="https://weightplay.com/games/gust-rig/assets/cover.webp?wp-media=4a0520ee58f0bb2d">
 <meta property="og:url" content="https://weightplay.com/zh-tw/games/gust-rig/">
+<meta property="og:video" content="https://weightplay.com/assets/previews/gust-rig-battle.webm">
+<meta property="og:video:type" content="video/webm">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="風幕雙索 – 平衡益智 | WeightPlay">
+<meta name="twitter:title" content="風幕雙索 – 益智解謎 | WeightPlay">
 <meta name="twitter:description" content="調整兩具絞盤，讓慶典氣球迎著側風穿過不同門框。">
-<meta name="twitter:image" content="https://weightplay.com/games/gust-rig/assets/cover.webp?wp-media=aa679c7aece0fd5a">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"風幕雙索","genre":"平衡益智","description":"調整兩具絞盤，讓慶典氣球迎著側風穿過不同門框。","url":"https://weightplay.com/zh-tw/games/gust-rig/","image":"https://weightplay.com/games/gust-rig/assets/cover.webp?wp-media=aa679c7aece0fd5a","inLanguage":"zh-Hant","isAccessibleForFree":true,"gamePlatform":"Web browser","publisher":{"@type":"Organization","name":"WeightPlay","url":"https://weightplay.com"}},{"@type":"FAQPage","inLanguage":"zh-Hant","mainEntity":[{"@type":"Question","name":"成對飄帶怎麼拿？","acceptedAnswer":{"@type":"Answer","text":"連續通過兩道有飄帶的門。若錯過第一道，先撤回再試。"}},{"@type":"Question","name":"需要購買工具才能過關嗎？","acceptedAnswer":{"@type":"Answer","text":"基礎絞盤就能拿到每關三星。工坊工具讓你多一種解法。"}}]}]}</script>
+<meta name="twitter:image" content="https://weightplay.com/games/gust-rig/assets/cover.webp?wp-media=4a0520ee58f0bb2d">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"風幕雙索","genre":["益智解謎","平衡益智"],"description":"調整兩具絞盤，讓慶典氣球迎著側風穿過不同門框。","url":"https://weightplay.com/zh-tw/games/gust-rig/","image":"https://weightplay.com/games/gust-rig/assets/cover.webp?wp-media=4a0520ee58f0bb2d","inLanguage":"zh-Hant","isAccessibleForFree":true,"gamePlatform":"Web browser","publisher":{"@type":"Organization","name":"WeightStudio","url":"https://weightplay.com/"},"audience":{"@type":"PeopleAudience","audienceType":"General players"},"operatingSystem":"Web"},{"@type":"FAQPage","inLanguage":"zh-Hant","mainEntity":[{"@type":"Question","name":"成對飄帶怎麼拿？","acceptedAnswer":{"@type":"Answer","text":"連續通過兩道有飄帶的門。若錯過第一道，先撤回再試。"}},{"@type":"Question","name":"需要購買工具才能過關嗎？","acceptedAnswer":{"@type":"Answer","text":"基礎絞盤就能拿到每關三星。工坊工具讓你多一種解法。"}}]}]}</script>
 <!-- gust-meta:end -->
-  <link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-2c486c976503&wp-media=aa679c7aece0fd5a" data-wp-entry-required>
-  <link rel="stylesheet" href="/src/game-page-info.css?wp-media=aa679c7aece0fd5a" data-wp-entry-required>
-  <link rel="stylesheet" href="/src/game-play-ui.css?wp-media=aa679c7aece0fd5a" data-wp-entry-required>
-  <link rel="stylesheet" href="/src/game-ui-theme.css?wp-media=aa679c7aece0fd5a" data-wp-entry-required>
-  <link rel="stylesheet" href="/src/interface9-shared-screens.css?wp-media=aa679c7aece0fd5a" data-wp-entry-required>
-  <link rel="stylesheet" href="/src/game-ui-icons.css?wp-media=aa679c7aece0fd5a" data-wp-entry-required>
-  <link rel="stylesheet" href="/src/tutorial.css?wp-media=aa679c7aece0fd5a" data-wp-entry-required>
-  <link rel="stylesheet" href="/src/game-entry-loader.css?wp-media=aa679c7aece0fd5a" data-wp-entry-required>
-  <link rel="stylesheet" href="/games/gust-rig/style.7d4326c7d03242f8.css?v=3&wp-media=aa679c7aece0fd5a" data-wp-entry-required>
-  <script src="/src/game-title-registry.js?wp-media=aa679c7aece0fd5a" data-wp-game-title-registry></script>
-  <script src="/src/game-layout-config.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/weightplay-audio.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/game-official-name.js?wp-media=aa679c7aece0fd5a"></script>
-  <script src="/src/site-config.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/i18n.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/wallet.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/weightplay-castle.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/analytics.js?wp-media=aa679c7aece0fd5a"></script>
-  <script src="/src/game-entry-loader.js?wp-media=aa679c7aece0fd5a"></script>
-  <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=aa679c7aece0fd5a"></script>
+  <link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-2c486c976503&wp-media=4a0520ee58f0bb2d" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-page-info.css?wp-media=4a0520ee58f0bb2d" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-play-ui.css?wp-media=4a0520ee58f0bb2d" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-ui-theme.css?wp-media=4a0520ee58f0bb2d" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/interface9-shared-screens.css?wp-media=4a0520ee58f0bb2d" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-ui-icons.css?wp-media=4a0520ee58f0bb2d" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/tutorial.css?wp-media=4a0520ee58f0bb2d" data-wp-entry-required="">
+  <link rel="stylesheet" href="/games/gust-rig/style.7d4326c7d03242f8.css?v=3&wp-media=4a0520ee58f0bb2d" data-wp-entry-required="">
+  <script src="/src/game-title-registry.js?wp-media=4a0520ee58f0bb2d" data-wp-game-title-registry></script>
+  <script src="/src/game-layout-config.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required=""></script>
+  <script src="/src/weightplay-audio.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required></script>
+  <script src="/src/game-official-name.js?v=20261111-search20&wp-media=4a0520ee58f0bb2d"></script>
+  <script src="/src/site-config.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required></script>
+  <script src="/src/i18n.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required></script>
+  <script src="/src/wallet.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required></script>
+  <script src="/src/weightplay-castle.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required></script>
+  <script src="/src/analytics.js?wp-media=4a0520ee58f0bb2d"></script>
+  <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=4a0520ee58f0bb2d"></script>
 </head>
-<body data-wp-internal-only="true" data-internal-only="1" class="wp-frame-main-active" data-wp-button-skin="metal" data-screen="main" data-game-id="gust-rig" data-wp-game-id="gust-rig" data-wp-game-version="v3" data-wp-interface-version="11" data-wp-language-policy="fixed-page">
-  <div id="gameFrame" data-wp-stage-tools data-wp-frame-root data-wp-entry-root data-wp-frame="2">
+<body class="wp-frame-main-active" data-wp-button-skin="metal" data-screen="main" data-game-id="gust-rig" data-wp-game-id="gust-rig" data-wp-game-version="v3" data-wp-interface-version="11" data-wp-language-policy="fixed-page"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="風幕雙索" data-state="loading" data-error-title="遊戲載入失敗" data-error-message="部分遊戲資源無法載入。請重試或返回大廳。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">正在載入風幕雙索…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="正在載入風幕雙索…" aria-valuetext="正在載入風幕雙索…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">重試</button><a class="wp-game-entry-loader-button" href="/zh-tw/">返回大廳</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>部分遊戲資源無法載入。請重試或返回大廳。 <a href="/zh-tw/">返回大廳</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-19a7eda6123c&wp-media=4a0520ee58f0bb2d" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+  <div id="gameFrame" data-wp-stage-tools data-wp-frame-root data-wp-entry-root="" data-wp-frame="2">
     <div id="mainGroup" class="wp-frame-main-flow">
       <section id="mainScreen" data-wp-frame-scene="main">
         <header id="mainHeader" class="wp-frame-header" data-wp-frame-header="main">
-          <a id="mainReturn" href="/zh-tw/?preview=1" class="wp-frame-return" data-wp-return="main" aria-label="WeightPlay"><span aria-hidden="true" class="wp-frame-back-icon">←</span><img class="wp-frame-lobby-logo" src="/assets/weightplay-logo.png.webp?wp-media=aa679c7aece0fd5a" alt=""></a>
-          <h1 id="gameTitle" data-wp-frame-title data-wp-game-title data-runtime-localize="off" data-word="title">風幕雙索</h1>
+          <a id="mainReturn" href="/zh-tw/" class="wp-frame-return" data-wp-return="main" aria-label="WeightPlay"><span aria-hidden="true" class="wp-frame-back-icon">←</span><img class="wp-frame-lobby-logo" src="/assets/weightplay-logo.png.webp?wp-media=4a0520ee58f0bb2d" alt="" width="26" height="26"></a>
+          <h1 id="gameTitle" data-wp-frame-title="" data-wp-game-title data-runtime-localize="off" data-word="title">風幕雙索</h1>
         </header>
         <section id="mainHero" data-wp-frame-content="main">
-          <img id="cover" width="1024" height="1024" src="/games/gust-rig/assets/cover.webp?wp-media=aa679c7aece0fd5a" alt="" data-wp-frame-poster data-wp-interface7-poster="true" fetchpriority="high">
-          <div data-wp-frame-copy>
-            <p data-wp-frame-summary data-word="summary">調整兩具絞盤，讓慶典氣球迎著側風穿過不同門框。</p>
-            <p id="mainProgress" data-wp-frame-progress></p>
+          <img id="cover" width="1254" height="1254" src="/games/gust-rig/assets/cover.webp?wp-media=4a0520ee58f0bb2d" alt="" data-wp-frame-poster="" data-wp-interface7-poster="true" fetchpriority="high">
+          <div data-wp-frame-copy="">
+            <p data-wp-frame-summary="" data-word="summary">調整兩具絞盤，讓慶典氣球迎著側風穿過不同門框。</p>
+            <p id="mainProgress" data-wp-frame-progress=""></p>
             <button id="startBtn" type="button" data-wp-main-start data-wp-frame-action="primary" data-wp-icon="map" class="wp-icon-leading" data-word="play" disabled>開始</button>
           </div>
         </section>
       </section>
-      <section id="guideContent" class="game-page-info game-page-info-static" data-wp-game-guide data-wp-entry-guide data-wp-preserve-static-guide aria-labelledby="guideTitle">
+      <section id="guideContent" class="game-page-info game-page-info-static" data-wp-game-guide data-wp-entry-guide="" data-wp-preserve-static-guide aria-labelledby="guideTitle">
         <!-- gust-guide:start -->
-<h2 id="guideTitle">遊戲指南</h2><article class="game-info-section"><h3>目標</h3><p data-wp-intro-faq-source>調整兩具絞盤，讓慶典氣球迎著側風穿過不同門框。</p></article><article class="game-info-section"><h3>玩法</h3><p>選擇一種絞盤操作，查看氣球會移到哪裡。確認後就會通過這道門。</p></article><article class="game-info-section"><h3>操作與規則</h3><p>收索會升高氣球。哪一側收得多，氣球就向哪一側傾；風向箭頭提示偏斜還會怎麼變。</p></article><article class="game-info-section"><h3>如何過關</h3><p>穿過每道門並收好所有成對飄帶即可拿到三星。也可撤回或重試，找出更好的走法。</p></article><article class="game-info-section"><h3>百屆遊行籌備中，氣球升空得看風勢</h3><p>紐約安排於 2026 年 11 月 25 日公開展示氣球充氣，為隔天第 100 屆感恩節遊行暖場。</p><p>遊行前的強風預報引起關注。籌備期間，巨型氣球的升空安排仍待決定。</p><p>《風幕雙索》把這個取捨改編成虛構小鎮的慶典。玩家要預判側風、平衡兩具絞盤，帶飛蛾氣球穿過不同門框。</p></article><article class="game-info-section"><h3>常見問題</h3><dl><dt>成對飄帶怎麼拿？</dt><dd>連續通過兩道有飄帶的門。若錯過第一道，先撤回再試。</dd><dt>需要購買工具才能過關嗎？</dt><dd>基礎絞盤就能拿到每關三星。工坊工具讓你多一種解法。</dd></dl></article><section class="game-info-section game-info-related-section" data-wp-guide-related-interface="9"><h3>相關遊戲</h3><div class="game-info-related-cards"><a class="game-info-related-card" data-game-id="clockwork-boxes" data-wp-related-id="clockwork-boxes" href="/zh-tw/games/clockwork-boxes/"><span class="game-info-related-poster"><img width="96" height="96" loading="lazy" src="/games/clockwork-boxes/assets/cover.webp?wp-media=aa679c7aece0fd5a" alt=""></span><span>機關盒</span></a><a class="game-info-related-card" data-game-id="glowtide-parade" data-wp-related-id="glowtide-parade" href="/zh-tw/games/glowtide-parade/"><span class="game-info-related-poster"><img width="96" height="96" loading="lazy" src="/games/glowtide-parade/art/cover.webp?wp-media=aa679c7aece0fd5a" alt=""></span><span>遊行人流調度</span></a><a class="game-info-related-card" data-game-id="flying-tram" data-wp-related-id="flying-tram" href="/zh-tw/games/flying-tram/"><span class="game-info-related-poster"><img width="96" height="96" loading="lazy" src="/games/flying-tram/assets/cover-block-v1.webp?wp-media=aa679c7aece0fd5a" alt=""></span><span>飛天電車</span></a></div></section>
+<h2 id="guideTitle">遊戲指南</h2><article class="game-info-section"><h3>目標</h3><p data-wp-intro-faq-source>調整兩具絞盤，讓慶典氣球迎著側風穿過不同門框。</p></article><article class="game-info-section"><h3>玩法</h3><p>選擇一種絞盤操作，查看氣球會移到哪裡。確認後就會通過這道門。</p></article><article class="game-info-section"><h3>操作與規則</h3><p>收索會升高氣球。哪一側收得多，氣球就向哪一側傾；風向箭頭提示偏斜還會怎麼變。</p></article><article class="game-info-section"><h3>如何過關</h3><p>穿過每道門並收好所有成對飄帶即可拿到三星。也可撤回或重試，找出更好的走法。</p></article><article class="game-info-section"><h3>百屆遊行籌備中，氣球升空得看風勢</h3><p>紐約安排於 2026 年 11 月 25 日公開展示氣球充氣，為隔天第 100 屆感恩節遊行暖場。</p><p>遊行前的強風預報引起關注。籌備期間，巨型氣球的升空安排仍待決定。</p><p>《風幕雙索》把這個取捨改編成虛構小鎮的慶典。玩家要預判側風、平衡兩具絞盤，帶飛蛾氣球穿過不同門框。</p></article><article class="game-info-section"><h3>常見問題</h3><dl><dt>成對飄帶怎麼拿？</dt><dd>連續通過兩道有飄帶的門。若錯過第一道，先撤回再試。</dd><dt>需要購買工具才能過關嗎？</dt><dd>基礎絞盤就能拿到每關三星。工坊工具讓你多一種解法。</dd></dl></article><section class="game-info-section game-info-related-section" data-wp-guide-related-interface="9"><h3>相關遊戲</h3><div class="game-info-related-cards"><a class="game-info-related-card" data-game-id="clockwork-boxes" data-wp-related-id="clockwork-boxes" href="/zh-tw/games/clockwork-boxes/"><span class="game-info-related-poster"><img width="96" height="96" loading="lazy" src="/games/clockwork-boxes/assets/cover.webp?wp-media=4a0520ee58f0bb2d" alt=""></span><span>機關盒</span></a><a class="game-info-related-card" data-game-id="glowtide-parade" data-wp-related-id="glowtide-parade" href="/zh-tw/games/glowtide-parade/"><span class="game-info-related-poster"><img width="96" height="96" loading="lazy" src="/games/glowtide-parade/art/cover.webp?wp-media=4a0520ee58f0bb2d" alt=""></span><span>遊行人流調度</span></a><a class="game-info-related-card" data-game-id="flying-tram" data-wp-related-id="flying-tram" href="/zh-tw/games/flying-tram/"><span class="game-info-related-poster"><img width="96" height="96" loading="lazy" src="/games/flying-tram/assets/cover-block-v1.webp?wp-media=4a0520ee58f0bb2d" alt=""></span><span>飛天電車</span></a></div></section>
 <!-- gust-guide:end -->
         <button id="practiceBtn" type="button" data-wp-metal-button data-wp-icon="guide" class="wp-icon-leading" data-word="practice" disabled>重玩教學</button>
-      </section>
+      <p data-wp-game-access="2.0" lang="zh-Hant" data-runtime-localize="off">可在瀏覽器免費遊玩，無需下載。WeightPlay 是 WeightStudio 的遊戲平台。</p></section>
     </div>
-    <section id="stageScreen" class="stage-canvas" data-wp-standard-stage-screen data-wp-stage-art="/games/gust-rig/assets/cover.webp?wp-media=aa679c7aece0fd5a" hidden>
+    <section id="stageScreen" class="stage-canvas" data-wp-standard-stage-screen data-wp-stage-art="/games/gust-rig/assets/cover.webp?wp-media=4a0520ee58f0bb2d" hidden>
       <header id="stageHeader"><button id="stageBack" type="button" data-wp-return="stage" data-wp-frame-action="secondary" data-aria="back" aria-label="返回">←</button><strong data-wp-frame-title hidden></strong></header>
       <div id="stageWorkspace">
         <div id="stagePage"><div id="stageRail"></div></div>
@@ -141,12 +323,12 @@
       <h2 id="popupTitle"></h2><div id="popupCopy"></div><div id="popupActions" class="rigButtons"></div>
     </dialog>
   </div>
-  <script src="/src/edge-guard.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/stage-rail-i9.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/game-play-ui.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/battle-canvas-standard.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/game-screen-frame.js?v=i10-e13c8d45d410&wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/tutorial.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script type="module" src="/games/gust-rig/game.e932aad2f79e0038.mjs?v=1&wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
+  <script src="/src/edge-guard.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required></script>
+  <script src="/src/stage-rail-i9.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required></script>
+  <script src="/src/game-play-ui.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required=""></script>
+  <script src="/src/battle-canvas-standard.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required=""></script>
+  <script src="/src/game-screen-frame.js?v=i10-e13c8d45d410&wp-media=4a0520ee58f0bb2d" data-wp-entry-required=""></script>
+  <script src="/src/tutorial.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required></script>
+  <script type="module" src="/games/gust-rig/game.e932aad2f79e0038.mjs?v=entry-initial-f563855ef454&wp-media=4a0520ee58f0bb2d" data-wp-entry-required=""></script>
 </body>
 </html>

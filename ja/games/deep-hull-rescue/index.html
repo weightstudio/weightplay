@@ -1,14 +1,194 @@
 <!doctype html>
-<html lang="ja" dir="ltr" data-wp-official-name data-wp-entry-renderer="localize.mjs?wp-media=aa679c7aece0fd5a#renderEntry" data-wp-publication-locale-completion data-wp-shared-entry="9" data-wp-entry-poster="/games/deep-hull-rescue/assets/cover.webp?wp-media=aa679c7aece0fd5a" data-wp-shared-interface="7" class="wp-frame-main-flow">
-<head data-wp-search-copy="2.0" data-wp-search-locale="ja" data-wp-search-title="深海救助隊 – 潜水艇作戦 | WeightPlay" data-wp-search-name="深海救助隊">
+<html lang="ja" dir="ltr" data-wp-official-name data-wp-entry-renderer="localize.mjs?wp-media=4a0520ee58f0bb2d#renderEntry" data-wp-publication-locale-completion data-wp-shared-entry="9" data-wp-entry-poster="/games/deep-hull-rescue/assets/cover.webp?wp-media=4a0520ee58f0bb2d" data-wp-shared-interface="7" class="wp-frame-main-flow" data-wp-entry-initial="1" data-wp-game-entry-loader-active="true">
+<head data-wp-search-copy="2.0" data-wp-search-locale="ja" data-wp-search-title="深海救助隊 – 戦略ゲーム | WeightPlay" data-wp-search-name="深海救助隊"><meta charset="utf-8"><!-- wp-entry-initial-head:start --><style data-wp-game-entry-loader-style="true" data-wp-game-entry-loader-style-ready="true">.wp-game-entry-loader {
+  /* One loading palette, independent of lobby/game theme variables. */
+  --wp-loading-card: rgb(14 27 46 / 96%);
+  --wp-loading-text: #f6f4ed;
+  --wp-loading-muted: #bdc9d3;
+  --wp-loading-track: rgb(255 255 255 / 18%);
+  --wp-loading-fill-a: #69d6ed;
+  --wp-loading-fill-b: #9cebc7;
+  position: fixed;
+  z-index: 2147483000;
+  inset: 0;
+  display: grid;
+  box-sizing: border-box;
+  place-items: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  color: var(--wp-loading-text, #f6f4ed);
+  background: rgb(6 15 27 / 38%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+
+.wp-game-entry-loader.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wp-game-entry-loader-card {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: min(100%, 360px);
+  box-sizing: border-box;
+  padding: 24px 22px 20px;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 20px;
+  background: var(--wp-loading-card, rgb(14 27 46 / 96%));
+  color: var(--wp-loading-text, #f6f4ed);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 40%), inset 0 1px 0 rgb(255 255 255 / 10%);
+  text-align: center;
+}
+
+.wp-game-entry-loader-title {
+  font: 750 1rem/1.25 system-ui, sans-serif;
+  letter-spacing: .01em;
+}
+
+.wp-game-entry-loader-status {
+  max-width: 34ch;
+  color: var(--wp-loading-muted, #bdc9d3);
+  font: 500 .9rem/1.45 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.wp-game-entry-loader-status[hidden] {
+  display: none;
+}
+
+.wp-game-entry-loader-track {
+  position: relative;
+  display: block;
+  width: min(100%, 260px);
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--wp-loading-track, rgb(255 255 255 / 18%));
+}
+
+.wp-game-entry-loader-track::after {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 34%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--wp-loading-fill-a, #69d6ed), var(--wp-loading-fill-b, #9cebc7));
+  content: "";
+  animation: wp-entry-loader-indeterminate 1.15s ease-in-out infinite;
+}
+
+.wp-game-entry-loader-track[aria-valuenow]::after {
+  width: var(--wp-entry-progress, 0%);
+  animation: none;
+  transition: width 120ms linear;
+}
+
+.wp-game-entry-loader-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.wp-game-entry-loader-button {
+  min-width: 132px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 16px;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 12px;
+  color: var(--wp-loading-text, #f6f4ed);
+  background: rgb(255 255 255 / 8%);
+  font: 700 .9rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.wp-game-entry-loader-button.is-primary {
+  border-color: transparent;
+  color: #071522;
+  background: linear-gradient(110deg, var(--wp-loading-fill-a, #69d6ed), var(--wp-loading-fill-b, #9cebc7));
+}
+
+.wp-game-entry-loader-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+html[data-wp-game-entry-loader-active="true"] :is(#loadingPanel,.loading-panel) {
+  display: none !important;
+}
+
+@keyframes wp-entry-loader-indeterminate {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(320%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-game-entry-loader,
+  .wp-game-entry-loader-track[aria-valuenow]::after {
+    transition: none;
+  }
+
+  .wp-game-entry-loader-track:not([aria-valuenow])::after {
+    width: 100%;
+    animation: none;
+    opacity: .7;
+  }
+}
+
+html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden]){position:relative!important;inset:auto!important;display:block!important;box-sizing:border-box!important;width:min(calc(100% - 2 * var(--wp-main-gutter)),var(--wp-main-width))!important;max-width:var(--wp-main-width)!important;height:auto!important;min-height:0!important;margin:0 auto!important;padding:0!important;overflow:visible!important}html[data-wp-game-entry-loader-active="true"] [data-wp-entry-guide]{visibility:hidden!important}[data-wp-entry-static] .wp-game-entry-loader-button{text-decoration:none}[data-wp-entry-static] [hidden]{display:none!important}</style><script>/* Shared recovery for generated initial entry markup. No game IDs, progress
+   simulation, timers or gameplay state; only pages carrying that markup opt in. */
+(() => {
+  if (!document.documentElement.hasAttribute('data-wp-entry-initial')) return;
+  const gameId = location.pathname.match(/\/games\/([^/]+)/)?.[1];
+  let failed = false;
+  const showFailure = () => {
+    const root = document.querySelector('[data-wp-entry-static]');
+    if (!root?.querySelector('[data-wp-entry-retry]')) return;
+    root.dataset.state = 'error';
+    root.setAttribute('aria-busy', 'false');
+    root.querySelector('.wp-game-entry-loader-title').textContent = root.dataset.errorTitle;
+    const status = root.querySelector('.wp-game-entry-loader-status');
+    status.textContent = root.dataset.errorMessage;
+    status.hidden = false;
+    root.querySelector('.wp-game-entry-loader-track').hidden = true;
+    root.querySelector('[data-wp-entry-retry]').hidden = false;
+  };
+  window.addEventListener('error', event => {
+    if (!document.documentElement.hasAttribute('data-wp-game-entry-loader-active')) return;
+    const node = event.target;
+    if (!(node instanceof HTMLScriptElement || node instanceof HTMLLinkElement)) return;
+    const url = node.src || node.href || '';
+    // A stylesheet with an applied sheet can report an error for an optional
+    // @import (e.g. a blocked font host). Its local rules are already usable.
+    if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
+    if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
+        document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
+        [`/games/${gameId}/diamond-special.js?wp-media=4a0520ee58f0bb2d`, '/src/diamond-special-progression.js?wp-media=4a0520ee58f0bb2d', '/src/diamond-special-progression.css?wp-media=4a0520ee58f0bb2d'].includes(new URL(url, location.origin).pathname)) return;
+    if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
+    failed = true;
+    window.__weightPlayGameEntryPendingFailure = gameId;
+    if (window.WeightPlayGameEntryLoader?.isActive) window.WeightPlayGameEntryLoader.fail();
+    else showFailure();
+  }, true);
+  const observer = new MutationObserver(() => {
+    if (failed) showFailure();
+    if (document.querySelector('[data-wp-entry-retry]')) observer.disconnect();
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script><!-- wp-entry-initial-head:end -->
   <base href="/games/deep-hull-rescue/">
-    <meta charset="utf-8">
+
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="weightplay-game-version" content="v3">
   <meta name="weightplay-interface-version" content="11">
   <!-- rescue-meta:start -->
-<title data-runtime-localize="off">深海救助隊 – 潜水艇作戦 | WeightPlay</title>
-<meta name="robots" content="noindex,nofollow">
+<title data-runtime-localize="off">深海救助隊 – 戦略ゲーム | WeightPlay</title>
+<meta name="robots" content="index,follow">
 <meta name="description" content="乗組員に浸水対策や迎撃を任せ、漂流する救助ポッドを安全な海域まで曳航しよう。">
 <link rel="canonical" href="https://weightplay.com/ja/games/deep-hull-rescue/">
 <link rel="alternate" hreflang="en" href="https://weightplay.com/en/games/deep-hull-rescue/">
@@ -27,65 +207,67 @@
 <link rel="alternate" hreflang="x-default" href="https://weightplay.com/en/games/deep-hull-rescue/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WeightPlay">
-<meta property="og:title" content="深海救助隊 – 潜水艇作戦 | WeightPlay">
+<meta property="og:title" content="深海救助隊 – 戦略ゲーム | WeightPlay">
 <meta property="og:description" content="乗組員に浸水対策や迎撃を任せ、漂流する救助ポッドを安全な海域まで曳航しよう。">
 <meta property="og:url" content="https://weightplay.com/ja/games/deep-hull-rescue/">
-<meta property="og:image" content="https://weightplay.com/games/deep-hull-rescue/assets/cover.webp?wp-media=aa679c7aece0fd5a">
+<meta property="og:image" content="https://weightplay.com/games/deep-hull-rescue/assets/cover.webp?wp-media=4a0520ee58f0bb2d">
+<meta property="og:video" content="https://weightplay.com/assets/previews/deep-hull-rescue-battle.webm">
+<meta property="og:video:type" content="video/webm">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="深海救助隊 – 潜水艇作戦 | WeightPlay">
+<meta name="twitter:title" content="深海救助隊 – 戦略ゲーム | WeightPlay">
 <meta name="twitter:description" content="乗組員に浸水対策や迎撃を任せ、漂流する救助ポッドを安全な海域まで曳航しよう。">
-<meta name="twitter:image" content="https://weightplay.com/games/deep-hull-rescue/assets/cover.webp?wp-media=aa679c7aece0fd5a">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"深海救助隊","url":"https://weightplay.com/ja/games/deep-hull-rescue/","description":"乗組員に浸水対策や迎撃を任せ、漂流する救助ポッドを安全な海域まで曳航しよう。","image":"https://weightplay.com/games/deep-hull-rescue/assets/cover.webp?wp-media=aa679c7aece0fd5a","inLanguage":"ja","genre":"潜水艇作戦","gamePlatform":"Web browser","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"WeightStudio","url":"https://weightplay.com"}},{"@type":"FAQPage","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"隔壁はいつ閉じますか？","acceptedAnswer":{"@type":"Answer","text":"まだ使いたい区画へ水が入らないように閉じます。ポンプ側に水を流したいなら開けます。"}},{"@type":"Question","name":"標準の潜水艇で全任務をクリアできますか？","acceptedAnswer":{"@type":"Answer","text":"はい。任務で入手した装備は自由に付け替え、以前の海域で試せます。"}}]}]}</script>
+<meta name="twitter:image" content="https://weightplay.com/games/deep-hull-rescue/assets/cover.webp?wp-media=4a0520ee58f0bb2d">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"深海救助隊","url":"https://weightplay.com/ja/games/deep-hull-rescue/","description":"乗組員に浸水対策や迎撃を任せ、漂流する救助ポッドを安全な海域まで曳航しよう。","image":"https://weightplay.com/games/deep-hull-rescue/assets/cover.webp?wp-media=4a0520ee58f0bb2d","inLanguage":"ja","genre":["戦略ゲーム","シミュレーションゲーム","潜水艇作戦"],"gamePlatform":"Web browser","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"WeightStudio","url":"https://weightplay.com"},"audience":{"@type":"PeopleAudience","audienceType":"General players"}},{"@type":"FAQPage","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"隔壁はいつ閉じますか？","acceptedAnswer":{"@type":"Answer","text":"まだ使いたい区画へ水が入らないように閉じます。ポンプ側に水を流したいなら開けます。"}},{"@type":"Question","name":"標準の潜水艇で全任務をクリアできますか？","acceptedAnswer":{"@type":"Answer","text":"はい。任務で入手した装備は自由に付け替え、以前の海域で試せます。"}}]}]}</script>
 <!-- rescue-meta:end -->
-  <link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-2c486c976503&wp-media=aa679c7aece0fd5a" data-wp-entry-required>
-  <link rel="stylesheet" href="/src/game-page-info.css?wp-media=aa679c7aece0fd5a" data-wp-entry-required>
-  <link rel="stylesheet" href="/src/game-play-ui.css?wp-media=aa679c7aece0fd5a" data-wp-entry-required>
-  <link rel="stylesheet" href="/src/game-ui-theme.css?wp-media=aa679c7aece0fd5a" data-wp-entry-required>
-  <link rel="stylesheet" href="/src/interface9-shared-screens.css?wp-media=aa679c7aece0fd5a" data-wp-entry-required>
-  <link rel="stylesheet" href="/src/game-ui-icons.css?wp-media=aa679c7aece0fd5a" data-wp-entry-required>
-  <link rel="stylesheet" href="/src/tutorial.css?wp-media=aa679c7aece0fd5a" data-wp-entry-required>
-  <link rel="stylesheet" href="/games/deep-hull-rescue/style.css?v=3&amp;wp-build=6b28d258d5bafb0c&wp-media=aa679c7aece0fd5a" data-wp-entry-required>
-  <script src="/src/game-title-registry.js?wp-media=aa679c7aece0fd5a" data-wp-game-title-registry></script>
-  <script src="/src/game-layout-config.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/weightplay-audio.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/game-official-name.js?wp-media=aa679c7aece0fd5a"></script>
-  <script src="/src/site-config.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/i18n.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/wallet.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/weightplay-castle.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/analytics.js?wp-media=aa679c7aece0fd5a"></script>
-  <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=aa679c7aece0fd5a"></script>
-  <script src="/src/i18n-ja.js?v=20260719-ja1&wp-media=aa679c7aece0fd5a"></script>
+  <link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-2c486c976503&wp-media=4a0520ee58f0bb2d" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-page-info.css?wp-media=4a0520ee58f0bb2d" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-play-ui.css?wp-media=4a0520ee58f0bb2d" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-ui-theme.css?wp-media=4a0520ee58f0bb2d" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/interface9-shared-screens.css?wp-media=4a0520ee58f0bb2d" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-ui-icons.css?wp-media=4a0520ee58f0bb2d" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/tutorial.css?wp-media=4a0520ee58f0bb2d" data-wp-entry-required="">
+  <link rel="stylesheet" href="/games/deep-hull-rescue/style.css?v=3&amp;wp-build=6b28d258d5bafb0c&wp-media=4a0520ee58f0bb2d" data-wp-entry-required="">
+  <script src="/src/game-title-registry.js?wp-media=4a0520ee58f0bb2d" data-wp-game-title-registry></script>
+  <script src="/src/game-layout-config.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required=""></script>
+  <script src="/src/weightplay-audio.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required></script>
+  <script src="/src/game-official-name.js?v=20261111-search20&wp-media=4a0520ee58f0bb2d"></script>
+  <script src="/src/site-config.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required></script>
+  <script src="/src/i18n.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required></script>
+  <script src="/src/wallet.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required></script>
+  <script src="/src/weightplay-castle.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required></script>
+  <script src="/src/analytics.js?wp-media=4a0520ee58f0bb2d"></script>
+  <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=4a0520ee58f0bb2d"></script>
+  <script src="/src/i18n-ja.js?v=20260719-ja1&wp-media=4a0520ee58f0bb2d"></script>
 </head>
-<body data-wp-internal-only="true" data-internal-only="1" class="wp-frame-main-active" data-screen="main" data-game-id="deep-hull-rescue" data-wp-game-id="deep-hull-rescue" data-wp-game-version="v3" data-wp-interface-version="11" data-wp-audience="general" data-wp-frame-initial="main">
-  <div id="gameFrame" data-wp-frame-root data-wp-stage-tools data-wp-entry-root data-wp-frame="2">
+<body class="wp-frame-main-active" data-screen="main" data-game-id="deep-hull-rescue" data-wp-game-id="deep-hull-rescue" data-wp-game-version="v3" data-wp-interface-version="11" data-wp-audience="general" data-wp-frame-initial="main"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="深海救助隊" data-state="loading" data-error-title="ゲームを読み込めませんでした" data-error-message="一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">深海救助隊を読み込み中…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="深海救助隊を読み込み中…" aria-valuetext="深海救助隊を読み込み中…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">再試行</button><a class="wp-game-entry-loader-button" href="/ja/">ロビーに戻る</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。 <a href="/ja/">ロビーに戻る</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-19a7eda6123c&wp-media=4a0520ee58f0bb2d" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+  <div id="gameFrame" data-wp-frame-root data-wp-stage-tools data-wp-entry-root="" data-wp-frame="2">
     <div id="mainGroup">
       <section id="mainScreen" data-wp-frame-scene="main">
         <header id="mainHeader" data-wp-frame-header="main" class="wp-frame-header">
-          <a id="mainReturn" href="/ja/?preview=1" data-wp-return="main" class="wp-frame-return" aria-label="WeightPlay"><span class="wp-frame-back-icon" aria-hidden="true">←</span><img class="wp-frame-lobby-logo" src="/assets/weightplay-logo.png.webp?wp-media=aa679c7aece0fd5a" alt="" width="26" height="26"></a>
-          <h1 id="gameTitle" data-wp-frame-title data-wp-game-title data-runtime-localize="off">深海救助隊</h1>
+          <a id="mainReturn" href="/ja/" data-wp-return="main" class="wp-frame-return" aria-label="WeightPlay"><span class="wp-frame-back-icon" aria-hidden="true">←</span><img class="wp-frame-lobby-logo" src="/assets/weightplay-logo.png.webp?wp-media=4a0520ee58f0bb2d" alt="" width="26" height="26"></a>
+          <h1 id="gameTitle" data-wp-frame-title="" data-wp-game-title data-runtime-localize="off">深海救助隊</h1>
         </header>
         <section id="mainHero" data-wp-frame-content="main">
-          <img id="cover" width="1080" height="1080" src="/games/deep-hull-rescue/assets/cover.webp?wp-media=aa679c7aece0fd5a" alt="深海救助隊" data-wp-frame-poster data-wp-interface7-poster="true" fetchpriority="high">
-          <div data-wp-frame-copy>
-            <p data-wp-frame-summary data-word="description">乗組員に浸水対策や迎撃を任せ、漂流する救助ポッドを安全な海域まで曳航しよう。</p>
-            <p id="mainProgress" data-wp-frame-progress></p>
+          <img id="cover" width="1254" height="1254" src="/games/deep-hull-rescue/assets/cover.webp?wp-media=4a0520ee58f0bb2d" alt="深海救助隊" data-wp-frame-poster="" data-wp-interface7-poster="true" fetchpriority="high">
+          <div data-wp-frame-copy="">
+            <p data-wp-frame-summary="" data-word="description">乗組員に浸水対策や迎撃を任せ、漂流する救助ポッドを安全な海域まで曳航しよう。</p>
+            <p id="mainProgress" data-wp-frame-progress=""></p>
             <button id="startBtn" type="button" data-wp-main-start data-wp-frame-action="primary" data-wp-icon="attack" class="wp-icon-leading" data-word="start" disabled>救助開始</button>
           </div>
         </section>
       </section>
-      <section id="guideContent" class="game-page-info game-page-info-static" data-wp-game-guide data-wp-guide-renderer="localize.mjs?wp-media=aa679c7aece0fd5a#renderGuide" data-wp-entry-guide data-wp-preserve-static-guide aria-labelledby="guideTitle">
+      <section id="guideContent" class="game-page-info game-page-info-static" data-wp-game-guide data-wp-guide-renderer="localize.mjs?wp-media=4a0520ee58f0bb2d#renderGuide" data-wp-entry-guide="" data-wp-preserve-static-guide aria-labelledby="guideTitle">
         <h2 id="guideTitle" data-word="guide">遊び方</h2>
         <article class="game-info-section"><h3 data-word="goal">目標</h3><p data-word="goalText" data-wp-intro-faq-source>漂流ポッドを出口まで曳航しよう。進路を塞ぐ礁獣は撃退しよう。</p></article>
         <article class="game-info-section"><h3 data-word="how">進め方</h3><p data-word="howText">予告を確認し、最大二人に作業を割り当ててから実行します。排水すると浸水した設備を再び使えます。</p></article>
         <article class="game-info-section"><h3 data-word="controls">操作とルール</h3><p data-word="controlText">区画をタップして補修・排水・隔壁操作の対象にします。パルスは電力を2消費。深度を変えると逆流や装甲を避けられます。</p></article>
         <article class="game-info-section"><h3 data-word="finish">終了と結果</h3><p data-word="finishText">曳航して船体を保ったまま出口へ。耐久4以上で、規定の手数以内に着くと星が増えます。</p></article>
         <!-- rescue-guide:start -->
-<section class="game-info-section game-info-related-section" data-wp-guide-related-interface="9"><h3>関連ゲーム</h3><div class="game-info-related-cards"><a class="game-info-related-card" data-game-id="animal-abyss-diver" data-wp-related-id="animal-abyss-diver" href="/ja/games/animal-abyss-diver/"><span class="game-info-related-poster"><img src="/assets/animal-abyss-diver-cover.webp?wp-media=aa679c7aece0fd5a" alt="" loading="lazy" width="96" height="96"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">深淵ダイバー</strong></span></a><a class="game-info-related-card" data-game-id="brinehold" data-wp-related-id="brinehold" href="/ja/games/brinehold/"><span class="game-info-related-poster"><img src="/games/brinehold/art/cover.webp?wp-media=aa679c7aece0fd5a" alt="" loading="lazy" width="96" height="96"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">帆船で荷運び</strong></span></a><a class="game-info-related-card" data-game-id="outpost-tactics" data-wp-related-id="outpost-tactics" href="/ja/games/outpost-tactics/"><span class="game-info-related-poster"><img src="/games/outpost-tactics/assets/cover.webp?wp-media=aa679c7aece0fd5a" alt="" loading="lazy" width="96" height="96"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">前哨基地争奪</strong></span></a></div></section>
+<section class="game-info-section game-info-related-section" data-wp-guide-related-interface="9"><h3>関連ゲーム</h3><div class="game-info-related-cards"><a class="game-info-related-card" data-game-id="animal-abyss-diver" data-wp-related-id="animal-abyss-diver" href="/ja/games/animal-abyss-diver/"><span class="game-info-related-poster"><img src="/assets/animal-abyss-diver-cover.webp?wp-media=4a0520ee58f0bb2d" alt="" loading="lazy" width="96" height="96"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">深淵ダイバー</strong></span></a><a class="game-info-related-card" data-game-id="brinehold" data-wp-related-id="brinehold" href="/ja/games/brinehold/"><span class="game-info-related-poster"><img src="/games/brinehold/art/cover.webp?wp-media=4a0520ee58f0bb2d" alt="" loading="lazy" width="96" height="96"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">帆船で荷運び</strong></span></a><a class="game-info-related-card" data-game-id="outpost-tactics" data-wp-related-id="outpost-tactics" href="/ja/games/outpost-tactics/"><span class="game-info-related-poster"><img src="/games/outpost-tactics/assets/cover.webp?wp-media=4a0520ee58f0bb2d" alt="" loading="lazy" width="96" height="96"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">前哨基地争奪</strong></span></a></div></section>
 <article class="game-info-section game-info-faq"><h3>よくある質問</h3><dl><dt>隔壁はいつ閉じますか？</dt><dd>まだ使いたい区画へ水が入らないように閉じます。ポンプ側に水を流したいなら開けます。</dd><dt>標準の潜水艇で全任務をクリアできますか？</dt><dd>はい。任務で入手した装備は自由に付け替え、以前の海域で試せます。</dd></dl></article>
-<!-- rescue-guide:end --></section>
+<!-- rescue-guide:end --><p data-wp-game-access="2.0" lang="ja" data-runtime-localize="off">ブラウザーで無料で遊べ、ダウンロードは不要です。WeightPlay は WeightStudio のゲームプラットフォームです。</p></section>
     </div>
-    <section id="stageScreen" class="stage-canvas" data-wp-standard-stage-screen data-wp-stage-art="/games/deep-hull-rescue/assets/cover.webp?wp-media=aa679c7aece0fd5a" hidden>
+    <section id="stageScreen" class="stage-canvas" data-wp-standard-stage-screen data-wp-stage-art="/games/deep-hull-rescue/assets/cover.webp?wp-media=4a0520ee58f0bb2d" hidden>
       <header id="stageHeader"><button id="stageBack" type="button" data-wp-return="stage" data-wp-frame-action="secondary" data-aria-word="back" aria-label="戻る">←</button><strong data-wp-frame-title hidden></strong></header>
       <div id="stageWorkspace"><div id="stagePage"><div id="stageRail"></div></div><section id="kitPage" hidden aria-labelledby="kitTitle"><h2 id="kitTitle" data-word="workshop">整備室</h2><div id="kitList"></div></section></div>
       <nav id="stageTabs" data-wp-frame-stage-nav>
@@ -133,12 +315,12 @@
     <div class="rescue-meter"><span class="wp-game-icon" data-wp-icon="health" aria-hidden="true"></span><meter id="hullMeter" min="0" max="6" value="6" data-aria-word="hull" aria-label="船体"></meter><bdi id="hullValue"></bdi></div>
     <div class="rescue-meter"><span class="wp-game-icon" data-wp-icon="lightning" aria-hidden="true"></span><meter id="powerMeter" min="0" max="3" value="2" data-aria-word="power" aria-label="電力"></meter><bdi id="powerValue"></bdi></div>
   </div>
-  <script src="/src/edge-guard.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/stage-rail-i9.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/game-play-ui.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/battle-canvas-standard.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/game-screen-frame.js?v=i10-e13c8d45d410&wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script src="/src/tutorial.js?wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
-  <script type="module" src="/games/deep-hull-rescue/game.mjs?v=3&amp;wp-build=4bcbb4e19c1e564c&wp-media=aa679c7aece0fd5a" data-wp-entry-required></script>
+  <script src="/src/edge-guard.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required></script>
+  <script src="/src/stage-rail-i9.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required></script>
+  <script src="/src/game-play-ui.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required=""></script>
+  <script src="/src/battle-canvas-standard.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required=""></script>
+  <script src="/src/game-screen-frame.js?v=i10-e13c8d45d410&wp-media=4a0520ee58f0bb2d" data-wp-entry-required=""></script>
+  <script src="/src/tutorial.js?wp-media=4a0520ee58f0bb2d" data-wp-entry-required></script>
+  <script type="module" src="/games/deep-hull-rescue/game.mjs?v=entry-initial-acb86aee8a5d&amp;wp-build=4bcbb4e19c1e564c&wp-media=4a0520ee58f0bb2d" data-wp-entry-required=""></script>
 </body>
 </html>
