@@ -2338,7 +2338,7 @@
           state.messageKey = "";
           state.tone = "";
           state.cells[value] = "X";
-          window.WeightPlayAudio?.play("board.move");
+          window.WeightPlayAudio?.play("board.move", { ticMark: "X" });
           state.playerMoves += 1;
           if (actionLesson?.active) actionLesson.accept(actionLesson.stepId, {accepted:true});
           state.score += 20;
@@ -2362,7 +2362,7 @@
               state.ticThinking = false;
               if (rivalMove < 0) { render(); return; }
               state.cells[rivalMove] = "O";
-              window.WeightPlayAudio?.play("board.move");
+              window.WeightPlayAudio?.play("board.move", { ticMark: "O" });
               state.aiMoves += 1;
               state.rivalCell = rivalMove;
               const rivalLine = ticWinningLine(state.cells, "O");

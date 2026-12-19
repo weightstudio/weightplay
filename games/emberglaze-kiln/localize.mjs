@@ -8,9 +8,9 @@ var I=Object.freeze,j=Object.defineProperty;var n=(t,e)=>j(t,"name",{value:e,con
 <meta name="description" content="{{DESCRIPTION}}"><meta name="robots" content="{{ROBOTS}}">
 {{METADATA}}
 <script src="/src/game-layout-config.js?wp-media=5caf3447ccfc144e" data-wp-entry-required><\/script>
-<script src="/src/site-config.js?wp-media=e17ca236b29d4e4f" data-wp-entry-required><\/script>
+<script src="/src/site-config.js?wp-media=9e16b441d4c4a476" data-wp-entry-required><\/script>
 <script src="/src/i18n.js?wp-media=ced087f05b8da8bc"><\/script>{{LOCALE_DICTIONARY}}<script src="/src/game-title-registry.js?wp-media=e14b1522ee13740e" data-wp-game-title-registry><\/script>
-<script src="/src/weightplay-audio.js?wp-media=baa447aff272dfcd"><\/script><script src="/src/wallet.js?wp-media=12395c7791872b91"><\/script><script src="/src/analytics.js?wp-media=36b38aee6706c1de"><\/script>
+<script src="/src/weightplay-audio.js?wp-media=082b6bcab3738554"><\/script><script src="/src/wallet.js?wp-media=12395c7791872b91"><\/script><script src="/src/analytics.js?wp-media=02479efdbac42383"><\/script>
 <link rel="stylesheet" href="/src/stage-selector-standard.css?wp-media=feada70a1a9f2a59" data-wp-entry-required>
 <link rel="stylesheet" href="/src/game-screen-frame.css?wp-media=12e773b78aadc3c4" data-wp-entry-required>
 <link rel="stylesheet" href="/src/game-play-ui.css?wp-media=37547031fe461095" data-wp-entry-required>
@@ -55,11 +55,11 @@ var I=Object.freeze,j=Object.defineProperty;var n=(t,e)=>j(t,"name",{value:e,con
  <div id="fuelStat" class="kiln-stat"></div>
 </div>
 <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required><\/script><script src="/src/game-play-ui.js?wp-media=f5f773e2e7f9cda4" data-wp-entry-required><\/script>
-<script src="/src/battle-canvas-standard.js?wp-media=37647c6d935eb751" data-wp-entry-required><\/script><script src="/src/game-screen-frame.js?wp-media=e17ca236b29d4e4f" data-wp-entry-required><\/script>
+<script src="/src/battle-canvas-standard.js?wp-media=37647c6d935eb751" data-wp-entry-required><\/script><script src="/src/game-screen-frame.js?wp-media=9e16b441d4c4a476" data-wp-entry-required><\/script>
 <script type="module" src="/games/emberglaze-kiln/game.mjs?v=shared-fire-v4&wp-media=9076d6238b5fb132" data-wp-entry-required><\/script>
 </body>
 </html>
-`]))),m="https://weightplay.com",L=m+"/"+f+"/art/cover.webp?wp-media=13ea8836dc297dc3",y={window:{}};for(const t of["game-title-registry","lobby-data"])$.runInNewContext(p.readFileSync("src/"+t+".js","utf8"),y);const b=y.window.WONDER_LOBBY.games,ae=y.window.WEIGHTPLAY_GAME_TITLES,g=b.find(t=>t.id===d),v=g?.status==="playable"&&!g.internalOnly&&!g.internalTrial&&!g.previewOnly,ie=Object.entries(h).map(([t,e])=>'<link rel="alternate" hreflang="'+e+'" href="'+m+"/"+t+"/games/"+d+'/">').join(`
+`]))),m="https://weightplay.com",L=m+"/"+f+"/art/cover.webp?wp-media=15c9ecb2fc563e35",y={window:{}};for(const t of["game-title-registry","lobby-data"])$.runInNewContext(p.readFileSync("src/"+t+".js","utf8"),y);const b=y.window.WONDER_LOBBY.games,ae=y.window.WEIGHTPLAY_GAME_TITLES,g=b.find(t=>t.id===d),v=g?.status==="playable"&&!g.internalOnly&&!g.internalTrial&&!g.previewOnly,ie=Object.entries(h).map(([t,e])=>'<link rel="alternate" hreflang="'+e+'" href="'+m+"/"+t+"/games/"+d+'/">').join(`
 `)+`
 <link rel="alternate" hreflang="x-default" href="`+m+"/en/games/"+d+'/">';function R(t,e,{legacy:x=!1}={}){const s=n(a=>S(e,a),"t"),l=O[e],u=K[e],w=m+"/"+t+"/games/"+d+"/",[c,T]=Q[e].map(a=>a.split("|")),o=n((a,r)=>'<article class="game-info-section"><h3>'+i(a)+"</h3><p>"+i(r)+"</p></article>","section"),P=["rivetide-works","reedway-transit","animal-moon-market"].filter(a=>b.some(r=>r.id===a&&r.status==="playable"&&!r.internalOnly&&!r.internalTrial)),[B,N,z,C,_,G,W,M]=X[e].split("|"),F=P.map(a=>{const r=b.find(Z=>Z.id===a),k=ae[a]?.[e]??r.title?.[e];if(!k)throw Error("Missing localized Related name "+a+" "+e);return'<a data-related-id="'+a+'" href="/'+t+"/games/"+a+'/">'+i(k)+"</a>"}),U=[[B,N],[z,C],[_,G],[c[5],T[4]]].map(([a,r])=>"<dt>"+i(a)+"</dt><dd>"+i(r)+"</dd>").join(""),H='<h2 id="guideTitle">'+i(l)+'</h2><div class="facts"><div>'+i(A[e])+"</div><div>"+i(S(e,"stages")+" · 60")+"</div><div>"+i(W)+"</div><div>"+i(M)+'</div></div><div class="game-info-sections">'+c.slice(0,4).map((a,r)=>o(a,T[r])).join("")+o(s("heat"),s("east")+" · "+s("south"))+o(s("supply"),s("recycle"))+o(s("craft"),[s("rinse"),s("stoke"),s("insulate")].join(" · "))+o(s("gallery"),s("permanent"))+'<article class="game-info-section"><h3>'+i(c[4])+"</h3><dl>"+U+'</dl></article><article class="game-info-section"><h3>'+i(c[6])+'</h3><div id="gameGuideRelated">'+F.join(" · ")+'</div></article></div><button id="guideReplay" data-wp-frame-action="secondary">'+i(s("replay"))+"</button>",Y={"@context":"https://schema.org","@type":"VideoGame",name:l,...e!=="en"?{alternateName:O.en}:{},description:u,url:w,image:L,inLanguage:e,isAccessibleForFree:!0,operatingSystem:"Web browser",gamePlatform:"Web browser",genre:A[e],publisher:{"@type":"Organization",name:"WeightStudio"}},J='<link rel="canonical" href="'+w+`">
 `+ie+`

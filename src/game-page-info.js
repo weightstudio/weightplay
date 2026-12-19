@@ -3896,7 +3896,7 @@
     "animal-habitat-mahjong": "animal-habitat-mahjong-cover.webp",
     "animal-hidden-safari": "animal-hidden-safari-cover.webp",
     "animal-crystal-survivor": "animal-crystal-survivor-otter-cover-v26.webp",
-    "animal-guard-yard": "interface7-redrawn/animal-guard-yard.webp?wp-media=3e46f28b3c0ada4a",
+    "animal-guard-yard": "interface7-redrawn/animal-guard-yard.webp?wp-media=5bbe25df5b2c0c98",
     "animal-quiz": "quiz-cover.webp",
     "zoo-helper-day": "zoo-helper-day-cover.webp",
     "shape-train": "shape-train-cover.webp",
@@ -3907,9 +3907,9 @@
     "animal-orb-fortress": "animal-orb-fortress-cover-block-v1.webp",
     "animal-auto-squad": "animal-auto-squad-cover-block-v2.webp",
     "beast-tactician": "beast-tactician-cover.webp",
-    "animal-prism-battalion": "animal-prism-battalion/cover.webp?wp-media=3e46f28b3c0ada4a",
-    "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=3e46f28b3c0ada4a",
-    "animal-cratebound": "animal-cratebound/cover.webp?wp-media=3e46f28b3c0ada4a",
+    "animal-prism-battalion": "animal-prism-battalion/cover.webp?wp-media=5bbe25df5b2c0c98",
+    "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=5bbe25df5b2c0c98",
+    "animal-cratebound": "animal-cratebound/cover.webp?wp-media=5bbe25df5b2c0c98",
     "animal-bamboo-pipes": "animal-bamboo-pipes-cover.webp",
     "shadow-wolf": "shadow-wolf-cover.webp",
   };
@@ -6513,7 +6513,7 @@
     if (ready()) return Promise.resolve(true);
     if (relatedRegistryLoadPromise) return relatedRegistryLoadPromise;
     relatedRegistryLoadPromise = Promise.all([
-      ["WEIGHTPLAY_PUBLIC_GAME_CATALOG", "public-game-catalog.js?wp-media=af73249c172f1d79", "data-wp-public-game-catalog"],
+      ["WEIGHTPLAY_PUBLIC_GAME_CATALOG", "public-game-catalog.js?wp-media=dec932badb8b748a", "data-wp-public-game-catalog"],
       ["WEIGHTPLAY_GAME_TITLES", "game-title-registry.js?wp-media=e14b1522ee13740e", "data-wp-game-title-registry"],
       ["WEIGHTPLAY_INTERFACE7_POSTERS", "interface7-poster-registry.js?wp-media=0fda6fa63452cdcc", "data-wp-interface7-poster-registry"],
     ].map(([globalName, filename, dataAttribute]) => {
@@ -6873,8 +6873,8 @@
     genre: ["Strategy", "Spatial Inventory", "Roguelite", "Animal"],
     relatedIds: ["animal-rift-salvage", "animal-cratebound", "animal-bamboo-pipes"],
     relatedCoverMap: {
-      "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=3e46f28b3c0ada4a",
-      "animal-cratebound": "animal-cratebound/cover.webp?wp-media=3e46f28b3c0ada4a",
+      "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=5bbe25df5b2c0c98",
+      "animal-cratebound": "animal-cratebound/cover.webp?wp-media=5bbe25df5b2c0c98",
       "animal-bamboo-pipes": "animal-bamboo-pipes-cover.webp",
     },
     skills: ["Planning", "Spatial Reasoning", "Adaptation"],
@@ -10928,11 +10928,11 @@
   "en": {
     "intro": "Survive, clear waves or defeat the boss. Collect XP crystals; magic fires automatically.",
     "metaDescription": "Action survival: dodge hazards while magic attacks automatically. Collect XP crystals, choose spells and develop permanent talents.",
-    "time": "45–180 s",
+    "time": "30–180 s",
     "story": [],
     "systems": [
       "The displayed objective determines how a run ends: survive the countdown, clear the required waves, or defeat the boss before time runs out.",
-      "XP crystals fill the battle experience bar. Leveling up pauses the action so you can choose a spell upgrade for that run.",
+      "From stage 3, XP crystals fill the battle experience bar. Leveling up pauses the action so you can choose a spell upgrade for that run.",
       "Battle rewards also raise your permanent adventure level and provide talent points. Fully upgrade a prerequisite to reach the next talent; adventure growth opens more element branches. You can equip one pet and reset spent talent points for free."
     ],
     "how": [
@@ -10942,7 +10942,7 @@
       "After the result, return to the Rune workshop to spend permanent talent points or change your equipped pet before the next run."
     ],
     "tips": [
-      "Root prison: leave the three green circles.",
+      "Root prison: leave all three circles before they turn red.",
       "Prism fan: sidestep the five aimed bolts; attack after the shield fades.",
       "Briar charge: leave the fixed charge line before the rush.",
       "Meteor barrage: dodge three staggered fire impacts.",
@@ -10956,11 +10956,11 @@
   "zh-Hant": {
     "intro": "挑戰生存、波次或首領。收集經驗水晶升級，魔法自動施放。",
     "metaDescription": "移動閃避危險，讓魔法自動攻擊。收集經驗水晶選擇法術，並培養永久天賦。",
-    "time": "45–180 s",
+    "time": "30–180 s",
     "story": [],
     "systems": [
       "依畫面顯示的目標完成挑戰：撐到倒數結束、清除指定波次，或在時限內擊敗首領。",
-      "經驗水晶會填滿本局經驗條。局內升級時戰鬥會暫停，讓你選擇這一局的法術強化。",
+      "從第 3 關起，經驗水晶會填滿本局經驗條。局內升級時戰鬥會暫停，讓你選擇這一局的法術強化。",
       "戰鬥結算也會累積永久冒險經驗並提供天賦點。前置天賦升滿後才能繼續點下一項；冒險成長會開放更多元素路線。最多裝備一隻寵物，重置天賦可免費退回已分配點數。"
     ],
     "how": [
@@ -10970,7 +10970,7 @@
       "結算後可回符文工坊分配永久天賦點，或更換裝備的寵物，再開始下一局。"
     ],
     "tips": [
-      "根牢：離開三個綠色根圈。",
+      "根牢：在三個根圈變紅前，移動到圈外。",
       "稜鏡扇射：閃開五發定向魔彈，護盾消失後反擊。",
       "荊棘衝鋒：看準固定衝刺線，向左右閃開。",
       "隕火連轟：閃避三次錯開時間的落火。",
@@ -10984,11 +10984,11 @@
   "zh-Hans": {
     "intro": "挑战生存、波次或首领。收集经验水晶升级，魔法自动施放。",
     "metaDescription": "移动躲避危险，让魔法自动攻击。收集经验水晶选择法术，并培养永久天赋。",
-    "time": "45–180 s",
+    "time": "30–180 s",
     "story": [],
     "systems": [
       "按画面显示的目标完成挑战：撑到倒计时结束、清除指定波次，或在时限内击败首领。",
-      "经验水晶会填满本局经验条。局内升级时战斗会暂停，让你选择这一局的法术强化。",
+      "从第 3 关起，经验水晶会填满本局经验条。局内升级时战斗会暂停，让你选择这一局的法术强化。",
       "战斗结算也会积累永久冒险经验并提供天赋点。前置天赋升满后才能继续点下一项；冒险成长会开放更多元素路线。最多装备一只宠物，重置天赋可免费退回已分配点数。"
     ],
     "how": [
@@ -10998,7 +10998,7 @@
       "结算后可回符文工坊分配永久天赋点，或更换装备的宠物，再开始下一局。"
     ],
     "tips": [
-      "根牢：离开三个绿色根圈。",
+      "根牢：在三个根圈变红前，移到圈外。",
       "棱镜扇射：闪开五发定向魔弹，护盾消失后反击。",
       "荆棘冲锋：看准固定冲刺线，向左右闪开。",
       "陨火连轰：闪避三次错开时间的落火。",
@@ -11012,11 +11012,11 @@
   "ja": {
     "intro": "生存、ウェーブ、ボスに挑戦。経験結晶で強化し、魔法は自動発射。",
     "metaDescription": "自動で放つ魔法を使いながら危険を回避。経験結晶で魔法を選び、永続の才能を育てるアクションサバイバル。",
-    "time": "45–180 s",
+    "time": "30–180 s",
     "story": [],
     "systems": [
       "表示された目標を達成しましょう。制限時間まで生き残る、指定のウェーブを突破する、または時間内にボスを倒します。",
-      "経験結晶を集めると今回の経験値ゲージがたまります。レベルアップ時は戦闘が止まり、そのプレイで使う魔法強化を選べます。",
+      "ステージ3からは、経験結晶を集めると今回の経験値ゲージがたまります。レベルアップ時は戦闘が止まり、そのプレイで使う魔法強化を選べます。",
       "戦闘報酬は永続する冒険経験値にもなり、才能ポイントを獲得できます。前提の才能を最大まで育てると次へ進め、冒険の成長で別の属性ルートも開きます。ペットは1体まで装備でき、リセットで使用済みポイントが無料で戻ります。"
     ],
     "how": [
@@ -11026,7 +11026,7 @@
       "結果画面の後はルーン工房で永続の才能ポイントを振り分けたり、装備するペットを替えたりして次のプレイに備えます。"
     ],
     "tips": [
-      "根の牢：3つの緑の円から離れる。",
+      "根の牢：3つの円が赤くなる前に、円の外へ移動しよう。",
       "プリズム扇射：5発を横に回避し、盾が消えたら攻撃。",
       "茨の突進：固定された突進線から横に回避。",
       "流星連撃：時間差で落ちる3つの炎を回避。",
@@ -11040,11 +11040,11 @@
   "ko": {
     "intro": "생존, 웨이브, 보스에 도전하세요. 경험 수정으로 강화하며 마법은 자동 발사됩니다.",
     "metaDescription": "자동 마법 공격과 함께 위험을 피하세요. 경험 수정으로 마법을 고르고 영구 특성을 키우는 액션 생존 게임입니다.",
-    "time": "45–180 s",
+    "time": "30–180 s",
     "story": [],
     "systems": [
       "표시된 목표에 따라 제한 시간까지 생존하거나, 지정된 웨이브를 정리하거나, 시간 안에 보스를 처치하세요.",
-      "경험 수정을 모으면 이번 전투의 경험치가 쌓입니다. 레벨이 오르면 전투가 멈추고 해당 플레이에 적용할 마법 강화를 고를 수 있습니다.",
+      "스테이지 3부터 경험 수정을 모으면 이번 전투의 경험치가 쌓입니다. 레벨이 오르면 전투가 멈추고 해당 플레이에 적용할 마법 강화를 고를 수 있습니다.",
       "전투 보상은 영구 모험 경험치와 특성 포인트로도 이어집니다. 선행 특성을 최대로 올려 다음 특성을 열고, 모험 성장으로 다른 원소 계열도 해금하세요. 펫은 하나만 장착할 수 있으며 무료 초기화로 투자한 특성 포인트를 돌려받습니다."
     ],
     "how": [
@@ -11054,7 +11054,7 @@
       "결과 화면 다음에는 룬 공방에서 영구 특성 포인트를 투자하거나 장착한 펫을 바꾸고 다음 플레이를 준비하세요."
     ],
     "tips": [
-      "뿌리 감옥: 초록 원 세 개에서 벗어나세요.",
+      "뿌리 감옥: 원 세 개가 빨갛게 변하기 전에 원 밖으로 이동하세요.",
       "프리즘 부채탄: 다섯 발을 옆으로 피하고 방패가 사라지면 공격하세요.",
       "가시 돌진: 고정된 돌진선에서 옆으로 피하세요.",
       "유성 연사: 시간차로 떨어지는 불 세 개를 피하세요.",
@@ -11068,11 +11068,11 @@
   "es": {
     "intro": "Sobrevive, supera oleadas o vence al jefe. Recoge cristales de XP; la magia es automática.",
     "metaDescription": "Esquiva peligros mientras la magia ataca sola. Recoge cristales de XP, elige hechizos y desarrolla talentos permanentes.",
-    "time": "45–180 s",
+    "time": "30–180 s",
     "story": [],
     "systems": [
       "El objetivo mostrado determina cómo completar la partida: resistir hasta que termine el tiempo, superar las oleadas indicadas o derrotar al jefe antes del límite.",
-      "Los cristales de XP llenan la barra de experiencia de la partida. Al subir de nivel, la acción se pausa para que elijas una mejora de magia para ese intento.",
+      "A partir del nivel 3, los cristales de XP llenan la barra de experiencia de la partida. Al subir de nivel, la acción se pausa para que elijas una mejora de magia para ese intento.",
       "Las recompensas también aumentan el nivel de aventura permanente y conceden puntos de talento. Completa un talento previo para avanzar; el progreso abre más ramas elementales. Puedes equipar una mascota y recuperar gratis los puntos invertidos al reiniciar los talentos."
     ],
     "how": [
@@ -11082,7 +11082,7 @@
       "Después del resultado, vuelve al Taller de runas para gastar puntos permanentes o cambiar de mascota antes del siguiente intento."
     ],
     "tips": [
-      "Prisión de raíces: sal de los tres círculos verdes.",
+      "Prisión de raíces: sal de los tres círculos antes de que se vuelvan rojos.",
       "Abanico prisma: esquiva cinco proyectiles y ataca cuando caiga el escudo.",
       "Carga espinosa: esquiva de lado la línea fija.",
       "Lluvia de meteoros: evita tres impactos escalonados.",
@@ -11096,11 +11096,11 @@
   "pt-BR": {
     "intro": "Sobreviva, vença ondas ou derrote o chefe. Colete cristais de XP; a magia é automática.",
     "metaDescription": "Desvie dos perigos enquanto a magia ataca automaticamente. Colete cristais de XP, escolha magias e desenvolva talentos permanentes.",
-    "time": "45–180 s",
+    "time": "30–180 s",
     "story": [],
     "systems": [
       "O objetivo exibido define como concluir a partida: sobreviver até o fim do tempo, eliminar as ondas indicadas ou derrotar o chefe antes do limite.",
-      "Cristais de XP enchem a barra de experiência da partida. Ao subir de nível, a ação pausa para você escolher uma melhoria de magia para aquela tentativa.",
+      "A partir da fase 3, os cristais de XP enchem a barra de experiência da partida. Ao subir de nível, a ação pausa para você escolher uma melhoria de magia para aquela tentativa.",
       "As recompensas também aumentam o nível de aventura permanente e concedem pontos de talento. Complete o talento anterior para avançar; o progresso abre outros ramos elementais. Você pode equipar um mascote e recuperar gratuitamente os pontos gastos ao redefinir os talentos."
     ],
     "how": [
@@ -11110,7 +11110,7 @@
       "Após o resultado, volte à Oficina de runas para gastar pontos permanentes ou trocar o mascote antes da próxima tentativa."
     ],
     "tips": [
-      "Prisão de raízes: saia dos três círculos verdes.",
+      "Prisão de raízes: saia dos três círculos antes que fiquem vermelhos.",
       "Leque prisma: desvie dos cinco tiros e ataque sem o escudo.",
       "Investida espinhosa: desvie de lado da linha fixa.",
       "Chuva de meteoros: evite três impactos em sequência.",
@@ -11124,11 +11124,11 @@
   "fr": {
     "intro": "Survivez, terminez les vagues ou battez le boss. Ramassez les cristaux XP ; la magie est automatique.",
     "metaDescription": "Évitez les dangers pendant que la magie attaque automatiquement. Ramassez des cristaux d’XP, choisissez vos sorts et développez des talents permanents.",
-    "time": "45–180 s",
+    "time": "30–180 s",
     "story": [],
     "systems": [
       "L’objectif affiché indique comment terminer la partie : survivre jusqu’à la fin du compte à rebours, éliminer les vagues demandées ou vaincre le boss avant la limite.",
-      "Les cristaux d’XP remplissent la jauge d’expérience de la partie. Un gain de niveau met le combat en pause pour vous laisser choisir une amélioration de magie pour cette tentative.",
+      "Dès le niveau 3, les cristaux d’XP remplissent la jauge d’expérience de la partie. Un gain de niveau met le combat en pause pour vous laisser choisir une amélioration de magie pour cette tentative.",
       "Les récompenses augmentent aussi le niveau d’aventure permanent et donnent des points de talent. Améliorez entièrement le talent précédent pour avancer ; votre progression ouvre d’autres branches élémentaires. Vous pouvez équiper un familier et récupérer gratuitement les points dépensés en réinitialisant les talents."
     ],
     "how": [
@@ -11138,7 +11138,7 @@
       "Après le résultat, retournez à l’Atelier des runes pour attribuer les points permanents ou changer de familier avant la prochaine tentative."
     ],
     "tips": [
-      "Prison de racines : sortez des trois cercles verts.",
+      "Prison de racines : sortez des trois cercles avant qu’ils ne deviennent rouges.",
       "Éventail prisme : esquivez cinq tirs, puis attaquez sans bouclier.",
       "Charge épineuse : esquivez latéralement la ligne fixe.",
       "Pluie de météores : évitez trois impacts décalés.",
@@ -11152,11 +11152,11 @@
   "de": {
     "intro": "Überlebe, schaffe Wellen oder besiege den Boss. Sammle EP-Kristalle; Magie feuert automatisch.",
     "metaDescription": "Weiche Gefahren aus, während Magie automatisch angreift. Sammle EP-Kristalle, wähle Zauber und entwickle dauerhafte Talente.",
-    "time": "45–180 s",
+    "time": "30–180 s",
     "story": [],
     "systems": [
       "Das angezeigte Ziel bestimmt den Abschluss: Überlebe bis zum Ende des Countdowns, besiege die geforderten Wellen oder bezwinge den Boss vor Ablauf der Zeit.",
-      "EP-Kristalle füllen die Erfahrungsleiste des aktuellen Laufs. Beim Stufenaufstieg pausiert der Kampf, damit du eine Zauberverstärkung für diesen Lauf wählen kannst.",
+      "Ab Stufe 3 füllen EP-Kristalle die Erfahrungsleiste des aktuellen Laufs. Beim Stufenaufstieg pausiert der Kampf, damit du eine Zauberverstärkung für diesen Lauf wählen kannst.",
       "Kampfbelohnungen erhöhen auch die dauerhafte Abenteuerstufe und geben Talentpunkte. Verbessere ein erforderliches Vorgängertalent vollständig, um weiterzugehen; mit dem Fortschritt öffnen sich weitere Elementzweige. Du kannst ein Begleittier ausrüsten und beim kostenlosen Zurücksetzen alle verteilten Talentpunkte zurückerhalten."
     ],
     "how": [
@@ -11166,7 +11166,7 @@
       "Kehre nach dem Ergebnis zur Runenwerkstatt zurück, um dauerhafte Talentpunkte zu verteilen oder dein Begleittier für den nächsten Lauf zu wechseln."
     ],
     "tips": [
-      "Wurzelgefängnis: Verlasse die drei grünen Kreise.",
+      "Wurzelgefängnis: Verlasse alle drei Kreise, bevor sie rot werden.",
       "Prismafächer: Weiche fünf Schüssen aus; greife ohne Schild an.",
       "Dornenansturm: Weiche der festen Linie seitlich aus.",
       "Meteorhagel: Meide drei versetzte Einschläge.",
@@ -11180,11 +11180,11 @@
   "it": {
     "intro": "Sopravvivi, supera ondate o sconfiggi il boss. Raccogli cristalli XP; la magia è automatica.",
     "metaDescription": "Evita i pericoli mentre la magia attacca automaticamente. Raccogli cristalli XP, scegli incantesimi e sviluppa talenti permanenti.",
-    "time": "45–180 s",
+    "time": "30–180 s",
     "story": [],
     "systems": [
       "L’obiettivo mostrato indica come completare la partita: sopravvivere fino alla fine del conto alla rovescia, eliminare le ondate richieste o sconfiggere il boss entro il limite.",
-      "I cristalli XP riempiono la barra esperienza della partita. Quando sali di livello, il combattimento si ferma per farti scegliere un potenziamento magico per quel tentativo.",
+      "Dal livello 3, i cristalli XP riempiono la barra esperienza della partita. Quando sali di livello, il combattimento si ferma per farti scegliere un potenziamento magico per quel tentativo.",
       "Le ricompense aumentano anche il livello avventura permanente e concedono punti talento. Completa il talento precedente per proseguire; i progressi aprono altri rami elementali. Puoi equipaggiare un compagno e recuperare gratuitamente i punti spesi ripristinando i talenti."
     ],
     "how": [
@@ -11194,7 +11194,7 @@
       "Dopo il risultato, torna all’Officina delle rune per assegnare punti permanenti o cambiare il compagno prima del prossimo tentativo."
     ],
     "tips": [
-      "Prigione di radici: esci dai tre cerchi verdi.",
+      "Prigione di radici: esci dai tre cerchi prima che diventino rossi.",
       "Ventaglio prisma: schiva cinque colpi e attacca senza scudo.",
       "Carica spinosa: schiva lateralmente la linea fissa.",
       "Pioggia di meteore: evita tre impatti sfalsati.",
@@ -11208,11 +11208,11 @@
   "ru": {
     "intro": "Выживите, пройдите волны или победите босса. Собирайте кристаллы опыта; магия автоматическая.",
     "metaDescription": "Уклоняйтесь от опасностей, пока магия атакует автоматически. Собирайте кристаллы опыта, выбирайте заклинания и развивайте постоянные таланты.",
-    "time": "45–180 s",
+    "time": "30–180 s",
     "story": [],
     "systems": [
       "Показанная цель определяет завершение попытки: продержитесь до конца отсчёта, пройдите нужные волны или победите босса до истечения времени.",
-      "Кристаллы опыта заполняют шкалу текущей попытки. При повышении уровня бой приостанавливается, чтобы вы выбрали усиление магии для этого захода.",
+      "Начиная с этапа 3, кристаллы опыта заполняют шкалу текущей попытки. При повышении уровня бой приостанавливается, чтобы вы выбрали усиление магии для этого захода.",
       "Боевые награды также повышают постоянный уровень приключения и дают очки талантов. Полностью улучшите предыдущий талант, чтобы двигаться дальше; развитие открывает другие стихийные ветки. Можно экипировать одного питомца и бесплатно вернуть вложенные очки сбросом талантов."
     ],
     "how": [
@@ -11222,7 +11222,7 @@
       "После результата вернитесь в Мастерскую рун, чтобы распределить постоянные очки талантов или сменить питомца перед новой попыткой."
     ],
     "tips": [
-      "Корневая тюрьма: выйдите из трёх зелёных кругов.",
+      "Корневая тюрьма: выйдите за пределы трёх кругов, пока они не покраснели.",
       "Призма: уклонитесь от пяти снарядов и атакуйте после щита.",
       "Колючий рывок: уйдите вбок с фиксированной линии.",
       "Метеорный залп: избегайте трёх последовательных ударов.",
@@ -11236,11 +11236,11 @@
   "hi": {
     "intro": "जीवित रहें, लहरें पार करें या बॉस हराएँ। XP क्रिस्टल लें; जादू अपने आप चलता है।",
     "metaDescription": "जादू अपने आप हमला करता है; आप खतरों से बचें। XP क्रिस्टल लें, जादू चुनें और स्थायी प्रतिभाएँ विकसित करें।",
-    "time": "45–180 s",
+    "time": "30–180 s",
     "story": [],
     "systems": [
       "दिखाया गया लक्ष्य तय करता है कि प्रयास कैसे पूरा होगा: समय समाप्त होने तक टिकें, बताई गई लहरें पूरी करें या समय सीमा में बॉस को हराएँ।",
-      "XP क्रिस्टल इस प्रयास की अनुभव पट्टी भरते हैं। स्तर बढ़ने पर लड़ाई रुकती है ताकि आप उसी प्रयास के लिए जादू की एक उन्नति चुन सकें।",
+      "चरण 3 से XP क्रिस्टल इस प्रयास की अनुभव पट्टी भरते हैं। स्तर बढ़ने पर लड़ाई रुकती है ताकि आप उसी प्रयास के लिए जादू की एक उन्नति चुन सकें।",
       "युद्ध के पुरस्कार स्थायी साहसिक स्तर भी बढ़ाते हैं और प्रतिभा अंक देते हैं। अगली प्रतिभा के लिए पिछली आवश्यक प्रतिभा को पूरा उन्नत करें; प्रगति से और तत्त्व शाखाएँ खुलती हैं। एक पालतू साथ रख सकते हैं और मुफ्त रीसेट से लगाए हुए प्रतिभा अंक वापस मिलते हैं।"
     ],
     "how": [
@@ -11250,7 +11250,7 @@
       "परिणाम के बाद रून कार्यशाला में स्थायी प्रतिभा अंक लगाएँ या अगले प्रयास के लिए पालतू बदलें।"
     ],
     "tips": [
-      "जड़ कैद: तीन हरे घेरों से निकलें।",
+      "जड़ों का जाल: तीनों घेरों के लाल होने से पहले उनसे बाहर निकलें।",
       "प्रिज्म पंखा: पाँच गोलों से बचें, ढाल हटने पर प्रहार करें।",
       "काँटेदार धावा: तय रेखा से बगल में हटें।",
       "उल्का वर्षा: अलग समय पर गिरती तीन आगों से बचें।",
@@ -11264,11 +11264,11 @@
   "ar": {
     "intro": "اصمد أو أكمل الموجات أو اهزم الزعيم. اجمع بلورات الخبرة؛ السحر تلقائي.",
     "metaDescription": "تفادَ الأخطار بينما يهاجم السحر تلقائيًا. اجمع بلورات الخبرة، واختر التعاويذ، وطوّر المواهب الدائمة.",
-    "time": "45–180 s",
+    "time": "30–180 s",
     "story": [],
     "systems": [
       "يحدد الهدف المعروض طريقة إنهاء الجولة: اصمد حتى انتهاء العد التنازلي، أو أكمل الموجات المطلوبة، أو اهزم الزعيم قبل انتهاء الوقت.",
-      "تملأ بلورات الخبرة شريط خبرة الجولة. عند ارتفاع المستوى يتوقف القتال لتختار ترقية سحرية لهذه المحاولة.",
+      "بدءًا من المرحلة 3، تملأ بلورات الخبرة شريط خبرة الجولة. عند ارتفاع المستوى يتوقف القتال لتختار ترقية سحرية لهذه المحاولة.",
       "ترفع مكافآت القتال أيضًا مستوى المغامرة الدائم وتمنح نقاط المواهب. طوّر الموهبة السابقة المطلوبة بالكامل للتقدم؛ وتفتح المغامرة فروع عناصر إضافية. يمكنك تجهيز رفيق واحد واسترداد النقاط الموزعة مجانًا بإعادة ضبط المواهب."
     ],
     "how": [
@@ -11278,7 +11278,7 @@
       "بعد النتيجة عد إلى ورشة الرون لتوزيع نقاط المواهب الدائمة أو تغيير الرفيق قبل المحاولة التالية."
     ],
     "tips": [
-      "سجن الجذور: اخرج من الدوائر الخضراء الثلاث.",
+      "سجن الجذور: اخرج من الدوائر الثلاث قبل أن تتحول إلى اللون الأحمر.",
       "مروحة المنشور: تفادَ خمس قذائف وهاجم بعد زوال الدرع.",
       "اندفاع الأشواك: تفادَ الخط الثابت جانبًا.",
       "وابل النيازك: تفادَ ثلاث ضربات نارية متعاقبة.",
@@ -13730,7 +13730,7 @@
     localizedGames[locale]["shadow-wolf"] = { ...games["shadow-wolf"], ...copy };
   }
 
-  // Checkers owns its interactive shell in popular-games-batch.js?wp-media=0bed5fd25a94497d and its
+  // Checkers owns its interactive shell in popular-games-batch.js?wp-media=a4fde542e8f36990 and its
   // static, locale-owned SEO Guide here. Each published route must carry the
   // same verified rules without falling back to English paragraphs.
   const checkersLocaleFacts = {
@@ -22351,10 +22351,10 @@
     gameplay: "Tactical Board Classic",
     genre: ["Classic", "Puzzle", "Strategy", "Family"],
     skills: ["Planning", "Reaction", "Threat Reading"],
-    intro: "Tic-Tac-Toe is a compact WeightPlay board classic. Place X across nine squares, read the rival's immediate O reply, and turn a familiar rule into a clear tactical decision.",
+    intro: "Tic-Tac-Toe is a compact WeightPlay board classic. Place X across nine squares, read the rival's O reply, and turn a familiar rule into a clear tactical decision.",
     story: [
       "The board is small on purpose: every open square changes the next threat, block, or winning route. A quick round gives the player enough information to make a deliberate choice without burying the decision in setup.",
-      "The rival responds immediately with a deterministic priority: take a winning square, block an immediate X line, then prefer the centre, corners, and edges. The rules stay familiar while the response remains readable.",
+      "After a short pause, the rival responds with a deterministic priority: take a winning square, block an immediate X line, then prefer the centre, corners, and edges. The rules stay familiar while the response remains readable.",
     ],
     systems: [
       "Choose one of nine empty cells to place X. The rival places O after each legal player move, and occupied cells remain unavailable rather than spending a move.",
@@ -22374,39 +22374,39 @@
       "Treat Hint as a second opinion: it never places X or removes the need to read O's reply.",
     ],
     progression: [
-      "The opening move teaches the nine-square geometry and immediate rival response.",
+      "The opening move teaches the nine-square geometry and rival response.",
       "Middle moves turn one open square into a choice between making a line, blocking a line, or preserving a fork.",
       "The final moves settle as a natural win, rival win, or draw, then offer a direct reason to replay.",
     ],
     designNote: "Tic-Tac-Toe keeps only the familiar alternating X/O rule and three-in-a-row objective while using WeightPlay's own multilingual shell, tactical rival, result treatment, responsive board, accessibility labels, and visual identity.",
-    parent: "This General browser game has no account, purchase, chat, leaderboard, or advertising flow. Scores and round state stay in the current browser session.",
+    parent: "This General browser game has no account, purchase, chat, leaderboard, or advertising flow. The current round is not retained; the best score from wins is stored in this browser and does not sync across devices.",
     faq: [
       ["How does the rival choose O?", "It takes an available winning square first, blocks an immediate X win second, then uses centre, corner, and edge priority."],
       ["Can I play an occupied cell again?", "No. Occupied cells remain disabled and do not spend a move."],
       ["What counts as a win?", "Three X or O marks in one horizontal, vertical, or diagonal line."],
       ["What happens on a full board?", "If neither side has a line, the round settles as a draw."],
       ["Does Hint play for me?", "No. Hint only highlights one legal empty cell; you still choose the move."],
-      ["Is progress saved?", "Round state is local to the current browser session; no account is required."],
+      ["Is progress saved?", "The current round is not retained; the best score from wins is stored in this browser without an account."],
     ],
   };
   const ticTacToeLocaleCore = {
-    "zh-Hant": { title: "井字棋", gameplay: "戰術棋盤經典", genre: ["經典", "益智", "策略", "家庭"], skills: ["規劃", "反應", "威脅判讀"], difficulty: "容易上手，逐步挑戰", time: "每回合約 1–4 分鐘", intro: "井字棋是 WeightPlay 的精簡棋盤經典。在九個格子放下 X，讀懂對手即時回應的 O，把熟悉規則變成清楚的戰術選擇。", how: ["開始回合，選擇 3×3 棋盤上的空格。", "O 回應後，讀懂高亮的對手格與目前威脅，再選 X 的下一格。", "需要建議時使用提示，但仍由你決定要連線或封鎖。", "連成三格、封鎖對手，或填滿棋盤後抵達結果；用重玩或主頁開始下一次決策。"], parent: "這款一般向瀏覽器遊戲沒有帳號、購買、聊天、排行榜或廣告流程。分數與回合狀態只保存在目前瀏覽器工作階段。" },
-    "zh-Hans": { title: "井字棋", gameplay: "战术棋盘经典", genre: ["经典", "益智", "策略", "家庭"], skills: ["规划", "反应", "威胁判断"], difficulty: "容易上手，逐步挑战", time: "每回合约 1–4 分钟", intro: "井字棋是 WeightPlay 的精简棋盘经典。在九个格子放下 X，读懂对手即时回应的 O，把熟悉规则变成清楚的战术选择。", how: ["开始回合，选择 3×3 棋盘上的空格。", "O 回应后，读懂高亮的对手格与当前威胁，再选择 X 的下一格。", "需要建议时使用提示，但仍由你决定要连线或封锁。", "连成三格、封锁对手，或填满棋盘后抵达结果；用重玩或主页开始下一次决策。"], parent: "这款普通向浏览器游戏没有账号、购买、聊天、排行榜或广告流程。分数和回合状态只保存在当前浏览器会话。" },
-    ja: { title: "三目並べ", gameplay: "戦術ボードクラシック", genre: ["クラシック", "パズル", "戦略", "ファミリー"], skills: ["計画", "反応", "脅威の読解"], difficulty: "やさしく、徐々に挑戦的", time: "1ラウンド約1～4分", intro: "三目並べはWeightPlayのコンパクトなボードクラシックです。9マスにXを置き、相手の即時O応答を読んで、おなじみのルールを明確な戦術判断に変えます。", how: ["ラウンドを開始し、3×3盤の空いたマスを選びます。", "Oの応答後、相手のマスと脅威を読み、次のXを決めます。", "ヒントは1つの合法手を示しますが、決定はあなたが行います。", "3つ並べる、相手を止める、または盤を埋めて結果へ進み、リプレイかメインへ戻ります。"], parent: "この一般向けブラウザゲームにアカウント、購入、チャット、ランキング、広告はありません。スコアとラウンド状態はこのブラウザのセッションに保存されます。" },
-    ko: { title: "틱택토", gameplay: "전술 보드 클래식", genre: ["클래식", "퍼즐", "전략", "가족"], skills: ["계획", "반응", "위협 읽기"], difficulty: "쉽게 시작해 점점 도전적으로", time: "한 라운드 약 1~4분", intro: "틱택토는 WeightPlay의 간결한 보드 클래식입니다. 아홉 칸에 X를 놓고 상대의 즉시 O 응답을 읽으며 익숙한 규칙을 분명한 전술 선택으로 바꾸세요.", how: ["라운드를 시작하고 3×3 보드의 빈 칸을 선택하세요.", "O가 응답하면 강조된 상대 칸과 위협을 읽고 다음 X 칸을 정하세요.", "힌트는 합법적인 빈 칸 하나만 보여 주며, 결정은 직접 합니다.", "세 칸을 잇거나 상대를 막거나 보드를 채워 결과로 가고 다시 플레이 또는 메인으로 돌아갑니다."], parent: "이 일반 브라우저 게임에는 계정, 구매, 채팅, 순위표, 광고가 없습니다. 점수와 라운드 상태는 현재 브라우저 세션에만 남습니다." },
-    es: { title: "Tres en raya", gameplay: "Clásico de tablero táctico", genre: ["Clásico", "Puzle", "Estrategia", "Familiar"], skills: ["Planificación", "Reacción", "Lectura de amenazas"], difficulty: "Fácil al principio y cada vez más desafiante", time: "1–4 minutos por ronda", intro: "Tres en raya es un clásico de tablero compacto de WeightPlay. Coloca X en nueve casillas, lee la respuesta inmediata de O y convierte una regla conocida en una decisión táctica clara.", how: ["Empieza la ronda y elige una casilla vacía del tablero 3×3.", "Tras la respuesta de O, lee su casilla resaltada y las amenazas antes de elegir la siguiente X.", "La pista muestra una casilla legal, pero la decisión sigue siendo tuya.", "Alinea tres, bloquea al rival o llena el tablero para llegar al Resultado; vuelve a jugar o al inicio."], parent: "Este juego de navegador para público general no tiene cuenta, compras, chat, clasificación ni publicidad. La puntuación y el estado quedan en la sesión del navegador." },
-    "pt-BR": { title: "Jogo da velha", gameplay: "Clássico de tabuleiro tático", genre: ["Clássico", "Quebra-cabeça", "Estratégia", "Família"], skills: ["Planejamento", "Reação", "Leitura de ameaças"], difficulty: "Fácil no início e progressivamente desafiador", time: "1–4 minutos por rodada", intro: "Jogo da velha é um clássico de tabuleiro compacto do WeightPlay. Coloque X em nove casas, leia a resposta imediata de O e transforme uma regra familiar em uma decisão tática clara.", how: ["Comece a rodada e escolha uma casa vazia no tabuleiro 3×3.", "Depois da resposta de O, leia a casa destacada e as ameaças antes de escolher o próximo X.", "A dica mostra uma casa legal, mas a decisão continua sua.", "Alinhe três, bloqueie o rival ou preencha o tabuleiro para chegar ao Resultado; jogue novamente ou volte ao início."], parent: "Este jogo de navegador geral não tem conta, compras, chat, ranking ou publicidade. A pontuação e o estado ficam na sessão atual do navegador." },
-    fr: { title: "Morpion", gameplay: "Classique de plateau tactique", genre: ["Classique", "Puzzle", "Stratégie", "Famille"], skills: ["Planification", "Réaction", "Lecture des menaces"], difficulty: "Facile au début, puis progressivement exigeant", time: "1 à 4 minutes par manche", intro: "Le morpion est un classique de plateau compact signé WeightPlay. Placez X sur neuf cases, lisez la réponse immédiate de O et transformez une règle familière en décision tactique claire.", how: ["Commencez la manche et choisissez une case vide du plateau 3×3.", "Après la réponse de O, lisez sa case et les menaces avant de choisir le prochain X.", "L'indice signale une case légale, mais la décision reste la vôtre.", "Alignez trois signes, bloquez l'adversaire ou remplissez le plateau pour atteindre le résultat, puis rejouez ou revenez au début."], parent: "Ce jeu de navigateur grand public ne propose ni compte, ni achat, ni chat, ni classement, ni publicité. Le score et l'état restent dans la session du navigateur." },
-    de: { title: "Drei gewinnt", gameplay: "Taktischer Brettspielklassiker", genre: ["Klassisch", "Puzzle", "Strategie", "Familie"], skills: ["Planung", "Reaktion", "Bedrohungen lesen"], difficulty: "Leicht zu beginnen und zunehmend anspruchsvoll", time: "1–4 Minuten pro Runde", intro: "Drei gewinnt ist ein kompakter Brettspielklassiker von WeightPlay. Setze X auf neun Felder, lies Os sofortige Antwort und mache aus einer bekannten Regel eine klare taktische Entscheidung.", how: ["Starte die Runde und wähle ein leeres Feld auf dem 3×3-Brett.", "Lies nach Os Antwort das hervorgehobene Feld und die Bedrohungen, bevor du das nächste X wählst.", "Der Tipp zeigt ein legales leeres Feld, aber du entscheidest selbst.", "Verbinde drei, blockiere den Rivalen oder fülle das Brett für ein Ergebnis; spiele erneut oder gehe zurück zum Anfang."], parent: "Dieses allgemeine Browserspiel hat kein Konto, keine Käufe, keinen Chat, keine Rangliste und keine Werbung. Punktestand und Rundenzustand bleiben in der aktuellen Browsersitzung." },
-    it: { title: "Tris", gameplay: "Classico da tavolo tattico", genre: ["Classico", "Puzzle", "Strategia", "Famiglia"], skills: ["Pianificazione", "Reazione", "Lettura delle minacce"], difficulty: "Facile all'inizio, poi sempre più impegnativo", time: "1–4 minuti per round", intro: "Tris è un classico da tavolo compatto di WeightPlay. Posiziona X su nove caselle, leggi la risposta immediata di O e trasforma una regola familiare in una scelta tattica chiara.", how: ["Inizia il round e scegli una casella vuota sul tabellone 3×3.", "Dopo la risposta di O, leggi la casella evidenziata e le minacce prima del prossimo X.", "Il suggerimento mostra una casella legale, ma la scelta resta tua.", "Allinea tre simboli, blocca il rivale o riempi il tabellone per arrivare al risultato; rigioca o torna all'inizio."], parent: "Questo gioco browser per il pubblico generale non ha account, acquisti, chat, classifica o pubblicità. Punteggio e stato restano nella sessione del browser." },
-    ru: { title: "Крестики-нолики", gameplay: "Тактическая классика на доске", genre: ["Классика", "Головоломка", "Стратегия", "Семейная"], skills: ["Планирование", "Реакция", "Чтение угроз"], difficulty: "Легко начать, сложнее освоить", time: "1–4 минуты на раунд", intro: "Крестики-нолики — компактная классика WeightPlay. Ставьте X на девяти клетках, читайте мгновенный ответ O и превращайте знакомое правило в ясное тактическое решение.", how: ["Начните раунд и выберите пустую клетку на поле 3×3.", "После ответа O прочитайте выделенную клетку соперника и угрозы перед следующим X.", "Подсказка показывает допустимую пустую клетку, но решение остаётся за вами.", "Соберите три в ряд, заблокируйте соперника или заполните поле, чтобы получить результат; сыграйте снова или вернитесь в начало."], parent: "В этой браузерной игре для широкой аудитории нет аккаунта, покупок, чата, рейтинга или рекламы. Счёт и состояние раунда хранятся в текущей сессии браузера." },
-    hi: { title: "टिक-टैक-टो", gameplay: "रणनीतिक बोर्ड क्लासिक", genre: ["क्लासिक", "पहेली", "रणनीति", "परिवार"], skills: ["योजना", "प्रतिक्रिया", "खतरा पढ़ना"], difficulty: "शुरुआत में आसान, धीरे-धीरे चुनौतीपूर्ण", time: "हर राउंड 1–4 मिनट", intro: "टिक-टैक-टो WeightPlay का छोटा बोर्ड क्लासिक है। नौ खानों में X रखें, O की तुरंत चाल पढ़ें और परिचित नियम को साफ़ रणनीतिक निर्णय में बदलें।", how: ["राउंड शुरू करें और 3×3 बोर्ड में खाली खाना चुनें।", "O की चाल के बाद उभरे प्रतिद्वंद्वी खाने और खतरों को पढ़कर अगला X चुनें।", "संकेत एक वैध खाली खाना दिखाता है, लेकिन निर्णय आपका रहता है।", "तीन जोड़ें, प्रतिद्वंद्वी को रोकें या बोर्ड भरकर परिणाम तक पहुँचें; फिर दोबारा खेलें या शुरुआत पर लौटें।"], parent: "इस सामान्य ब्राउज़र गेम में खाता, खरीद, चैट, रैंकिंग या विज्ञापन नहीं हैं। स्कोर और राउंड स्थिति वर्तमान ब्राउज़र सत्र में रहती है।" },
-    ar: { title: "إكس-أو", gameplay: "كلاسيكية لوحية تكتيكية", genre: ["كلاسيكية", "ألغاز", "استراتيجية", "عائلية"], skills: ["التخطيط", "رد الفعل", "قراءة التهديدات"], difficulty: "سهلة البداية وتزداد تحدياً", time: "من دقيقة إلى 4 دقائق للجولة", intro: "إكس-أو كلاسيكية لوحية مختصرة من WeightPlay. ضع X في تسع خانات، واقرأ رد O الفوري، وحوّل القاعدة المألوفة إلى قرار تكتيكي واضح.", how: ["ابدأ الجولة واختر خانة فارغة في اللوحة 3×3.", "بعد رد O، اقرأ خانته المميزة والتهديدات قبل اختيار X التالي.", "يعرض التلميح خانة قانونية واحدة، لكن القرار يبقى لك.", "صِل ثلاثة رموز أو أوقف الخصم أو املأ اللوحة للوصول إلى النتيجة؛ أعد اللعب أو عد إلى البداية."], parent: "هذه لعبة متصفح عامة ولا تتضمن حساباً أو شراءً أو دردشة أو ترتيباً أو إعلانات. تبقى النقاط وحالة الجولة في جلسة المتصفح الحالية." },
+    "zh-Hant": { title: "井字棋", gameplay: "戰術棋盤經典", genre: ["經典", "益智", "策略", "家庭"], skills: ["規劃", "反應", "威脅判讀"], difficulty: "容易上手，逐步挑戰", time: "每回合約 1–4 分鐘", intro: "井字棋是 WeightPlay 的精簡棋盤經典。在九個格子放下 X，讀懂對手回應的 O，把熟悉規則變成清楚的戰術選擇。", how: ["開始回合，選擇 3×3 棋盤上的空格。", "O 回應後，讀懂高亮的對手格與目前威脅，再選 X 的下一格。", "需要建議時使用提示，但仍由你決定要連線或封鎖。", "連成三格、封鎖對手，或填滿棋盤後抵達結果；用重玩或主頁開始下一次決策。"], parent: "這款一般向瀏覽器遊戲沒有帳號、購買、聊天、排行榜或廣告流程。 每局狀態不會保留；勝局最佳分數儲存在目前瀏覽器，不跨裝置同步。" },
+    "zh-Hans": { title: "井字棋", gameplay: "战术棋盘经典", genre: ["经典", "益智", "策略", "家庭"], skills: ["规划", "反应", "威胁判断"], difficulty: "容易上手，逐步挑战", time: "每回合约 1–4 分钟", intro: "井字棋是 WeightPlay 的精简棋盘经典。在九个格子放下 X，读懂对手回应的 O，把熟悉规则变成清楚的战术选择。", how: ["开始回合，选择 3×3 棋盘上的空格。", "O 回应后，读懂高亮的对手格与当前威胁，再选择 X 的下一格。", "需要建议时使用提示，但仍由你决定要连线或封锁。", "连成三格、封锁对手，或填满棋盘后抵达结果；用重玩或主页开始下一次决策。"], parent: "这款普通向浏览器游戏没有账号、购买、聊天、排行榜或广告流程。 每局状态不会保留；胜局最佳分数保存在当前浏览器，不跨设备同步。" },
+    ja: { title: "三目並べ", gameplay: "戦術ボードクラシック", genre: ["クラシック", "パズル", "戦略", "ファミリー"], skills: ["計画", "反応", "脅威の読解"], difficulty: "やさしく、徐々に挑戦的", time: "1ラウンド約1～4分", intro: "三目並べはWeightPlayのコンパクトなボードクラシックです。9マスにXを置き、相手のO応答を読んで、おなじみのルールを明確な戦術判断に変えます。", how: ["ラウンドを開始し、3×3盤の空いたマスを選びます。", "Oの応答後、相手のマスと脅威を読み、次のXを決めます。", "ヒントは1つの合法手を示しますが、決定はあなたが行います。", "3つ並べる、相手を止める、または盤を埋めて結果へ進み、リプレイかメインへ戻ります。"], parent: "この一般向けブラウザゲームにアカウント、購入、チャット、ランキング、広告はありません。 対局状態は保存されず、勝利時の最高得点はこのブラウザーに保存されます。端末間では同期されません。" },
+    ko: { title: "틱택토", gameplay: "전술 보드 클래식", genre: ["클래식", "퍼즐", "전략", "가족"], skills: ["계획", "반응", "위협 읽기"], difficulty: "쉽게 시작해 점점 도전적으로", time: "한 라운드 약 1~4분", intro: "틱택토는 WeightPlay의 간결한 보드 클래식입니다. 아홉 칸에 X를 놓고 상대의 O 응답을 읽으며 익숙한 규칙을 분명한 전술 선택으로 바꾸세요.", how: ["라운드를 시작하고 3×3 보드의 빈 칸을 선택하세요.", "O가 응답하면 강조된 상대 칸과 위협을 읽고 다음 X 칸을 정하세요.", "힌트는 합법적인 빈 칸 하나만 보여 주며, 결정은 직접 합니다.", "세 칸을 잇거나 상대를 막거나 보드를 채워 결과로 가고 다시 플레이 또는 메인으로 돌아갑니다."], parent: "이 일반 브라우저 게임에는 계정, 구매, 채팅, 순위표, 광고가 없습니다. 현재 대국 상태는 저장되지 않으며, 승리 시 최고 점수는 이 브라우저에 저장되고 기기 간 동기화되지 않습니다." },
+    es: { title: "Tres en raya", gameplay: "Clásico de tablero táctico", genre: ["Clásico", "Puzle", "Estrategia", "Familiar"], skills: ["Planificación", "Reacción", "Lectura de amenazas"], difficulty: "Fácil al principio y cada vez más desafiante", time: "1–4 minutos por ronda", intro: "Tres en raya es un clásico de tablero compacto de WeightPlay. Coloca X en nueve casillas, lee la respuesta de O y convierte una regla conocida en una decisión táctica clara.", how: ["Empieza la ronda y elige una casilla vacía del tablero 3×3.", "Tras la respuesta de O, lee su casilla resaltada y las amenazas antes de elegir la siguiente X.", "La pista muestra una casilla legal, pero la decisión sigue siendo tuya.", "Alinea tres, bloquea al rival o llena el tablero para llegar al Resultado; vuelve a jugar o al inicio."], parent: "Este juego de navegador para público general no tiene cuenta, compras, chat, clasificación ni publicidad. El estado de la partida no se conserva; la mejor puntuación al ganar se guarda en este navegador y no se sincroniza entre dispositivos." },
+    "pt-BR": { title: "Jogo da velha", gameplay: "Clássico de tabuleiro tático", genre: ["Clássico", "Quebra-cabeça", "Estratégia", "Família"], skills: ["Planejamento", "Reação", "Leitura de ameaças"], difficulty: "Fácil no início e progressivamente desafiador", time: "1–4 minutos por rodada", intro: "Jogo da velha é um clássico de tabuleiro compacto do WeightPlay. Coloque X em nove casas, leia a resposta de O e transforme uma regra familiar em uma decisão tática clara.", how: ["Comece a rodada e escolha uma casa vazia no tabuleiro 3×3.", "Depois da resposta de O, leia a casa destacada e as ameaças antes de escolher o próximo X.", "A dica mostra uma casa legal, mas a decisão continua sua.", "Alinhe três, bloqueie o rival ou preencha o tabuleiro para chegar ao Resultado; jogue novamente ou volte ao início."], parent: "Este jogo de navegador geral não tem conta, compras, chat, ranking ou publicidade. O estado da rodada não é preservado; a melhor pontuação ao vencer fica neste navegador e não é sincronizada entre dispositivos." },
+    fr: { title: "Morpion", gameplay: "Classique de plateau tactique", genre: ["Classique", "Puzzle", "Stratégie", "Famille"], skills: ["Planification", "Réaction", "Lecture des menaces"], difficulty: "Facile au début, puis progressivement exigeant", time: "1 à 4 minutes par manche", intro: "Le morpion est un classique de plateau compact signé WeightPlay. Placez X sur neuf cases, lisez la réponse de O et transformez une règle familière en décision tactique claire.", how: ["Commencez la manche et choisissez une case vide du plateau 3×3.", "Après la réponse de O, lisez sa case et les menaces avant de choisir le prochain X.", "L'indice signale une case légale, mais la décision reste la vôtre.", "Alignez trois signes, bloquez l'adversaire ou remplissez le plateau pour atteindre le résultat, puis rejouez ou revenez au début."], parent: "Ce jeu de navigateur grand public ne propose ni compte, ni achat, ni chat, ni classement, ni publicité. La partie en cours ne reste pas enregistrée ; le meilleur score obtenu en gagnant est conservé dans ce navigateur, sans synchronisation entre appareils." },
+    de: { title: "Drei gewinnt", gameplay: "Taktischer Brettspielklassiker", genre: ["Klassisch", "Puzzle", "Strategie", "Familie"], skills: ["Planung", "Reaktion", "Bedrohungen lesen"], difficulty: "Leicht zu beginnen und zunehmend anspruchsvoll", time: "1–4 Minuten pro Runde", intro: "Drei gewinnt ist ein kompakter Brettspielklassiker von WeightPlay. Setze X auf neun Felder, lies Os Antwort und mache aus einer bekannten Regel eine klare taktische Entscheidung.", how: ["Starte die Runde und wähle ein leeres Feld auf dem 3×3-Brett.", "Lies nach Os Antwort das hervorgehobene Feld und die Bedrohungen, bevor du das nächste X wählst.", "Der Tipp zeigt ein legales leeres Feld, aber du entscheidest selbst.", "Verbinde drei, blockiere den Rivalen oder fülle das Brett für ein Ergebnis; spiele erneut oder gehe zurück zum Anfang."], parent: "Dieses allgemeine Browserspiel hat kein Konto, keine Käufe, keinen Chat, keine Rangliste und keine Werbung. Der laufende Spielstand wird nicht gespeichert; der Bestwert aus Siegen bleibt in diesem Browser und wird nicht zwischen Geräten synchronisiert." },
+    it: { title: "Tris", gameplay: "Classico da tavolo tattico", genre: ["Classico", "Puzzle", "Strategia", "Famiglia"], skills: ["Pianificazione", "Reazione", "Lettura delle minacce"], difficulty: "Facile all'inizio, poi sempre più impegnativo", time: "1–4 minuti per round", intro: "Tris è un classico da tavolo compatto di WeightPlay. Posiziona X su nove caselle, leggi la risposta di O e trasforma una regola familiare in una scelta tattica chiara.", how: ["Inizia il round e scegli una casella vuota sul tabellone 3×3.", "Dopo la risposta di O, leggi la casella evidenziata e le minacce prima del prossimo X.", "Il suggerimento mostra una casella legale, ma la scelta resta tua.", "Allinea tre simboli, blocca il rivale o riempi il tabellone per arrivare al risultato; rigioca o torna all'inizio."], parent: "Questo gioco browser per il pubblico generale non ha account, acquisti, chat, classifica o pubblicità. La partita in corso non viene conservata; il miglior punteggio ottenuto vincendo resta in questo browser e non viene sincronizzato tra dispositivi." },
+    ru: { title: "Крестики-нолики", gameplay: "Тактическая классика на доске", genre: ["Классика", "Головоломка", "Стратегия", "Семейная"], skills: ["Планирование", "Реакция", "Чтение угроз"], difficulty: "Легко начать, сложнее освоить", time: "1–4 минуты на раунд", intro: "Крестики-нолики — компактная классика WeightPlay. Ставьте X на девяти клетках, читайте ответ O и превращайте знакомое правило в ясное тактическое решение.", how: ["Начните раунд и выберите пустую клетку на поле 3×3.", "После ответа O прочитайте выделенную клетку соперника и угрозы перед следующим X.", "Подсказка показывает допустимую пустую клетку, но решение остаётся за вами.", "Соберите три в ряд, заблокируйте соперника или заполните поле, чтобы получить результат; сыграйте снова или вернитесь в начало."], parent: "В этой браузерной игре для широкой аудитории нет аккаунта, покупок, чата, рейтинга или рекламы. Текущий раунд не сохраняется; лучший счёт при победе хранится в этом браузере без синхронизации между устройствами." },
+    hi: { title: "टिक-टैक-टो", gameplay: "रणनीतिक बोर्ड क्लासिक", genre: ["क्लासिक", "पहेली", "रणनीति", "परिवार"], skills: ["योजना", "प्रतिक्रिया", "खतरा पढ़ना"], difficulty: "शुरुआत में आसान, धीरे-धीरे चुनौतीपूर्ण", time: "हर राउंड 1–4 मिनट", intro: "टिक-टैक-टो WeightPlay का छोटा बोर्ड क्लासिक है। नौ खानों में X रखें, O की चाल पढ़ें और परिचित नियम को साफ़ रणनीतिक निर्णय में बदलें।", how: ["राउंड शुरू करें और 3×3 बोर्ड में खाली खाना चुनें।", "O की चाल के बाद उभरे प्रतिद्वंद्वी खाने और खतरों को पढ़कर अगला X चुनें।", "संकेत एक वैध खाली खाना दिखाता है, लेकिन निर्णय आपका रहता है।", "तीन जोड़ें, प्रतिद्वंद्वी को रोकें या बोर्ड भरकर परिणाम तक पहुँचें; फिर दोबारा खेलें या शुरुआत पर लौटें।"], parent: "इस सामान्य ब्राउज़र गेम में खाता, खरीद, चैट, रैंकिंग या विज्ञापन नहीं हैं। मौजूदा राउंड की स्थिति सहेजी नहीं जाती; जीत का सर्वश्रेष्ठ स्कोर इसी ब्राउज़र में रहता है और उपकरणों में सिंक नहीं होता।" },
+    ar: { title: "إكس-أو", gameplay: "كلاسيكية لوحية تكتيكية", genre: ["كلاسيكية", "ألغاز", "استراتيجية", "عائلية"], skills: ["التخطيط", "رد الفعل", "قراءة التهديدات"], difficulty: "سهلة البداية وتزداد تحدياً", time: "من دقيقة إلى 4 دقائق للجولة", intro: "إكس-أو كلاسيكية لوحية مختصرة من WeightPlay. ضع X في تسع خانات، واقرأ رد O، وحوّل القاعدة المألوفة إلى قرار تكتيكي واضح.", how: ["ابدأ الجولة واختر خانة فارغة في اللوحة 3×3.", "بعد رد O، اقرأ خانته المميزة والتهديدات قبل اختيار X التالي.", "يعرض التلميح خانة قانونية واحدة، لكن القرار يبقى لك.", "صِل ثلاثة رموز أو أوقف الخصم أو املأ اللوحة للوصول إلى النتيجة؛ أعد اللعب أو عد إلى البداية."], parent: "هذه لعبة متصفح عامة ولا تتضمن حساباً أو شراءً أو دردشة أو ترتيباً أو إعلانات. لا تُحفظ الجولة الحالية؛ تُحفظ أفضل نتيجة عند الفوز في هذا المتصفح ولا تتزامن بين الأجهزة." },
   };
   const ticTacToeGuideDetails = {
     "zh-Hant": {
       story: ["你執 X、對手執 O。每個空格都可能形成連線、封鎖或雙重威脅，因此每一步都要根據目前棋盤判斷。"],
-      systems: ["點選九宮格中的空格放下 X，對手會立即回應 O；已占用的格子不能再次選擇。", "任何一方橫向、直向或斜向連成三格便獲勝；棋盤填滿且無人連線則為平手。提示只標出一個合法空格，不會替你下棋。"],
+      systems: ["點選九宮格中的空格放下 X，對手稍候回應 O；已占用的格子不能再次選擇。", "任何一方橫向、直向或斜向連成三格便獲勝；棋盤填滿且無人連線則為平手。提示只標出一個合法空格，不會替你下棋。"],
       strategyTips: ["先檢查自己能否立即連成三格，再檢查對手下一步是否會獲勝。", "中心能參與最多連線；角落較容易形成兩條同時威脅的路線。", "提示只是合法選項，不一定是最佳策略，仍要自行判斷攻擊或封鎖。"],
       progression: ["每回合都是完整的一局：開局建立路線，中段攻防，最後以勝、負或平手結算。"],
       designNote: "本作保留標準井字棋的輪流落子與三格連線規則，並加入清楚的對手回應、提示、結果與手機操作介面。",
@@ -22414,7 +22414,7 @@
     },
     "zh-Hans": {
       story: ["你执 X、对手执 O。每个空格都可能形成连线、封锁或双重威胁，因此每一步都要根据当前棋盘判断。"],
-      systems: ["点击九宫格中的空格放下 X，对手会立即回应 O；已占用的格子不能再次选择。", "任何一方横向、纵向或斜向连成三格便获胜；棋盘填满且无人连线则为平局。提示只标出一个合法空格，不会替你下棋。"],
+      systems: ["点击九宫格中的空格放下 X，对手稍后回应 O；已占用的格子不能再次选择。", "任何一方横向、纵向或斜向连成三格便获胜；棋盘填满且无人连线则为平局。提示只标出一个合法空格，不会替你下棋。"],
       strategyTips: ["先检查自己能否立即连成三格，再检查对手下一步是否会获胜。", "中心能参与最多连线；角落较容易形成两条同时威胁的路线。", "提示只是合法选项，不一定是最佳策略，仍要自行判断进攻或封锁。"],
       progression: ["每回合都是完整的一局：开局建立路线，中段攻防，最后以胜、负或平局结算。"],
       designNote: "本作保留标准井字棋的轮流落子与三格连线规则，并加入清楚的对手回应、提示、结果与手机操作界面。",
@@ -22422,7 +22422,7 @@
     },
     ja: {
       story: ["あなたはX、相手はOです。空きマスは勝ち筋、守り、二重の脅威につながるため、毎手盤面を読みます。"],
-      systems: ["空いているマスを選ぶとXが置かれ、相手がすぐOで応答します。使用済みのマスは選べません。", "縦・横・斜めのいずれかに3つ並べると勝ちです。盤面が埋まり、どちらも並ばなければ引き分けです。ヒントは合法手を1つ示すだけです。"],
+      systems: ["空いているマスを選ぶとXが置かれ、相手が少し待ってOで応答します。使用済みのマスは選べません。", "縦・横・斜めのいずれかに3つ並べると勝ちです。盤面が埋まり、どちらも並ばなければ引き分けです。ヒントは合法手を1つ示すだけです。"],
       strategyTips: ["まず自分の即勝ちを探し、次に相手の即勝ちを防ぎます。", "中央は多くの列に関わり、角は二方向の脅威を作りやすい場所です。", "ヒントは合法手であり、必ずしも最善手ではありません。"],
       progression: ["各ラウンドは、序盤の形作り、中盤の攻防、勝敗または引き分けまでを1局で完結します。"],
       designNote: "標準的な交互手番と三目並べのルールを保ち、相手の応答、ヒント、結果、モバイル操作を分かりやすくしました。",
@@ -22430,7 +22430,7 @@
     },
     ko: {
       story: ["플레이어는 X, 상대는 O입니다. 빈 칸 하나가 연결, 방어, 이중 위협을 만들 수 있으므로 매번 현재 보드를 읽어야 합니다."],
-      systems: ["빈 칸을 누르면 X가 놓이고 상대가 즉시 O로 응답합니다. 이미 사용한 칸은 다시 선택할 수 없습니다.", "가로·세로·대각선으로 세 칸을 먼저 잇으면 승리합니다. 보드가 가득 차고 연결이 없으면 무승부입니다. 힌트는 합법적인 칸 하나만 표시합니다."],
+      systems: ["빈 칸을 누르면 X가 놓이고 상대가 잠시 후 O로 응답합니다. 이미 사용한 칸은 다시 선택할 수 없습니다.", "가로·세로·대각선으로 세 칸을 먼저 잇으면 승리합니다. 보드가 가득 차고 연결이 없으면 무승부입니다. 힌트는 합법적인 칸 하나만 표시합니다."],
       strategyTips: ["먼저 즉시 이길 수 있는지 보고, 다음으로 상대의 즉시 승리를 막으세요.", "가운데는 가장 많은 줄에 연결되고, 모서리는 두 방향 위협을 만들기 좋습니다.", "힌트는 합법적인 선택일 뿐 항상 최선의 수는 아닙니다."],
       progression: ["한 라운드는 초반 경로 만들기, 중반 공격과 방어, 승리·패배·무승부 결과까지 완결됩니다."],
       designNote: "표준 틱택토의 번갈아 놓기와 세 칸 연결 규칙을 유지하면서 상대 응답, 힌트, 결과, 모바일 조작을 명확하게 구성했습니다.",
@@ -22438,7 +22438,7 @@
     },
     es: {
       story: ["Juegas con X y el rival con O. Cada casilla libre puede crear una línea, un bloqueo o una doble amenaza."],
-      systems: ["Elige una casilla vacía para colocar X; el rival responde de inmediato con O. Las casillas ocupadas quedan desactivadas.", "Gana quien alinee tres símbolos en horizontal, vertical o diagonal. Si el tablero se llena sin línea, hay empate. La pista solo señala una jugada legal."],
+      systems: ["Elige una casilla vacía para colocar X; el rival responde tras una breve pausa con O. Las casillas ocupadas quedan desactivadas.", "Gana quien alinee tres símbolos en horizontal, vertical o diagonal. Si el tablero se llena sin línea, hay empate. La pista solo señala una jugada legal."],
       strategyTips: ["Busca primero una victoria inmediata y después bloquea la victoria inmediata del rival.", "El centro participa en más líneas; las esquinas ayudan a crear dos amenazas.", "La pista muestra una opción legal, no siempre la mejor."],
       progression: ["Cada ronda recorre apertura, ataque y defensa, y termina en victoria, derrota o empate."],
       designNote: "Conserva las reglas estándar de turnos y tres en raya, con respuesta rival, pista, resultado y controles móviles claros.",
@@ -22446,7 +22446,7 @@
     },
     "pt-BR": {
       story: ["Você joga com X e o rival com O. Cada casa livre pode criar uma linha, um bloqueio ou uma ameaça dupla."],
-      systems: ["Escolha uma casa vazia para colocar X; o rival responde imediatamente com O. Casas ocupadas ficam desativadas.", "Vence quem alinhar três símbolos na horizontal, vertical ou diagonal. Se o tabuleiro encher sem linha, há empate. A dica apenas indica uma jogada válida."],
+      systems: ["Escolha uma casa vazia para colocar X; o rival responde após uma breve pausa com O. Casas ocupadas ficam desativadas.", "Vence quem alinhar três símbolos na horizontal, vertical ou diagonal. Se o tabuleiro encher sem linha, há empate. A dica apenas indica uma jogada válida."],
       strategyTips: ["Procure primeiro uma vitória imediata e depois bloqueie a vitória imediata do rival.", "O centro participa de mais linhas; os cantos ajudam a criar duas ameaças.", "A dica mostra uma opção válida, não necessariamente a melhor."],
       progression: ["Cada rodada passa por abertura, ataque e defesa, terminando em vitória, derrota ou empate."],
       designNote: "Mantém as regras padrão de turnos e três em linha, com resposta do rival, dica, resultado e controles móveis claros.",
@@ -22454,7 +22454,7 @@
     },
     fr: {
       story: ["Vous jouez X et l’adversaire O. Chaque case libre peut créer une ligne, un blocage ou une double menace."],
-      systems: ["Choisissez une case vide pour poser X ; l’adversaire répond aussitôt avec O. Les cases occupées sont désactivées.", "Trois signes alignés horizontalement, verticalement ou en diagonale gagnent. Un plateau plein sans ligne donne un match nul. L’indice montre seulement un coup légal."],
+      systems: ["Choisissez une case vide pour poser X ; l’adversaire répond après une courte pause avec O. Les cases occupées sont désactivées.", "Trois signes alignés horizontalement, verticalement ou en diagonale gagnent. Un plateau plein sans ligne donne un match nul. L’indice montre seulement un coup légal."],
       strategyTips: ["Cherchez d’abord une victoire immédiate, puis bloquez celle de l’adversaire.", "Le centre appartient à plus de lignes ; les coins facilitent les doubles menaces.", "L’indice propose un coup légal, pas forcément le meilleur."],
       progression: ["Chaque manche couvre ouverture, attaque et défense, puis se termine par victoire, défaite ou nul."],
       designNote: "Le jeu conserve l’alternance et l’objectif classique de trois signes, avec réponse adverse, indice, résultat et commandes mobiles lisibles.",
@@ -22462,7 +22462,7 @@
     },
     de: {
       story: ["Du spielst X, der Gegner O. Jedes freie Feld kann eine Reihe, eine Blockade oder eine Doppeldrohung erzeugen."],
-      systems: ["Wähle ein leeres Feld für X; der Gegner antwortet sofort mit O. Belegte Felder sind deaktiviert.", "Drei Zeichen waagerecht, senkrecht oder diagonal gewinnen. Ein volles Brett ohne Reihe endet unentschieden. Der Tipp zeigt nur einen legalen Zug."],
+      systems: ["Wähle ein leeres Feld für X; der Gegner antwortet nach einer kurzen Pause mit O. Belegte Felder sind deaktiviert.", "Drei Zeichen waagerecht, senkrecht oder diagonal gewinnen. Ein volles Brett ohne Reihe endet unentschieden. Der Tipp zeigt nur einen legalen Zug."],
       strategyTips: ["Suche zuerst den direkten Sieg und blockiere danach den direkten Sieg des Gegners.", "Die Mitte gehört zu den meisten Reihen; Ecken eignen sich für Doppeldrohungen.", "Ein Tipp ist legal, aber nicht immer der beste Zug."],
       progression: ["Jede Runde führt von der Eröffnung über Angriff und Verteidigung zu Sieg, Niederlage oder Remis."],
       designNote: "Das Spiel behält die klassischen Wechselzüge und Dreierreihe bei und ergänzt klare Gegnerreaktionen, Tipps, Ergebnisse und mobile Bedienung.",
@@ -22470,7 +22470,7 @@
     },
     it: {
       story: ["Tu giochi con X e il rivale con O. Ogni casella libera può creare una linea, un blocco o una doppia minaccia."],
-      systems: ["Scegli una casella vuota per posare X; il rivale risponde subito con O. Le caselle occupate sono disattivate.", "Tre simboli in orizzontale, verticale o diagonale vincono. Se il tabellone si riempie senza linea, è pareggio. Il suggerimento indica solo una mossa valida."],
+      systems: ["Scegli una casella vuota per posare X; il rivale risponde dopo una breve pausa con O. Le caselle occupate sono disattivate.", "Tre simboli in orizzontale, verticale o diagonale vincono. Se il tabellone si riempie senza linea, è pareggio. Il suggerimento indica solo una mossa valida."],
       strategyTips: ["Cerca prima una vittoria immediata, poi blocca quella immediata del rivale.", "Il centro appartiene a più linee; gli angoli facilitano le doppie minacce.", "Il suggerimento è una mossa valida, non sempre la migliore."],
       progression: ["Ogni round passa da apertura, attacco e difesa fino a vittoria, sconfitta o pareggio."],
       designNote: "Mantiene i turni e l’obiettivo classico del tris, aggiungendo risposta rivale, suggerimento, risultato e comandi mobili chiari.",
@@ -22478,7 +22478,7 @@
     },
     ru: {
       story: ["Вы играете X, соперник — O. Каждая свободная клетка может создать линию, блок или двойную угрозу."],
-      systems: ["Выберите пустую клетку для X; соперник сразу отвечает O. Занятые клетки отключены.", "Три знака по горизонтали, вертикали или диагонали дают победу. Полное поле без линии означает ничью. Подсказка лишь отмечает допустимый ход."],
+      systems: ["Выберите пустую клетку для X; соперник отвечает O после короткой паузы. Занятые клетки отключены.", "Три знака по горизонтали, вертикали или диагонали дают победу. Полное поле без линии означает ничью. Подсказка лишь отмечает допустимый ход."],
       strategyTips: ["Сначала ищите немедленную победу, затем блокируйте немедленную победу соперника.", "Центр входит в больше линий, а углы помогают создать двойную угрозу.", "Подсказка показывает допустимый, но не обязательно лучший ход."],
       progression: ["Каждый раунд проходит от дебюта через атаку и защиту к победе, поражению или ничьей."],
       designNote: "Игра сохраняет стандартные очередные ходы и цель собрать три знака, добавляя понятный ответ соперника, подсказку, результат и мобильное управление.",
@@ -22486,7 +22486,7 @@
     },
     hi: {
       story: ["आप X से और प्रतिद्वंद्वी O से खेलता है। हर खाली खाना पंक्ति, रोक या दोहरी धमकी बना सकता है।"],
-      systems: ["X रखने के लिए खाली खाना चुनें; प्रतिद्वंद्वी तुरंत O रखता है। भरे हुए खाने बंद रहते हैं।", "आड़ा, खड़ा या तिरछा तीन निशान जोड़ने वाला जीतता है। बिना पंक्ति के बोर्ड भर जाए तो ड्रॉ होता है। संकेत केवल एक वैध चाल दिखाता है।"],
+      systems: ["X रखने के लिए खाली खाना चुनें; प्रतिद्वंद्वी थोड़ी देर बाद O रखता है। भरे हुए खाने बंद रहते हैं।", "आड़ा, खड़ा या तिरछा तीन निशान जोड़ने वाला जीतता है। बिना पंक्ति के बोर्ड भर जाए तो ड्रॉ होता है। संकेत केवल एक वैध चाल दिखाता है।"],
       strategyTips: ["पहले अपनी तुरंत जीत देखें, फिर प्रतिद्वंद्वी की तुरंत जीत रोकें।", "मध्य खाना सबसे अधिक पंक्तियों में आता है; कोने दोहरी धमकी बनाने में सहायक हैं।", "संकेत वैध चाल है, हमेशा सर्वोत्तम चाल नहीं।"],
       progression: ["हर राउंड शुरुआत, हमला और बचाव से होकर जीत, हार या ड्रॉ पर पूरा होता है।"],
       designNote: "यह मानक बारी-बारी चाल और तीन जोड़ने का नियम रखता है, साथ में स्पष्ट प्रतिद्वंद्वी चाल, संकेत, परिणाम और मोबाइल नियंत्रण देता है।",
@@ -22494,7 +22494,7 @@
     },
     ar: {
       story: ["تلعب بعلامة X ويلعب الخصم بعلامة O. كل خانة فارغة قد تصنع صفاً أو صدّاً أو تهديداً مزدوجاً."],
-      systems: ["اختر خانة فارغة لوضع X؛ يرد الخصم فوراً بعلامة O. تُعطّل الخانات المشغولة.", "يفوز من يصل ثلاثة رموز أفقياً أو عمودياً أو قطرياً. إذا امتلأت اللوحة بلا صف فتنتهي الجولة بالتعادل. يعرض التلميح حركة قانونية واحدة فقط."],
+      systems: ["اختر خانة فارغة لوضع X؛ يرد الخصم بعلامة O بعد وقفة قصيرة. تُعطّل الخانات المشغولة.", "يفوز من يصل ثلاثة رموز أفقياً أو عمودياً أو قطرياً. إذا امتلأت اللوحة بلا صف فتنتهي الجولة بالتعادل. يعرض التلميح حركة قانونية واحدة فقط."],
       strategyTips: ["ابحث أولاً عن فوز فوري، ثم امنع فوز الخصم الفوري.", "يدخل الوسط في أكبر عدد من الصفوف، وتساعد الزوايا على صنع تهديدين.", "التلميح حركة قانونية وليس بالضرورة أفضل حركة."],
       progression: ["تمر كل جولة بافتتاح وهجوم ودفاع ثم تنتهي بفوز أو خسارة أو تعادل."],
       designNote: "تحافظ اللعبة على تبادل الأدوار وقاعدة وصل ثلاثة رموز، مع رد واضح من الخصم وتلميح ونتيجة وتحكم مناسب للهاتف.",
