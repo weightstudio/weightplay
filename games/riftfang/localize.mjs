@@ -1,12 +1,12 @@
-import {stripRootLocaleHandoff} from '../../scripts/lib/root-locale-handoff.mjs?wp-media=1fdf331a79fed355';
+import {stripRootLocaleHandoff} from '../../scripts/lib/root-locale-handoff.mjs?wp-media=8c1752f2e4e5a91e';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {descriptions, routes, titles, types, words} from './copy.mjs?wp-media=1fdf331a79fed355';
+import {descriptions, routes, titles, types, words} from './copy.mjs?wp-media=8648960c5d73de5d';
 
 const id = 'riftfang';
 const origin = 'https://weightplay.com';
 const sandbox = {window:{}};
-for (const file of ['lobby-data.js?wp-media=1fdf331a79fed355','game-title-registry.js?wp-media=1fdf331a79fed355']) {
+for (const file of ['lobby-data.js?wp-media=8c1752f2e4e5a91e','game-title-registry.js?wp-media=8c1752f2e4e5a91e']) {
   vm.runInNewContext(fs.readFileSync(new URL('../../src/' + file,import.meta.url),'utf8'),sandbox);
 }
 const games = sandbox.window.WONDER_LOBBY.games;
@@ -14,7 +14,7 @@ const registry = sandbox.window.WEIGHTPLAY_GAME_TITLES;
 const publicGame = games.find(entry => entry.id === id);
 const released = publicGame?.status === 'playable' && !publicGame.internalOnly && !publicGame.internalTrial;
 
-const image = origin + '/games/' + id + '/cover.webp?wp-media=1fdf331a79fed355';
+const image = origin + '/games/' + id + '/cover.webp?wp-media=8c1752f2e4e5a91e';
 const urlFor = locale => origin + '/' + routes[locale] + '/games/' + id + '/';
 const esc = value => String(value).replace(/[&<>"']/g,character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[character]);
 function faq(text) {

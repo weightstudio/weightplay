@@ -2,7 +2,7 @@
 (() => {
   const path = window.location.pathname.replace(/\/+$/, "");
   const GAME_ID = path.match(/\/games\/([a-z0-9-]+)(?:\/index\.html)?$/)?.[1] || "";
-  const STYLE_URL = "/src/game-entry-loader.css?v=20261020-single-loading-label1&wp-media=1fdf331a79fed355";
+  const STYLE_URL = "/src/game-entry-loader.css?v=20261020-single-loading-label1&wp-media=e1fce678e08b639f";
   const ROOT_CLASS = "wp-game-entry-loader";
   const gamePath = Boolean(GAME_ID);
   let selectedGameId = GAME_ID;
@@ -169,12 +169,12 @@
     // Some standalone entries declare neither the site config nor the frame bootstrap.
     const ensureSite = () => {
       if (!/^https?:$/.test(location.protocol) || window.WONDER_SITE || window.__weightPlaySiteConfigRequested
-        || document.querySelector('script[src*="site-config.js?wp-media=1fdf331a79fed355"],script[src*="shared-interface-bootstrap.js?wp-media=1fdf331a79fed355"]')
+        || document.querySelector('script[src*="site-config.js?wp-media=e17ca236b29d4e4f"],script[src*="shared-interface-bootstrap.js?wp-media=e17ca236b29d4e4f"]')
         || document.querySelector('meta[name="weightplay-audience"]')?.content === "kids"
         || document.body?.dataset?.audience === "kids" || /\/kids\//i.test(path)) return;
       window.__weightPlaySiteConfigRequested = true;
       const config = document.createElement("script");
-      config.src = "/src/site-config.js?wp-media=1fdf331a79fed355";
+      config.src = "/src/site-config.js?wp-media=e17ca236b29d4e4f";
       document.head.append(config);
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ensureSite, {once:true});
@@ -273,8 +273,8 @@
       // Existing unmarked engine/resource failures keep their recovery path.
       if (failed.getAttribute?.("data-wp-entry-optional") === "diamond-special" &&
           document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-          [`/games/${GAME_ID}/diamond-special.js?wp-media=1fdf331a79fed355`, "/src/diamond-special-progression.js?wp-media=1fdf331a79fed355"].includes(new URL(source, window.location.origin).pathname)) return;
-      if (failed.hasAttribute("data-wp-entry-required") || source.includes(`/games/${GAME_ID}/`) || source.includes("/src/game-screen-frame.js?wp-media=1fdf331a79fed355")) {
+          [`/games/${GAME_ID}/diamond-special.js?wp-media=798875982b9a6da2`, "/src/diamond-special-progression.js?wp-media=6efe3ab60720abba"].includes(new URL(source, window.location.origin).pathname)) return;
+      if (failed.hasAttribute("data-wp-entry-required") || source.includes(`/games/${GAME_ID}/`) || source.includes("/src/game-screen-frame.js?wp-media=e17ca236b29d4e4f")) {
         fail(undefined, () => window.location.reload());
       }
     }

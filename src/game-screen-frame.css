@@ -1,4 +1,4 @@
-@import url('./game-ui-theme.css?v=20260923-play-header48&wp-media=1fdf331a79fed355');
+@import url('./game-ui-theme.css?v=20260923-play-header48&wp-media=fcf833e9b1c24851');
 /* Explicit frames inside a scaled Battle may opt into the existing physical
    control track. Keep scaling compensation in the shared owner, not game CSS. */
 @layer wp-frame-contract {
@@ -1346,7 +1346,7 @@ body:is(.wp-shell-stage-active, .wp-shell-battle-active) {
   overscroll-behavior: none !important;
 }
 
-/* game-page-info.css?wp-media=1fdf331a79fed355 intentionally restores document flow for Main and has a
+/* game-page-info.css?wp-media=2f8bc5fe09056fe6 intentionally restores document flow for Main and has a
    more specific selector. These explicit active-play selectors keep that
    Main-only rule from reopening the browser edge during a live scene. */
 html.has-game-page-info:has(body.wp-shell-stage-active),
@@ -2037,9 +2037,9 @@ html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) dialog:modal {
       --wp-result-ink: #fff2bd;
       --wp-result-sky: #0c285e;
       --wp-result-wash: #214882;
-      --wp-result-artwork: url("/assets/game-results/victory.webp?wp-media=1fdf331a79fed355");
+      --wp-result-artwork: url("/assets/game-results/victory.webp?wp-media=6094b5c8472e30f0");
     }
-    &[data-wp-result-layout="loss"] { --wp-result-artwork: url("/assets/game-results/defeat.webp?wp-media=1fdf331a79fed355"); }
+    &[data-wp-result-layout="loss"] { --wp-result-artwork: url("/assets/game-results/defeat.webp?wp-media=181db801b3e354cd"); }
     &:is([data-wp-result-layout="draw"], [data-wp-result-layout="report"]) {
       --wp-result-height: 58px;
       --wp-result-wash: #214882;

@@ -1,9 +1,9 @@
 /* Semantic game artwork. Opt in with a decorative span or a labeled control. */
 :where(.wp-result-art[data-outcome="win"]) {
-  --wp-result-image: url("/assets/game-results/victory.webp?wp-media=1fdf331a79fed355");
+  --wp-result-image: url("/assets/game-results/victory.webp?wp-media=6094b5c8472e30f0");
 }
 :where(.wp-result-art[data-outcome="loss"]) {
-  --wp-result-image: url("/assets/game-results/defeat.webp?wp-media=1fdf331a79fed355");
+  --wp-result-image: url("/assets/game-results/defeat.webp?wp-media=181db801b3e354cd");
 }
 .wp-game-icon, .wp-icon-leading::before {
   display: inline-block;
@@ -135,60 +135,60 @@
 .wp-play-art-button[data-page-direction="previous"] > img,
 .wp-play-art-button[data-page-direction="next"]:dir(rtl) > img { transform: scaleX(-1); }
 .wp-play-art-button[data-page-direction="previous"]:dir(rtl) > img { transform: none; }
-:where([data-wp-icon="attack"]) { --wp-icon-image: url("/assets/game-icons/attack.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="blizzard"]) { --wp-icon-image: url("/assets/game-icons/blizzard.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="cadence"]) { --wp-icon-image: url("/assets/game-icons/cadence.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="chain"]) { --wp-icon-image: url("/assets/game-icons/chain.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="charm"]) { --wp-icon-image: url("/assets/game-icons/charm.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="defense"]) { --wp-icon-image: url("/assets/game-icons/defense.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="ember-drake"]) { --wp-icon-image: url("/assets/game-icons/ember-drake.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="ember-trail"]) { --wp-icon-image: url("/assets/game-icons/ember-trail.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="experience"]) { --wp-icon-image: url("/assets/game-icons/experience.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="fire"]) { --wp-icon-image: url("/assets/game-icons/fire.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="fire-nova"]) { --wp-icon-image: url("/assets/game-icons/fire-nova.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="frost"]) { --wp-icon-image: url("/assets/game-icons/frost.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="frost-drake"]) { --wp-icon-image: url("/assets/game-icons/frost-drake.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="guide"]) { --wp-icon-image: url("/assets/game-icons/guide.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="health"]) { --wp-icon-image: url("/assets/game-icons/health.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="ice-armor"]) { --wp-icon-image: url("/assets/game-icons/ice-armor.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="ice-nova"]) { --wp-icon-image: url("/assets/game-icons/ice-nova.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="level-up"]) { --wp-icon-image: url("/assets/game-icons/level-up.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="lightning"]) { --wp-icon-image: url("/assets/game-icons/lightning.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="map"]) { --wp-icon-image: url("/assets/game-icons/map.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="meteor"]) { --wp-icon-image: url("/assets/game-icons/meteor.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="next"]) { --wp-icon-image: url("/assets/game-icons/next.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="settings"]) { --wp-icon-image: url("/assets/game-icons/settings.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="orbit"]) { --wp-icon-image: url("/assets/game-icons/orbit.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="overdrive"]) { --wp-icon-image: url("/assets/game-icons/overdrive.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="party"]) { --wp-icon-image: url("/assets/game-icons/party.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="pet"]) { --wp-icon-image: url("/assets/game-icons/pet.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="phoenix"]) { --wp-icon-image: url("/assets/game-icons/phoenix.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="pickup"]) { --wp-icon-image: url("/assets/game-icons/pickup.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="range"]) { --wp-icon-image: url("/assets/game-icons/range.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="reroll"]) { --wp-icon-image: url("/assets/game-icons/reroll.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="retry"]) { --wp-icon-image: url("/assets/game-icons/retry.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="ricochet"]) { --wp-icon-image: url("/assets/game-icons/ricochet.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="shatter"]) { --wp-icon-image: url("/assets/game-icons/shatter.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="speed"]) { --wp-icon-image: url("/assets/game-icons/speed.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="static-charge"]) { --wp-icon-image: url("/assets/game-icons/static-charge.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="storm-drake"]) { --wp-icon-image: url("/assets/game-icons/storm-drake.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="talents"]) { --wp-icon-image: url("/assets/game-icons/talents.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="time"]) { --wp-icon-image: url("/assets/game-icons/time.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="trophy"]) { --wp-icon-image: url("/assets/game-icons/trophy.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="workshop"]) { --wp-icon-image: url("/assets/game-icons/workshop.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="axe"]) { --wp-icon-image: url("/assets/game-icons/axe.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="bow"]) { --wp-icon-image: url("/assets/game-icons/bow.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="staff"]) { --wp-icon-image: url("/assets/game-icons/staff.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="armor"]) { --wp-icon-image: url("/assets/game-icons/armor.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="bracer"]) { --wp-icon-image: url("/assets/game-icons/bracer.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="star-medal"]) { --wp-icon-image: url("/assets/game-icons/star-medal.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="crest"]) { --wp-icon-image: url("/assets/game-icons/crest.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="interact-hand"]) { --wp-icon-image: url("/assets/game-icons/interact-hand.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="potion"]) { --wp-icon-image: url("/assets/game-icons/potion.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="coins"]) { --wp-icon-image: url("/assets/game-icons/coins.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="materials"]) { --wp-icon-image: url("/assets/game-icons/materials.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="monster-cards"]) { --wp-icon-image: url("/assets/game-icons/monster-cards.webp?wp-media=1fdf331a79fed355"); }
-:where([data-wp-icon="rune-stone"]) { --wp-icon-image: url("/assets/game-icons/rune-stone.webp?wp-media=1fdf331a79fed355"); }
+:where([data-wp-icon="attack"]) { --wp-icon-image: url("/assets/game-icons/attack.webp?wp-media=2d0602d27fce837f"); }
+:where([data-wp-icon="blizzard"]) { --wp-icon-image: url("/assets/game-icons/blizzard.webp?wp-media=455ba588dba92251"); }
+:where([data-wp-icon="cadence"]) { --wp-icon-image: url("/assets/game-icons/cadence.webp?wp-media=6205200e00954909"); }
+:where([data-wp-icon="chain"]) { --wp-icon-image: url("/assets/game-icons/chain.webp?wp-media=e3c9df9b48c50906"); }
+:where([data-wp-icon="charm"]) { --wp-icon-image: url("/assets/game-icons/charm.webp?wp-media=bc18a751594f7d2d"); }
+:where([data-wp-icon="defense"]) { --wp-icon-image: url("/assets/game-icons/defense.webp?wp-media=0abb5cd3ccd84e06"); }
+:where([data-wp-icon="ember-drake"]) { --wp-icon-image: url("/assets/game-icons/ember-drake.webp?wp-media=81f4992653c4f850"); }
+:where([data-wp-icon="ember-trail"]) { --wp-icon-image: url("/assets/game-icons/ember-trail.webp?wp-media=9ccc5565a57b8dc3"); }
+:where([data-wp-icon="experience"]) { --wp-icon-image: url("/assets/game-icons/experience.webp?wp-media=84ee097c626a05f6"); }
+:where([data-wp-icon="fire"]) { --wp-icon-image: url("/assets/game-icons/fire.webp?wp-media=0e115939c98cb99f"); }
+:where([data-wp-icon="fire-nova"]) { --wp-icon-image: url("/assets/game-icons/fire-nova.webp?wp-media=f3c867dbea9906d3"); }
+:where([data-wp-icon="frost"]) { --wp-icon-image: url("/assets/game-icons/frost.webp?wp-media=10f6fcae7eb93297"); }
+:where([data-wp-icon="frost-drake"]) { --wp-icon-image: url("/assets/game-icons/frost-drake.webp?wp-media=e0115ce72429e681"); }
+:where([data-wp-icon="guide"]) { --wp-icon-image: url("/assets/game-icons/guide.webp?wp-media=74f2ac64198a0b3c"); }
+:where([data-wp-icon="health"]) { --wp-icon-image: url("/assets/game-icons/health.webp?wp-media=6b3ab12c4607d6cb"); }
+:where([data-wp-icon="ice-armor"]) { --wp-icon-image: url("/assets/game-icons/ice-armor.webp?wp-media=16094602bb53f91b"); }
+:where([data-wp-icon="ice-nova"]) { --wp-icon-image: url("/assets/game-icons/ice-nova.webp?wp-media=9ec31b2aa3c1cafd"); }
+:where([data-wp-icon="level-up"]) { --wp-icon-image: url("/assets/game-icons/level-up.webp?wp-media=51686517e626b7af"); }
+:where([data-wp-icon="lightning"]) { --wp-icon-image: url("/assets/game-icons/lightning.webp?wp-media=5afb9ba4bbf23990"); }
+:where([data-wp-icon="map"]) { --wp-icon-image: url("/assets/game-icons/map.webp?wp-media=ee08a8905886e506"); }
+:where([data-wp-icon="meteor"]) { --wp-icon-image: url("/assets/game-icons/meteor.webp?wp-media=5ec9771f784d156c"); }
+:where([data-wp-icon="next"]) { --wp-icon-image: url("/assets/game-icons/next.webp?wp-media=65ee4c839d774146"); }
+:where([data-wp-icon="settings"]) { --wp-icon-image: url("/assets/game-icons/settings.webp?wp-media=832b76f7f5636c0b"); }
+:where([data-wp-icon="orbit"]) { --wp-icon-image: url("/assets/game-icons/orbit.webp?wp-media=e16909753d2b3139"); }
+:where([data-wp-icon="overdrive"]) { --wp-icon-image: url("/assets/game-icons/overdrive.webp?wp-media=a564dd5a2571705a"); }
+:where([data-wp-icon="party"]) { --wp-icon-image: url("/assets/game-icons/party.webp?wp-media=bdc72b83e228e4ca"); }
+:where([data-wp-icon="pet"]) { --wp-icon-image: url("/assets/game-icons/pet.webp?wp-media=b3ea557bef49a14a"); }
+:where([data-wp-icon="phoenix"]) { --wp-icon-image: url("/assets/game-icons/phoenix.webp?wp-media=61b39326662890e4"); }
+:where([data-wp-icon="pickup"]) { --wp-icon-image: url("/assets/game-icons/pickup.webp?wp-media=3fbda69e328fbf84"); }
+:where([data-wp-icon="range"]) { --wp-icon-image: url("/assets/game-icons/range.webp?wp-media=a8693f4a5839f7c0"); }
+:where([data-wp-icon="reroll"]) { --wp-icon-image: url("/assets/game-icons/reroll.webp?wp-media=ed6627dc38c0992b"); }
+:where([data-wp-icon="retry"]) { --wp-icon-image: url("/assets/game-icons/retry.webp?wp-media=2935191a5f792a32"); }
+:where([data-wp-icon="ricochet"]) { --wp-icon-image: url("/assets/game-icons/ricochet.webp?wp-media=fbd60d3d65bbbe74"); }
+:where([data-wp-icon="shatter"]) { --wp-icon-image: url("/assets/game-icons/shatter.webp?wp-media=6de9eb8233ccb7c7"); }
+:where([data-wp-icon="speed"]) { --wp-icon-image: url("/assets/game-icons/speed.webp?wp-media=6b0144d1cb74ed8b"); }
+:where([data-wp-icon="static-charge"]) { --wp-icon-image: url("/assets/game-icons/static-charge.webp?wp-media=6bf92c36923eb153"); }
+:where([data-wp-icon="storm-drake"]) { --wp-icon-image: url("/assets/game-icons/storm-drake.webp?wp-media=14867f4ac111d700"); }
+:where([data-wp-icon="talents"]) { --wp-icon-image: url("/assets/game-icons/talents.webp?wp-media=09bbef9745b1d436"); }
+:where([data-wp-icon="time"]) { --wp-icon-image: url("/assets/game-icons/time.webp?wp-media=2866d734c1a6b699"); }
+:where([data-wp-icon="trophy"]) { --wp-icon-image: url("/assets/game-icons/trophy.webp?wp-media=ea6cc5a7c1b990e7"); }
+:where([data-wp-icon="workshop"]) { --wp-icon-image: url("/assets/game-icons/workshop.webp?wp-media=987fc7fac879b74b"); }
+:where([data-wp-icon="axe"]) { --wp-icon-image: url("/assets/game-icons/axe.webp?wp-media=60bfc1b1079dd350"); }
+:where([data-wp-icon="bow"]) { --wp-icon-image: url("/assets/game-icons/bow.webp?wp-media=88f4777d5cabaae1"); }
+:where([data-wp-icon="staff"]) { --wp-icon-image: url("/assets/game-icons/staff.webp?wp-media=211a7ac83ae487e2"); }
+:where([data-wp-icon="armor"]) { --wp-icon-image: url("/assets/game-icons/armor.webp?wp-media=c26128cb1bf67a96"); }
+:where([data-wp-icon="bracer"]) { --wp-icon-image: url("/assets/game-icons/bracer.webp?wp-media=0bef4583c08a5fe4"); }
+:where([data-wp-icon="star-medal"]) { --wp-icon-image: url("/assets/game-icons/star-medal.webp?wp-media=d1e02c6d3f4fc1a6"); }
+:where([data-wp-icon="crest"]) { --wp-icon-image: url("/assets/game-icons/crest.webp?wp-media=ccc87451fa1ecfa2"); }
+:where([data-wp-icon="interact-hand"]) { --wp-icon-image: url("/assets/game-icons/interact-hand.webp?wp-media=95b1fa14868fad5c"); }
+:where([data-wp-icon="potion"]) { --wp-icon-image: url("/assets/game-icons/potion.webp?wp-media=1afe3e9ed4780e95"); }
+:where([data-wp-icon="coins"]) { --wp-icon-image: url("/assets/game-icons/coins.webp?wp-media=3e6dc83aae14013d"); }
+:where([data-wp-icon="materials"]) { --wp-icon-image: url("/assets/game-icons/materials.webp?wp-media=97ad6dc16ddb9eec"); }
+:where([data-wp-icon="monster-cards"]) { --wp-icon-image: url("/assets/game-icons/monster-cards.webp?wp-media=fe800c6088679f3b"); }
+:where([data-wp-icon="rune-stone"]) { --wp-icon-image: url("/assets/game-icons/rune-stone.webp?wp-media=679b486b64ccb2ff"); }
 
 @media (prefers-reduced-motion: no-preference) {
   :is(button,a).wp-icon-leading::before,

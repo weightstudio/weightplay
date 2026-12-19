@@ -10,13 +10,13 @@
   "theme_color": "#151923",
   "icons": [
     {
-      "src": "assets/weightplay-icon-192.png.webp?wp-media=1fdf331a79fed355",
+      "src": "assets/weightplay-icon-192.png.webp?wp-media=7fe7672688b11940",
       "sizes": "192x192",
       "type": "image/webp",
       "purpose": "any maskable"
     },
     {
-      "src": "assets/weightplay-icon-512.png.webp?wp-media=1fdf331a79fed355",
+      "src": "assets/weightplay-icon-512.png.webp?wp-media=c48c18b2345b09e3",
       "sizes": "512x512",
       "type": "image/webp",
       "purpose": "any maskable"

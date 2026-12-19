@@ -157,7 +157,7 @@
   };
   function trophy() {
     const img = node("img");
-    img.src = "/assets/game-icons/trophy.webp?wp-media=1fdf331a79fed355";
+    img.src = "/assets/game-icons/trophy.webp?wp-media=ea6cc5a7c1b990e7";
     img.alt = "";
     img.width = img.height = 64;
     return img;

@@ -1,6 +1,6 @@
-import * as THREE from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=1fdf331a79fed355';
-import {seededRandom} from './content.mjs?wp-media=1fdf331a79fed355';
-import {weather} from './model.mjs?wp-media=1fdf331a79fed355';
+import * as THREE from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=f4cb00ae973c4909';
+import {seededRandom} from './content.mjs?wp-media=5668fefae5daed61';
+import {weather} from './model.mjs?wp-media=6b07947ee28b02e0';
 
 // Original editable Block Animals mesh library. Every visible coloured part is
 // actual world geometry; batches retain per-face lighting and contact shadows.
