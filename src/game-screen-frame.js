@@ -10,7 +10,7 @@
       if (!(failed instanceof HTMLScriptElement) || !(failed.src || '').includes('/games/' + gameId + '/')) return;
       if (failed.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
           document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-          new URL(failed.src, location.origin).pathname === `/games/${gameId}/diamond-special.js?wp-media=15b5a9f72da54d99`) return;
+          new URL(failed.src, location.origin).pathname === `/games/${gameId}/diamond-special.js?wp-media=ea780d003467f0ad`) return;
       const loader = window.WeightPlayGameEntryLoader;
       if (loader?.isActive && typeof loader.fail === 'function') loader.fail();
       else window.__weightPlayGameEntryPendingFailure = gameId;
@@ -62,7 +62,7 @@
   function ensureEntryLoader() {
     if (!/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?games\/[a-z0-9-]+(?:\/|\/index\.html)?$/i.test(location.pathname)
       || window.WeightPlayGameEntryLoader?.isActive
-      || document.querySelector('script[src*="/game-entry-loader.js?wp-media=15b5a9f72da54d99"]')) return;
+      || document.querySelector('script[src*="/game-entry-loader.js?wp-media=ea780d003467f0ad"]')) return;
     // If the parser is still loading, wait only until a body exists. Deferring
     // to DOMContentLoaded lets a slow parser-blocking game script hide the
     // shared loader behind the legacy game panel.
@@ -71,7 +71,7 @@
       return;
     }
     const script = document.createElement('script');
-    script.src = '/src/game-entry-loader.js?v=20261026-audience-back-v1&wp-media=9e16b441d4c4a476';
+    script.src = '/src/game-entry-loader.js?v=20261026-audience-back-v1&wp-media=8c2b9755225d6463';
     script.dataset.wpGameEntryLoaderBootstrap = 'true';
     // This bootstrap has no dependency on the game modules. Let it execute
     // independently of their ordered dynamic-script queue so a slow or failed
@@ -209,7 +209,7 @@
     window.WeightPlayScreenFrame.autoMountDocument?.();
     return;
   }
-  const frameScriptUrl = document.currentScript?.src || new URL('/src/game-screen-frame.js?wp-media=9e16b441d4c4a476', location.origin).href;
+  const frameScriptUrl = document.currentScript?.src || new URL('/src/game-screen-frame.js?wp-media=8c2b9755225d6463', location.origin).href;
   const sharedAssetBase = new URL('.', frameScriptUrl);
 
   // A single Result layout for authored, generated and multi-purpose dialogs.

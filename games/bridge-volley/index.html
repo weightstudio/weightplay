@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=8b0ddd5d15d5db92`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=d11dc3c2d9b046bb`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -259,17 +259,17 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <link rel="stylesheet" href="/games/bridge-volley/style.css?v=i10-02ed10819230&amp;wp-build=094bc87f9a97e614&wp-media=08864607a6e06016" data-wp-entry-required="">
 <script src="/src/game-layout-config.js?wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
 <script src="/src/weightplay-audio.js?wp-media=eb72bcba2ff25acf" data-wp-entry-required></script>
-<script src="/src/site-config.js?wp-media=9e16b441d4c4a476" data-wp-entry-required></script>
+<script src="/src/site-config.js?wp-media=8c2b9755225d6463" data-wp-entry-required></script>
 <script src="/src/i18n.js?wp-media=ced087f05b8da8bc"></script>
 <script src="/src/wallet.js?wp-media=12395c7791872b91"></script>
 <script src="/src/weightplay-castle.js?wp-media=befb6bad9a7f6d0a" data-weightplay-castle-runtime></script>
-<script src="/src/analytics.js?wp-media=02479efdbac42383"></script>
+<script src="/src/analytics.js?wp-media=748b0c2273e2d030"></script>
 <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=27eecb53e3c92a3d"></script>
 <script defer src="/src/game-official-name.js?v=20260908-approved-game-names1-search20&wp-media=3ef36a4903118daa"></script>
 <meta name="weightplay-game-version" content="v4">
 <meta name="weightplay-interface-version" content="10">
 </head>
-<body class="wp-frame-main-active" data-wp-game-version="v4" data-wp-interface-version="10" data-game-id="bridge-volley" data-wp-game-id="bridge-volley" data-wp-audience="general" data-screen="main" data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Bridge Volley" data-state="loading" data-error-title="Game could not be loaded" data-error-message="Some game resources could not be loaded. Retry or return to the lobby." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Loading Bridge Volley…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Loading Bridge Volley…" aria-valuetext="Loading Bridge Volley…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Retry</button><a class="wp-game-entry-loader-button" href="/en/">Back to lobby</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>Some game resources could not be loaded. Retry or return to the lobby. <a href="/en/">Back to lobby</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-fd37493d95a8&wp-media=9e16b441d4c4a476" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+<body class="wp-frame-main-active" data-wp-game-version="v4" data-wp-interface-version="10" data-game-id="bridge-volley" data-wp-game-id="bridge-volley" data-wp-audience="general" data-screen="main" data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Bridge Volley" data-state="loading" data-error-title="Game could not be loaded" data-error-message="Some game resources could not be loaded. Retry or return to the lobby." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Loading Bridge Volley…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Loading Bridge Volley…" aria-valuetext="Loading Bridge Volley…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Retry</button><a class="wp-game-entry-loader-button" href="/en/">Back to lobby</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>Some game resources could not be loaded. Retry or return to the lobby. <a href="/en/">Back to lobby</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-fd37493d95a8&wp-media=8c2b9755225d6463" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
 <div id="gameFrame" data-wp-stage-tools data-wp-frame-root data-wp-entry-root="" data-wp-frame="2">
   <div id="mainGroup" class="wp-frame-main-flow">
     <section id="mainScreen" data-wp-frame-scene="main">
@@ -342,7 +342,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
 <script src="/src/game-play-ui.js?v=i10-acaa4652983e&wp-media=f5f773e2e7f9cda4" data-wp-entry-required=""></script>
 <script src="/src/battle-canvas-standard.js?wp-media=37647c6d935eb751" data-wp-entry-required=""></script>
-<script src="/src/game-screen-frame.js?v=i10-19ecd7a11c8c-search20-geo-access-retained&wp-media=9e16b441d4c4a476" data-wp-entry-required=""></script>
+<script src="/src/game-screen-frame.js?v=i10-19ecd7a11c8c-search20-geo-access-retained&wp-media=8c2b9755225d6463" data-wp-entry-required=""></script>
 <script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>
 <script type="module" src="/games/bridge-volley/game.mjs?v=i10-cd84281ac071&amp;wp-build=88023f9e723aa715&wp-media=306c2d794195fc3a" data-wp-entry-required=""></script>
 </body>

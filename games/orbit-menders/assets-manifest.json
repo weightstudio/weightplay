@@ -66,7 +66,7 @@
     "imageGeneration": true,
     "licenseStatus": "Original project-authored geometry. No claim of exclusive rights or name clearance. Repository ownership and applicable service terms govern generated source.",
     "termsReview": "Built-in imagegen; generation/source/prompt/hash recorded by canonical poster writer. No new third-party game assets or music. No global exclusivity or legal-clearance claim.",
-    "reference": "assets/weightplay-character-boom-mane-lion-block-v1.webp?wp-media=6458d83b46dc2cbd inspected. Realtime source is original game-owned procedural block geometry. Poster provenance and full prompt live in docs/game-poster-records/orbit-menders.md."
+    "reference": "assets/weightplay-character-boom-mane-lion-block-v1.webp?wp-media=199dbf5e282fb9d1 inspected. Realtime source is original game-owned procedural block geometry. Poster provenance and full prompt live in docs/game-poster-records/orbit-menders.md."
   },
   "resources": [
     {
@@ -90,7 +90,7 @@
     {
       "file": "defense-art.mjs?wp-media=a0984e3a62e20924",
       "export": "createDefender",
-      "usage": "Shared Boom Mane Leo anatomy and cape from src/boom-mane-leo.mjs?wp-media=6458d83b46dc2cbd, posed at the game-owned cannon. The wave banner portrait at /assets/boom-mane-leo-model-portrait.webp?wp-media=249de15342835bd4 is rendered from the same mesh.",
+      "usage": "Shared Boom Mane Leo anatomy and cape from src/boom-mane-leo.mjs?wp-media=199dbf5e282fb9d1, posed at the game-owned cannon. The wave banner portrait at /assets/boom-mane-leo-model-portrait.webp?wp-media=249de15342835bd4 is rendered from the same mesh.",
       "reference": "/assets/weightplay-character-boom-mane-lion-block-v1.webp?wp-media=1c529a0d1aea8d38",
       "dimensions": "Feet at origin, +Z forward, shared bind skeleton scaled by 0.60 under the 1.6 battle root."
     },
@@ -117,7 +117,7 @@
     "engine": "three@0.180.0",
     "license": "MIT",
     "source": "Copied repository-pinned three@0.180.0 distribution from games/animal-skyspire-drop/vendor/three; local vendor/LICENSE and vendor/README.md retained",
-    "referenceStatus": "Used by game.mjs?wp-media=1d615025dd301341, motor.mjs?wp-media=89f543e33e0662fa and art.mjs?wp-media=de57a837a7f78aef"
+    "referenceStatus": "Used by game.mjs?wp-media=98dd5b1514ef8b40, motor.mjs?wp-media=89f543e33e0662fa and art.mjs?wp-media=de57a837a7f78aef"
   },
   "sharedReferences": [
     {
@@ -126,7 +126,7 @@
       "dimensions": "480x480,25fps,7.40s,VP8,yuv420p,muted/no audio stream",
       "bytes": 191731,
       "sha256": "1d668a241983d49e9de96f417aeb9f7a2838fae27d7ae8e749acf797b2d5720f",
-      "recorder": "scripts/record-orbit-menders-lobby-preview.mjs?wp-media=6458d83b46dc2cbd",
+      "recorder": "scripts/record-orbit-menders-lobby-preview.mjs?wp-media=199dbf5e282fb9d1",
       "source": "Current project-owned3D assets and gameplay capture; no external game footage"
     },
     {
@@ -143,7 +143,7 @@
       "dimensions": "1254x1254",
       "bytes": 266144,
       "sha256": "d729639d1481fed7ec6ac6f88e8712302b8a73caf781bb8f0920e8977bb99824",
-      "source": "Assets/orbit-menders-poster-block-v1.png.webp?wp-media=6458d83b46dc2cbd; canonical generation record docs/game-poster-records/orbit-menders.md"
+      "source": "Assets/orbit-menders-poster-block-v1.png.webp?wp-media=199dbf5e282fb9d1; canonical generation record docs/game-poster-records/orbit-menders.md"
     },
     {
       "file": "/assets/lobby-thumbs/w480/assets__orbit-menders-poster-block-v1.webp?wp-media=e20e147b2f153aec",
@@ -153,7 +153,7 @@
     }
   ],
   "legacyResources": {
-    "status": "Historical platform course no longer loaded by game.mjs?wp-media=1d615025dd301341; tested motor and old content retained, not falsely completed",
+    "status": "Historical platform course no longer loaded by game.mjs?wp-media=98dd5b1514ef8b40; tested motor and old content retained, not falsely completed",
     "source": "Legacy modules: motor, input, levels and planet/repair art exports (preserved source history)."
   },
   "effects": {
@@ -222,7 +222,7 @@
   },
   "centralTurretExpansion": {
     "date": "2026-10-28",
-    "source": "Original procedural Three.js models rendered locally by scripts/render-orbit-upgrade-icons.mjs?wp-media=6458d83b46dc2cbd",
+    "source": "Original procedural Three.js models rendered locally by scripts/render-orbit-upgrade-icons.mjs?wp-media=199dbf5e282fb9d1",
     "iconSize": [
       256,
       256
@@ -307,7 +307,7 @@
     "status": "Focused source/render/input verification complete; full Art9/I9 not claimed",
     "sourceSha256": {
       "defense.mjs?wp-media=a0a7a13062884ce7": "0d06def863df73666dcb995ca252baac47943d23e86b8814770ae5d81e80a3d2",
-      "game.mjs?wp-media=1d615025dd301341": "2b315d1b29643675f31ca5dbd58144cd414273a3247b1251294130375bb773ae",
+      "game.mjs?wp-media=98dd5b1514ef8b40": "2b315d1b29643675f31ca5dbd58144cd414273a3247b1251294130375bb773ae",
       "save.mjs?wp-media=01a230da30d2f0b1": "6d05b2368d16ffa2a289c56a025272cbaecb88501b84acc13f644144bfa81093",
       "defense-reward.mjs?wp-media=3a03738e88dd6b2e": "9c02a506cab5b2b670d58c4152ed9cafbcade27792f5c25c5314538cd761a67d",
       "defense-view.mjs?wp-media=0b2733156a1f0d34": "65813901d21bdf5df60a1ec7183fa7993563b3f71072409f90a8f8dfef29635e",

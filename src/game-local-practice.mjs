@@ -51,11 +51,21 @@ export const LocalPractice=Object.freeze({
     if(!authorized){dynamicRevoked=true;for(const adapter of adapters.values())adapter.enable(false);}
     return authorized;
   },
-  async register({gameId,stageIds,acceptStage,enable,startStage}) {
+  // Preset names only. Game code constructs an isolated profile after validate().
+  loadout(gameId,stageId) {
+    const adapter=adapters.get(gameId);
+    const names=params.getAll('practiceLoadout');
+    if(!requested||!authorized||dynamicRevoked||!adapter?.ids?.has(String(stageId))||
+       names.length!==1||!adapter.loadouts.has(names[0]))return null;
+    return names[0];
+  },
+  async register({gameId,stageIds,acceptStage,enable,startStage,loadouts=[]}) {
+    if(!Array.isArray(loadouts)||loadouts.some(name=>typeof name!=='string'||!/^[a-z][a-z0-9-]{0,30}$/.test(name)))
+      throw Error('Invalid practice loadouts');
     const fixed=Array.isArray(stageIds)&&stageIds.length>0&&acceptStage===undefined;
     const dynamic=stageIds===undefined&&typeof acceptStage==='function';
     if(!gameId || (!fixed&&!dynamic) || typeof enable!=='function' || typeof startStage!=='function')throw Error('Invalid local practice adapter');
-    const adapter={ids:fixed?new Set(stageIds.map(String)):null,acceptStage:dynamic?acceptStage:null,enable,startStage,busy:false};adapters.set(gameId,adapter);
+    const adapter={loadouts:new Set(loadouts),ids:fixed?new Set(stageIds.map(String)):null,acceptStage:dynamic?acceptStage:null,enable,startStage,busy:false};adapters.set(gameId,adapter);
     if(!await ready)return false;
     if(dynamic && (dynamicRevoked || !authorized || adapters.get(gameId)!==adapter))return false;
     if(!document.querySelector('[data-wp-local-practice]')) {

@@ -168,7 +168,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=b0f996778e69e065`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=58088dd840e9112d`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -223,12 +223,12 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <link rel="stylesheet" href="/src/tutorial.css?v=20261107-action-guide-v1&wp-media=29f5bae8c10b8e32" data-wp-entry-required="">
   <link rel="stylesheet" href="/games/wingseal-post/style.css?v=i10-28c4671ad2df&amp;wp-build=d185195d39414329&wp-media=74e78eebe23a161a" data-wp-entry-required="">
   <script src="/src/game-layout-config.js?wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
-  <script src="/src/site-config.js?wp-media=9e16b441d4c4a476" data-wp-entry-required></script>
+  <script src="/src/site-config.js?wp-media=8c2b9755225d6463" data-wp-entry-required></script>
   <script src="/src/i18n.js?wp-media=ced087f05b8da8bc"></script>
   <script src="/src/weightplay-audio.js?wp-media=eb72bcba2ff25acf" data-wp-entry-required></script>
   <script src="/src/wallet.js?wp-media=12395c7791872b91"></script>
   <script src="/src/weightplay-castle.js?wp-media=befb6bad9a7f6d0a" data-weightplay-castle-runtime></script>
-  <script src="/src/analytics.js?wp-media=02479efdbac42383"></script>
+  <script src="/src/analytics.js?wp-media=748b0c2273e2d030"></script>
   <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=27eecb53e3c92a3d"></script>
   <meta name="twitter:title" content="郵件分揀 – 郵務策略 | WeightPlay">
   <meta name="twitter:description" content="比對郵籤、修好包裹，安排哪件郵件先飛出。">
@@ -236,7 +236,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <script defer src="/src/game-official-name.js?v=20260908-approved-game-names1-search20&wp-media=3ef36a4903118daa"></script>
 <meta name="weightplay-game-version" content="v4"><meta name="weightplay-interface-version" content="10">
 </head>
-<body class="wp-frame-main-active" data-wp-game-owned-guide data-wp-play-ui="1" data-wp-game-id="wingseal-post" data-game-id="wingseal-post" data-audience="general" data-has-stage="true" data-wp-game-version="v4" data-game-version="v2" data-wp-interface-version="10"  data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="郵件分揀" data-state="loading" data-error-title="遊戲載入失敗" data-error-message="部分遊戲資源無法載入。請重試或返回大廳。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">正在載入郵件分揀…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="正在載入羽函巡檢…" aria-valuetext="正在載入羽函巡檢…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">重試</button><a class="wp-game-entry-loader-button" href="/zh-tw/">返回大廳</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>部分遊戲資源無法載入。請重試或返回大廳。 <a href="/zh-tw/">返回大廳</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-6bddf22c9cfa&wp-media=9e16b441d4c4a476" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+<body class="wp-frame-main-active" data-wp-game-owned-guide data-wp-play-ui="1" data-wp-game-id="wingseal-post" data-game-id="wingseal-post" data-audience="general" data-has-stage="true" data-wp-game-version="v4" data-game-version="v2" data-wp-interface-version="10"  data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="郵件分揀" data-state="loading" data-error-title="遊戲載入失敗" data-error-message="部分遊戲資源無法載入。請重試或返回大廳。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">正在載入郵件分揀…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="正在載入羽函巡檢…" aria-valuetext="正在載入羽函巡檢…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">重試</button><a class="wp-game-entry-loader-button" href="/zh-tw/">返回大廳</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>部分遊戲資源無法載入。請重試或返回大廳。 <a href="/zh-tw/">返回大廳</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-6bddf22c9cfa&wp-media=8c2b9755225d6463" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
   <div id="gameFrame" data-wp-stage-tools data-wp-frame-root data-wp-entry-root="" hidden data-wp-frame="2">
     <div id="mainGroup" class="wp-frame-main-flow">
       <section id="mainScreen" data-wp-frame-scene="main">
@@ -323,7 +323,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
   <script src="/src/game-play-ui.js?v=i10-acaa4652983e&wp-media=f5f773e2e7f9cda4" data-wp-entry-required=""></script>
   <script src="/src/battle-canvas-standard.js?wp-media=37647c6d935eb751" data-wp-entry-required=""></script>
-  <script src="/src/game-screen-frame.js?v=i10-19ecd7a11c8c-search20-geo-access-retained&wp-media=9e16b441d4c4a476" data-wp-entry-required=""></script>
+  <script src="/src/game-screen-frame.js?v=i10-19ecd7a11c8c-search20-geo-access-retained&wp-media=8c2b9755225d6463" data-wp-entry-required=""></script>
   <script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>
   <script type="module" src="/games/wingseal-post/game.mjs?v=i10-8e7cd23d326c&amp;wp-build=2369b3217eee8fac&wp-media=179c422c2912a6a7" data-wp-entry-required=""></script>
 </body>

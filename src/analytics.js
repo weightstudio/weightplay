@@ -73,9 +73,27 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
     counts[name] = (Number(counts[name]) || 0) + 1;
     try { localStorage.setItem(countKey, JSON.stringify(counts)); } catch { /* Optional storage. */ }
   }
+  // Read each event's route metadata lazily: the script may load before body.
+  function routeVersions() {
+    const data = document.body?.dataset;
+    const game = data?.wpGameVersion || document.querySelector('meta[name="weightplay-game-version"]')?.content;
+    const ui = data?.wpInterfaceVersion || document.querySelector('meta[name="weightplay-interface-version"]')?.content;
+    return {
+      game_version: /^v?\d{1,12}$/.test(game || "") ? game : undefined,
+      interface_version: /^\d{1,6}(?:\.\d{1,6})?$/.test(ui || "") ? ui : document.documentElement.dataset.wpSharedInterface || "unknown",
+    };
+  }
   function emit(name, payload) {
     if (!analyticsEnabled || config.enabled === false) return;
     try {
+      if (name === "game_complete" || name === "castle_first_clear_reward") {
+        const route = location.pathname.match(/(?:^|\/)games\/([^/]+)/i)?.[1];
+        if (route && payload.game_id === route) {
+          const versions = routeVersions();
+          if (versions.game_version) payload.game_version = versions.game_version;
+          if (/^\d{1,6}(?:\.\d{1,6})?$/.test(versions.interface_version)) payload.interface_version = versions.interface_version;
+        }
+      }
       saveLocalCount(name);
       if (googleAnalyticsEnabled() && typeof window.gtag === "function") window.gtag("event", name, payload);
       if (debug) console.info("[WonderAnalytics]", name, payload);
@@ -785,16 +803,6 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
     let restartRequested = false, inputTask = null, observedReopenKey = null;
     let keyboardKeys = new Set();
     // The shared frame can remain at v7 while a game implements a later interface.
-    // Read each event's route metadata lazily: the script may load before body.
-    function routeVersions() {
-      const data = document.body?.dataset;
-      const game = data?.wpGameVersion || document.querySelector('meta[name="weightplay-game-version"]')?.content;
-      const ui = data?.wpInterfaceVersion || document.querySelector('meta[name="weightplay-interface-version"]')?.content;
-      return {
-        game_version: /^v?\d{1,12}$/.test(game || "") ? game : undefined,
-        interface_version: /^\d{1,6}(?:\.\d{1,6})?$/.test(ui || "") ? ui : document.documentElement.dataset.wpSharedInterface || "unknown",
-      };
-    }
     const context = () => ({
       game_id: gameId, screen: screen || "none", locale, tracking_version: "2",
       time_model: mode === "state" ? "foreground_running" : "foreground_input",
