@@ -168,7 +168,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=2c7396d02dc3115b`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=7e60503aef72bc35`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -188,7 +188,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <title data-runtime-localize="off">Rettung auf der Himmelswiese – Abenteuer aus der Ich-Perspektive | WeightPlay</title>
 <meta name="description" content="Erkunde Wolkenwiesen, führe Tiere heim und stelle die Windbäume wieder her.">
 <link rel="canonical" href="https://weightplay.com/de/games/skymeadow-keeper/">
-    <script src="/src/weightplay-audio.js?wp-media=eb72bcba2ff25acf" data-wp-entry-required></script><script src="/src/game-layout-config.js?wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
+    <script src="/src/weightplay-audio.js?wp-media=1cc6889c64b0f3a2" data-wp-entry-required></script><script src="/src/game-layout-config.js?wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
 <link rel="stylesheet" href="/src/stage-selector-standard.css?wp-media=feada70a1a9f2a59" data-wp-stage-standard data-wp-entry-required=""><link rel="stylesheet" href="/src/battle-canvas-standard.css?wp-media=6bd8d284694a2c35" data-wp-battle-standard data-wp-entry-required="">
 <link rel="stylesheet" href="/src/game-page-info.css?v=i10-493baf5f681a&wp-media=2f8bc5fe09056fe6" data-wp-entry-required=""><link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-138e68a795e4&wp-media=12e773b78aadc3c4" data-wp-entry-required=""><link rel="stylesheet" href="/src/stage-rail-i9.css?wp-media=156e68153e7432b3" data-wp-entry-required=""><link rel="stylesheet" href="/src/game-ui-icons.css?v=i10-f31eced2718c&wp-media=08578acea34db389" data-wp-entry-required><link rel="stylesheet" href="/src/game-play-ui.css?v=i10-a9c0e10d90fb&wp-media=37547031fe461095" data-wp-entry-required=""><link rel="stylesheet" href="/src/interface9-shared-screens.css?v=i10-ade402c90273&wp-media=911b8d90babeac8a" data-wp-entry-required=""><link rel="stylesheet" href="/src/virtual-joystick.css?wp-media=8c5aa1cddd566468" data-wp-entry-required=""><link rel="stylesheet" href="/games/skymeadow-keeper/style.css?v=ea1e9e24b80a&amp;wp-build=32c14bb3aefa8555&wp-media=403d18c28e9fd178" data-wp-entry-required="">
 <script src="/src/wallet.js?wp-media=12395c7791872b91" data-wp-entry-required></script><script src="/src/site-config.js?wp-media=8c2b9755225d6463"></script><script src="/src/i18n.js?wp-media=ced087f05b8da8bc" data-wp-entry-required></script>
