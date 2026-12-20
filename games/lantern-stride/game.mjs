@@ -13,7 +13,9 @@ function ghostDistance(race){
   return start+(end-start)*(race.elapsed-index)/(endTime-index);
 }
 function recordDistance(race){while(race.trace.samples.length<=Math.floor(race.elapsed))race.trace.samples.push(Math.round(race.distance*10));}
-const W=window, $=id=>document.getElementById(id), store=createStore();
+const practiceRequested=location.protocol==='http:'&&['127.0.0.1','localhost','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('practice')==='1';
+let practiceAPI;
+const W=window, $=id=>document.getElementById(id), store=createStore(practiceRequested?{storage:{getItem:()=>null,setItem(){},removeItem(){}}}:{});
 const authoredSearch = {
   locale: document.head.dataset.wpSearchLocale,
   title: document.head.dataset.wpSearchTitle,
@@ -25,9 +27,9 @@ const feedback={landmark:'good',steady:'good',timing:'timingAdjust','same-foot':
 let locale=resolveLocale(),timingHint=null,ghostVisible=true;const tr=(key,vars)=>translate(locale,key,vars);
 function bestLabel(record){return record&&Number.isFinite(record.bestTime)?tr('personalBest',{time:`\u2066${record.bestTime.toFixed(1)} s\u2069`}):'';}
 function savedMessage(){const best=bestLabel(store.progress.records[selected]);return [tr('progressSaved'),best,resultReward?tr('firstClearReward'):''].filter(Boolean).join(' · ');}
-const practiceRequested=false;
+
 let entryReady=false,progressChecking=!practiceRequested,progressUnavailable=!practiceRequested&&Boolean(store.progressError);let rewardBusy=null,rewardOutstanding=progressUnavailable,rewardRecoverable=progressUnavailable,rewardUnreadable=false,unsavedRewardStages=[];
-function syncStart(){const button=$('startBtn');button.disabled=!entryReady||progressChecking||progressUnavailable;}
+function syncStart(){const button=$('startBtn');button.disabled=(practiceRequested&&!practice)||!entryReady||progressChecking||progressUnavailable;}
 function rewardNotice(){let panel=$('rewardPanel'),note=$('rewardNotice'),button=$('rewardRetryMain');if(!panel){panel=document.createElement('section');panel.id='rewardPanel';panel.style.cssText='margin:12px 0;padding:0 4px;display:flex;flex-direction:column;gap:12px';note=document.createElement('p');note.id='rewardNotice';note.setAttribute('role','status');note.style.cssText='color:var(--wp-ui-text);overflow-wrap:anywhere;line-height:1.6;padding-block:5px;margin:0';button=document.createElement('button');button.id='rewardRetryMain';button.type='button';button.style.cssText='min-height:48px;max-width:100%;white-space:normal';button.addEventListener('click',()=>void flushPendingRewards());panel.append(note,button);$('mainContent').after(panel)}const retryHadFocus=document.activeElement===button;panel.hidden=!progressChecking&&!rewardOutstanding;note.hidden=!progressChecking&&!rewardOutstanding;button.hidden=progressChecking||!rewardRecoverable;note.textContent=progressChecking?tr('progressChecking'):progressUnavailable?tr('progressUnavailableNotice'):[unsavedRewardStages.length?tr('rewardUnstoredNotice',{n:unsavedRewardStages.join(', ')}):'',rewardRecoverable?tr(rewardUnreadable?'rewardUnreadable':'rewardPendingNotice'):''].filter(Boolean).join(' ');button.textContent=tr(progressUnavailable?'retrySave':'retryReward');const progress=$('mainProgress');progress.textContent=(progressChecking?tr('progressChecking'):progressUnavailable?tr('progressUnavailableShort'):tr('stage',{n:`\u2066${highestUnlocked(store.progress)} / 60\u2069`}))+(rewardOutstanding&&!progressChecking?' ⚠':'');syncStart();if(progressChecking||rewardOutstanding)progress.setAttribute('aria-describedby','rewardNotice');else progress.removeAttribute('aria-describedby');if(retryHadFocus&&button.hidden)$('startBtn').focus();}
 async function flushPendingRewards(preferred=0){if(practiceRequested||practice)return {ok:false,reason:'practice'};if(rewardBusy){const running=rewardBusy;await running;return preferred?flushPendingRewards(preferred):undefined}rewardBusy=(async()=>{let awarded=null,awards=[];const value=await store.flushRewards(id=>{const result=id===preferred?W.WonderAnalytics?.completeStage?.(`stage-${id}`):W.WeightPlayCastle?.creditFirstClear?.('lantern-stride',`stage-${id}`);if(id===preferred)awarded=result;if(result?.credited===true)awards.push({id,result});return result},preferred);progressChecking=false;progressUnavailable=Boolean(store.progressError)||(!value.ok&&value.reason==='locks');rewardUnreadable=!value.ok&&store.error?.message==='REWARD_UNREADABLE';unsavedRewardStages=value.ok?value.unsaved:[];rewardRecoverable=!value.ok||(value.ok&&value.remaining.some(id=>!unsavedRewardStages.includes(id)));rewardOutstanding=rewardRecoverable||unsavedRewardStages.length>0;rewardNotice();if(modal==='resultPanel'&&saved&&!practiceRun){const currentAward=awards.find(entry=>entry.id===selected&&entry.result.amount===1&&['castle-block','castle-material'].includes(entry.result.currency));if(currentAward){resultReward=true;const icon=W.ShowResultGet?.('lantern-stride',true);if(icon?.isConnected)W.WeightPlayCastle?.dismissRewardNotice?.('lantern-stride')}$('saveStatus').textContent=savedMessage()+(rewardOutstanding?' · '+tr(progressUnavailable?'progressUnavailableShort':'rewardPendingShort'):'');const hadFocus=document.activeElement===$('retrySave');$('retrySave').hidden=!rewardRecoverable;$('retrySave').textContent=tr(progressUnavailable?'retrySave':'retryReward');if(hadFocus&&$('retrySave').hidden)focusModal('resultPanel')}return {...value,awarded}})();try{return await rewardBusy}finally{rewardBusy=null}}
 let relatedRenderSerial=0;
@@ -106,7 +108,7 @@ function renderManagement(){
     button.type='button';button.disabled=!unlocked||practice;button.textContent=!unlocked?tr('clearStage',{n:required}):tr(store.progress.equippedShoe===id?'inUse':'equip');
     button.addEventListener('click',async()=>{if(practice)return;const result=await store.equip(id);shoeStatusKey=result.ok?'shoeSaved':'saveSelectionFailed';$('shoeStatus').textContent=tr(shoeStatusKey);renderManagement();});card.append(art,title,text,button);return card;
   }));
-  const wallet=W.WeightPlayWallet?.read(),owned=W.WeightPlayWallet?.owns(SKU)===true;
+  const wallet=practiceRequested?null:W.WeightPlayWallet?.read(),owned=!practiceRequested&&W.WeightPlayWallet?.owns(SKU)===true;
   $('walletBalance').textContent=wallet?.available?String(wallet.diamonds):'—';$('trailBtn').textContent=owned?tr(store.progress.equippedTrail==='star'?'inUse':'equip'):tr('buy');$('trailBtn').disabled=practice||!wallet?.available;$('defaultTrail').disabled=practice;
 }
 function schedule(){if(!raf&&screen==='battle'&&race?.status==='running'&&!modal&&!document.hidden&&!settingsOpen())raf=requestAnimationFrame(tick);}
@@ -181,7 +183,12 @@ async function finish(){
 async function startStage(id,{asPractice=practice}={}){
   const serial=++startSerial;
   if(id<1||id>60)return;
-  if(asPractice)return;store.refresh();if(store.progressError){activate('main');void flushPendingRewards();return;}if(id>highestUnlocked(store.progress))return;
+  if(practiceRequested){
+    if(!asPractice||!practice||!await practiceAPI.validate()||!practice||serial!==startSerial)return;
+  }else{
+    if(asPractice)return;
+    store.refresh();if(store.progressError){activate('main');void flushPendingRewards();return;}if(id>highestUnlocked(store.progress))return;
+  }
   actionGuide?.stop();$('firstActionGuide')?.setAttribute('hidden','');document.body.classList.remove('action-teaching');
   practiceRun=asPractice;
   selected=id;activate('battle');renderer?.dispose();renderer=null;race=createRace(id,store.progress.equippedShoe);const record=store.progress.records[id];race.ghost=record?.bestTrace?{kind:'best',time:record.bestTime,trace:record.bestTrace}:record?.referenceRun?{kind:'recorded',...record.referenceRun}:null;race.ghostPosition=ghostVisible&&race.ghost?0:null;race.trace={route:race.stage.route.join(','),samples:[0]};pending=null;saved=false;
@@ -195,7 +202,7 @@ function bind(){
   $('trailBtn').addEventListener('click',async()=>{if(practice)return;if(W.WeightPlayWallet?.owns(SKU)){const result=await store.equipTrail('star',true);shopStatusKey=result.ok?'appearanceSaved':'saveSelectionFailed';$('shopStatus').textContent=tr(shopStatusKey);renderManagement();}else openModal('buyPanel');});
   $('defaultTrail').addEventListener('click',async()=>{if(practice)return;const result=await store.equipTrail('default',true);shopStatusKey=result.ok?'appearanceSaved':'saveSelectionFailed';$('shopStatus').textContent=tr(shopStatusKey);renderManagement();});
   $('cancelBuy').addEventListener('click',()=>{if(!purchaseBusy)closeModal();});$('confirmBuy').addEventListener('click',async()=>{
-    if(practice||purchaseBusy)return;purchaseBusy=true;const serial=++purchaseSerial,button=$('confirmBuy'),cancel=$('cancelBuy');button.disabled=true;cancel.disabled=true;
+    if(practiceRequested||purchaseBusy)return;purchaseBusy=true;const serial=++purchaseSerial,button=$('confirmBuy'),cancel=$('cancelBuy');button.disabled=true;cancel.disabled=true;
     let result;try{result=await W.WeightPlayWallet?.purchasePermanent(SKU,10)||{ok:false,reason:'unavailable'};}catch{result={ok:false,reason:'unavailable'};}
     finally{purchaseBusy=false;button.disabled=false;cancel.disabled=false;}
     if(serial!==purchaseSerial||screen!=='stage')return;if(modal==='buyPanel')closeModal();
@@ -242,6 +249,19 @@ async function boot(){
   guideReplay.addEventListener('click',async()=>{closeModal();await startStage(1,{asPractice:practiceRun});if(race?.stage.id===1){actionGuide.start({replay:true});schedule();}});$('helpClose').after(guideReplay);
   W.addEventListener('wonder:locale-change',()=>{guideReplay.textContent=`↻ ${tr('replay')} · ${tr('helpTitle')}`;actionGuide.refresh();});
   bind();activate('main');localize();void flushPendingRewards();W.addEventListener('weightplay:castle-ready',()=>{if(screen==='main')void flushPendingRewards()});W.addEventListener('focus',()=>{if(screen==='main')void flushPendingRewards()});const props=new Image();props.src=new URL('assets/props.webp?wp-media=14713e3eda26a0d3',import.meta.url).href;await Promise.all([$('poster').decode(),props.decode()]);W.WeightPlayGameEntryLoader?.assetProgress(2,2);entryReady=true;syncStart();W.WeightPlayGameEntryLoader?.ready();
+  if(practiceRequested){
+    practiceAPI=(await import('/src/game-local-practice.mjs?wp-media=070e1f0cf7e3c9ed')).LocalPractice;
+    await practiceAPI.register({
+      gameId:'lantern-stride',stageIds:STAGES.map(stage=>stage.id),
+      enable(enabled){
+        practice=enabled;syncStart();
+        const badge=document.querySelector('[data-wp-local-practice]');
+        if(badge)Object.assign(badge.style,{top:'0',padding:'0 4px',lineHeight:'11px'});
+        if(!enabled){++startSerial;activate('main');}
+      },
+      startStage:id=>startStage(Number(id),{asPractice:true})
+    });
+  }
 }
 if(['localhost','127.0.0.1','[::1]'].includes(location.hostname))W.__lanternStrideRenderMetrics=()=>renderer?.info()||null;
 boot().catch(error=>{console.error(error);W.WeightPlayGameEntryLoader?.fail?.('load');});
