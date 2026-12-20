@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja" dir="ltr" data-wp-official-name data-wp-entry-renderer="localize.mjs?wp-media=dc6544931fad6eba#renderEntry" data-wp-publication-locale-completion data-wp-shared-entry="9" data-wp-entry-poster="/games/switchrail-striker/assets/cover.webp?wp-media=f9b0c6cd46948b5e" class="wp-frame-main-flow" data-wp-shared-interface="7" data-wp-entry-initial="1" data-wp-game-entry-loader-active="true">
+<html lang="ja" dir="ltr" data-wp-official-name data-wp-entry-renderer="localize.mjs?wp-media=26652ea4a23dfa89#renderEntry" data-wp-publication-locale-completion data-wp-shared-entry="9" data-wp-entry-poster="/games/switchrail-striker/assets/cover.webp?wp-media=f9b0c6cd46948b5e" class="wp-frame-main-flow" data-wp-shared-interface="7" data-wp-entry-initial="1" data-wp-game-entry-loader-active="true">
 <head data-wp-search-copy="2.0" data-wp-search-locale="ja" data-wp-search-title="レール切替の剣士 – アクションゲーム | WeightPlay" data-wp-search-name="レール切替の剣士"><meta charset="utf-8"><meta name="weightplay-game-version" content="v8"><meta name="weightplay-interface-version" content="11"><!-- wp-entry-initial-head:start --><style data-wp-game-entry-loader-style="true" data-wp-game-entry-loader-style-ready="true">.wp-game-entry-loader {
   /* One loading palette, independent of lobby/game theme variables. */
   --wp-loading-card: rgb(14 27 46 / 96%);
@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=0037704e7256293b`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=c4ffda266a6b651b`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -189,7 +189,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <!-- rail-meta:start -->
 <title data-runtime-localize="off">レール切替の剣士 – アクションゲーム | WeightPlay</title>
 <meta name="robots" content="index,follow">
-<meta name="description" content="レールを飛び移って機械の攻撃をかわし、反対側から攻撃して工房の出口を開こう。">
+<meta name="description" content="レールを飛び移って攻撃をかわし、同じレールの機械に近づいて反撃しよう。">
 <link rel="canonical" href="https://weightplay.com/ja/games/switchrail-striker/">
 <link rel="alternate" hreflang="en" href="https://weightplay.com/en/games/switchrail-striker/">
 <link rel="alternate" hreflang="zh-Hant" href="https://weightplay.com/zh-tw/games/switchrail-striker/">
@@ -208,39 +208,40 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WeightPlay">
 <meta property="og:title" content="レール切替の剣士 – アクションゲーム | WeightPlay">
-<meta property="og:description" content="レールを飛び移って機械の攻撃をかわし、反対側から攻撃して工房の出口を開こう。">
+<meta property="og:description" content="レールを飛び移って攻撃をかわし、同じレールの機械に近づいて反撃しよう。">
 <meta property="og:url" content="https://weightplay.com/ja/games/switchrail-striker/">
 <meta property="og:image" content="https://weightplay.com/games/switchrail-striker/assets/cover.webp?wp-media=f9b0c6cd46948b5e">
 <meta property="og:video" content="https://weightplay.com/assets/previews/switchrail-striker-battle.webm">
 <meta property="og:video:type" content="video/webm">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="レール切替の剣士 – アクションゲーム | WeightPlay">
-<meta name="twitter:description" content="レールを飛び移って機械の攻撃をかわし、反対側から攻撃して工房の出口を開こう。">
+<meta name="twitter:description" content="レールを飛び移って攻撃をかわし、同じレールの機械に近づいて反撃しよう。">
 <meta name="twitter:image" content="https://weightplay.com/games/switchrail-striker/assets/cover.webp?wp-media=f9b0c6cd46948b5e">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"レール切替の剣士","url":"https://weightplay.com/ja/games/switchrail-striker/","description":"レールを飛び移って機械の攻撃をかわし、反対側から攻撃して工房の出口を開こう。","image":"https://weightplay.com/games/switchrail-striker/assets/cover.webp?wp-media=f9b0c6cd46948b5e","inLanguage":"ja","genre":["アクションゲーム","レール切替アクション"],"gamePlatform":"Web browser","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"WeightStudio","url":"https://weightplay.com"},"audience":{"@type":"PeopleAudience","audienceType":"General players"}},{"@type":"FAQPage","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"最初の一撃","acceptedAnswer":{"@type":"Answer","text":"ヤマネコのそばの機械を攻撃しよう。"}},{"@type":"Question","name":"いつレールを移れる？","acceptedAnswer":{"@type":"Answer","text":"光る切替機のそばで警告バーが消える直前にレールを移ろう。着地後も攻撃を押し続けると、敵が射程に入るまで反撃を待つ。自分で空振りすると反撃を失う。"}},{"@type":"Question","name":"操作とルール","acceptedAnswer":{"@type":"Answer","text":"A/D または左右キーで移動、J またはスペースで攻撃、K または上キーでレール移動。タッチ操作はレール下の4ボタン。"}},{"@type":"Question","name":"星と装備","acceptedAnswer":{"@type":"Answer","text":"体力満タンでクリアすると星3つ。攻撃を1回以上かわし、体力4以上でクリアしても星3つです。ステージ5・15・30で道具が解放され、再挑戦でも装備できます。"}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"レール切替の剣士","url":"https://weightplay.com/ja/games/switchrail-striker/","description":"レールを飛び移って攻撃をかわし、同じレールの機械に近づいて反撃しよう。","image":"https://weightplay.com/games/switchrail-striker/assets/cover.webp?wp-media=f9b0c6cd46948b5e","inLanguage":"ja","genre":["アクションゲーム","レール切替アクション"],"gamePlatform":"Web browser","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"WeightStudio","url":"https://weightplay.com"},"audience":{"@type":"PeopleAudience","audienceType":"General players"}},{"@type":"FAQPage","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"最初の一撃","acceptedAnswer":{"@type":"Answer","text":"ヤマネコのそばの機械を攻撃しよう。"}},{"@type":"Question","name":"いつレールを移れる？","acceptedAnswer":{"@type":"Answer","text":"光る切替機のそばで警告バーが消える直前にレールを移ろう。着地後も攻撃を押し続けると、敵が射程に入るまで反撃を待つ。自分で空振りすると反撃を失う。"}},{"@type":"Question","name":"操作とルール","acceptedAnswer":{"@type":"Answer","text":"A/D または左右キーで移動、J またはスペースで攻撃、K または上キーでレール移動。タッチ操作はレール下の4ボタン。"}},{"@type":"Question","name":"星と装備","acceptedAnswer":{"@type":"Answer","text":"体力満タンでクリアすると星3つ。攻撃を1回以上かわし、体力4以上でクリアしても星3つです。ステージ5・15・30で道具が解放され、再挑戦でも装備できます。"}}]}]}</script>
 <!-- rail-meta:end -->
-  <link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-2c486c976503&wp-media=12e773b78aadc3c4" data-wp-entry-required="">
+  <link rel="preload" as="fetch" href="/assets/audio/sfx/game/start.mp3" crossorigin="anonymous">
+  <link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-88aea3692c0b&wp-media=6d9e5d0945123bd6" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-page-info.css?wp-media=2f8bc5fe09056fe6" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-play-ui.css?wp-media=37547031fe461095" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-ui-theme.css?wp-media=fcf833e9b1c24851" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/interface9-shared-screens.css?wp-media=911b8d90babeac8a" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-ui-icons.css?wp-media=08578acea34db389" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/tutorial.css?wp-media=29f5bae8c10b8e32" data-wp-entry-required="">
-  <link rel="stylesheet" href="/games/switchrail-striker/style.css?v=bc12ef8dbd72&amp;wp-build=09bec511aae3fe6f&wp-media=6b9afcf02f17dced" data-wp-entry-required="">
+  <link rel="stylesheet" href="/games/switchrail-striker/style.css?v=44c390340d3b&amp;wp-build=469ddbe97ba13cd9&wp-media=1df8ab20ffbf486b" data-wp-entry-required="">
   <script src="/src/game-title-registry.js?wp-media=e14b1522ee13740e" data-wp-game-title-registry></script>
   <script src="/src/game-layout-config.js?wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
-  <script src="/src/weightplay-audio.js?wp-media=1434bf6592dfe8ee" data-wp-entry-required></script>
+  <script src="/src/weightplay-audio.js?wp-media=835ffbc793863992" data-wp-entry-required></script>
   <script src="/src/game-official-name.js?v=20261111-search20&wp-media=3ef36a4903118daa"></script>
-  <script src="/src/site-config.js?wp-media=e2ef3e19ebb4c001" data-wp-entry-required></script>
+  <script src="/src/site-config.js?wp-media=522d72c7cf3fc932" data-wp-entry-required></script>
   <script src="/src/i18n.js?wp-media=ced087f05b8da8bc" data-wp-entry-required></script>
   <script src="/src/wallet.js?wp-media=12395c7791872b91" data-wp-entry-required></script>
-  <script src="/src/weightplay-castle.js?wp-media=befb6bad9a7f6d0a" data-wp-entry-required></script>
-  <script src="/src/analytics.js?wp-media=748b0c2273e2d030"></script>
+  <script src="/src/weightplay-castle.js?wp-media=95e6fdca897a68df" data-wp-entry-required></script>
+  <script src="/src/analytics.js?wp-media=39a785c1ab6ca2e1"></script>
   <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=27eecb53e3c92a3d"></script>
   <script src="/src/i18n-ja.js?v=20260719-ja1&wp-media=a912aae3bcbffe60"></script>
   <link rel="icon" type="image/webp" sizes="32x32" href="/assets/favicon-32.png.webp?v=20260702-logo1&wp-media=74773e502a884543">
 </head>
-<body class="wp-frame-main-active" data-screen="main" data-game-id="switchrail-striker" data-wp-game-id="switchrail-striker" data-wp-game-version="v8" data-wp-interface-version="11" data-game-audience="general"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="レール切替の剣士" data-state="loading" data-error-title="ゲームを読み込めませんでした" data-error-message="一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">レール切替の剣士を読み込み中…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="レール切替の剣士を読み込み中…" aria-valuetext="レール切替の剣士を読み込み中…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">再試行</button><a class="wp-game-entry-loader-button" href="/ja/">ロビーに戻る</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。 <a href="/ja/">ロビーに戻る</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-fd37493d95a8&wp-media=e2ef3e19ebb4c001" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+<body class="wp-frame-main-active" data-screen="main" data-game-id="switchrail-striker" data-wp-game-id="switchrail-striker" data-wp-game-version="v8" data-wp-interface-version="11" data-game-audience="general"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="レール切替の剣士" data-state="loading" data-error-title="ゲームを読み込めませんでした" data-error-message="一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">レール切替の剣士を読み込み中…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="レール切替の剣士を読み込み中…" aria-valuetext="レール切替の剣士を読み込み中…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">再試行</button><a class="wp-game-entry-loader-button" href="/ja/">ロビーに戻る</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。 <a href="/ja/">ロビーに戻る</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-fd37493d95a8&wp-media=522d72c7cf3fc932" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
   <div id="gameFrame" data-wp-frame-root data-wp-stage-tools data-wp-entry-root="" data-wp-frame="2">
     <div id="mainGroup">
       <section id="mainScreen" data-wp-frame-scene="main">
@@ -251,18 +252,18 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
         <section id="mainHero" data-wp-frame-content="main">
           <img id="cover" width="1254" height="1254" src="/games/switchrail-striker/assets/cover.webp?wp-media=f9b0c6cd46948b5e" alt="レール切替の剣士" data-wp-frame-poster="" data-wp-interface7-poster="true" fetchpriority="high">
           <div data-wp-frame-copy="">
-            <p id="description" data-wp-frame-summary="">レールを飛び移って機械の攻撃をかわし、反対側から攻撃して工房の出口を開こう。</p>
+            <p id="description" data-wp-frame-summary="" data-word="description">レールを飛び移って攻撃をかわし、同じレールの機械に近づいて反撃しよう。</p>
             <p id="mainProgress" data-wp-frame-progress=""></p>
             <button id="startBtn" type="button" data-wp-main-start data-wp-frame-action="primary" data-wp-icon="attack" class="wp-icon-leading" data-word="start" disabled>開始</button>
           </div>
         </section>
       </section>
-      <section id="guideContent" class="game-page-info game-page-info-static" data-wp-game-guide data-wp-guide-renderer="localize.mjs?wp-media=dc6544931fad6eba#renderGuide" data-wp-entry-guide="" data-wp-preserve-static-guide aria-labelledby="guideTitle">
+      <section id="guideContent" class="game-page-info game-page-info-static" data-wp-game-guide data-wp-guide-renderer="localize.mjs?wp-media=26652ea4a23dfa89#renderGuide" data-wp-entry-guide="" data-wp-preserve-static-guide aria-labelledby="guideTitle">
         <h2 id="guideTitle" data-word="guide">遊び方</h2>
         <article class="game-info-section"><h3 data-word="goal">目標</h3><p data-word="goalText" data-wp-intro-faq-source>機械を止めて、光った出口へ向かおう。</p></article>
-        <article class="game-info-section"><h3 data-word="how">最初の一撃</h3><p data-word="howText">ヤマネコのそばの機械を攻撃しよう。</p></article>
-        <article class="game-info-section"><h3 data-word="rules">操作とルール</h3><p data-word="rulesText">A/D または左右キーで移動、J またはスペースで攻撃、K または上キーでレール移動。タッチ操作はレール下の4ボタン。</p></article>
-        <article class="game-info-section"><h3 data-word="finish">星と装備</h3><p data-word="finishText">体力満タンでクリアすると星3つ。攻撃を1回以上かわし、体力4以上でクリアしても星3つです。ステージ5・15・30で道具が解放され、再挑戦でも装備できます。</p></article>
+        <article class="game-info-section"><h3 data-word="how">最初の一撃</h3><p data-word="howText">ヤマネコのそばの機械を攻撃しよう。</p><p data-word="guideTactics">ステージ１では銅色のレールに立ったまま、右にいる機械に向かって攻撃ボタンを押し続けます。レンチブレードの一撃で機械の体力が三つから一つに減ります。もう一振りして停止させたら、青いレールの出口が光るのを確かめましょう。銅色のレールを右端まで走ると出口の手前で行き止まりになります。光る切り替え地点で青いレールに移り、右へ進んでください。ステージ３は右端から出発します。ステージ４では機械と出口が別のレールにあるので、戦う前に帰りの切り替え地点を決めておくと安心です。</p></article>
+        <article class="game-info-section"><h3 data-word="rules">操作とルール</h3><p data-word="rulesText">A/D または左右キーで移動、J またはスペースで攻撃、K または上キーでレール移動。タッチ操作はレール下の4ボタン。</p><p data-word="guideRecovery">警告のバーが短くなったところで、狙われたレールから飛び移りましょう。敵が攻撃した瞬間に、攻撃の届く位置で元のレールから移動中なら、二秒間反撃のチャンスがあります。早く飛ぶと攻撃は避けられても反撃の機会を逃すことがあります。着地したら、同じレールの敵に近づいてから攻撃しましょう。空振りすると反撃の機会を失います。反撃が最初に当たった一体には追加で二点のダメージが入ります。被弾直後の短い無敵時間に危険な場所を離れ、プレス機の赤い範囲から出ましょう。修理アイテムのある面では、体力が減ったときに同じレールで拾うと一つ回復します。五つの体力がなくなると失敗です。再挑戦すると体力が満タンに戻ります。</p></article>
+        <article class="game-info-section"><h3 data-word="finish">星と装備</h3><p data-word="finishText">体力満タンでクリアすると星3つ。攻撃を1回以上かわし、体力4以上でクリアしても星3つです。ステージ5・15・30で道具が解放され、再挑戦でも装備できます。</p><p data-word="guideTools">ステージ選択画面で装備を切り替えられます。ステージ５をクリアしたらジャンプブレードを装備してステージ４へ戻り、機械の横に着地してみてください。刃を振る前に敵の体力が二つ減ります。ステージ１５で手に入る鍛造ハンマーは正面の装甲を貫きます。振りが遅いので、敵が攻撃を終えてから近づきましょう。ステージ３０をクリアしたらアークブレードを試せます。同じレールの二体が間合いに入れば一振りで両方を攻撃できます。ダイヤ六個で買える信号作業服は見た目だけが変わります。</p><p data-word="guideSave">通常プレイで初めてクリアしてブロックを獲得すると、リザルトの隅にキューブが表示されます。ステージカードのキューブに色がついていれば取得済みです。再挑戦で星の記録を伸ばせますが、ブロックは各面一個までです。最高の星数と進行状況、装備はこのブラウザーに保存されます。保存に失敗したらサイトの保存設定を確認してください。サイトデータを削除したり端末を変えたりすると、続きから遊べない場合があります。</p></article>
         <!-- rail-guide:start -->
 <section class="game-info-section game-info-related-section" data-wp-guide-related-interface="9"><h3>関連ゲーム</h3><div class="game-info-related-cards"><a class="game-info-related-card" data-game-id="shadow-wolf" data-wp-related-id="shadow-wolf" href="/ja/games/shadow-wolf/"><span class="game-info-related-poster"><img src="/assets/shadow-wolf-cover.webp?wp-media=7e70b6e62f436715" alt="" loading="lazy" width="96" height="96"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">影狼伝説</strong></span></a><a class="game-info-related-card" data-game-id="floatbridge-traverse" data-wp-related-id="floatbridge-traverse" href="/ja/games/floatbridge-traverse/"><span class="game-info-related-poster"><img src="/games/floatbridge-traverse/assets/cover.webp?wp-media=e2af8d9cb317a1b1" alt="" loading="lazy" width="96" height="96"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">ゆれる橋の配達</strong></span></a><a class="game-info-related-card" data-game-id="axle-circuit" data-wp-related-id="axle-circuit" href="/ja/games/axle-circuit/"><span class="game-info-related-poster"><img src="/games/axle-circuit/assets/cover.webp?wp-media=235080de9c046c54" alt="" loading="lazy" width="96" height="96"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">リベット車闘技</strong></span></a></div></section>
 <article class="game-info-section game-info-faq"><h3>よくある質問</h3><dl><dt>最初の一撃</dt><dd>ヤマネコのそばの機械を攻撃しよう。</dd><dt>いつレールを移れる？</dt><dd>光る切替機のそばで警告バーが消える直前にレールを移ろう。着地後も攻撃を押し続けると、敵が射程に入るまで反撃を待つ。自分で空振りすると反撃を失う。</dd><dt>操作とルール</dt><dd>A/D または左右キーで移動、J またはスペースで攻撃、K または上キーでレール移動。タッチ操作はレール下の4ボタン。</dd><dt>星と装備</dt><dd>体力満タンでクリアすると星3つ。攻撃を1回以上かわし、体力4以上でクリアしても星3つです。ステージ5・15・30で道具が解放され、再挑戦でも装備できます。</dd></dl></article>
@@ -299,7 +300,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
         </div>
       </main>
       <section id="resultPanel" data-wp-battle-substate="result" role="dialog" aria-labelledby="resultTitle" aria-modal="true" hidden>
-        <div id="resultCard" class="rail-card wp-result-art" data-wp-result-card>
+        <div id="resultCard" data-outcome="" class="rail-card wp-result-art" data-wp-result-card>
           <h2 id="resultTitle"></h2><p id="resultText"></p><p id="resultNotice"></p>
           <div class="result-actions">
             <button id="resultMap" data-wp-frame-action="secondary" data-wp-icon="map" class="wp-icon-leading" data-word="stages">ステージ</button>
@@ -318,8 +319,8 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
   <script src="/src/game-play-ui.js?wp-media=f5f773e2e7f9cda4" data-wp-entry-required=""></script>
   <script src="/src/battle-canvas-standard.js?wp-media=37647c6d935eb751" data-wp-entry-required=""></script>
-  <script src="/src/game-screen-frame.js?v=entry-initial-19ecd7a11c8c-search20-geo-access-retained&wp-media=e2ef3e19ebb4c001" data-wp-entry-required=""></script>
+  <script src="/src/game-screen-frame.js?v=entry-initial-19ecd7a11c8c-search20-geo-access-retained&wp-media=522d72c7cf3fc932" data-wp-entry-required=""></script>
   <script src="/src/tutorial.js?wp-media=caae0c7fd546ac7d" data-wp-entry-required=""></script>
-  <script type="module" src="/games/switchrail-striker/game.mjs?v=211c3d2955ca&amp;wp-build=27d854a19914cd5e&wp-media=8335229647787b12" data-wp-entry-required=""></script>
+  <script type="module" src="/games/switchrail-striker/game.mjs?v=6fcdc300fae2&amp;wp-build=85fa78f8d744b565&wp-media=643c373b0dd27e8b" data-wp-entry-required=""></script>
 </body>
 </html>

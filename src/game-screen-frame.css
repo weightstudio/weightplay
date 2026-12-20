@@ -2234,6 +2234,14 @@ html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) dialog:modal {
       }
     }
     @media (max-height: 500px) { --wp-result-height: 48px; }
+    @media (orientation: landscape) and (max-height: 500px) {
+      &[data-wp-result-layout="win"]:has(> [data-wp-result-get-icon]) [data-wp-result-slot="title"] {
+        /* Keep the fade and star together, clear of the 30px first-win cube. */
+        padding-right: min(49%, 1.35 * var(--wp-result-height) + 34px) !important;
+        background-position: right 34px center !important;
+        background-repeat: no-repeat !important;
+      }
+    }
     @media (forced-colors: active) {
       &, & [data-wp-result-slot="title"] {
         background: Canvas !important;
