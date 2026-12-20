@@ -3691,9 +3691,65 @@ window.addEventListener("pageshow", (event) => {
   recentGameIds = nextRecent;
   renderLobbyContent();
 });
+// A separate, inert foreground keeps the poster, links and hall crossfade intact.
+function setupLobbyScenery() {
+  const hero = document.querySelector(".lobby-hero");
+  if (!hero) return;
+  const scene = document.createElement("div");
+  scene.className = "lobby-scenery";
+  scene.setAttribute("aria-hidden", "true");
+  scene.innerHTML = `
+    <i class="scene-beams"></i>
+    <i class="scene-cloud"></i>
+    <i class="scene-ace"></i>`;
+  for (let index = 0; index < 14; index++) {
+    const mote = document.createElement("i");
+    mote.className = "scene-mote";
+    mote.style.insetInlineStart = (53 + (index * 19) % 43) + "%";
+    mote.style.top = (8 + (index * 37) % 90) + "%";
+    mote.style.animationDelay = -(index * 1.37) + "s";
+    mote.style.animationDuration = (4 + index % 5) + "s";
+    scene.append(mote);
+  }
+  hero.append(scene);
+  const mist = document.createElement("div");
+  mist.className = "lobby-mist";
+  mist.setAttribute("aria-hidden", "true");
+  document.body.append(mist);
+
+  let visible = true;
+  function syncPlayback() {
+    scene.classList.toggle("paused", !visible || document.hidden);
+    mist.classList.toggle("paused", document.hidden);
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncPlayback();
+    }).observe(hero);
+  }
+  document.addEventListener("visibilitychange", syncPlayback);
+  syncPlayback();
+
+  const motion = matchMedia("(prefers-reduced-motion: no-preference) and (forced-colors: none)");
+  document.addEventListener("pointerdown", event => {
+    if (!motion.matches || !event.isPrimary || event.button !== 0 || event.target.closest(".favorite-toggle")) return;
+    const card = event.target.closest(".game-card.playable, .hero-game-card.playable, .spotlight-game");
+    if (!card) return;
+    const burst = document.createElement("i");
+    burst.className = "lobby-tap-sparks";
+    burst.setAttribute("aria-hidden", "true");
+    burst.style.left = event.clientX + "px";
+    burst.style.top = event.clientY + "px";
+    document.body.append(burst);
+    setTimeout(() => burst.remove(), 460);
+  }, { passive: true });
+}
+
 setupKidsLobbyPresentation();
 setupResponsiveLobbyPresentation();
 renderLobby();
+setupLobbyScenery();
 loadGameStats();
 if (!document.querySelector('[data-wp-game-entry-loader-bootstrap="true"]')) {
   const entryLoaderScript = document.createElement("script");

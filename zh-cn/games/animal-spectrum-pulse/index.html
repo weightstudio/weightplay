@@ -168,7 +168,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=810a0d56c0dd622d`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=a07e4cfc6707a312`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -185,10 +185,10 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     <title data-runtime-localize="off">连锁射击 – 连锁爆破射击 | WeightPlay</title>
 
     <base href="/games/animal-spectrum-pulse/" />
-    <script src="../../src/weightplay-audio.js?v=d56f2f7fc8d4&wp-media=1cc6889c64b0f3a2"></script>
+    <script src="../../src/weightplay-audio.js?v=d56f2f7fc8d4&wp-media=12c4e0b699b66864"></script>
   <script src="../../src/game-layout-config.js?v=20260919-banner1&wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
 
-  <meta name="weightplay-game-version" content="v36">
+  <meta name="weightplay-game-version" content="v37">
   <meta name="weightplay-interface-version" content="11">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="index,follow" />
@@ -222,7 +222,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     <link rel="icon" href="../../assets/weightplay-logo.png.webp?wp-media=f20dea6b0fa26c33">
   <link rel="stylesheet" href="../../src/loading-screen.css?v=20261017-shared-dark-loader1&wp-media=9845816ae68b0b2f" data-wp-entry-required="">
   <link rel="stylesheet" href="../../src/game-page-info.css?v=20261014-guide-related-i9-v1&wp-media=2f8bc5fe09056fe6" data-wp-entry-required="">
-  <link rel="stylesheet" href="style.css?v=f02fff738fca&amp;wp-build=6b8a9032f0b030e8&wp-media=837bf85de6a9ec14" data-wp-entry-required="">
+  <link rel="stylesheet" href="style.css?v=5b72227690d6&amp;wp-build=46862cfc7f9bc670&wp-media=13118ccd23cbb95d" data-wp-entry-required="">
   <script src="/src/interface7-poster-registry.js?v=20261013-spectrum-v22&wp-media=0fda6fa63452cdcc"></script>
 <link rel="stylesheet" href="/src/virtual-joystick.css?v=1.0.0&wp-media=8c5aa1cddd566468" data-wp-entry-required="">
 <link rel="stylesheet" href="/games/animal-spectrum-pulse/combat.css?v=3e345ba6e33a&amp;wp-build=28265f7b4b5b260b&wp-media=9f00586778fc20fd" data-wp-entry-required="">
@@ -232,7 +232,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <link rel="stylesheet" href="/src/game-ui-theme.css?v=i10-7d95604542e9&wp-media=fcf833e9b1c24851" data-wp-entry-required=""><link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-2c486c976503&wp-media=12e773b78aadc3c4" data-wp-entry-required=""><link rel="stylesheet" href="/src/interface9-shared-screens.css?v=i10-ade402c90273&wp-media=911b8d90babeac8a" data-wp-entry-required=""><link rel="stylesheet" href="/src/game-ui-icons.css?v=30793032380e&wp-media=08578acea34db389" data-wp-entry-required=""><link rel="stylesheet" href="/src/tutorial.css?v=20261107-action-guide-v1&wp-media=29f5bae8c10b8e32" data-wp-entry-required="">  <meta name="twitter:image" content="https://weightplay.com/assets/interface7-redrawn/animal-spectrum-pulse.webp?v=20261013-spectrum-v21&wp-media=a7d00916b1490d3a" /><style data-wp-name-layout>html[data-wp-official-name] body [data-wp-frame="2"] [data-wp-frame-title],html[data-wp-official-name] .wp-main-shell-header :is(.wp-shell-main-title,.wp-generated-main-title,[data-wp-game-title]),html[data-wp-official-name] .wp-shell-main-title[data-wp-game-title]{white-space:normal!important;overflow-wrap:anywhere!important;font-size:clamp(14px,3.4vw,20px)!important;line-height:1.15!important}</style>
 <script defer src="/src/game-official-name.js?v=20260908-approved-game-names1-search20&wp-media=3ef36a4903118daa"></script>
 </head>
-  <body data-tutorial-owner="action-guide" data-screen="main" data-wp-game-id="animal-spectrum-pulse" data-wp-game-version="v36" data-wp-interface-version="11" data-wp-combined-sound="true" data-wp-game-owned-guide class="wp-frame-main-active"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="连锁射击" data-state="loading" data-error-title="游戏载入失败" data-error-message="部分游戏资源无法载入。请重试或返回大厅。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">正在载入连锁射击…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="正在载入连锁射击…" aria-valuetext="正在载入连锁射击…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">重试</button><a class="wp-game-entry-loader-button" href="/zh-cn/">返回大厅</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>部分游戏资源无法载入。请重试或返回大厅。 <a href="/zh-cn/">返回大厅</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-6bddf22c9cfa&wp-media=8c2b9755225d6463" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+  <body data-tutorial-owner="action-guide" data-screen="main" data-wp-game-id="animal-spectrum-pulse" data-wp-game-version="v37" data-wp-interface-version="11" data-wp-combined-sound="true" data-wp-game-owned-guide class="wp-frame-main-active"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="连锁射击" data-state="loading" data-error-title="游戏载入失败" data-error-message="部分游戏资源无法载入。请重试或返回大厅。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">正在载入连锁射击…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="正在载入连锁射击…" aria-valuetext="正在载入连锁射击…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">重试</button><a class="wp-game-entry-loader-button" href="/zh-cn/">返回大厅</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>部分游戏资源无法载入。请重试或返回大厅。 <a href="/zh-cn/">返回大厅</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-6bddf22c9cfa&wp-media=8c2b9755225d6463" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
   <span id="loadingPanel" aria-hidden="true" data-wp-entry-readiness-sentinel></span>
   <div id="gameRoot" data-wp-stage-tools data-wp-frame-root data-wp-frame="2" data-wp-entry-root="">
   <div id="mainGroup" class="main-group" data-wp-frame-scene="main">
@@ -324,18 +324,18 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <script src="locales.js?v=entry-initial-6ad34ca0901d&amp;wp-build=ee7df9c1f4feba56&wp-media=f7833ad451ca3544"></script>
 <script src="../../src/wallet.js?wp-media=12395c7791872b91"></script>
   <script src="/src/virtual-joystick.js?v=1.1.0&wp-media=a0e51d6ddb948807"></script>
-<script src="/games/animal-spectrum-pulse/combat.js?v=f0acbb8425da&amp;wp-build=50922cc317531e55&wp-media=2d7c0e1685073784" data-wp-entry-required=""></script>
-<script src="/games/animal-spectrum-pulse/combat-view.js?v=c8c764b92d6e&amp;wp-build=66cedeed7342690f&wp-media=a16dd6f64f810a4a" data-wp-entry-required=""></script>
-<script src="/games/animal-spectrum-pulse/combat-locales.js?v=entry-initial-1af38439d532-search20-combat-intro&amp;wp-build=f6238b1e495e7626&wp-media=3ec077d25e77a037" data-wp-entry-required=""></script>
+<script src="/games/animal-spectrum-pulse/combat.js?v=1b47590973f0&amp;wp-build=39da87cdac8e3ff4&wp-media=9ea37167aeef0683" data-wp-entry-required=""></script>
+<script src="/games/animal-spectrum-pulse/combat-view.js?v=d5aa37bc4990&amp;wp-build=358700dfc85e39fc&wp-media=9981a666946dd667" data-wp-entry-required=""></script>
+<script src="/games/animal-spectrum-pulse/combat-locales.js?v=b4c331708e40&amp;wp-build=eb2029d7afde09a6&wp-media=9880bc838c30fb8b" data-wp-entry-required=""></script>
 <script src="../../src/stage-rail-i9.js?v=i10-a1032a85ebac&wp-media=e99a07b236d031d2"></script>
 <script src="../../src/game-play-ui.js?v=acaa4652983e&wp-media=f5f773e2e7f9cda4" data-wp-entry-required=""></script>
 <script src="../../src/battle-canvas-standard.js?v=20261016-battle-canvas-i9&wp-media=37647c6d935eb751" data-wp-entry-required=""></script>
 <script src="../../src/game-screen-frame.js?v=i10-e13c8d45d410-search20-geo-access-retained&wp-media=8c2b9755225d6463" data-wp-entry-required=""></script>
-<script src="stage-config.js?v=983209e40fdc&amp;wp-build=6f73c0fe4aacef00&wp-media=f87979bd3fcc2ddd"></script>
+<script src="stage-config.js?v=d26fb8aee666&amp;wp-build=0801932d57a9c8e1&wp-media=8e92cb1c39cb9c67"></script>
 <script src="frame.js?v=518743ef3ae1&amp;wp-build=54eaa21a3e6b9b91&wp-media=5f5affb6e2392805" data-wp-entry-required=""></script>
 <script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required=""></script>
 <script src="/games/animal-spectrum-pulse/teaching-copy.js?v=entry-initial-d56b4af227e9&amp;wp-build=e0c4b7db5d3ecb9e&wp-media=2ddea43a75b0e330" data-wp-entry-required=""></script>
-<script src="game.js?v=902605aebd26&amp;wp-build=7a1b80e129f1f594&wp-media=7fabe9891a088319" data-wp-entry-required=""></script>
+<script src="game.js?v=7dc003e10662&amp;wp-build=18c76f396ec2e572&wp-media=360a5b2e61e92cfb" data-wp-entry-required=""></script>
   <script src="../../src/game-page-info.js?v=20260908-approved-game-names1-search20-snippets-names-guide-tags2-search20-mechanics-search20-related-geo-access-retained&wp-media=65033c5bec160082" charset="utf-8"></script>
   <script src="../../src/edge-guard.js?v=20260730-edge-history2&wp-media=e0d626d81f6288a4"></script>
 </body>

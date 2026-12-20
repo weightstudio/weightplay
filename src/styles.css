@@ -9376,3 +9376,150 @@ select,
 .lobby-page .wpc-entry-arrow { text-align: center; font: 700 24px/1 system-ui, sans-serif; }
 .lobby-page [data-weightplay-collection-entry] > button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .lobby-page [data-weightplay-collection-entry] > button:active { filter: brightness(1.14); }
+
+/* Shared lobby scenery. The hall snapshot freezes computed styles on elements. */
+.lobby-scenery, .lobby-mist { display: none; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .lobby-page { --mote: #81faff; --sun: #fff1a0; }
+  .lobby-page[data-game-hall="tabletop"] { --mote: #ffdc82; --sun: #ffb149; }
+  .lobby-page[data-game-hall="topics"] { --mote: #ff9459; --sun: #ff6787; }
+  .lobby-page[data-game-hall="first-person"] { --mote: #a2fff1; --sun: #3affeb; }
+  .kids-lobby-page { --mote: #fffca2; --sun: #fffaca; }
+  .lobby-scenery {
+    display: block; position: absolute; inset: 0; z-index: 4;
+    overflow: hidden; border-radius: inherit; contain: strict;
+  }
+  .lobby-scenery > * { position: absolute; }
+  .scene-beams {
+    inset: -12% 0; opacity: .24;
+    background: linear-gradient(117deg, transparent 32%, var(--mote) 37%, transparent 37.3% 39%,
+      var(--mote) 40%, transparent 40.2% 60%, var(--sun) 69%, transparent 69.2% 71%, var(--sun) 72%, transparent 74%);
+    mask-image: linear-gradient(black, transparent 89%);
+    animation: scene-light 9s ease-in-out infinite alternate;
+  }
+  [data-game-hall="games"] .scene-cloud {
+    top: 7%; inset-inline-start: 57%; width: 10%; height: 9%;
+    background: linear-gradient(#fff 55%, #bcf8ff 56% 78%, #7ab5ed 79%);
+    clip-path: polygon(0 65%,18% 65%,18% 36%,36% 36%,36% 0,67% 0,67% 33%,88% 33%,88% 65%,100% 65%,100% 100%,0 100%);
+    animation: scene-cloud-drift 18s linear infinite;
+  }
+  .scene-mote {
+    width: 4px; height: 4px; background: var(--mote);
+    box-shadow: 0 0 7px 1px var(--mote); animation: scene-rise linear infinite;
+  }
+  .scene-mote:nth-child(3n) {
+    width: 15px; height: 15px; background: #fffde1;
+    clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+    animation-name: scene-glint;
+  }
+  [data-game-hall="games"] .scene-mote:nth-child(4n) {
+    width: 12px; height: 14px;
+    background: conic-gradient(from 60deg, #13a8ef 120deg, #4276ce 120deg 240deg, #9cffff 240deg);
+    clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  }
+  [data-game-hall="first-person"] .scene-mote,
+  .kids-lobby-page .scene-mote:not(:nth-child(3n)) {
+    width: 10px; height: 10px; border: 1px solid #d5fffbb3; border-radius: 50%;
+    background: radial-gradient(circle at 29% 24%, white 9%, transparent 19%, #82f9ff47 68%, #fff9);
+    clip-path: none; box-shadow: 0 0 6px #afffff73; animation-name: scene-rise;
+  }
+  .kids-lobby-page .scene-mote:nth-child(even) { width: 19px; height: 19px; }
+  .kids-lobby-page .scene-beams {
+    opacity: .66; background: radial-gradient(ellipse at 55% 89%, transparent 50%, #cd9cff 51%,
+      #65edff 54%, #88ff98 57%, #fff697 60%, #ff988e 63%, transparent 64%);
+  }
+  .scene-ace { display: none; }
+  [data-game-hall="tabletop"] .scene-ace {
+    display: block; inset-inline-start: 64%; bottom: 10%; width: 26px; height: 36px;
+    background: linear-gradient(145deg, white, #ffe3a1); border: 2px solid #ffcf67;
+    border-radius: 4px; box-shadow: 0 3px 9px #42182c99; animation: scene-flip 7s ease-in-out infinite;
+  }
+  .scene-ace::before { content: ""; position: absolute; inset: 26% 24%; background: #cb2537; transform: skewY(-20deg) rotate(45deg); }
+  /* Move the original artwork within its frame. Copy, buttons and hit areas stay put. */
+  .lobby-page .lobby-shell:not(.hall-crossfade-snapshot) .lobby-hero
+    :is(.spotlight-game > img.is-decoded, .general-hero-scene.is-decoded, .kids-hero-scene) {
+    animation: lobby-camera 6s ease-in-out infinite alternate;
+  }
+  .lobby-page .lobby-hero:has(.lobby-scenery.paused)
+    :is(.spotlight-game > img, .general-hero-scene, .kids-hero-scene) {
+    animation-play-state: paused !important;
+  }
+  .lobby-page .lobby-hero { --camera-zoom: 1.06; }
+  .kids-lobby-page .lobby-hero { --camera-zoom: 1.035; }
+  .lobby-page[data-game-hall="tabletop"] .lobby-hero { --camera-zoom: 1.025; }
+  .lobby-page[data-game-hall="first-person"] .lobby-hero { --camera-zoom: 1.085; }
+  /* Reveal an intact cover once, then leave the artwork at native size. */
+  .lobby-page .lobby-shell:not(.hall-crossfade-snapshot) .playable:not(.is-previewing)
+    .hero-game-image.is-decoded {
+    animation: lobby-cover-in .65s cubic-bezier(.18,.72,.25,1) backwards;
+  }
+  .lobby-page .demon-event-card .demon-event-art img {
+    transition: scale .55s ease-out;
+  }
+  .lobby-page .demon-event-card:is(:hover,:focus-visible) .demon-event-art img { scale: 1.08; }
+  .lobby-mist {
+    display: block; position: fixed; inset: 0; z-index: -1; overflow: hidden;
+    background: radial-gradient(ellipse at 90% 25%, color-mix(in srgb, var(--mote) 14%, transparent), transparent 42%);
+  }
+  .lobby-mist::before, .lobby-mist::after {
+    content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 4px; color: var(--mote);
+    box-shadow: 2vw 45vh 5px 1px, 7vw 72vh 2px, 18vw 54vh 3px, 36vw 30vh 4px, 47vw 91vh 3px,
+      60vw 65vh 3px, 72vw 52vh 2px, 89vw 33vh 4px, 98vw 65vh 2px, 95vw 94vh 2px;
+    animation: scene-rise 12s linear infinite;
+  }
+  .lobby-mist::after { top: 9%; left: 1%; color: var(--sun); animation-duration: 18s; animation-delay: -8s; }
+  .lobby-scenery.paused *, .lobby-mist.paused::before, .lobby-mist.paused::after { animation-play-state: paused; }
+  .lobby-tap-sparks {
+    position: fixed; pointer-events: none; z-index: 20; width: 5px; height: 5px; margin: -2px;
+    box-shadow: 0 -23px #ffda60, 19px -11px white, 19px 11px var(--mote), 0 23px white, -19px 11px #ffda60, -19px -11px var(--mote);
+    animation: lobby-spark .41s ease-out both;
+  }
+  .lobby-page .lobby-shell:not(.hall-crossfade-snapshot) :is(.game-card,.hero-game-card).playable {
+    transition: translate .22s ease-out, scale .22s cubic-bezier(.2,1.65,.4,1),
+      border-color .2s, box-shadow .2s, background-color .2s, color .2s;
+  }
+  .lobby-page .lobby-shell :is(.game-card,.hero-game-card).playable:active:not(:has(.favorite-toggle:active)) { scale: .97; }
+  .lobby-page :is(#latestGames,#heroGames) .playable .hero-game-art::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    box-shadow: inset 0 2px 0 #ffffff38; border-radius: inherit;
+  }
+  .lobby-page #heroGames .playable .hero-game-art::after { box-shadow: inset 0 0 0 2px #ffcc6159; }
+  .lobby-page #latestGames .playable:is(:hover,:focus-visible) .hero-game-art::after {
+    inset: 9% auto auto 10%; width: 24px; height: 24px; background: #fff5ad;
+    clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+    animation: scene-glint 1s ease-out both;
+  }
+  .lobby-page #heroGames .playable:is(:hover,:focus-visible) .hero-game-art::after {
+    background: linear-gradient(115deg, transparent 38%, #ffdb7280 49%, transparent 58%) 130% 0 / 300% 100%;
+    animation: scene-gold .8s ease-out both;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .lobby-page .lobby-shell:not(.hall-crossfade-snapshot) :is(.game-card,.hero-game-card).playable:hover:not(:active,.is-previewing,:has(.favorite-toggle:hover)) {
+      translate: 0 -2px; scale: 1.025;
+    }
+  }
+  @media (max-width: 720px) {
+    .scene-mote:nth-child(n+11), .lobby-mist::after { display: none; }
+    .lobby-page .lobby-hero { --camera-zoom: 1.045; }
+  }
+}
+@keyframes scene-cloud-drift {
+  from { transform: translateX(-160%); opacity: 0; }
+  30%,70% { opacity: .64; }
+  to { transform: translateX(120%); opacity: 0; }
+}
+@keyframes lobby-camera { from { scale: 1; } to { scale: var(--camera-zoom); } }
+@keyframes lobby-cover-in { from { scale: .9; } to { scale: 1; } }
+@keyframes scene-light { from { transform: translateX(-6%); opacity: .12; } to { transform: translateX(6%); } }
+@keyframes scene-rise {
+  0% { transform: translate(-6px,38px) scale(.55); opacity: 0; }
+  35%,65% { opacity: .9; }
+  100% { transform: translate(10px,-62px) scale(1.1); opacity: 0; }
+}
+@keyframes scene-glint { 0%,100% { transform: scale(.1); opacity: 0; } 48% { transform: scale(1.2); opacity: 1; } }
+@keyframes scene-flip {
+  0%,100% { transform: rotate(-14deg); }
+  45%,60% { transform: translateY(-12px) rotate(12deg) rotateY(180deg); }
+}
+@keyframes lobby-spark { from { transform: scale(.32); } to { transform: scale(1.6) rotate(20deg); opacity: 0; } }
+@keyframes scene-gold { to { background-position: -30% 0; } }
