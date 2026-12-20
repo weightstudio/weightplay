@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=53f7c7b5a3525348`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=a0f9ef594f2de1be`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -230,7 +230,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <link rel="stylesheet" href="/games/bloomlight-patrol/style.e935b1cff5eed51d.css?v=3&wp-media=22303bbe5f60ef00" data-wp-entry-required="">
 <script src="/src/game-title-registry.js?wp-media=e14b1522ee13740e" data-wp-game-title-registry></script>
 <script src="/src/game-layout-config.js?wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
-<script src="/src/weightplay-audio.js?wp-media=835ffbc793863992" data-wp-entry-required></script>
+<script src="/src/weightplay-audio.js?wp-media=04e857187756c75c" data-wp-entry-required></script>
 <script src="/src/i18n.js?wp-media=ced087f05b8da8bc" data-wp-entry-required></script>
 <script src="/src/site-config.js?wp-media=522d72c7cf3fc932" data-wp-entry-required></script>
 <script src="/src/wallet.js?wp-media=12395c7791872b91" data-wp-entry-required></script>

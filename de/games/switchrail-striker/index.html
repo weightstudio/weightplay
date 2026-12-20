@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=70e787b686b7ac37`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=fb0c7afdf5237b3e`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -230,7 +230,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <link rel="stylesheet" href="/games/switchrail-striker/style.css?v=44c390340d3b&amp;wp-build=469ddbe97ba13cd9&wp-media=1df8ab20ffbf486b" data-wp-entry-required="">
   <script src="/src/game-title-registry.js?wp-media=e14b1522ee13740e" data-wp-game-title-registry></script>
   <script src="/src/game-layout-config.js?wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
-  <script src="/src/weightplay-audio.js?wp-media=835ffbc793863992" data-wp-entry-required></script>
+  <script src="/src/weightplay-audio.js?wp-media=04e857187756c75c" data-wp-entry-required></script>
   <script src="/src/game-official-name.js?v=20261111-search20&wp-media=3ef36a4903118daa"></script>
   <script src="/src/site-config.js?wp-media=522d72c7cf3fc932" data-wp-entry-required></script>
   <script src="/src/i18n.js?wp-media=ced087f05b8da8bc" data-wp-entry-required></script>
@@ -320,6 +320,6 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <script src="/src/battle-canvas-standard.js?wp-media=37647c6d935eb751" data-wp-entry-required=""></script>
   <script src="/src/game-screen-frame.js?v=entry-initial-19ecd7a11c8c-search20-geo-access-retained&wp-media=522d72c7cf3fc932" data-wp-entry-required=""></script>
   <script src="/src/tutorial.js?wp-media=caae0c7fd546ac7d" data-wp-entry-required=""></script>
-  <script type="module" src="/games/switchrail-striker/game.mjs?v=6fcdc300fae2&amp;wp-build=85fa78f8d744b565&wp-media=643c373b0dd27e8b" data-wp-entry-required=""></script>
+  <script type="module" src="/games/switchrail-striker/game.mjs?v=41f04b68f774&amp;wp-build=90743e1a4b35ce41&wp-media=42786da80c846e59" data-wp-entry-required=""></script>
 </body>
 </html>

@@ -6,6 +6,10 @@ import {createProgressStore} from './save.mjs?wp-media=f9dc0395c5b54b44';
 import {resolveLocale,t,stageName,stageLesson,guide,renderRelatedGames,renderGameplayTags} from './i18n.mjs?v=i10-1b169b10a3b9&wp-media=63fa4badd696d0b3';
 import {makeStageConfig} from './stage-config.mjs?wp-media=b1d9fa1adf1a469d';
 const $=id=>document.getElementById(id), W=window, SKU='bramble-rapids:coral-night';
+const practiceRequested=location.protocol==='http:' &&
+ ['localhost','127.0.0.1','[::1]'].includes(location.hostname) &&
+ new URLSearchParams(location.search).get('practice')==='1';
+let practiceAdapter,practiceTicket=0;
 const store=createProgressStore();store.load();
 let locale=resolveLocale(),screen='main',tab='stages',selected=store.persistedSnapshot.unlocked,frame,rail,joystick,renderer,race,modal=null,previousFocus=null,practice=false,practiceRun=false,raf=0,lastFrame=0,round=0,resultSaved=false,busy=false,feedbackUntil=0,shopFeedbackKey=null;
 const savingRuns=new WeakSet(),stageSaveNotice=document.createElement('span');stageSaveNotice.setAttribute('role','status');
@@ -177,6 +181,7 @@ function openModal(id){
   requestAnimationFrame(()=>$(id).querySelector('button:not([disabled])')?.focus({preventScroll:true}));
 }
 function activate(next){
+  ++practiceTicket;
   clearMotion();
   closeModal({restore:false});clearInput();clearFrame();
   if(next!=='battle'){actionGuide?.stop();$('firstActionGuide').hidden=true;renderer?.dispose();renderer=null;race=null;}
@@ -376,16 +381,21 @@ function tick(now){
 }
 async function startStage(id,{practice:asPractice=practice,restart=false}={}){
   if(busy)return;id=Number(id);if(!getStage(id))return;
-  if(asPractice||id>store.persistedSnapshot.unlocked)return;
-  if(restart)W.WonderAnalytics?.game?.markRestart();
+  if(practiceRequested){
+    const ticket=++practiceTicket;
+    if(!practice||!asPractice||!await practiceAdapter.validate()||ticket!==practiceTicket||busy)return;
+  }else if(asPractice||id>store.persistedSnapshot.unlocked)return;
+  if(restart&&!asPractice)W.WonderAnalytics?.game?.markRestart();
   actionGuide?.stop();$('firstActionGuide').hidden=true;selected=id;practiceRun=asPractice;resultSaved=false;renderer?.dispose();renderer=null;activate('battle');
+  feedbackUntil=0;
+  $('feedback').textContent='';
   race=createRace(id,{boardId:store.snapshot.equippedBoard});resultRewards.set(race,{practice:asPractice,obtained:false});round++;startRace(race);
   try{renderer=new RapidsRenderer($('riverArena'),{onContextLost:()=>openModal('graphicsDialog')});renderer.setStage(race.stage);renderer.setAppearance?.(race.boardId,W.WeightPlayWallet?.owns(SKU)&&store.snapshot.equippedCosmetic==='coral-night'?'coral-night':'default');renderer.resize();renderer.render(race,0);}
   catch(error){console.error('Bramble Rapids renderer',error);renderer?.dispose();renderer=null;openModal('graphicsDialog');return;}
   updateHUD();processEvents();joystick.setEnabled(true);$('riverArena').focus({preventScroll:true});
   const newMechanicLesson=(id===6||id===31)&&!store.persistedSnapshot.records[id]?.cleared;
   if(id===1&&!asPractice)actionGuide.start();
-  if(!asPractice&&newMechanicLesson)showHelp();else schedule();notify();
+  if(!asPractice&&newMechanicLesson)showHelp();else schedule();notify();return true;
 }
 function showHelp(open=true){if(!race)return;$('helpStage').textContent=`${tr('stage')} ${race.stage.id} · ${stageName(race.stage.id,locale)}`;$('helpLesson').textContent=`${stageLesson(race.stage,locale)}
 ${stageDetails(race.stage).join('\n')}${phaseTargets(race.stage).length?'\n'+tr('phaseHelp'):''}`;$('helpBasics').textContent=`${tr('keyControls')} ${tr('touchControls')} ${tr('tutorialJump')} ${race.stage.chapter===2?tr('tutorialAnchor'):''}`;if(open)openModal('helpDialog');}
@@ -472,7 +482,7 @@ function bind(){
   listen(document,'visibilitychange',()=>{clearInput();syncPause();});listen(W,'weightplay:interaction-state',()=>{clearInput();syncPause();});
   listen(W,'wonder:locale-change',()=>{locale=resolveLocale({pathname:'',search:'',storage:null,documentLanguage:W.WonderI18n?.actualLocale?.()||document.documentElement.lang});localize();});
   listen(W,'storage',()=>{if(!practice){store.refresh();renderManagement();rail.refresh(selected-1);}});
-  listen(W,'pagehide',event=>{actionGuide?.pause(true);if(!event.persisted)actionGuide?.destroy();clearMotion();motionState.layer?.remove();motionState.layer=null;clearInput();clearFrame();renderer?.dispose();renderer=null;});
+  listen(W,'pagehide',event=>{++practiceTicket;actionGuide?.pause(true);if(!event.persisted)actionGuide?.destroy();clearMotion();motionState.layer?.remove();motionState.layer=null;clearInput();clearFrame();renderer?.dispose();renderer=null;});
 }
 async function boot(){
   if(!W.WeightPlayScreenFrame||!W.WeightPlayPlayUI||!W.WeightPlayJoystick)throw Error('SHARED_RUNTIME_MISSING');
@@ -488,7 +498,7 @@ async function boot(){
   joystick=W.WeightPlayJoystick.create({surface:$('riverArena'),container:$('riverArena'),mode:'floating',anchor:{left:76,bottom:76},enabled:false,isEnabled:runnable});
   const host=document.createElement('div');host.id='firstActionGuide';host.hidden=true;$('battleLive').prepend(host);
   actionGuide=W.WeightPlayTutorial.createActionGuide({gameId:'bramble-rapids',revision:1,host,canPersist:()=>!practiceRun,steps:['left','right','jump'].map((id,index)=>({id,title:()=>tr('help'),instruction:()=>TEACHING_COPY[locale][index],target:()=>$(id==='jump'?'jumpBtn':'riverArena')})),onStep(){host.hidden=false;race.teaching=true;clearInput();},onComplete(){host.hidden=true;race.teaching=false;clearInput();if(!practiceRun)void store.markTutorialComplete();}});
-  const actions=document.createElement('div');actions.className='dialog-actions';const replay=document.createElement('button');replay.type='button';replay.id='firstActionReplay';replay.textContent='↻ '+tr('replay')+' · '+tr('help');$('helpClose').before(actions);actions.append(replay,$('helpClose'));listen(replay,'click',async()=>{closeModal();await startStage(1,{practice:false});actionGuide.start({replay:true});schedule();});
+  const actions=document.createElement('div');actions.className='dialog-actions';const replay=document.createElement('button');replay.type='button';replay.id='firstActionReplay';replay.textContent='↻ '+tr('replay')+' · '+tr('help');$('helpClose').before(actions);actions.append(replay,$('helpClose'));listen(replay,'click',async()=>{closeModal();if(!await startStage(1,{practice}))return;actionGuide.start({replay:true});schedule();});
   bind();localize();activate('main');selectTab('stages');
   for(const card of document.querySelectorAll('.dialog-card')){
     const footer=card.querySelector(':scope > .dialog-actions,:scope > button:last-child');
@@ -500,7 +510,26 @@ async function boot(){
   const anchorArt=makeKit(3);anchorArt.setAttribute('role','img');anchorArt.dataset.tAria='anchor';anchorArt.setAttribute('aria-label',tr('anchor'));$('anchorUnlock').before(anchorArt);
   for(const node of document.querySelectorAll('#riverControls button,.dialog-card button,.result-actions button,#retrySave'))node.setAttribute('data-wp-frame-action','secondary');
   let loaded=0;await Promise.all(['cover.webp','scenes.webp','kit.webp'].map(async asset=>{const image=asset==='cover.webp'?$('poster'):new Image();if(asset!=='cover.webp')image.src=new URL(`assets/${asset}`,import.meta.url).href;await image.decode();W.WeightPlayGameEntryLoader?.assetProgress(++loaded,3);}));
-  $('startBtn').disabled=false;W.WeightPlayGameEntryLoader?.ready();
+  if(practiceRequested){
+    const ticket=practiceTicket;
+    const {LocalPractice}=await import('/src/game-local-practice.mjs?wp-media=070e1f0cf7e3c9ed');
+    if(ticket!==practiceTicket)return;
+    practiceAdapter=LocalPractice;
+    await LocalPractice.register({
+      gameId:'bramble-rapids',stageIds:STAGES.map(stage=>stage.id),
+      enable(enabled){
+        practice=enabled && ticket===practiceTicket;
+        if(!practice)return;
+        rail.refresh(selected-1);
+        const badge=document.querySelector('[data-wp-local-practice]');
+        if(badge)Object.assign(badge.style,{top:'0',lineHeight:'11px',padding:'0 4px'});
+      },
+      startStage:id=>startStage(Number(id),{practice:true})
+    });
+  }
+  $('startBtn').disabled=practiceRequested&&!practice;
+  W.WeightPlayGameEntryLoader?.ready();
+  if(practiceRequested)return;
   W.WonderAnalytics?.game?.observeState(()=>({screen,roundKey:practiceRun?null:race?`bramble-${round}`:null,stageId:race?.stage.id,started:!practiceRun&&!!race,ended:!practiceRun&&!!race?.result&&(!race.result.won||resultSaved),outcome:race?.result?.won?'win':'lose',paused:!runnable(),locale,activityMode:'state',keyboardKeys:['ArrowLeft','ArrowRight','KeyA','KeyD','Space','KeyX']}));
 }
 // Observation only: no unlock, input injection, save mutation or simulation controls.

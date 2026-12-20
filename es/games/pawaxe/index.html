@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=c401d4e3b9c220e7`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=e2d4f04a349a29fb`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -183,7 +183,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 </script><!-- wp-entry-initial-head:end -->
 <meta name="weightplay-diamond-special" content="1"><base href="/games/pawaxe/" />
 <script src="/src/game-page-info.js?v=20260908-approved-game-names1-search20-snippets-names-guide-tags2-search20-mechanics-search20-related-geo-access-retained&wp-media=f6855648d6b927cc" defer></script>
-<script src="/src/weightplay-audio.js?v=1.0.0&wp-media=835ffbc793863992"></script>
+<script src="/src/weightplay-audio.js?v=1.0.0&wp-media=04e857187756c75c"></script>
 <link rel="canonical" href="https://weightplay.com/es/games/pawaxe/" />
 <link rel="alternate" hreflang="en" href="https://weightplay.com/en/games/pawaxe/" />
 <link rel="alternate" hreflang="zh-Hant" href="https://weightplay.com/zh-tw/games/pawaxe/" />

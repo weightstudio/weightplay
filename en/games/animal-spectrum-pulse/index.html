@@ -168,7 +168,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=3a84a544ff82e69a`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=2ac4ef6f7d726352`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -185,7 +185,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     <title data-runtime-localize="off">Chain Reaction Shooter – Chain-Reaction Shooter | WeightPlay</title>
 
     <base href="/games/animal-spectrum-pulse/" />
-    <script src="../../src/weightplay-audio.js?v=d56f2f7fc8d4&wp-media=835ffbc793863992"></script>
+    <script src="../../src/weightplay-audio.js?v=d56f2f7fc8d4&wp-media=04e857187756c75c"></script>
   <script src="../../src/game-layout-config.js?v=20260919-banner1&wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
 
   <meta name="weightplay-game-version" content="v37">
