@@ -5,10 +5,12 @@ import {RainScene} from './scene.mjs?v=enemy-hit-v17&wp-media=97df735065f7c306';
 
 const $=id=>document.getElementById(id),GAME='animal-rain-roost';
 const lanternUncertainCopy={en:'Purchase could not be confirmed. Reload to check before trying again.', 'zh-Hant':'無法確認購買結果，請重新載入並確認後再試。', 'zh-Hans':'无法确认购买结果，请重新加载并确认后再试。',ja:'購入を確認できません。再読み込みして確認してください。',ko:'구매를 확인할 수 없어요. 새로고침하여 확인하세요.',es:'No se pudo confirmar la compra. Recarga y comprueba antes de volver a intentarlo.', 'pt-BR':'Não foi possível confirmar a compra. Recarregue e confira antes de tentar novamente.',fr:'Achat non confirmé. Rechargez et vérifiez avant de réessayer.',de:'Kauf konnte nicht bestätigt werden. Lade neu und prüfe ihn vor einem erneuten Versuch.',it:'Acquisto non confermato. Ricarica e controlla prima di riprovare.',ru:'Не удалось подтвердить покупку. Обновите страницу и проверьте её перед повтором.',hi:'खरीद की पुष्टि नहीं हुई। दोबारा प्रयास से पहले पेज पुनः खोलकर जाँचें।',ar:'تعذر تأكيد الشراء. أعد تحميل الصفحة وتحقق قبل المحاولة مجددًا.'};
-let locale=detectLocale(),save=readSave(localStorage),screen='main',tab='journey',selected=0,run=null,raf=0,last=0,settling=0;
-const lanternRecovery=recoverLantern(localStorage,window.WeightPlayWallet,save);save=lanternRecovery.save;
+const isolated=location.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('practice')==='1';
+let practiceAPI;
+let locale=detectLocale(),save=isolated?normalizeSave(null):readSave(localStorage),screen='main',tab='journey',selected=0,run=null,raf=0,last=0,settling=0;
+const lanternRecovery=isolated?{save,blocked:false}:recoverLantern(localStorage,window.WeightPlayWallet,save);save=lanternRecovery.save;
 let purchaseUncertain=lanternRecovery.blocked;
-let scene,frame,rail,modal=null,previousFocus=null,settingsPaused=false,suspended=false,starting=false,buying=false,practice=false,everPractice=false,disposed=false;
+let scene,frame,rail,modal=null,previousFocus=null,settingsPaused=false,suspended=false,starting=false,buying=false,practice=false,everPractice=isolated,disposed=false;
 let feedbackUntil=0,keyboard=new Set(),pointer=null,generation=0,saveFailed=false;
 
   const teachingStatus = $('landingCue');
@@ -31,9 +33,9 @@ let feedbackUntil=0,keyboard=new Set(),pointer=null,generation=0,saveFailed=fals
   }
 const measurement={screen:'main',roundKey:null,started:false,ended:false,outcome:'abandon',stageId:null,stageIdAuthoritative:true,rewardEligible:false,saveSucceeded:false};
 const readMeasurement=()=>({...measurement,paused:document.hidden||!!modal||settingsPaused||suspended,node:document.body,activityMode:'input',idleSeconds:300});
-function notifyMeasurement(){try{window.WonderAnalytics?.game?.observeState(readMeasurement)}catch{/* Optional shared telemetry. */}}
+function notifyMeasurement(){if(isolated)return;try{window.WonderAnalytics?.game?.observeState(readMeasurement)}catch{/* Optional shared telemetry. */}}
 window.addEventListener('weightplay:analytics-ready',notifyMeasurement);notifyMeasurement();
-function storedStageCleared(index){try{const raw=localStorage.getItem(SAVE_KEY);if(raw===null)return false;const value=JSON.parse(raw),star=value?.stars?.[index];if(!value||!Array.isArray(value.stars)||!Number.isInteger(star)||star<0||star>3)return null;return star>0;}catch{return null;}}
+function storedStageCleared(index){if(isolated)return false;try{const raw=localStorage.getItem(SAVE_KEY);if(raw===null)return false;const value=JSON.parse(raw),star=value?.stars?.[index];if(!value||!Array.isArray(value.stars)||!Number.isInteger(star)||star<0||star>3)return null;return star>0;}catch{return null;}}
 const PENDING_REWARD_PREFIX='weightplay-rain-roost-pending-reward-v1:';
 let rewardsReady=false;
 function preparePendingReward(stageId){
@@ -216,13 +218,14 @@ async function startBattle(index,replay=false){
   if(starting||disposed)return;
   starting=true;const stamp=generation;
   try{
+    if(isolated&&(!practice||!await practiceAPI.validate()||!practice))return;
     if(stamp!==generation)return;
     if(!practice&&index+1>save.unlocked){play('feedback.error');return;}
     selected=Math.max(0,Math.min(29,index));run=createRun(selected+1,save.equipment);scene.reset();settling=0;
     teaching?.stop();teachingArmed=false;teachingDrop=run.stage.events.find(event=>event.kind!=='leaf');
     if(selected===0&&!everPractice&&teachingDrop)teaching?.start({replay:replay===true});
     showScreen('battle');refreshTeaching();
-    const stored=storedStageCleared(selected);window.WeightPlayCastle?.dismissRewardNotice?.(GAME);
+    const stored=storedStageCleared(selected);if(!isolated)window.WeightPlayCastle?.dismissRewardNotice?.(GAME);
     Object.assign(measurement,{screen:'battle',roundKey:{},started:true,ended:false,outcome:'abandon',stageId:selected+1,rewardEligible:!everPractice&&stored===false,saveSucceeded:false});notifyMeasurement();
     renderHUD();feedback(t('ready'));play('game.start');
     $('rainCanvas').focus({preventScroll:true});
@@ -331,7 +334,7 @@ listen($('lanternButton'),'click',()=>{
 listen($('cancelBuy'),'click',()=>{if(!buying)closeModal()});listen($('confirmBuy'),'click',purchase);
 listen($('localeSelect'),'change',()=>{locale=$('localeSelect').value;try{localStorage.setItem('weightplay-rain-roost-locale',locale)}catch{}window.WonderI18n?.setLocale?.(locale);applyLocale()});
 listen(window,'wonder:locale-change',()=>{const candidate=window.WonderI18n?.actualLocale?.();if(COPY[candidate]){locale=candidate;applyLocale()}});
-listen(window,'storage',event=>{if(event.key===SAVE_KEY){save=readSave(localStorage);renderProgress();renderGear();rail.refresh(selected)}else if(event.key===window.WeightPlayWallet.key)renderGear()});
+listen(window,'storage',event=>{if(isolated)return;if(event.key===SAVE_KEY){save=readSave(localStorage);renderProgress();renderGear();rail.refresh(selected)}else if(event.key===window.WeightPlayWallet.key)renderGear()});
 for(const button of $('laneControls').children)listen(button,'click',()=>{if(activeRun()){aim(Number(button.dataset.lane));$('rainCanvas').focus({preventScroll:true})}});
 listen($('rainCanvas'),'pointerdown',event=>{if(!activeRun())return;pointer=event.pointerId;$('rainCanvas').setPointerCapture(pointer);$('rainCanvas').focus({preventScroll:true});aim(scene.inputLane(event.clientX));event.preventDefault()});
 listen($('rainCanvas'),'pointermove',event=>{if(activeRun()&&pointer===event.pointerId){aim(scene.inputLane(event.clientX));event.preventDefault()}});
@@ -373,3 +376,17 @@ listen($('helpButton'),'click',()=>{
 });
 renderGear();$('startButton').disabled=false;window.WeightPlayGameEntryLoader?.ready();
 
+
+if(isolated)import('/src/game-local-practice.mjs?wp-media=070e1f0cf7e3c9ed').then(({LocalPractice})=>{
+  practiceAPI=LocalPractice;
+  return practiceAPI.register({
+    gameId:'animal-rain-roost',stageIds:STAGES.map(s=>s.id),
+    enable(enabled){
+      practice=enabled;
+      const badge=document.querySelector('[data-wp-local-practice]');
+      if(badge)Object.assign(badge.style,{top:'0',padding:'0 4px',lineHeight:'11px'});
+      if(!enabled)showScreen('main');
+    },
+    startStage:id=>startBattle(Number(id)-1)
+  });
+});

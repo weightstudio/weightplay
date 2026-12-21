@@ -8,7 +8,9 @@
     paused: Boolean(actionGuide?.active || !state.running || state.awaitingUpgrade || pauseReturnIntent), node: document.body,
     activityMode: "input", idleSeconds: 300
   });
-  function __wpNotifyMeasurement() { try { window.WonderAnalytics?.game?.observeState(__wpReadMeasurement); } catch { /* Optional telemetry. */ } }
+  const wonderTrial=location.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('practice')==='1';
+  let trialAPI,trialActive=false;
+  function __wpNotifyMeasurement() { if(wonderTrial)return; try { window.WonderAnalytics?.game?.observeState(__wpReadMeasurement); } catch { /* Optional telemetry. */ } }
   // Explicit authored replay actions count only when a new round was actually created.
   function __wpReplayStart(action) {
     const previous = __wpMeasurement.roundKey, value = action();
@@ -1106,7 +1108,7 @@ async function preload() {
   Defense3D = (await defenseModule)?.LionDefense3D;
   loaded = true;
   loadingPanel?.classList.add("hidden");
-  window.WonderAnalytics?.track("game_ready", { game_id: "wonder-crash" });
+  if(!wonderTrial)window.WonderAnalytics?.track("game_ready", { game_id: "wonder-crash" });
   showWonderMain();
   animationFrame = requestAnimationFrame(loop);
 }
@@ -1187,9 +1189,10 @@ function setPauseBattleAccessibility(covered) {
 
 window.addEventListener("resize", updateBattleShell);
 
-function startLevel(levelIndex) {
+async function startLevel(levelIndex) {
+  if(wonderTrial&&(!trialActive||!await trialAPI.validate()||!trialActive))return;
   actionGuide?.stop();
-  if (levelIndex + 1 > highestUnlocked) {
+  if (!wonderTrial && levelIndex + 1 > highestUnlocked) {
     showFloatingMessage(t("locked"));
     window.WeightPlayAudio?.play("feedback.error");
     return;
@@ -1223,8 +1226,8 @@ function startLevel(levelIndex) {
   requestAnimationFrame(() => canvas.focus({ preventScroll: true }));
   window.WeightPlayAudio?.play("game.start");
 
-    __wpMeasurement.roundKey = {}; __wpMeasurement.restart = false; __wpMeasurement.started = true; __wpMeasurement.ended = false; __wpMeasurement.outcome = "complete"; __wpMeasurement.stageId = levelIndex + 1; __wpMeasurement.stageIdAuthoritative = true; __wpMeasurement.rewardEligible = levelIndex + 1 === highestUnlocked; __wpMeasurement.saveSucceeded = false; __wpMeasurement.screen = "battle"; __wpNotifyMeasurement();
-  startActionLesson();
+    __wpMeasurement.roundKey = {}; __wpMeasurement.restart = false; __wpMeasurement.started = true; __wpMeasurement.ended = false; __wpMeasurement.outcome = "complete"; __wpMeasurement.stageId = levelIndex + 1; __wpMeasurement.stageIdAuthoritative = true; __wpMeasurement.rewardEligible = !wonderTrial && levelIndex + 1 === highestUnlocked; __wpMeasurement.saveSucceeded = false; __wpMeasurement.screen = "battle"; __wpNotifyMeasurement();
+  if(!wonderTrial)startActionLesson();
 }
 
 window.addEventListener("keydown", (event) => {
@@ -1808,11 +1811,11 @@ async function winLevel() {
   overlay.classList.add("settlement-screen");
   overlay.setAttribute("data-wp-result-screen", "");
   overlay.setAttribute("role", "dialog");
-  const resultSave = confirmHighestUnlock(state.levelIndex + 2);
+  const resultSave = wonderTrial ? {ok:true,previous:0} : confirmHighestUnlock(state.levelIndex + 2);
   const wasChallenge = resultSave.ok && state.level.id === resultSave.previous;
   let drops = [], diamondReward = 0;
   state.talentPointsEarned = 0;
-  if (resultSave.ok) {
+  if (resultSave.ok&&!wonderTrial) {
     bankRunCoins();
     drops = rollLevelDrops();
     diamondReward = await awardBossFirstClearDiamonds(wasChallenge);
@@ -1824,7 +1827,7 @@ async function winLevel() {
   battleHud.classList.add("hidden");
   menuCoinLine.classList.remove("hidden");
   state.score += state.wallHp;
-  __wpMeasurement.saveSucceeded = resultSave.ok;
+  __wpMeasurement.saveSucceeded = !wonderTrial&&resultSave.ok;
   overlay.querySelector("h1").textContent = wasChallenge ? t("victory_challenge_success") : t("victory_stage_clear");
   overlayText.textContent = resultSave.ok ? buildWinText(drops, wasChallenge) : unlockSaveWarning();
   startBtn.classList.add("hidden");
@@ -1936,7 +1939,7 @@ function renderSettlement(drops, wasChallenge, diamondReward = 0, saveConfirmed 
   settlementDecisionPending = false;
   const dropItems = drops.map((item) => renderRewardItem(item)).join("");
   const diamondItem = diamondReward > 0 ? renderDiamondReward(diamondReward) : "";
-  const coinItem = saveConfirmed && state.coins > 0
+  const coinItem = !wonderTrial && saveConfirmed && state.coins > 0
     ? `<div class="reward-item coin-reward" data-settlement-reward="coins"><img src="assets/wonder-prop-coin-block-v1.png.webp?wp-media=2d83b88044eb11d8" alt="" /><span>x${state.coins}</span></div>`
     : "";
   const unlockItem = wasChallenge && state.levelIndex + 1 < LEVELS.length
@@ -3395,6 +3398,7 @@ function closeWeaponModal() {
 }
 
 function buyProfileUpgrade(type) {
+  if(wonderTrial)return;
   if (window.WeightPlayWallet?.withTransaction && !window.WeightPlayWallet.inTransaction()) return window.WeightPlayWallet.withTransaction("wonder-crash:profile-upgrade", () => buyProfileUpgrade(type));
   const cost = getProfileUpgradeCost(type);
   const isDiamondUpgrade = type === "diamondPower";
@@ -3480,7 +3484,7 @@ function applyUpgrade(upgrade) {
   window.WeightPlayAudio?.play("reward.upgrade");
 }
 
-function bankRunCoins() {
+function bankRunCoins() {if(wonderTrial)return;
   if (state.coinsBanked) return;
   profile.coins += state.coins;
   state.coinsBanked = true;
@@ -3896,7 +3900,7 @@ function getWeaponTierColors(level) {
   }[tier];
 }
 
-function loadHighestUnlocked() {
+function loadHighestUnlocked() {if(wonderTrial)return 1;
   const saved = Number(localStorage.getItem(SAVE_KEY) || 1);
   return clamp(Math.floor(saved), 1, LEVELS ? LEVELS.length + 1 : 11);
 }
@@ -3943,7 +3947,7 @@ function unlockSaveWarning() {
 
 function loadProfile() {
   try {
-    const saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
+    const saved = wonderTrial?{}:JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
     const oldHeroLevel = Math.max(1, Number(saved.heroLevel) || 1);
     const oldWallLevel = Math.max(1, Number(saved.wallLevel) || 1);
     return {
@@ -3969,15 +3973,15 @@ function loadProfile() {
   }
 }
 
-function saveProfile() {
+function saveProfile() {if(wonderTrial)return;
   localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
 }
 
-function readWallet() {
+function readWallet() {if(wonderTrial)return {diamonds:0};
   return window.WeightPlayWallet?.read?.() || { diamonds: 0 };
 }
 
-function saveWallet(wallet) {
+function saveWallet(wallet) {if(wonderTrial)return;
   window.WeightPlayWallet?.save?.(wallet);
 }
 
@@ -4178,7 +4182,7 @@ bindLocaleSelect(wonderMainLocaleSelect);
 translateStaticUI();
 
 const actionHost=document.createElement('div');actionHost.className='native-teaching-host';document.body.append(actionHost);
-actionGuide=window.WeightPlayTutorial.createActionGuide({gameId:'wonder-crash',revision:1,host:actionHost,steps:['move-out','move-back'].map((id,index)=>({id,title:()=>document.title.split('|')[0],instruction:()=>window.WPNativeTeachingCopy(window.WonderI18n?.actualLocale?.()||'en',(index===0?lessonDirection:-lessonDirection)<0?8:9),target:()=>canvas})),onStep:()=>{lessonHeroX=state.hero.x;movementKeys.clear();},onComplete:()=>{movementKeys.clear();__wpNotifyMeasurement();}});
+actionGuide=window.WeightPlayTutorial.createActionGuide({gameId:'wonder-crash',revision:1,canPersist:()=>!wonderTrial,host:actionHost,steps:['move-out','move-back'].map((id,index)=>({id,title:()=>document.title.split('|')[0],instruction:()=>window.WPNativeTeachingCopy(window.WonderI18n?.actualLocale?.()||'en',(index===0?lessonDirection:-lessonDirection)<0?8:9),target:()=>canvas})),onStep:()=>{lessonHeroX=state.hero.x;movementKeys.clear();},onComplete:()=>{movementKeys.clear();__wpNotifyMeasurement();}});
 function startActionLesson(replay=false){if(!state.running)return;lessonDirection=state.hero.x<W*.3?1:-1;actionGuide.start({replay});__wpNotifyMeasurement();}
 const replayLesson=document.createElement('button');replayLesson.id='wonderReplayLesson';replayLesson.type='button';replayLesson.textContent=window.WPNativeTeachingCopy(window.WonderI18n?.actualLocale?.()||'en',13);resumeBtn.after(replayLesson);replayLesson.onclick=()=>{resumeBtn.click();startActionLesson(true);};
 window.WeightPlayTutorial.createEmbedded({gameId:'wonder-crash',open:()=>{if(state.running)startActionLesson(true);else{startLevel(0);startActionLesson(true);}},isSeen:actionGuide.hasCompleted,canPersist:()=>false});
@@ -4253,7 +4257,21 @@ window.mountWonderCrashFrame({
   },
 });
 
-preload().catch((error) => {
+preload().then(async()=>{
+  if(!wonderTrial)return;
+  window.WeightPlayGameEntryLoader?.ready?.();
+  trialAPI=(await import('/src/game-local-practice.mjs?wp-media=070e1f0cf7e3c9ed')).LocalPractice;
+  await trialAPI.register({
+    gameId:'wonder-crash',stageIds:LEVELS.map(level=>level.id),
+    enable(enabled){
+      trialActive=enabled;
+      const badge=document.querySelector('[data-wp-local-practice]');
+      if(badge)Object.assign(badge.style,{top:'0',padding:'0 4px',lineHeight:'11px'});
+      if(!enabled)showWonderMain();
+    },
+    startStage:id=>startLevel(Number(id)-1)
+  });
+}).catch((error) => {
   if (loadingText) loadingText.textContent = t("load_fail");
   overlay.querySelector("h1").textContent = t("load_fail");
   overlayText.textContent = t("load_fail_desc");

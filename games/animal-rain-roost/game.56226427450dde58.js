@@ -1,1 +1,0 @@
-import("./main.mjs?v=i10-5da279a0c2a5&wp-media=2062df44f634ea10").catch(i=>{console.error("Rain Roost initialization failed",i),window.__weightPlayGameEntryPendingFailure="animal-rain-roost",window.WeightPlayGameEntryLoader?.fail(void 0,()=>location.reload())});

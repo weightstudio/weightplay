@@ -1,5 +1,12 @@
 (function () {
   "use strict";
+  const isolated=location.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('practice')==='1';
+  let practiceAPI,practiceActive=false;
+  const scratch=new Map();
+  const localStorage={
+    getItem:key=>isolated?(scratch.get(key)??null):window.localStorage.getItem(key),
+    setItem:(key,value)=>isolated?scratch.set(key,String(value)):window.localStorage.setItem(key,value)
+  };
   /* WP-GAME-ANALYTICS-ADAPTER */
   // Only replayable lifecycle signals live here; all metrics/timers/GA4 stay shared.
   const __wpMeasurement = { screen: null, roundKey: null, started: false, ended: false, restart: false, outcome: "complete", stageId: null, saveSucceeded: false };
@@ -8,7 +15,7 @@
     paused: Boolean(false), node: document.body, stageIdAuthoritative: true, stageId: __wpMeasurement.stageId,
     activityMode: "input", idleSeconds: 300
   });
-  function __wpNotifyMeasurement() {
+  function __wpNotifyMeasurement() {if(isolated)return;
     try {
       const analytics = window.WonderAnalytics;
       if (analytics?.game?.supportsSavedCompletionGate !== true) return;
@@ -208,7 +215,7 @@
     } catch { /* Keep the in-page queue and any independent marker. */ }
     return hasConfirmedRecovery(id);
   }
-  function flushSavedStageRewards() {
+  function flushSavedStageRewards() {if(isolated)return;
     const castle = window.WeightPlayCastle;
     if (!castle?.read) return;
     try {
@@ -231,7 +238,7 @@
   const stageHint = (index) => groves[index].arc === 2 ? pairHint(groves[index]) : `${campaign().focus[groves[index].focus]} · ${groves[index].checkpoint ? campaign().checkpoint : campaign().arc + " " + groves[index].arc}`;
   const blockedByRecovery = (index) => [...recoveryFences.values()].some(ceiling => index >= ceiling);
   const blockingStage = (index) => [...recoveryFences.entries()].find(([, ceiling]) => index >= ceiling)?.[0];
-  const canAccess = (index) => !blockedByRecovery(index) && (index < unlockedThrough || solved.has(index));
+  const canAccess = (index) => practiceActive || !blockedByRecovery(index) && (index < unlockedThrough || solved.has(index));
   const stageRecord = (index) => {
     const grove = groves[index];
     const locked = !canAccess(index);
@@ -278,7 +285,7 @@
   };
   const bestValue = () => Number(localStorage.getItem("weightplay-echo-orchard-best-v1") || 0) || "—";
   const fruitName = (fruit) => copy(`fruit${fruit[0].toUpperCase()}${fruit.slice(1)}`);
-  const announce = (name, data = {}) => { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: `echo_orchard_${name}`, grove: groveIndex + 1, attempts, ...data }); };
+  const announce = (name, data = {}) => { if(isolated)return;window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: `echo_orchard_${name}`, grove: groveIndex + 1, attempts, ...data }); };
   function syncSharedSound(event) {
     const effectsVolume = Number(event.detail?.effectsVolume);
     if (!Number.isFinite(effectsVolume)) return;
@@ -357,12 +364,13 @@
     noteHandle?.stop();
     noteHandle = window.WeightPlayAudio.note([261.63, 329.63, 392, 523.25][fruits.indexOf(fruit)]);
   }
-  function startGrove(index, fromStage = false,{teachingReplay=false}={}) {
+  async function startGrove(index, fromStage = false,{teachingReplay=false}={}) {
+    if(isolated&&(!practiceActive||!await practiceAPI.validate()||!practiceActive))return;
     if (!canAccess(index)) return;
     stageEntryUnlocked = unlockedThrough;
-    actionGuide.stop();lessonReplay=teachingReplay;clearTimer(); groveIndex = index; entered = []; attempts = 0; feedback = "ready"; watchStep = 0;
+    actionGuide.stop();lessonReplay=isolated||teachingReplay;clearTimer(); groveIndex = index; entered = []; attempts = 0; feedback = "ready"; watchStep = 0;
     if (index === 0 || fromStage) { sessionAttempts = 0; runSolved = new Set(); }
-    show("battle"); phase = "ready"; if(index===0)actionGuide.start({replay:lessonReplay});renderBattle(); announce("start");
+    show("battle"); phase = "ready"; if(index===0&&!isolated)actionGuide.start({replay:lessonReplay});renderBattle(); announce("start");
     lastSaveSucceeded = false; lastRecoverySaved = false; __wpMeasurement.stageId = index + 1; __wpMeasurement.rewardEligible=!lessonReplay; __wpMeasurement.saveSucceeded = false;
     __wpMeasurement.roundKey = {}; __wpMeasurement.restart = false; __wpMeasurement.started = true;
     __wpMeasurement.ended = false; __wpMeasurement.outcome = "complete"; __wpMeasurement.screen = "battle"; __wpNotifyMeasurement();
@@ -526,7 +534,23 @@
   window.addEventListener("pagehide", clearTimer);
   function bind() { $("startBtn").addEventListener("click", openStage); $("resultMapBtn").addEventListener("click", openStage); $("resultReplayBtn").addEventListener("click", () => { __wpReplayStart(() => startGrove(groveIndex,false,{teachingReplay:lessonReplay})); }); $("nextBtn").addEventListener("click", nextGrove); $("replayBtn").addEventListener("click", playPattern); $("resetBtn").addEventListener("click", () => { __wpReplayStart(() => startGrove(groveIndex,false,{teachingReplay:lessonReplay})); }); $("stageBack").addEventListener("click", () => { show("main"); renderStatic(); }); $("battleBackBtn").addEventListener("click", goBack); $("localeSelect").addEventListener("change", (event) => { locale = event.target.value; localStorage.setItem("weightplay-echo-orchard-locale", locale); renderStatic(); }); }
   window.addEventListener("weightplay:audio-volume-change", syncSharedSound);
-  function boot() { bind(); $("localeSelect").value = locale; $("loading")?.setAttribute("hidden", ""); $("app").hidden = false; show("main"); renderStatic(); announce("loaded"); }
+  function boot() { bind(); $("localeSelect").value = locale; $("loading")?.setAttribute("hidden", ""); $("app").hidden = false; show("main"); renderStatic(); announce("loaded");
+    if(isolated)import('/src/game-local-practice.mjs?wp-media=070e1f0cf7e3c9ed').then(async ({LocalPractice})=>{
+      const root=document.documentElement,attr='data-wp-game-entry-loader-active';
+      if(root.hasAttribute(attr))await new Promise(resolve=>{
+        const observer=new MutationObserver(()=>{
+          if(!root.hasAttribute(attr)){observer.disconnect();resolve();}
+        });
+        observer.observe(root,{attributes:true,attributeFilter:[attr]});
+      });
+      practiceAPI=LocalPractice;
+      return practiceAPI.register({
+        gameId:'animal-echo-orchard',stageIds:groves.map(g=>g.id),
+        enable(enabled){practiceActive=enabled;if(!enabled){clearTimer();show('main');}},
+        startStage:id=>startGrove(Number(id)-1)
+      });
+    });
+   }
   window.__ECHO_ORCHARD_TEST__ = { groves, startGrove, playPattern, chooseFruit, copy, stageRecord, stageSummary, getState: () => ({ groveIndex, phase, entered: [...entered], solved: [...solved], unlockedThrough, attempts, screen: phase }) };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true }); else boot();
 }());
