@@ -1185,14 +1185,14 @@
     const staged = (app.id === "code-breaker" || app.id === "sliding-15") && app.currentStage;
     if (staged) {
       const stage = Number(app.currentStage); const sliding = app.id === "sliding-15"; const total = sliding ? SLIDING_TOTAL_STAGES : CODE_BREAKER_TOTAL_STAGES; const campaignCopy = sliding ? slidingCampaignCopy : codeCampaignCopy;
-      const codeSave = !sliding && won ? markCodeStageCleared(stage) : null;
-      const slidingSave = sliding && won ? markSlidingStageCleared(stage) : null;
+      const codeSave = !sliding && won && !app.codeLocalPractice ? markCodeStageCleared(stage) : null;
+      const slidingSave = sliding && won && !app.slidingLocalPractice ? markSlidingStageCleared(stage) : null;
       const stageSave = sliding ? slidingSave : codeSave;
       const progress = stageSave?.progress || (sliding ? readSlidingProgress() : readCodeProgress());
       if (sliding) __wpMeasurement.saveSucceeded = Boolean(slidingSave?.ok && slidingSave.firstClear);
       else __wpMeasurement.saveSucceeded = Boolean(codeSave?.ok && codeSave.firstClear);
       app.resultTitle.textContent = won && !stageSave?.ok ? t("solved") : won ? fillTemplate(text(campaignCopy.stageWin), { stage }) : t("lose");
-      app.resultText.textContent = won && !stageSave?.ok ? (codeSaveFailure[locale] || codeSaveFailure.en) : detail || (won ? fillTemplate(text(campaignCopy.stageWin), { stage }) : fillTemplate(text(campaignCopy.stageLoss), { stage }));
+      app.resultText.textContent = (app.codeLocalPractice || app.slidingLocalPractice) ? detail : won && !stageSave?.ok ? (codeSaveFailure[locale] || codeSaveFailure.en) : detail || (won ? fillTemplate(text(campaignCopy.stageWin), { stage }) : fillTemplate(text(campaignCopy.stageLoss), { stage }));
       (__wpNotifyMeasurement(), app.root.querySelector("#resultStages").hidden = false);
       const nextStage = app.root.querySelector("#resultNext"); const canNextStage = won && stageSave?.ok && stage < total && stage + 1 <= progress.highestUnlocked;
       if (sliding) { (__wpNotifyMeasurement(), nextStage.hidden = false); nextStage.disabled = !canNextStage; nextStage.setAttribute("aria-disabled", String(!canNextStage)); }
@@ -1401,7 +1401,7 @@
       } else announce(`${t("turn")} · ${t("moves")}: ${history.length}`);
     }
     function reset() {
-      if (stage) { const snapshot = readSlidingSnapshot(); __wpMeasurement.stageId = stage.stage; __wpMeasurement.stageIdAuthoritative = true; __wpMeasurement.rewardEligible = snapshot.ok && !snapshot.progress.cleared.includes(stage.stage); __wpMeasurement.saveSucceeded = false; }
+      if (stage) { const snapshot = readSlidingSnapshot(); __wpMeasurement.stageId = stage.stage; __wpMeasurement.stageIdAuthoritative = true; __wpMeasurement.rewardEligible = !app.slidingLocalPractice && snapshot.ok && !snapshot.progress.cleared.includes(stage.stage); __wpMeasurement.saveSucceeded = false; }
       tiles = stage ? stage.start.slice() : [...Array(15).keys()].map((n) => n + 1).concat(0); blank = tiles.indexOf(0); lastBlank = -1; history = [];
       if (!stage) { const random = rng(0x1571); for (let n = 0; n < 35; n += 1) { const options = neighbours(blank, 4, 4); const next = options[Math.floor(random() * options.length)]; [tiles[next], tiles[blank]] = [tiles[blank], tiles[next]]; blank = next; } }
       hintIndex = -1; (__wpNotifyMeasurement(), app.result.hidden = true); setChip(t("turn")); render(); announce(stage ? fillTemplate(text(slidingCampaignCopy.ready), { stage: stage.stage }) : t("ready"));
@@ -1545,7 +1545,7 @@
       else if (turn >= (stage?.maxTurns || 10)) { render("submit"); announce(t("lose")); finish(false, `${t("failed")} ${t("correct")}: ${secret.map((value) => value + 1).join(" · ")}`); }
       else { guess = Array(4).fill(undefined); if (stage?.anchorIndex !== undefined) guess[stage.anchorIndex] = secret[stage.anchorIndex]; render("submit"); announce(`${t("correct")}: ${exact} · ${t("near")}: ${near} · ${t("turn")}`); }
     }
-    function reset() { if (stage) { const snapshot = readCodeSnapshot(); __wpMeasurement.stageId = stage.stage; __wpMeasurement.stageIdAuthoritative = true; __wpMeasurement.rewardEligible = snapshot.ok && !snapshot.progress.cleared.includes(stage.stage); __wpMeasurement.saveSucceeded = false; } secret = makeSecret(); guess = Array(4).fill(undefined); if (stage?.anchorIndex !== undefined) guess[stage.anchorIndex] = secret[stage.anchorIndex]; history = []; draftUndo = []; turn = 0; hintsUsed = 0; (__wpNotifyMeasurement(), app.result.hidden = true); setChip(t("turn")); render(); announce(stage ? fillTemplate(text(codeCampaignCopy.ready), { stage: stage.stage }) : t("ready"));
+    function reset() { if (stage) { const snapshot = readCodeSnapshot(); __wpMeasurement.stageId = stage.stage; __wpMeasurement.stageIdAuthoritative = true; __wpMeasurement.rewardEligible = !app.codeLocalPractice && snapshot.ok && !snapshot.progress.cleared.includes(stage.stage); __wpMeasurement.saveSucceeded = false; } secret = makeSecret(); guess = Array(4).fill(undefined); if (stage?.anchorIndex !== undefined) guess[stage.anchorIndex] = secret[stage.anchorIndex]; history = []; draftUndo = []; turn = 0; hintsUsed = 0; (__wpNotifyMeasurement(), app.result.hidden = true); setChip(t("turn")); render(); announce(stage ? fillTemplate(text(codeCampaignCopy.ready), { stage: stage.stage }) : t("ready"));
     if (app && !app.battle.hidden) { __wpMeasurement.roundKey = {}; __wpMeasurement.resumed = false; __wpMeasurement.reopenKey = null; __wpMeasurement.restart = false; __wpMeasurement.started = true; __wpMeasurement.ended = false; __wpMeasurement.outcome = "complete"; __wpMeasurement.screen = "battle"; __wpNotifyMeasurement(); }
 }
     function hint() {
