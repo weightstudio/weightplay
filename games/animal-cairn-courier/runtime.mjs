@@ -6,7 +6,8 @@ import {PASS_COPY} from './mountain-pass-copy.mjs?v=20261027-cairn-pass2&wp-medi
 const $=id=>document.getElementById(id);
 const {STAGES:originalStages,stoneCatalog,validate:originalValidate,contract:originalContract,load,tray,normalize}=window.CairnModel;
 const STAGES=[...originalStages];
-const practiceRequested=false;
+const practiceRequested=location.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('practice')==='1';
+let practiceAPI;
 let practice=false,starting=false;
 const dictionaries=window.ANIMAL_CAIRN_COURIER_LOCALES;
 const frame=window.__ANIMAL_CAIRN_COURIER_FRAME__;
@@ -47,7 +48,7 @@ const actionGuide=window.WeightPlayTutorial.createActionGuide({gameId:'animal-ca
 // World credit belongs to saved campaign rounds, never local practice.
 const measurement={screen:'main',roundKey:null,started:false,ended:false,outcome:'abandon',stageId:null,stageIdAuthoritative:true,rewardEligible:false,saveSucceeded:false};
 const readMeasurement=()=>({...measurement,paused:document.hidden,node:document.body,activityMode:'input',idleSeconds:300});
-function notifyMeasurement(){try{window.WonderAnalytics?.game?.observeState(readMeasurement);}catch{/* Optional shared telemetry. */}}
+function notifyMeasurement(){if(practiceRequested)return;try{window.WonderAnalytics?.game?.observeState(readMeasurement);}catch{/* Optional shared telemetry. */}}
 window.addEventListener('weightplay:analytics-ready',notifyMeasurement);notifyMeasurement();
 const contract=(p,stack)=>p.id>30?passContract(p,stack,state.route):originalContract(p,stack);
 const validate=(p,stack)=>p.id>30?passValidate(p,stack,state.route):originalValidate(p,stack);
@@ -196,7 +197,11 @@ function updateBattle(success=false){
 async function startRound(index,{teachingReplay=false}={}){
   if(teachingReplay&&practiceRequested)return false;
   if(starting||!Number.isInteger(index)||!STAGES[index]||(practiceRequested&&(!practice||window.__cairnPracticeAnalyticsSafe!==true)))return false;
-  else if(index>0&&!solved.has(STAGES[index-1].id))return false;
+  if(practiceRequested){
+    starting=true;
+    try{if(!await practiceAPI.validate()||!practice)return false;}finally{starting=false;}
+  }else if(index>0&&!solved.has(STAGES[index-1].id))return false;
+  window.WeightPlayCastle?.dismissRewardNotice?.('animal-cairn-courier');
   actionGuide.stop();lessonReplay=teachingReplay;
   Object.assign(measurement,{roundKey:{},started:true,ended:false,outcome:'abandon',stageId:STAGES[index].id,rewardEligible:!lessonReplay&&!practiceRequested&&!solved.has(STAGES[index].id),saveSucceeded:false});
   state.round=index;selectedStage=index;state.stack=[];state.picks=state.mistakes=state.edits=0;state.status='';state.settled=false;state.route='outbound';state.pinUses=2;
@@ -328,3 +333,16 @@ window.__ANIMAL_CAIRN_COURIER_TEST__={stages:STAGES,validate,startRound,pickSton
   ruleSummary:index=>STAGES[index]?ruleText(STAGES[index]):null,
   getState:()=>({...state,stack:[...state.stack],solved:[...solved]}),sceneStats:()=>scene?.stats()};
 applyLocale();show('main');$('loadingPanel').hidden=true;
+
+if(practiceRequested&&window.__cairnPracticeAnalyticsSafe===true){
+  window.WeightPlayGameEntryLoader?.ready?.();
+  practiceAPI=(await import('/src/game-local-practice.mjs?wp-media=070e1f0cf7e3c9ed')).LocalPractice;
+  await practiceAPI.register({
+    gameId:'animal-cairn-courier',stageIds:STAGES.map(s=>s.id),
+    enable(enabled){
+      practice=enabled;
+      if(!enabled)show('main');
+    },
+    startStage:id=>startRound(Number(id)-1)
+  });
+}

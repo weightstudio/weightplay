@@ -1,7 +1,15 @@
 // Campaign state and accessible controls; spatial rules and effects are separate modules.
 (() => {
   "use strict";
-  const practiceRequested=false;
+  const labelStyle=document.createElement('style');
+  labelStyle.textContent=`@media(max-width:600px) and (orientation:portrait){
+    body .battle-info-field:has(#mapName){height:42px!important;max-height:42px!important;align-content:center!important}
+    html body #battleHeaderInfo #mapName,html body .battle-info-field #mapName{font-size:12px!important;line-height:14px!important;white-space:normal!important;overflow-wrap:anywhere;max-height:42px!important;height:auto!important;display:block!important}
+    body .battle-info-field:has(#mapName) small{display:none!important}
+    body #battleContent .choice-card h3{padding-inline:5px!important}
+  }`;
+  document.head.append(labelStyle);
+  const practiceRequested=location.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('practice')==='1';
   let practiceEnabled=false,practiceAdapter=null,practiceBadge=null,mirrorAssess=null,mirrorCopy=null,mirrorShort=null,mirrorGuide=null,mirrorRelations=null,originalCompleted=0;
   /* WP-GAME-ANALYTICS-ADAPTER */
   // Only replayable lifecycle signals live here; all metrics/timers/GA4 stay shared.
@@ -124,8 +132,8 @@
   window.addEventListener('weightplay:castle-ready',flushPendingRewards);flushPendingRewards();
   const MASTERY_KEY = "weightplay-animal-constellation-keeper-mastery-v10";
   const readMastery = () => { try { const value = JSON.parse(localStorage.getItem(MASTERY_KEY)); return Array.from({ length: maps.length }, (_, index) => Number.isInteger(value?.[index]) && value[index] > 0 ? value[index] : 0); } catch { return Array(maps.length).fill(0); } };
-  const mastery = readMastery();
-  const state = { locale: "en", map: 0, completed: readProgress(), selected: "", checks: 0, sessionChecks: 0, mapChecks: 0, clue: -1, evaluations: {}, streak: 0, screen: "main", sound: !window.WeightPlayAudio.isMuted() };
+  const mastery = practiceRequested?[]:readMastery();
+  const state = { locale: "en", map: 0, completed: practiceRequested?0:readProgress(), selected: "", checks: 0, sessionChecks: 0, mapChecks: 0, clue: -1, evaluations: {}, streak: 0, screen: "main", sound: !window.WeightPlayAudio.isMuted() };
   window.addEventListener("weightplay:audio-volume-change", () => { state.sound = !window.WeightPlayAudio.isMuted(); });
   const $ = (id) => document.getElementById(id);
   const gameFrame = $("gameFrame");
@@ -184,7 +192,7 @@
       else if (true && (__wpNextScreen === "main" || __wpNextScreen === "stage") && __wpMeasurement.screen === "battle" && __wpMeasurement.started && !__wpMeasurement.ended) { __wpMeasurement.ended = true; __wpMeasurement.outcome = "abandon"; }
       __wpMeasurement.screen = __wpNextScreen;  __wpNotifyMeasurement(); }
 };
-  const readBest = () => { try { const value = Number(localStorage.getItem(BEST_KEY) || localStorage.getItem("weightplay-animal-constellation-keeper-best-v4")); return Number.isFinite(value) && value >= maps.length ? value : null; } catch (_) { return null; } };
+  const readBest = () => { if(practiceRequested)return null; try { const value = Number(localStorage.getItem(BEST_KEY) || localStorage.getItem("weightplay-animal-constellation-keeper-best-v4")); return Number.isFinite(value) && value >= maps.length ? value : null; } catch (_) { return null; } };
   const saveBest = () => { if (practiceRequested||!mastery.every(value => value > 0)) return; try { const total = mastery.reduce((sum, value) => sum + value, 0); const old = readBest(); if (!old || old < maps.length || total < old) localStorage.setItem(BEST_KEY, String(total)); } catch (_) {} };
   const saveProgress = () => { if(practiceRequested)return false;let attempted=false;try { const prior=readProgressStrict();if(prior===null)return false;state.completed=Math.max(state.completed,prior);attempted=true;localStorage.setItem(PROGRESS_KEY, String(state.completed)); const raw=localStorage.getItem(PROGRESS_KEY);if(raw!==null&&/^\d+$/.test(raw)&&Number(raw)>=state.map+1)return true; } catch (_) {} if(!attempted)return false;const confirmed=readProgressStrict();return confirmed!==null&&confirmed>=state.map+1; };
   const announce = (key, vars = {}, kind = "") => { const node = $("battleStatus"); node.textContent = t(key, vars); node.dataset.kind = kind;placePracticeBadge();stellar.enter(node); };
@@ -202,11 +210,11 @@
     const selected = $("stageSelectionValue");
     const completion = $("stageCompletionValue");
     if (selected){selected.textContent = practiceEnabled?`${stageSelectionIndex+1} / ${maps.length}`:t("round", { n: stageSelectionIndex + 1, total: maps.length });if(practiceEnabled)selected.dir='ltr';else selected.removeAttribute('dir');}
-    if (completion) completion.textContent = practiceEnabled?mirrorText()[0]:`${state.completed} / ${maps.length}`;
+    if (completion) completion.textContent = practiceEnabled?"LOCAL PRACTICE":`${state.completed} / ${maps.length}`;
   };
   const stageRecord = (index) => {
     const map = maps[index];if(!map)return {id:index+1,kicker:t('round',{n:index+1,total:60}),title:t('locked'),locked:true,cleared:false};
-    const locked = practiceRequested?(index<30||!practiceEnabled):index > state.completed;
+    const locked = practiceRequested?!practiceEnabled:index > state.completed;
     const cleared = practiceRequested?false:index < state.completed;
     const status = locked ? t("locked") : cleared ? t("complete") : t("open");
     const mirror=practiceEnabled&&index>=30;const detail = mirror?map.clues.map(describeRelation):[t(map.arcKey), t(map.mechanicKey), map.checkpoint ? t(map.checkpointKey) : ""].filter(Boolean);
@@ -241,12 +249,12 @@
         rail,
         selected: stageSelectionIndex,
         config: {
-          count: practiceRequested?60:maps.length,
+          count: maps.length,
           poster: "/games/animal-constellation-keeper/assets/animal-constellation-keeper-cover.png.webp?wp-media=6ed10ea44b671f52",
           stage: stageRecord,
         },
         onSelect: (index) => { stageSelectionIndex = index; updateStageStats(); },
-        onStart: (index) => { if (index <= state.completed) requestMap(index); },
+        onStart: (index) => { if (practiceEnabled || index <= state.completed) requestMap(index); },
         isActive: () => state.screen === "stage" && !$("stageScreen").hidden,
       });
       if (!stageRailController) {
@@ -376,7 +384,7 @@
     rating.textContent = "★".repeat(stars) + "☆".repeat(3 - stars); rating.setAttribute("aria-label", t("starsEarned", { count: stars }));
     const detail = document.createElement("p"); detail.className = "ck-result-detail";
     detail.textContent = `${current.checkpoint ? `${t("checkpoint")}: ${t(current.checkpointKey)} · ` : ""}${t(state.mapChecks === 1 ? "perfectRead" : "skyRestored")} · ${t("checksLabel", { count: state.mapChecks })}`;
-    if(practiceEnabled){detail.textContent=`${t('checksLabel',{count:state.mapChecks})}${state.lensUsed?' · '+mirrorText()[2]:''}`;$("resultText").textContent=mirrorText()[3];}
+    if(practiceEnabled){detail.textContent=`${t('checksLabel',{count:state.mapChecks})}${state.lensUsed?' · '+mirrorText()[2]:''}`;$("resultText").textContent="";}
     const progress = document.createElement("div"); progress.className = "ck-progress";
     progress.hidden=practiceEnabled;progress.setAttribute("role", "progressbar"); progress.setAttribute("aria-label", t("maps")); progress.setAttribute("aria-valuemin", "0"); progress.setAttribute("aria-valuemax", String(maps.length)); progress.setAttribute("aria-valuenow", String(state.completed));
     progress.style.setProperty("--progress", `${state.completed / maps.length * 100}%`);
@@ -388,10 +396,10 @@
     $("resultMapBtn").hidden = false;
     __wpNotifyMeasurement();
   };
-  const openStage = (preserveSelection = false) => { if (!preserveSelection) stageSelectionIndex = practiceEnabled?Math.max(30,state.map):Math.min(state.completed, maps.length - 1); show("stage"); renderStages(); };
+  const openStage = (preserveSelection = false) => { if (!preserveSelection) stageSelectionIndex = practiceEnabled?state.map:Math.min(state.completed, maps.length - 1); show("stage"); renderStages(); };
   function requestMap(index){window.WeightPlayCastle?.dismissRewardNotice("animal-constellation-keeper");if(practiceRequested)return practiceAdapter?.challenge('animal-constellation-keeper',String(index+1));return startMap(index);}
-  const startMap = (index,replay=false) => { if (!Number.isInteger(index) || index > state.completed || index < 0 || index >= maps.length||(practiceRequested&&(!practiceEnabled||index<30))) return; state.map = index; stageSelectionIndex = index; state.selected = ""; state.mapChecks = 0; state.clue = -1; state.evaluations = {};state.lensUsed=false;state.lensEliminated=''; if (index === 0) { state.checks = 0; state.sessionChecks = 0; state.streak = 0; } teaching?.stop();show("battle");if(index===0&&!practiceRequested)teaching?.start({replay});renderBattle(); stellar.enter(document.querySelector(".battle-content")); announce("waiting"); tone("game.start"); track("map_start", { map: state.map + 1, arc: maps[state.map].arc });
-    const savedProgress=readProgressStrict();__wpMeasurement.stageId=state.map+1; __wpMeasurement.rewardEligible=firstClearEligible(state.map,savedProgress); __wpMeasurement.saveSucceeded=false;
+  const startMap = (index,replay=false) => { if (!Number.isInteger(index) || (!practiceEnabled&&index > state.completed) || index < 0 || index >= maps.length||(practiceRequested&&!practiceEnabled)) return; state.map = index; stageSelectionIndex = index; state.selected = ""; state.mapChecks = 0; state.clue = -1; state.evaluations = {};state.lensUsed=false;state.lensEliminated=''; if (index === 0) { state.checks = 0; state.sessionChecks = 0; state.streak = 0; } teaching?.stop();show("battle");if(index===0&&!practiceRequested)teaching?.start({replay});renderBattle(); stellar.enter(document.querySelector(".battle-content")); announce("waiting"); tone("game.start"); track("map_start", { map: state.map + 1, arc: maps[state.map].arc });
+    const savedProgress=practiceRequested?null:readProgressStrict();__wpMeasurement.stageId=state.map+1; __wpMeasurement.rewardEligible=firstClearEligible(state.map,savedProgress); __wpMeasurement.saveSucceeded=false;
     __wpMeasurement.roundKey = {}; __wpMeasurement.restart = false; __wpMeasurement.started = true; __wpMeasurement.ended = false; __wpMeasurement.outcome = "complete"; __wpMeasurement.screen = "battle"; __wpNotifyMeasurement();
 };
   const chooseOption = (id) => {
@@ -461,7 +469,7 @@
       localeSelect.setAttribute("aria-label", t("language"));
     }
     const mainProgress = $("mainProgress");
-    if (mainProgress) mainProgress.textContent = practiceEnabled?mirrorText()[3]:`${t("maps")}: ${state.completed} / ${maps.length}`;
+    if (mainProgress) mainProgress.textContent = practiceEnabled?"LOCAL PRACTICE":`${t("maps")}: ${state.completed} / ${maps.length}`;
     const bestValue = $("bestValue");
     if (bestValue) bestValue.textContent = readBest() || t("noBest");
     if (state.screen === "stage") renderStages();
@@ -480,7 +488,21 @@
   $("clearBtn").addEventListener("click", clearChoice);
   $("localeSelect").addEventListener("change", (event) => { state.locale = locales[event.target.value] ? event.target.value : "en"; if(!practiceRequested)try { localStorage.setItem("weightplayLocale", state.locale); } catch (_) {} if (window.WonderI18n?.actualLocale?.() !== state.locale) window.WonderI18n.setLocale(state.locale, { navigate: false }); applyLocale(); });
   const routeLocale = document.documentElement.lang; if (routeLocale && locales[routeLocale]) state.locale = routeLocale; else { try { const saved = localStorage.getItem("weightplayLocale"); if (saved && locales[saved]) state.locale = saved; } catch (_) {} } installSoundBridge(); applyLocale(); show("main"); $("loadingPanel").hidden = true; window.__ANIMAL_CONSTELLATION_KEEPER_TEST__ = { maps, startMap, chooseOption, checkChoice, clearChoice, seedProgress: (count) => { if(practiceRequested)return;state.completed = Math.min(maps.length, Math.max(0, Number(count) || 0)); saveProgress(); applyLocale(); }, getState: () => ({ ...state }) };
-  if(practiceRequested)void activatePractice().catch(()=>{ $('battleStatus').textContent='Local practice unavailable'; });
+  if(practiceRequested)void activateOriginalPractice().catch(()=>{ $('battleStatus').textContent='Local practice unavailable'; });
+  async function activateOriginalPractice(){
+    window.WeightPlayGameEntryLoader?.ready?.();
+    const {LocalPractice}=await import('../../src/game-local-practice.mjs?wp-media=070e1f0cf7e3c9ed');
+    practiceAdapter=LocalPractice;
+    await LocalPractice.register({
+      gameId:'animal-constellation-keeper',stageIds:maps.map((_,i)=>i+1),
+      enable(enabled){
+        practiceEnabled=enabled;
+        if(!enabled)show('main');
+        placePracticeBadge();
+      },
+      startStage:id=>{if(practiceEnabled)startMap(Number(id)-1);}
+    });
+  }
   async function activatePractice(){
     const ready=await new Promise(resolve=>{let done=false;const timer=setTimeout(()=>finish(false),25000),observer=new MutationObserver(check);function finish(v){if(done)return;done=true;clearTimeout(timer);observer.disconnect();resolve(v)}function check(){const d=document.documentElement.dataset;if($('loadingPanel').hidden&&(d.wpGameEntryLoaderInstalled!=='true'||d.wpGameEntryLoaderActive!=='true'))finish(true);else if(document.querySelector('.wp-game-entry-loader[data-state="error"]'))finish(false)}observer.observe(document.documentElement,{attributes:true,attributeFilter:['hidden','class','data-wp-game-entry-loader-installed','data-wp-game-entry-loader-active'],childList:true,subtree:true});check()});
     if(!ready)return;const [{LocalPractice},chapter,locale]=await Promise.all([import('../../src/game-local-practice.mjs?wp-media=070e1f0cf7e3c9ed'),import('./mirror-observatory-candidate.mjs?v=20261027-mirror1&wp-media=2288bb058c226266'),import('./mirror-observatory-locales.mjs?v=20261028-mirror2&wp-media=42a5a86e18c15622')]);if(!await LocalPractice.ready)return;
