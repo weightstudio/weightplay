@@ -407,9 +407,13 @@
       && stateSignature === appliedStateSignature
       && rootStyleSignature(root) === appliedRootStyleSignature) return;
     const requestedMaximumWidth = Number.parseFloat(root.dataset.wpCanvasMaxWidth || "");
-    const maximumWidth = Number.isFinite(requestedMaximumWidth) && requestedMaximumWidth > 0
-      ? Math.min(DESKTOP_CANVAS_MAX_WIDTH, requestedMaximumWidth)
-      : DESKTOP_CANVAS_MAX_WIDTH;
+    // Games with a responsive field can explicitly use the entire viewport.
+    // Keep the shared desktop cap for every other canvas.
+    const maximumWidth = root.hasAttribute("data-wp-canvas-fill-viewport")
+      ? width
+      : Number.isFinite(requestedMaximumWidth) && requestedMaximumWidth > 0
+        ? Math.min(DESKTOP_CANVAS_MAX_WIDTH, requestedMaximumWidth)
+        : DESKTOP_CANVAS_MAX_WIDTH;
     const availableWidth = Math.max(1, Math.min(width - GUTTER * 2, maximumWidth));
     const availableHeight = Math.max(1, height - RESERVE_HEIGHT - GUTTER * 2);
     const configuredPortraitWidth = Number.parseFloat(root.dataset.wpBattleMinWidth || "") || config[1];
@@ -420,10 +424,14 @@
       && availableWidth / availableHeight >= landscapeRatioThreshold;
     const minimumLogicalWidth = useLandscapeEnvelope ? configuredLandscapeWidth : configuredPortraitWidth;
     const minimumLogicalHeight = useLandscapeEnvelope ? configuredLandscapeHeight : configuredPortraitHeight;
-    const scale = Math.max(0.01, Math.min(
+    const fittedScale = Math.max(0.01, Math.min(
       availableWidth / minimumLogicalWidth,
       availableHeight / minimumLogicalHeight
     ));
+    // Full-width responsive games reflow on desktop instead of magnifying
+    // their controls along with the viewport.
+    const scale = root.hasAttribute("data-wp-canvas-fill-viewport")
+      ? Math.min(1, fittedScale) : fittedScale;
     const logicalWidth = availableWidth / scale;
     const logicalHeight = availableHeight / scale;
     if (!savedCanvasModes.has(root)) savedCanvasModes.set(root, root.getAttribute("data-wp-logical-battle-canvas"));

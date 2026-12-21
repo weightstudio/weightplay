@@ -168,7 +168,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=a92568aac535f6fc`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=3c0f00ed31e1e4ad`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -228,7 +228,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <link rel="stylesheet" href="/games/crossbank-rovers/style.css?v=a739564e76dd&amp;wp-build=c9360c87e7ecc2f2&wp-media=b0df9fadf94eba36" data-wp-entry-required="">
   <script src="/src/game-layout-config.js?wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
   <script src="/src/weightplay-audio.js?wp-media=d22a275f9c9bc02e" data-wp-entry-required></script>
-  <script src="/src/site-config.js?wp-media=522d72c7cf3fc932" data-wp-entry-required></script>
+  <script src="/src/site-config.js?wp-media=e2c1078f1cdd0809" data-wp-entry-required></script>
   <script src="/src/i18n.js?wp-media=ced087f05b8da8bc"></script>
   <script defer src="/src/public-game-catalog.js?wp-media=a8b5d2a1725f5f61" data-wp-public-game-catalog></script>
   <script src="/src/wallet.js?wp-media=12395c7791872b91" data-wp-entry-required></script>
@@ -243,7 +243,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <meta name="weightplay-interface-version" content="10">
   <link rel="icon" type="image/webp" sizes="32x32" href="/assets/favicon-32.png.webp?v=20260702-logo1&wp-media=74773e502a884543">
 </head>
-<body class="wp-frame-main-active" data-wp-game-owned-guide data-wp-play-ui="1" data-wp-game-id="crossbank-rovers" data-game-id="crossbank-rovers" data-audience="general" data-has-stage="true" data-wp-game-version="v5" data-game-version="v5" data-wp-interface-version="10"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Livraison tout-terrain" data-state="loading" data-error-title="Impossible de charger le jeu" data-error-message="Certaines ressources n’ont pas pu être chargées. Réessayez ou retournez au lobby." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Chargement de Livraison tout-terrain…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Chargement de Atelier Tout-Terrain…" aria-valuetext="Chargement de Atelier Tout-Terrain…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Réessayer</button><a class="wp-game-entry-loader-button" href="/fr/">Retour au lobby</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>Certaines ressources n’ont pas pu être chargées. Réessayez ou retournez au lobby. <a href="/fr/">Retour au lobby</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-6bddf22c9cfa&wp-media=522d72c7cf3fc932" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+<body class="wp-frame-main-active" data-wp-game-owned-guide data-wp-play-ui="1" data-wp-game-id="crossbank-rovers" data-game-id="crossbank-rovers" data-audience="general" data-has-stage="true" data-wp-game-version="v5" data-game-version="v5" data-wp-interface-version="10"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Livraison tout-terrain" data-state="loading" data-error-title="Impossible de charger le jeu" data-error-message="Certaines ressources n’ont pas pu être chargées. Réessayez ou retournez au lobby." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Chargement de Livraison tout-terrain…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Chargement de Atelier Tout-Terrain…" aria-valuetext="Chargement de Atelier Tout-Terrain…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Réessayer</button><a class="wp-game-entry-loader-button" href="/fr/">Retour au lobby</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>Certaines ressources n’ont pas pu être chargées. Réessayez ou retournez au lobby. <a href="/fr/">Retour au lobby</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-6bddf22c9cfa&wp-media=e2c1078f1cdd0809" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
 <div id="gameFrame" data-wp-stage-tools data-wp-frame-root data-wp-entry-root="" data-wp-frame="2" hidden>
   <div id="mainGroup" class="wp-frame-main-flow">
     <section id="mainScreen" data-wp-frame-scene="main">
@@ -331,8 +331,8 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <script src="/src/edge-guard.js?wp-media=e0d626d81f6288a4" data-wp-entry-required></script>
 <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
 <script src="/src/game-play-ui.js?v=i10-acaa4652983e&wp-media=f5f773e2e7f9cda4" data-wp-entry-required=""></script>
-<script src="/src/battle-canvas-standard.js?wp-media=37647c6d935eb751" data-wp-entry-required=""></script>
-<script src="/src/game-screen-frame.js?v=i10-19ecd7a11c8c-search20-geo-access-retained&wp-media=522d72c7cf3fc932" data-wp-entry-required=""></script>
+<script src="/src/battle-canvas-standard.js?wp-media=1c26d15110084f05" data-wp-entry-required=""></script>
+<script src="/src/game-screen-frame.js?v=i10-19ecd7a11c8c-search20-geo-access-retained&wp-media=e2c1078f1cdd0809" data-wp-entry-required=""></script>
 <script src="/src/tutorial.js?wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>
 <script type="module" src="/games/crossbank-rovers/game.mjs?v=581c4fa39eb5&amp;wp-build=5b3fced5d13efb8c&wp-media=03841e7cdbfe56e9" data-wp-entry-required=""></script>
 </body>

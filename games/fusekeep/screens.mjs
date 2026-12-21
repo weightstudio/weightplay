@@ -12,7 +12,7 @@ var p=Object.defineProperty;var s=(a,d)=>p(a,"name",{value:d,configurable:!0});i
   </div>
  </section>
  <section id="battleScreen" hidden>
-  <div id="battleCanvas" class="battle-shell" data-wp-battle-canvas-root data-wp-logical-battle-canvas data-wp-canvas-max-width="920" data-wp-battle-min-width="390" data-wp-battle-min-height="700" data-wp-battle-landscape-width="760" data-wp-battle-landscape-height="334">
+  <div id="battleCanvas" class="battle-shell" data-wp-battle-canvas-root data-wp-logical-battle-canvas data-wp-canvas-fill-viewport data-wp-battle-min-width="390" data-wp-battle-min-height="700" data-wp-battle-landscape-width="760" data-wp-battle-landscape-height="334">
    <header id="battleHeader"><button type="button" data-wp-return="battle" data-t-aria="back"></button><h2 data-wp-frame-title hidden></h2></header>
    <div id="battleContent">
     <div id="battleHud" data-wp-frame-info><div><span data-t="campaign"></span><strong id="battleLevel"></strong></div><div><span data-wave-label></span><strong id="battleWave"></strong></div><div><span data-t="goldLabel"></span><strong id="battleGold"></strong></div></div>
