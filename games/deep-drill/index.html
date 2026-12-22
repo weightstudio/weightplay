@@ -168,7 +168,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=b90f87ef665bb3fd`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=62e99ee492e27a2f`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -206,7 +206,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
  <link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-138e68a795e4&wp-media=6d9e5d0945123bd6" data-wp-entry-required=""><link rel="stylesheet" href="/src/game-ui-icons.css?v=i10-f31eced2718c&wp-media=08578acea34db389" data-wp-entry-required=""><link rel="stylesheet" href="/src/game-tab-rail.css?v=i10-931f7472a48f&wp-media=30a20151f3b3709d" data-wp-entry-required=""><link rel="stylesheet" href="/src/game-play-ui.css?v=i10-a9c0e10d90fb&wp-media=37547031fe461095" data-wp-entry-required="">
  <link rel="stylesheet" href="/src/stage-rail-i9.css?wp-media=156e68153e7432b3" data-wp-entry-required=""><link rel="stylesheet" href="/src/interface9-shared-screens.css?v=i10-ade402c90273&wp-media=911b8d90babeac8a" data-wp-entry-required="">
  <link rel="stylesheet" href="/games/deep-drill/style.css?v=i10-41328b6c1145&amp;wp-build=908bd712e1acdf57&wp-media=6492373a82e9e926" data-wp-entry-required="">
- <script src="/src/weightplay-audio.js?wp-media=99fc7d23549b6b83"></script><script src="/src/game-layout-config.js?wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
+ <script src="/src/weightplay-audio.js?wp-media=c970bd26c8025a65"></script><script src="/src/game-layout-config.js?wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
  <script defer src="/src/game-screen-frame.js?v=i10-19ecd7a11c8c-search20-geo-access-retained&wp-media=e2c1078f1cdd0809" data-wp-entry-required=""></script><script defer src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2"></script><script defer src="/src/game-tab-rail.js?v=i10-990c50f62afc&wp-media=c913df1fd75597df" data-wp-entry-required=""></script><script defer src="/src/game-play-ui.js?v=i10-acaa4652983e&wp-media=f5f773e2e7f9cda4" data-wp-entry-required=""></script>
  <script src="/src/wallet.js?wp-media=12395c7791872b91"></script>
 <script src="/src/diamond-special-progression.js?v=1&wp-media=6efe3ab60720abba" data-wp-entry-optional="diamond-special"></script>

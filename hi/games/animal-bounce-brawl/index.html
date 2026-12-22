@@ -180,7 +180,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 </script><!-- wp-entry-initial-head:end -->
 
     <base href="/games/animal-bounce-brawl/" />
-    <script src="../../src/weightplay-audio.js?v=1.0.0&wp-media=99fc7d23549b6b83"></script>
+    <script src="../../src/weightplay-audio.js?v=1.0.0&wp-media=c970bd26c8025a65"></script>
   <script src="../../src/game-layout-config.js?v=20260919-banner1&wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
     <link rel="canonical" href="https://weightplay.com/hi/games/animal-bounce-brawl/" />
     <link rel="alternate" hreflang="en" href="https://weightplay.com/en/games/animal-bounce-brawl/" />
@@ -204,7 +204,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     <meta name="twitter:description" content="अपनी उछाल का समय निर्धारित करें, फोम टूल चुनें, और एक चंचल भौतिकी क्षेत्र में प्रतिद्वंद्वी को संतुलन से बाहर कर दें।" />
     <meta property="og:description" content="अपनी उछाल का समय निर्धारित करें, फोम टूल चुनें, और एक चंचल भौतिकी क्षेत्र में प्रतिद्वंद्वी को संतुलन से बाहर कर दें।" />
     <title data-runtime-localize="off">उछलती भिड़ंत – नरम भौतिकी अखाड़ा | WeightPlay</title>
-    <link rel="stylesheet" href="style.css?v=i11-7356c443efa0&amp;wp-build=dbd8c214b6e2ba6f&wp-media=cf785c693630e41c" data-wp-entry-required="" />
+    <link rel="stylesheet" href="style.css?v=i11-60867277d23b&amp;wp-build=e5764679d7fec3eb&wp-media=05278d180752825b" data-wp-entry-required="" />
 
 
     <link rel="stylesheet" href="../../src/loading-screen.css?v=20261017-shared-dark-loader1&wp-media=9845816ae68b0b2f" data-wp-loading-screen data-wp-entry-required="" /><link rel="stylesheet" href="../../src/game-page-info.css?v=20261014-guide-related-i9-v1&wp-media=2f8bc5fe09056fe6" data-wp-game-guide data-wp-entry-required="" /><link rel="stylesheet" href="../../src/play-viewport.css?wp-media=7b200bfa6910e11e" data-wp-play-viewport data-wp-entry-required="" /><link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-f1c15f5ee8c1&wp-media=6d9e5d0945123bd6" data-wp-entry-required>
@@ -237,8 +237,8 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
         <section id="battle-content"><div id="battle-info"><strong id="arena-label"></strong><span id="round-time" aria-live="off"></span></div>
           <div class="energy-hud"><div class="energy-cell player-energy"><span id="player-name"></span><strong id="player-hp">100</strong><div class="energy-track"><i id="player-bar"></i></div></div><span class="versus" aria-hidden="true">VS</span><div class="energy-cell rival-energy"><span id="rival-name"></span><strong id="rival-hp">100</strong><div class="energy-track"><i id="rival-bar"></i></div></div></div>
           <span id="health-label" class="sr-only" aria-live="off"></span>
-          <p id="battle-status-copy" class="battle-objective"></p>
-          <div id="arena-frame" class="arena-frame"><canvas id="arena" tabindex="0" aria-label="3D foam arena"></canvas><div id="floating-labels" aria-hidden="true"><span id="hero-tag" class="actor-tag hero-tag"></span><span id="rival-tag" class="actor-tag rival-tag"></span></div><div id="hit-numbers" aria-hidden="true"></div><div class="coach" id="tutorialPanel" role="status" aria-live="polite"></div><div class="arena-bottom"><span id="approach-cue" role="status" aria-live="polite"></span><span id="combo-cue"></span></div><div id="render-error" role="alert" hidden><p id="render-error-copy"></p><button id="render-retry"></button><button id="render-back"></button></div></div>
+          <p id="battle-status-copy" class="sr-only"></p><div class="battle-objective" id="tutorialPanel" role="status" aria-live="polite"></div>
+          <div id="arena-frame" class="arena-frame"><canvas id="arena" tabindex="0" aria-label="3D foam arena"></canvas><div id="floating-labels" aria-hidden="true"><span id="hero-tag" class="actor-tag hero-tag"></span><span id="rival-tag" class="actor-tag rival-tag"></span></div><div id="hit-numbers" aria-hidden="true"></div><div class="arena-bottom"><span id="approach-cue" role="status" aria-live="polite"></span><span id="combo-cue"></span></div><div id="render-error" role="alert" hidden><p id="render-error-copy"></p><button id="render-retry"></button><button id="render-back"></button></div></div>
           <div class="combat-deck"><div class="tool-controls" role="group" id="tool-controls"></div><div class="touch-controls"><div class="direction-controls" role="group"><button data-key="ArrowLeft" type="button">◀</button><button data-key="ArrowUp" type="button">▲</button><button data-key="ArrowDown" type="button">▼</button><button data-key="ArrowRight" type="button">▶</button></div><button id="dodge-button" data-key="ShiftLeft" type="button"><span id="dodge-copy"></span><kbd>⇧</kbd><i class="cooldown" id="dodge-cooldown"></i></button><button id="strike-button" data-key="Space" data-wp-primary-action type="button"><span id="strike-copy"></span><kbd>SPACE</kbd><i class="cooldown" id="strike-cooldown"></i></button></div></div>
         </section>
         <div id="battle-leave-dialog" class="battle-overlay" role="dialog" aria-modal="true" aria-labelledby="battle-leave-title" hidden><section class="battle-card"><span class="pause-mark" aria-hidden="true">Ⅱ</span><h2 id="battle-leave-title"></h2><p id="battle-leave-description"></p><p id="battle-leave-progress"></p><div class="leave-actions"><button id="battle-leave-continue" data-wp-frame-action="primary"></button><button id="battle-leave-confirm"></button></div></section></div>
@@ -281,7 +281,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 
 
 
-  <script src="/src/stage-rail-i9.js?v=20261016-shared-play1&wp-media=e99a07b236d031d2"></script><script src="/src/game-play-ui.js?v=20261019-shared-play-motion-reduce1-battle-background1&wp-media=f5f773e2e7f9cda4" data-wp-entry-required=""></script><script src="/src/virtual-joystick.js?v=1.1.0&wp-media=a0e51d6ddb948807"></script><script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required></script><script src="/src/arcade-action-lessons.js?v=20261107-required-actions-v1&wp-media=93be17c2d0edbd60" data-wp-entry-required></script><script type="module" src="/games/animal-bounce-brawl/game.js?v=i11-a479894fd5fc&amp;wp-build=dae5ccfcd7fa45ca&wp-media=b5df0017e70cfc62" data-wp-entry-required=""></script>
+  <script src="/src/stage-rail-i9.js?v=20261016-shared-play1&wp-media=e99a07b236d031d2"></script><script src="/src/game-play-ui.js?v=20261019-shared-play-motion-reduce1-battle-background1&wp-media=f5f773e2e7f9cda4" data-wp-entry-required=""></script><script src="/src/virtual-joystick.js?v=1.1.0&wp-media=a0e51d6ddb948807"></script><script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required></script><script src="/src/arcade-action-lessons.js?v=20261107-required-actions-v1&wp-media=93be17c2d0edbd60" data-wp-entry-required></script><script type="module" src="/games/animal-bounce-brawl/game.js?v=i11-a303440e2e95&amp;wp-build=6b06d59446487886&wp-media=b67e4e3e3060b6b8" data-wp-entry-required=""></script>
     <script src="../../src/analytics.js?v=20260929-block-world-v3&wp-media=39a785c1ab6ca2e1"></script>
     <script src="analytics-ownership.js?v=entry-initial-e8af6def071b&amp;wp-build=66587e29683766c6&wp-media=fd66cf7150a2db7f"></script>
   </body>
