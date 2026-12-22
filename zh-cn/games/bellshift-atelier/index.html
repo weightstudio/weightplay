@@ -169,7 +169,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=65baa39ed910fa8c`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=7bce142031b09797`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -230,7 +230,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <link rel="stylesheet" href="/src/tutorial.css?wp-media=29f5bae8c10b8e32" data-wp-entry-required="">
   <link rel="stylesheet" href="/games/bellshift-atelier/style.css?v=acdc98ef31f2&amp;wp-build=cbe2e9d6c8aa580a&wp-media=6d1ef4c57d65ef8b" data-wp-entry-required="">
   <script src="/src/game-layout-config.js?wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
-  <script src="/src/weightplay-audio.js?wp-media=d22a275f9c9bc02e" data-wp-entry-required></script>
+  <script src="/src/weightplay-audio.js?wp-media=99fc7d23549b6b83" data-wp-entry-required></script>
   <script src="/src/site-config.js?wp-media=e2c1078f1cdd0809" data-wp-entry-required></script>
   <script src="/src/i18n.js?v=20261111-search20-authored-meta&wp-media=ced087f05b8da8bc"></script>
   <script defer src="/src/public-game-catalog.js?wp-media=a8b5d2a1725f5f61" data-wp-public-game-catalog></script>
