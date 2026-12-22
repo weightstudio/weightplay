@@ -360,7 +360,8 @@ export class RapidsRenderer{
       const poolIndex=scenerySlot(row,LIMESTONE_SLOTS/8,i%8,8),slot=this.ridgeSlots[poolIndex],at=row*6+(hash(seed+1)-.5)*3.8,distance=15.8+layer*6.4+(hash(seed+2)-.5)*2.6;
       slot.active=Math.sin(row*.84+side*1.6+layer*.71)+.6*Math.sin(row*1.39+layer*.45)>-.85&&hash(seed+7)>.12;
       slot.at=at;slot.x=this.worldX(at)+side*(trackWidth(at,this.stage)*this.xSpread/2+distance);slot.side=side;slot.seed=seed;slot.kind=poolIndex%3;
-      slot.sx=3.2+hash(seed+3)*2.6;slot.sy=1.35+hash(seed+4)*2.15;slot.sz=3.5+hash(seed+5)*2;slot.rotation=(hash(seed+6)-.5)*.56;
+      const canyon=this.stage.chapter===2,terrace=Math.max(0,Math.sin(row*.66+side*.9));
+      slot.sx=3.2+hash(seed+3)*2.6;slot.sy=1.35+hash(seed+4)*2.15+(canyon?1.25+terrace*2.1:0);slot.sz=3.5+hash(seed+5)*2;slot.rotation=(hash(seed+6)-.5)*.56;
       const mesh=this.ridges[slot.kind],index=Math.floor(poolIndex/3);
       this.matrix(mesh,index,[slot.x,-.55,-at],slot.active?[slot.sx,slot.sy,slot.sz]:[0,0,0],slot.rotation);
       this.tint.setHex(this.stage.chapter===2?0xadc0cd:0xf3ecd9).multiplyScalar(.9+hash(seed+9)*.12);mesh.setColorAt(index,this.tint);
@@ -413,6 +414,8 @@ export class RapidsRenderer{
         const color=f.role==='bonus'||k==='bonus'?0xf6c965:0xff8969;
         parts.push(part([.11,1.55,.11],[0,.7,0],0x805d38),part([.82,.78,.11],[.22,1.4,.03],0x493f35),
           part([.73,.69,.055],[.22,1.4,.105],color),part([.48,.18,.48],[0,.06,0],C.gold),...buoyGlyph(f.shape||'square'));
+        // A short approach stripe points to the actual buoy lane in world space.
+        for(let j=1;j<=3;j++)parts.push(part([.20,.025,.65],[0,.035,j*1.45],color));
         root.userData.collected=false;root.userData.collectProgress=0;
         if(f.tidePhase)this.addPhaseMarker(root,f.tidePhase);
         const lane=sculpture([part([this.featureWidth(f.s,f.width||.82),.035,.24],[0,.025,0],color)],this.currentMat);lane.userData.lateralScale=true;root.add(lane);
@@ -516,9 +519,11 @@ export class RapidsRenderer{
     }
     for(let i=0;i<80;i++){
       const row=Math.floor(s/4)-4+Math.floor(i/4),side=i%2?1:-1,layer=Math.floor(i%4/2),seed=row*11+side*19+layer*47;
-      const at=row*4+(hash(seed+3)-.5)*2,w=trackWidth(at,this.stage)*this.xSpread,distance=3.6+layer*4.7+hash(seed+11)*2.8,treeX=this.worldX(at)+side*(w/2+distance);
+      const at=row*4+(hash(seed+3)-.5)*2,w=trackWidth(at,this.stage)*this.xSpread;
+      const inlet=Math.max(0,Math.sin(at*(this.stage.chapter===2?.075:.105)+side*1.7))**2;
+      const distance=3.6+layer*4.7+hash(seed+11)*2.8+inlet*3.2,treeX=this.worldX(at)+side*(w/2+distance);
       const poolIndex=scenerySlot(row,20,i%4,4),size=.88+hash(seed+7)*.45,tree=this.trees[poolIndex%3],index=Math.floor(poolIndex/3);
-      this.matrix(tree,index,[treeX,-.28,-at],[size,1.06+hash(seed+9)*.45,size],(hash(seed+5)-.5)*.5);
+      this.matrix(tree,index,[treeX,-.28,-at],[size,1.06+hash(seed+9)*.45+inlet*.35,size],(hash(seed+5)-.5)*.5);
       this.tint.setHex(this.stage.chapter===2?0x99b9c7:0xf4f4d4).multiplyScalar(.88+hash(seed+14)*.18);tree.setColorAt(index,this.tint);
     }
     for(let i=0;i<32;i++){
@@ -568,7 +573,7 @@ export class RapidsRenderer{
       if(node.userData.inactiveMark)node.userData.inactiveMark.visible=tideLabel(clock)!==f.tidePhase;
     }
     const racers=[p,...(race.rivals||[])];
-    this.models.forEach((model,i)=>{const r=racers[i];model.group.visible=Boolean(r)&&r.s-s>-12&&r.s-s<42;if(!r)return;model.group.position.set(this.worldX(r.s,r.x),r.y||0,-r.s);model.group.rotation.y=clamp(-(r.vx||0)*.1,-.35,.35);const response=this.reaction(r.id,clock),weight=response?.weight||0,land=response?.kind==='land',hit=response?.kind==='hit';model.body.position.y=land?-.09*weight:0;model.body.scale.y=land?1-.08*weight:1;model.body.rotation.x=land?.07*weight:hit?-.1*weight:0;model.body.rotation.z=clamp(-(r.vx||0)*.1,-.22,.22)+(hit?.16:response?.kind==='bump'?.05:0)*weight*(Math.sign(r.vx)||1);model.board.rotation.x=(r.y||0)>.05?clamp((r.vy||0)*-.035,-.2,.2):0;model.arms.forEach((arm,j)=>arm.rotation.z=(j===0?-1:1)*(.4+((r.y||0)>.05?.5:0)));});
+    this.models.forEach((model,i)=>{const r=racers[i];model.group.visible=Boolean(r)&&r.s-s>-12&&r.s-s<42;if(!r)return;model.group.position.set(this.worldX(r.s,r.x),r.y||0,-r.s);model.group.rotation.y=clamp(-(r.vx||0)*.1,-.35,.35);const response=this.reaction(r.id,clock),weight=response?.weight||0,land=response?.kind==='land',hit=response?.kind==='hit';model.body.position.y=land?-.09*weight:0;model.body.scale.y=land?1-.08*weight:1;model.body.rotation.x=land?.12*weight:hit?-.1*weight:clamp((r.vy||0)*-.018,-.12,.12);model.body.rotation.z=clamp(-(r.vx||0)*.14,-.28,.28)+(hit?.16:response?.kind==='bump'?.05:0)*weight*(Math.sign(r.vx)||1);model.board.rotation.x=(r.y||0)>.05?clamp((r.vy||0)*-.035,-.2,.2):0;model.arms.forEach((arm,j)=>{const side=j===0?-1:1;arm.rotation.z=side*(.4+((r.y||0)>.05?.5:0))+clamp(-(r.vx||0)*.11,-.18,.18);});});
     for(let i=0;i<4;i++){
       const r=racers[i],visible=Boolean(r)&&r.s-s>-12&&r.s-s<42;
       this.matrix(this.contactShadows,i,visible?[this.worldX(r.s,r.x),.013,-r.s]:[0,-1000,0],visible?[1.05+(r.y||0)*.16,.012,1.9+(r.y||0)*.2]:[0,0,0]);

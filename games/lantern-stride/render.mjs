@@ -1,6 +1,6 @@
 // Repository-pinned Three.js r180; visuals never decide simulation outcomes.
 import * as THREE from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=f4cb00ae973c4909';
-import { bridgeOpen, segmentFor, landmarksFor } from './simulation.mjs?v=27&wp-media=2d810848c03ec9c0';
+import { bridgeOpen, segmentFor, landmarksFor } from './simulation.mjs?v=34&wp-media=b6ce2d44cd777ff5';
 
 export function createRenderer(container, onContextLost = () => {}) {
   const renderer = new THREE.WebGLRenderer({antialias:true, alpha:false, powerPreference:'high-performance'});
@@ -428,6 +428,14 @@ export function createRenderer(container, onContextLost = () => {}) {
       if(['plain','headwind','tailwind','left','right'].includes(rule)) {
         const uv=surface.geometry.getAttribute('uv');for(let v=0;v<uv.count;v++)uv.setXY(v,uv.getX(v)*1.1,uv.getY(v)*length/6);
         uv.needsUpdate=true;surface.material.map=earthTexture;surface.material.needsUpdate=true;
+        // Paired inset stones frame the running lane without suggesting a gate.
+        // These fixed meshes are merged with the other course decorations.
+        for(const side of [-1,1]){
+          box(markers,.12,.025,Math.max(.2,length-.3),side*3.22,.07,start+length/2,0xb7aa82);
+          for(let offset=1;offset<length-.4;offset+=3){
+            box(markers,.28,.028,.35,side*3.05,.075,start+offset,0xd3bc87);
+          }
+        }
       }
       // Repeated inlays distinguish surfaces at a glance without covering the live bridge light.
       if(rule==='bridge') {
@@ -444,7 +452,9 @@ export function createRenderer(container, onContextLost = () => {}) {
           for(let k=0;k<5;k++){
             const z=start+length*(k+.2)/5;
             box(bank,.20,.78,.20,side*3.54,.46,z,0x77543a);
-            box(bank,.31,.13,.31,side*3.54,.90,z,0xe8bc69);
+            box(bank,.31,.13,.31,side*3.54,.90,z,0xffd575);
+            const glass=box(bank,.25,.24,.25,side*3.54,.76,z,0xffd575);
+            glass.material.emissive.setHex(0xffae42);glass.material.emissiveIntensity=.65;
           }
           // Real bridge deck and piers span the lowered water; the existing
           // flashing lane remains visible and owns all timing information.

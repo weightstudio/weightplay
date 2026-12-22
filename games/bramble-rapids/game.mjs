@@ -1,7 +1,7 @@
 import {TEACHING_COPY} from './teaching-copy.mjs?v=1&wp-media=f228c61973c1ea61';
 import {STAGES,BOARDS,getStage,featureX,gateIsOpen,gateSecondsToChange,tidePhase,tideLabel} from './content.mjs?wp-media=b8eeea0d52a7edf4';
 import {createRace,startRace,pauseRace,resumeRace,stepRace,drainEvents} from './simulation.mjs?v=20261107-action-teaching-v5&wp-media=4927afcc9ced21ec';
-import {RapidsRenderer} from './render.mjs?v=enemy-hit-v8&wp-media=8a2a25704b19c24a';
+import {RapidsRenderer} from './render.mjs?v=v12-e2bf62fc3e61&wp-media=bff0deb3f17b4a9e';
 import {createProgressStore} from './save.mjs?wp-media=f9dc0395c5b54b44';
 import {resolveLocale,t,stageName,stageLesson,guide,renderRelatedGames,renderGameplayTags} from './i18n.mjs?v=i10-1b169b10a3b9&wp-media=63fa4badd696d0b3';
 import {makeStageConfig} from './stage-config.mjs?wp-media=b1d9fa1adf1a469d';
@@ -319,11 +319,13 @@ function updateHUD(){
   const current=goals.minCurrentZones>p.currentZones.length?race.stage.features.find(f=>f.kind==='current'&&!p.currentZones.includes(f.id)&&f.s+(f.length||0)>p.s):null;
   if(current&&(!aim||current.s<aim.s)){aim={...current,s:Math.max(current.s+3,p.s)};aimLabel=`${tr('currentZones')} ${p.currentZones.length}/${goals.minCurrentZones}`;}
   const direction=aim?featureX(aim,race.activeTime)-p.x:0;
+  $('targetCue').dataset.bearing=aim?(direction<-.18?'left':direction>.18?'right':'center'):'';
   $('targetCue').textContent=`${aimLabel}${aim?` · ${tr(direction<-.18?'left':direction>.18?'right':'aligned')} · ${Math.max(0,Math.ceil(aim.s-p.s))}m`:''}`;
   const gate=race.stage.features.find(f=>f.kind==='gate'&&f.s>=p.s-2&&f.s<p.s+35);
   const ramp=race.stage.ramps.find(f=>f.launchEnd>=p.s&&f.s<p.s+42&&!p.landedRampIds.includes(f.id));
   if(ramp&&(ramp.required||goals.minLandings>p.landings)&&(!aim||ramp.s<aim.s)){
     const bearing=ramp.x-p.x;
+    $('targetCue').dataset.bearing=bearing<-.18?'left':bearing>.18?'right':'center';
     $('targetCue').textContent=`${tr('jump')} · ${tr(bearing<-.18?'left':bearing>.18?'right':'aligned')} · ${Math.max(0,Math.ceil(ramp.s-p.s))}m`;
   }
   const jumpReady=!!ramp&&p.grounded&&p.s>=ramp.launchStart&&p.s<=ramp.launchEnd&&Math.abs(p.x-ramp.x)<=ramp.width/2;
@@ -410,8 +412,11 @@ function renderResult(){
   $('resultDetails').textContent=`${tr('rank')} ${r.rank}/${race.rivals.length+1} · ${tr('time')} ${recordClock(r.time)} · ${tr('stars')} ${r.stars}/3 · ${tr('landing')} ${r.landings}${Number.isFinite(best)?` · ${tr('bestTime')} ${recordClock(best)}`:''}`;
   const reason={time:'timeoutReason',timeout:'timeoutReason',stability:'stabilityReason',flags:'flagsReason',landings:'landingReason',rank:'rankReason',tide:'tideReason',current:'objectiveCurrent'};
   const primaryReason=r.won?(!practiceRun&&!resultSaved?tr('notSaved'):r.stageId===60?tr('final'):practiceRun?stageLesson(race.stage,locale):tr('winUnlock')):`${tr(reason[r.reason]||'lost')} ${stageDetails(race.stage,false).join(' · ')}`;
+  const missing=requiredFlags(race.stage).find(f=>!r.flags.includes(f.id));
+  const bearing=missing?featureX(missing,r.activeTime)-race.player.x:0;
+  const routeHint=!r.won&&missing?`${tr('flags')} ${requiredFlags(race.stage).indexOf(missing)+1} · ${tr(bearing<-.18?'left':bearing>.18?'right':'aligned')}`:'';
   const starFeedback=starReplayFeedback(race.stage,r);
-  $('resultReason').textContent=primaryReason+(starFeedback?'\n'+starFeedback:'');
+  $('resultReason').textContent=[primaryReason,routeHint,starFeedback].filter(Boolean).join('\n');
   $('resultSaved').textContent=practiceRun?'LOCAL PRACTICE':r.won?tr(resultSaved?'progressSaved':saving?'recordPending':'saveFailed'):'';
   $('retrySave').hidden=!r.won||resultSaved||practiceRun||saving;
   $('resultNext').disabled=!r.won||r.stageId===60||(!practiceRun&&!resultSaved);
@@ -495,7 +500,7 @@ async function boot(){
   const info=W.WeightPlayScreenFrame.createGroup();for(const node of [...$('battleInfo').children])info.add(node);frame.battleTopUI.add(info);
   const tabs=W.WeightPlayScreenFrame.createGroup();for(const node of [...$('stageTabs').children])tabs.add(node);frame.commonDownButton.clear().add(tabs);frame.commonDownButton.element.setAttribute('role','tablist');$('stageTabs').hidden=true;
   rail=W.WeightPlayPlayUI.mountStage({page:$('stagesPanel'),rail:$('stageRail'),config:makeStageConfig(stagePresentation),selected:selected-1,onSelect:index=>{selected=index+1;},onStart:index=>{if(screen==='stage'&&tab==='stages'&&!modal)void startStage(index+1);},isActive:()=>screen==='stage'&&tab==='stages'&&!modal});
-  joystick=W.WeightPlayJoystick.create({surface:$('riverArena'),container:$('riverArena'),mode:'floating',anchor:{left:76,bottom:76},enabled:false,isEnabled:runnable});
+  joystick=W.WeightPlayJoystick.create({surface:$('riverArena'),container:$('riverArena'),mode:'floating',anchor:{left:76,bottom:76},allowSecondaryTouch:true,enabled:false,isEnabled:runnable});
   const host=document.createElement('div');host.id='firstActionGuide';host.hidden=true;$('battleLive').prepend(host);
   actionGuide=W.WeightPlayTutorial.createActionGuide({gameId:'bramble-rapids',revision:1,host,canPersist:()=>!practiceRun,steps:['left','right','jump'].map((id,index)=>({id,title:()=>tr('help'),instruction:()=>TEACHING_COPY[locale][index],target:()=>$(id==='jump'?'jumpBtn':'riverArena')})),onStep(){host.hidden=false;race.teaching=true;clearInput();},onComplete(){host.hidden=true;race.teaching=false;clearInput();if(!practiceRun)void store.markTutorialComplete();}});
   const actions=document.createElement('div');actions.className='dialog-actions';const replay=document.createElement('button');replay.type='button';replay.id='firstActionReplay';replay.textContent='↻ '+tr('replay')+' · '+tr('help');$('helpClose').before(actions);actions.append(replay,$('helpClose'));listen(replay,'click',async()=>{closeModal();if(!await startStage(1,{practice}))return;actionGuide.start({replay:true});schedule();});

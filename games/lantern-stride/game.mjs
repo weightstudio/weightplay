@@ -1,8 +1,8 @@
-import {resolveLocale,translate,guideExtras} from './i18n.mjs?v=27&wp-media=7e87ee4b854e98ed';
+import {resolveLocale,translate,guideExtras} from './i18n.mjs?v=34&wp-media=bab863a09114661a';
 import {STAGES} from './stage-config.mjs?wp-media=43ff54a8a9ebd500';
-import {createRace,advance,step,segmentFor,useFeather,useOptionalDash,bridgeOpen,rhythmRange,starTimeLimit,FORK_CHOICE_GRACE_SECONDS,activeLandmark} from './simulation.mjs?v=27&wp-media=2d810848c03ec9c0';
+import {createRace,advance,step,segmentFor,useFeather,useOptionalDash,bridgeOpen,rhythmRange,starTimeLimit,FORK_CHOICE_GRACE_SECONDS,activeLandmark,SHOES} from './simulation.mjs?v=34&wp-media=b6ce2d44cd777ff5';
 import {createStore,highestUnlocked} from './save.mjs?v=27&wp-media=c51598a4e6107deb';
-import {createRenderer} from './render.mjs?v=27&wp-media=277787f149298f7b';
+import {createRenderer} from './render.mjs?v=34&wp-media=6d8162455212e474';
 
 
 function ghostDistance(race){
@@ -69,7 +69,7 @@ const audio=id=>W.WeightPlayAudio?.play(id);
 const settingsOpen=()=>!!document.querySelector('#wp-frame-battle-settings:not([hidden])');
 const config=()=>({gameId:'lantern-stride',count:STAGES.length,poster:'/games/lantern-stride/assets/cover.webp?wp-media=8de1564290e2eda0',background:'/assets/lobby-block-atmosphere.svg',stage:index=>{
   const s=STAGES[index],r=store.progress.records[s.id],locked=!practice&&s.id>highestUnlocked(store.progress);
-  return {id:s.id,kicker:tr('chapter',{n:s.chapter}),title:tr('stage',{n:s.id}),subtitle:tr(s.checkpoint?'festival':'forest'),status:locked?tr('locked'):r?tr('stars',{n:r.stars}):tr('ready'),locked,cleared:!!r,rewardState:r?'collected':'not-collected',summary:tr(s.id===55?'goalChosen':goals[s.objective]),details:[`${s.distance} m · ${s.limit} s`,s.route.map(x=>tr(labels[x])).join(' → '),tr('starGoals',{n:starTimeLimit(s)}),...(r?[bestLabel(r)]:[])],poster:'/games/lantern-stride/assets/cover.webp?wp-media=8de1564290e2eda0'};
+  return {id:s.id,kicker:tr('chapter',{n:s.chapter}),title:tr('stage',{n:s.id}),subtitle:tr(s.checkpoint?'festival':'forest'),status:locked?tr('locked'):r?tr('stars',{n:r.stars}):tr('ready'),locked,cleared:!!r,rewardState:r?'collected':'not-collected',summary:`↔ ${tr('browseStages')} · ${locked?tr('clearStage',{n:s.id-1}):tr(s.id===55?'goalChosen':goals[s.objective])}`,details:[`${s.distance} m · ${s.limit} s`,s.route.map(x=>tr(labels[x])).join(' → '),tr('starGoals',{n:starTimeLimit(s)}),...(r?[bestLabel(r)]:[])],poster:'/games/lantern-stride/assets/cover.webp?wp-media=8de1564290e2eda0'};
 }});
 function setModalInert(area,value){
   if(area==='battle'){ $('battleLive').inert=value;$('battleScreen').querySelector('header').inert=value; }
@@ -105,8 +105,14 @@ function renderManagement(){
     const card=document.createElement('article'), art=document.createElement('div'), title=document.createElement('h3'), text=document.createElement('p'),button=document.createElement('button');
     card.className='item-card';art.className='item-art';art.style.setProperty('--ix',`${index*50}%`);art.style.setProperty('--iy','0%');art.setAttribute('role','img');art.setAttribute('aria-label',tr(name));
     title.textContent=tr(name);text.textContent=tr(effect);const unlocked=!required||!!store.progress.records[required];
+    const stats=document.createElement('div');stats.className='shoe-stats';
+    const values=SHOES[id];
+    for(const [symbol,label,value] of [['↗',tr('accelerationStat'),values.acceleration],['◇',tr('penaltyStat'),values.penalty]]){
+      const stat=document.createElement('span');stat.textContent=`${symbol} ${label} ×${value.toFixed(1)}`;stats.append(stat);
+    }
     button.type='button';button.disabled=!unlocked||practice;button.textContent=!unlocked?tr('clearStage',{n:required}):tr(store.progress.equippedShoe===id?'inUse':'equip');
-    button.addEventListener('click',async()=>{if(practice)return;const result=await store.equip(id);shoeStatusKey=result.ok?'shoeSaved':'saveSelectionFailed';$('shoeStatus').textContent=tr(shoeStatusKey);renderManagement();});card.append(art,title,text,button);return card;
+    card.dataset.locked=String(!unlocked);card.dataset.equipped=String(store.progress.equippedShoe===id);button.setAttribute('data-wp-metal-button','');
+    button.addEventListener('click',async()=>{if(practice)return;const result=await store.equip(id);shoeStatusKey=result.ok?'shoeSaved':'saveSelectionFailed';$('shoeStatus').textContent=tr(shoeStatusKey);renderManagement();});card.append(art,title,text,stats,button);return card;
   }));
   const wallet=practiceRequested?null:W.WeightPlayWallet?.read(),owned=!practiceRequested&&W.WeightPlayWallet?.owns(SKU)===true;
   $('walletBalance').textContent=wallet?.available?String(wallet.diamonds):'—';$('trailBtn').textContent=owned?tr(store.progress.equippedTrail==='star'?'inUse':'equip'):tr('buy');$('trailBtn').disabled=practice||!wallet?.available;$('defaultTrail').disabled=practice;
@@ -122,7 +128,7 @@ function update(){
   const bridge=part.rule==='bridge'?` · ${tr(bridgeOpen(race)?'go':'wait')}`:'';
   const extras=[part.pace,part.wind].filter(Boolean).map(value=>tr(labels[value])).join(' · ');
   const nextRule=race.stage.route[part.index+1],nextStart=race.stage.distance*(part.index+1)/race.stage.route.length;
-  const upcoming=nextRule&&nextStart-race.distance<=6&&(['left','right','bridge','slow','fast','headfast'].includes(nextRule)||(nextRule==='plain'&&part.rule==='slow')||nextRule.startsWith('fork'))?` → ${tr(labels[nextRule])}`:'';
+  const upcoming=nextRule&&nextStart-race.distance<=(nextRule==='bridge'||nextRule==='forkwindbridge'||nextRule==='forkmaster'?10:6)&&(['left','right','bridge','slow','fast','headfast'].includes(nextRule)||(nextRule==='plain'&&part.rule==='slow')||nextRule.startsWith('fork'))?` → ${tr(labels[nextRule])}`:'';
   const gd=race.status==='running'?ghostDistance(race):null,delta=gd===null?null:Math.round(race.distance-gd),who=tr(race.ghost?.kind==='best'?'ghostBest':'ghostRecord'),ghost=delta===null||!ghostVisible?'':`${who} · \u2066${delta>0?'+':''}${delta} m\u2069`;
   const armedMark=race.landmarkArmed&&!race.landmarkArmed.collected&&race.lastStep!==null&&race.elapsed-race.lastStep<=rhythmRange(part.pace||part.rule)[1]?race.landmarkArmed:null;
   const activeMark=activeLandmark(race)||armedMark,mark=activeMark||race.landmarks.find(m=>!m.collected&&m.position-race.distance<=6&&m.position-race.distance>=-2.5);
@@ -147,6 +153,8 @@ function update(){
   const meterActive=elapsed!==null&&!forkTransitionWait&&!(part.rule==='bridge'&&!bridgeOpen(race));
   cue.dataset.meter=meterActive?'active':'hidden';
   cue.style.setProperty('--beat-progress',meterActive?String(Math.max(0,Math.min(1,elapsed/min))):'0');
+  cue.style.setProperty('--window-progress',meterActive?String(Math.max(0,Math.min(1,(elapsed-min)/Math.max(.01,max-min)))):'0');
+  cue.dataset.window=String(meterActive&&elapsed>=min&&elapsed<=max);
   const feedbackText=race.elapsed<race.feedbackUntil&&feedback[race.lastFeedback]?tr(race.lastFeedback==='timing'&&timingHint?timingHint:feedback[race.lastFeedback])+(race.lastFeedback==='steady'&&race.combo>=3?` ×${race.combo}${race.combo>=24?' ⚡⚡':race.combo>=12?' ⚡':''}`:''):'';
   const shownFeedback=race.elapsed<race.feedbackUntil&&race.lastFeedback==='landmark'?tr('markSuccess'):feedbackText;
   if($('feedback').textContent!==shownFeedback)$('feedback').textContent=shownFeedback;
@@ -171,7 +179,7 @@ function update(){
 function tick(now){raf=0;if(screen!=='battle'||!race||modal||document.hidden||settingsOpen())return;const dt=last?Math.min(.05,(now-last)/1000):0;last=now;const beat=race.lastStep===null?0:Math.max(0,race.lastStep+.38-race.elapsed);advance(race,actionGuide?.active?Math.min(dt,beat):dt);recordDistance(race);race.ghostPosition=ghostVisible&&race.status==='running'?ghostDistance(race):null;renderer.draw(race,matchMedia('(prefers-reduced-motion: reduce)').matches);update();if(race.status==='finished')void finish();else schedule();}
 function action(foot){if(screen!=='battle'||!race||modal||document.hidden||settingsOpen())return;if(actionGuide?.active){const expected=actionGuide.stepId==='right2'?'right':'left';if(foot!==expected||(race.lastStep!==null&&race.elapsed-race.lastStep<rhythmRange(segmentFor(race).pace||segmentFor(race).rule)[0]))return;}const out=step(race,foot);if(actionGuide?.active&&out.accepted&&out.clean)actionGuide.accept(actionGuide.stepId,{accepted:true});timingHint=out.feedback==='timing'?(out.interval<rhythmRange(segmentFor(race).pace||out.rule)[0]?'tooEarly':'late'):null;if(out.accepted)audio(out.clean?(out.feedback==='landmark'||[12,24].includes(race.combo)?'feedback.success':'movement.step'):'feedback.error');update();}
 async function persist(){if(!pending||pending.busy)return;const item=pending;item.busy=true;$('resultStages').disabled=true;$('resultReplay').disabled=true;$('retrySave').disabled=true;if(modal==='resultPanel'&&(!$('resultPanel').contains(document.activeElement)||!document.activeElement?.getClientRects().length||document.activeElement?.disabled))focusModal('resultPanel');const result=await store.complete(item.id,item.outcome);item.busy=false;let reward=null;if(result.ok){reward=(await flushPendingRewards(item.id))?.awarded;if(pending===item)pending=null;}if(item.owner!==race||screen!=='battle'||modal!=='resultPanel')return;$('resultStages').disabled=false;$('resultReplay').disabled=false;$('retrySave').disabled=false;saved=result.ok;resultReward=reward?.credited===true&&reward.amount===1&&['castle-block','castle-material'].includes(reward.currency);$('saveStatus').textContent=saved?savedMessage()+(rewardOutstanding?' · '+tr(progressUnavailable?'progressUnavailableShort':'rewardPendingShort'):''):tr('saveFailed');if(resultReward){const icon=W.ShowResultGet?.('lantern-stride',true);if(icon?.isConnected)W.WeightPlayCastle?.dismissRewardNotice?.('lantern-stride');}$('retrySave').hidden=saved&&!rewardRecoverable;$('retrySave').textContent=tr(saved&&!progressUnavailable?'retryReward':'retrySave');$('resultNext').disabled=!saved||item.id>=60;if(!$('resultPanel').contains(document.activeElement)||!document.activeElement?.getClientRects().length||document.activeElement===$('resultPanel')||document.activeElement?.disabled)focusModal('resultPanel');}
-function renderResult(){if(!race?.result)return;const r=race.result;$('resultArt').hidden=!r.won&&!$('resultArt').querySelector('canvas');$('resultStarGuide').textContent=tr('starGoals',{n:starTimeLimit(race.stage)});$('resultStars').textContent=r.won?'★'.repeat(r.stars)+'☆'.repeat(3-r.stars):'';$('resultTitle').textContent=tr(r.won?'complete':'tryAgain');const reason=r.reason==='timeout'?'reasonTimeout':r.reason==='missed-gate'?'reasonGate':r.reason==='finish'?'reasonFinish':'reasonObjective';const markResult=r.won&&race.landmarks.length?` · ${tr('markResult',{n:race.landmarks.filter(m=>m.collected).length,total:race.landmarks.length})}`:'';$('resultDetails').textContent=`${r.elapsed.toFixed(1)} s · ${tr('stars',{n:r.stars})} · ${tr(reason)}${markResult}`;}
+function renderResult(){if(!race?.result)return;const r=race.result;$('resultArt').hidden=!r.won&&!$('resultArt').querySelector('canvas');$('resultStarGuide').textContent=tr('starGoals',{n:starTimeLimit(race.stage)});$('resultStars').textContent=r.won?'★'.repeat(r.stars)+'☆'.repeat(3-r.stars):'';$('resultTitle').textContent=tr(r.won?'complete':'tryAgain');const reason=r.reason==='timeout'?'reasonTimeout':r.reason==='missed-gate'?'reasonGate':r.reason==='finish'?'reasonFinish':'reasonObjective';const markResult=r.won&&race.landmarks.length?` · ${tr('markResult',{n:race.landmarks.filter(m=>m.collected).length,total:race.landmarks.length})}`:'';$('resultDetails').textContent=`${tr('distance')} ${Math.floor(race.distance)} / ${race.stage.distance} m · ${r.elapsed.toFixed(1)} s · ${tr('stars',{n:r.stars})} · ${tr(reason)}${markResult}${!r.won&&['timing','same-foot','stumble','bridge-closed','gate-missed'].includes(race.lastFeedback)?' · '+tr(race.lastFeedback==='timing'&&timingHint?timingHint:feedback[race.lastFeedback]):''}`;}
 async function finish(){
   $('resultPanel').dataset.outcome=race.result.won?'win':'loss';
   audio(race.result.won?'result.win':'result.lose');saved=practiceRun&&race.result.won;pending=race.result.won&&!practiceRun?{id:selected,owner:race,outcome:{...race.result,bestTrace:race.trace},busy:false}:null;
@@ -214,8 +222,20 @@ function bind(){
   $('graphicsRetry').addEventListener('click',()=>startStage(selected,{asPractice:practiceRun}));$('graphicsStages').addEventListener('click',toStages);
   $('continueBtn').addEventListener('click',closeModal);$('leaveBtn').addEventListener('click',toStages);
   $('resultStages').addEventListener('click',toStages);$('resultReplay').addEventListener('click',()=>startStage(selected,{asPractice:practiceRun}));$('resultNext').addEventListener('click',()=>{if(saved)startStage(selected+1,{asPractice:practiceRun});});$('retrySave').addEventListener('click',()=>{if(pending)void persist();else void flushPendingRewards();});
-  for(const [id,foot] of [['leftBtn','left'],['rightBtn','right']])$(id).addEventListener('click',()=>action(foot));
-  $('featherBtn').addEventListener('click',()=>{if(actionGuide?.active)return;if(screen==='battle'&&!modal&&!document.hidden&&!settingsOpen()&&race&&(race.stage.chapter===1?useOptionalDash(race):useFeather(race))){audio('feedback.success');update();}});
+  // Touch contacts must act independently. Browsers may suppress click events
+  // when a second finger lands before the first is released.
+  const bindRaceControl=(button,run)=>{
+    button.addEventListener('pointerdown',event=>{
+      if(event.pointerType!=='touch'&&event.pointerType!=='pen')return;
+      event.preventDefault();run();
+    });
+    button.addEventListener('click',event=>{
+      if(event.pointerType==='touch'||event.pointerType==='pen'||event.sourceCapabilities?.firesTouchEvents)return;
+      run();
+    });
+  };
+  for(const [id,foot] of [['leftBtn','left'],['rightBtn','right']])bindRaceControl($(id),()=>action(foot));
+  bindRaceControl($('featherBtn'),()=>{if(actionGuide?.active)return;if(screen==='battle'&&!modal&&!document.hidden&&!settingsOpen()&&race&&(race.stage.chapter===1?useOptionalDash(race):useFeather(race))){audio('feedback.success');update();}});
   document.addEventListener('keydown',e=>{if(e.defaultPrevented)return;if(modal){if(e.key==='Escape'&&['leavePanel','helpPanel','buyPanel'].includes(modal)&&!(modal==='buyPanel'&&purchaseBusy)){e.preventDefault();closeModal();return;}if(e.key==='Tab'){const buttons=[...$(modal).querySelectorAll('button:not([disabled]), input:not([disabled]), [tabindex="0"]')].filter(node=>node.getClientRects().length);if(buttons.length){const i=buttons.indexOf(document.activeElement);if(e.shiftKey&&(i<=0)){e.preventDefault();buttons.at(-1).focus();}else if(!e.shiftKey&&(i<0||i===buttons.length-1)){e.preventDefault();buttons[0].focus();}}else e.preventDefault();}return;}if(screen!=='battle'||e.repeat)return;if(e.code==='ArrowLeft'||e.code==='KeyA'){e.preventDefault();action('left');}else if(e.code==='ArrowRight'||e.code==='KeyD'){e.preventDefault();action('right');}else if(e.code==='Escape'){e.preventDefault();openModal('leavePanel');}});
   W.addEventListener('blur',()=>{if(screen==='battle'&&race?.status==='running'&&!modal)openModal('leavePanel');});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&screen==='battle'&&race?.status==='running'&&!modal)openModal('leavePanel');});
