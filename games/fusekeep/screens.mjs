@@ -21,7 +21,7 @@ var p=Object.defineProperty;var s=(a,d)=>p(a,"name",{value:d,configurable:!0});i
      <button id="speed" type="button" data-wp-frame-action="secondary" data-t-aria="speed"><span id="speedValue">×1</span></button>
      <button id="help" type="button" data-wp-frame-action="secondary" data-t-aria="help"><span aria-hidden="true">?</span></button>
     </div>
-    <div id="arenaFrame" data-t-aria="formation" role="group"><div id="arenaHost"></div><div id="padLayer"></div><div id="damageLayer" aria-hidden="true"></div><p id="battleCue" role="status" aria-live="polite" hidden></p></div>
+    <div id="arenaFrame" data-t-aria="formation" role="group"><div id="arenaHost"></div><div id="padLayer"></div><div id="damageLayer" aria-hidden="true"></div><p id="battleCue" role="status" aria-live="polite" hidden></p><div id="talentStatus" hidden><img alt=""><span></span></div></div>
     <div id="commands">
      <p id="selectionHint" class="bounded-message"></p>
      <div class="action-row">
