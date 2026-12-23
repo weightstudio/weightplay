@@ -1,6 +1,8 @@
 // Optional analytics only. Advertising requires its own review and consent flow.
 (() => {
   const key = "wp.analytics.v1";
+  const denyCookie = "wp_analytics_denied";
+  const denySession = "wp.analytics.denied";
   const policy = document.getElementById("privacy-choice");
   if (window.__wpChoiceMounted || window.parent !== window ||
       /\/kids(?:\/|$)/i.test(location.pathname) || document.body?.dataset?.audience === "kids" ||
@@ -88,7 +90,7 @@
   const link = document.createElement("a");
   link.href = "/privacy.html#privacy-choice";
   let failed = false;
-  function read() {
+  function readStored() {
     try {
       const raw = localStorage.getItem(key);
       if (raw === "deny") return raw;
@@ -98,13 +100,46 @@
     } catch { /* An undated grant cannot establish current consent. */ }
     return null;
   }
+  function read() {
+    if (window.__wpAnalyticsChoiceDenied) return "deny";
+    try {
+      if (String(document.cookie).split(";").some(part => part.trim() === `${denyCookie}=1`) ||
+          sessionStorage.getItem(denySession) === "1") return "deny";
+    } catch { return "deny"; }
+    return readStored();
+  }
   const buttons = ["allow", "deny"].map(value => {
     const button = document.createElement("button");
     button.type = "button";
     button.onclick = () => {
-      try { localStorage.setItem(key, JSON.stringify({value, at: Date.now()})); failed = read() !== value; }
-      catch { failed = true; }
+      try {
+        localStorage.setItem(key, JSON.stringify({value, at: Date.now()}));
+        failed = readStored() !== value;
+        if (!failed) {
+          // A previous failed withdrawal must be cleared before a new grant can take effect.
+          if (String(document.cookie).split(";").some(part => part.trim() === `${denyCookie}=1`))
+            document.cookie = `${denyCookie}=; Max-Age=0; Path=/; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+          try { sessionStorage.removeItem(denySession); } catch {}
+          if (value === "allow" && (String(document.cookie).split(";").some(part => part.trim() === `${denyCookie}=1`) ||
+              sessionStorage.getItem(denySession) === "1")) failed = true;
+        }
+      } catch { failed = true; }
+      if (failed) {
+        window.__wpAnalyticsChoiceDenied = true;
+        // Preserve the refusal across navigation when localStorage cannot be written.
+        try { document.cookie = `${denyCookie}=1; Max-Age=34560000; Path=/; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`; } catch {}
+        try { sessionStorage.setItem(denySession, "1"); } catch {}
+        try { localStorage.removeItem(key); } catch {}
+      } else {
+        window.__wpAnalyticsChoiceDenied = false;
+      }
       window.dispatchEvent(new CustomEvent("wp-privacy-change", {detail: {failed}}));
+      // Storage events do not fire when a write fails. Notify other open tabs when supported.
+      try {
+        const channel = new BroadcastChannel("wp.analytics.choice");
+        channel.postMessage({ failed, value });
+        channel.close();
+      } catch {}
       render();
     };
     return button;

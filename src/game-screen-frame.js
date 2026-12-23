@@ -10,7 +10,7 @@
       if (!(failed instanceof HTMLScriptElement) || !(failed.src || '').includes('/games/' + gameId + '/')) return;
       if (failed.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
           document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-          new URL(failed.src, location.origin).pathname === `/games/${gameId}/diamond-special.js?wp-media=bac1b96709458b25`) return;
+          new URL(failed.src, location.origin).pathname === `/games/${gameId}/diamond-special.js?wp-media=72faea8ad2a80af0`) return;
       const loader = window.WeightPlayGameEntryLoader;
       if (loader?.isActive && typeof loader.fail === 'function') loader.fail();
       else window.__weightPlayGameEntryPendingFailure = gameId;
@@ -62,7 +62,7 @@
   function ensureEntryLoader() {
     if (!/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?games\/[a-z0-9-]+(?:\/|\/index\.html)?$/i.test(location.pathname)
       || window.WeightPlayGameEntryLoader?.isActive
-      || document.querySelector('script[src*="/game-entry-loader.js?wp-media=bac1b96709458b25"]')) return;
+      || document.querySelector('script[src*="/game-entry-loader.js?wp-media=72faea8ad2a80af0"]')) return;
     // If the parser is still loading, wait only until a body exists. Deferring
     // to DOMContentLoaded lets a slow parser-blocking game script hide the
     // shared loader behind the legacy game panel.
@@ -71,7 +71,7 @@
       return;
     }
     const script = document.createElement('script');
-    script.src = '/src/game-entry-loader.js?v=20261026-audience-back-v1&wp-media=e2c1078f1cdd0809';
+    script.src = '/src/game-entry-loader.js?v=20261026-audience-back-v1&wp-media=aa9785270a1ea8db';
     script.dataset.wpGameEntryLoaderBootstrap = 'true';
     // This bootstrap has no dependency on the game modules. Let it execute
     // independently of their ordered dynamic-script queue so a slow or failed
@@ -188,6 +188,13 @@
     icon.setAttribute('aria-hidden', 'true');
     icon.draggable = false;
     if (!icon.isConnected) resultCard.append(icon);
+    for (const entry of window.__weightPlayCastleQueuedNotices?.get(normalizedGameId) || []) entry.dismissed = true;
+    // A fallback reward may be waiting for the Castle runtime to load.
+    const pending = window.__weightPlayCastlePendingNotices, notices = pending?.get(normalizedGameId);
+    if (notices) {
+      for (const ready of notices) window.removeEventListener('weightplay:castle-ready', ready);
+      pending.delete(normalizedGameId);
+    }
     if (resultCard.isConnected && window.getComputedStyle?.(resultCard).position === 'static') {
       resultCard.dataset.wpResultGetAnchor = 'true';
     }
@@ -209,7 +216,7 @@
     window.WeightPlayScreenFrame.autoMountDocument?.();
     return;
   }
-  const frameScriptUrl = document.currentScript?.src || new URL('/src/game-screen-frame.js?wp-media=e2c1078f1cdd0809', location.origin).href;
+  const frameScriptUrl = document.currentScript?.src || new URL('/src/game-screen-frame.js?wp-media=aa9785270a1ea8db', location.origin).href;
   const sharedAssetBase = new URL('.', frameScriptUrl);
 
   // A single Result layout for authored, generated and multi-purpose dialogs.

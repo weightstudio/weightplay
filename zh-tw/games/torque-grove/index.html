@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=4a0eab09632bf093`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=46e639cd35f979fa`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -229,12 +229,12 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <link rel="stylesheet" href="/games/torque-grove/style.css?v=63ac85cc2e3b&amp;wp-build=a5f9361a897af733&wp-media=210c9197ec006676" data-wp-entry-required="">
   <script src="/src/game-layout-config.js?wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
   <script src="/src/weightplay-audio.js?wp-media=c970bd26c8025a65" data-wp-entry-required></script>
-  <script src="/src/site-config.js?wp-media=e2c1078f1cdd0809" data-wp-entry-required></script>
+  <script src="/src/site-config.js?wp-media=aa9785270a1ea8db" data-wp-entry-required></script>
   <script src="/src/i18n.js?wp-media=ced087f05b8da8bc"></script>
   <script defer src="/src/public-game-catalog.js?wp-media=a8b5d2a1725f5f61" data-wp-public-game-catalog></script>
   <script src="/src/wallet.js?wp-media=12395c7791872b91" data-wp-entry-required></script>
-  <script src="/src/weightplay-castle.js?wp-media=95e6fdca897a68df" data-weightplay-castle-runtime></script>
-  <script src="/src/analytics.js?wp-media=39a785c1ab6ca2e1"></script>
+  <script src="/src/weightplay-castle.js?wp-media=daa977d1909e7902" data-weightplay-castle-runtime></script>
+  <script src="/src/analytics.js?wp-media=23236b0c8c25f06b"></script>
   <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=27eecb53e3c92a3d"></script>
   <meta name="twitter:title" content="修車工坊 – 益智解謎 | WeightPlay">
   <meta name="twitter:description" content="查出隱藏故障，取捨工時與備料，讓修好的車通過負載測試。">
@@ -242,7 +242,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <script defer src="/src/game-official-name.js?v=20260908-approved-game-names1-search20&wp-media=3ef36a4903118daa"></script>
 <meta name="weightplay-game-version" content="v4"><meta name="weightplay-interface-version" content="10">
 </head>
-<body class="wp-frame-main-active" data-wp-game-owned-guide data-wp-play-ui="1" data-wp-game-id="torque-grove" data-game-id="torque-grove" data-audience="general" data-has-stage="true" data-wp-game-version="v4" data-game-version="v3" data-wp-interface-version="10"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="修車工坊" data-state="loading" data-error-title="遊戲載入失敗" data-error-message="部分遊戲資源無法載入。請重試或返回大廳。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">正在載入修車工坊…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="正在載入修車工坊…" aria-valuetext="正在載入修車工坊…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">重試</button><a class="wp-game-entry-loader-button" href="/zh-tw/">返回大廳</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>部分遊戲資源無法載入。請重試或返回大廳。 <a href="/zh-tw/">返回大廳</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-fd37493d95a8&wp-media=e2c1078f1cdd0809" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+<body class="wp-frame-main-active" data-wp-game-owned-guide data-wp-play-ui="1" data-wp-game-id="torque-grove" data-game-id="torque-grove" data-audience="general" data-has-stage="true" data-wp-game-version="v4" data-game-version="v3" data-wp-interface-version="10"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="修車工坊" data-state="loading" data-error-title="遊戲載入失敗" data-error-message="部分遊戲資源無法載入。請重試或返回大廳。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">正在載入修車工坊…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="正在載入修車工坊…" aria-valuetext="正在載入修車工坊…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">重試</button><a class="wp-game-entry-loader-button" href="/zh-tw/">返回大廳</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>部分遊戲資源無法載入。請重試或返回大廳。 <a href="/zh-tw/">返回大廳</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-fd37493d95a8&wp-media=aa9785270a1ea8db" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
 <div id="gameFrame" data-wp-stage-tools data-wp-frame-root data-wp-entry-root="" data-wp-frame="2" hidden>
   <div id="mainGroup" class="wp-frame-main-flow">
     <section id="mainScreen" data-wp-frame-scene="main">
@@ -335,7 +335,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
 <script src="/src/game-play-ui.js?v=i10-acaa4652983e&wp-media=f5f773e2e7f9cda4" data-wp-entry-required=""></script>
 <script src="/src/battle-canvas-standard.js?wp-media=1c26d15110084f05" data-wp-entry-required=""></script>
-<script src="/src/game-screen-frame.js?v=entry-initial-bf57e849c265-search20-geo-access-retained&wp-media=e2c1078f1cdd0809" data-wp-entry-required=""></script>
+<script src="/src/game-screen-frame.js?v=entry-initial-bf57e849c265-search20-geo-access-retained&wp-media=aa9785270a1ea8db" data-wp-entry-required=""></script>
 <script src="/src/tutorial.js?wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>
 <script type="module" src="/games/torque-grove/game.mjs?v=entry-initial-0a734fa62101&amp;wp-build=2992228fac88e5f6&wp-media=eed6a0ad58526aa6" data-wp-entry-required=""></script>
 </body>

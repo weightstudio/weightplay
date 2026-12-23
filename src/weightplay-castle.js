@@ -6,8 +6,154 @@ if (!window.__weightPlayCastleBlockRewardExcludedGameIds) window.__weightPlayCas
 // END generated Castle Block reward exclusions
 (function(){
 "use strict";
-if(window.WeightPlayCastle?.builderVersion===12)return;
+if(window.WeightPlayCastle?.builderVersion===13)return;
 const STORE="weightplayCastleV1",BUILD="weightplayBlockWorldBuilderV3",PREVIOUSBUILD="weightplayBlockWorldBuilderV2",OLDERBUILD="weightplayBlockWorldBuilderV1",LEGACYBUILD="weightplayCastleBuilderV1",DAILY="weightplayDailyReward";
+// Every writer of STORE and BUILD, including the analytics fallback, uses this lock.
+let castleJournalCache=null;
+window.addEventListener("storage",event=>{
+ if(event.key===null||event.key?.startsWith("weightplayCastleReceiptV1:")||event.key?.startsWith("weightplayCastleObservationV1:"))castleJournalCache=null;
+});
+// Receipts are immutable per identity. Keeping them after folding prevents a
+// construction rollback or an older STORE write from deleting a reward.
+// Receipts are immutable per identity. Keeping them after folding prevents a
+// construction rollback or an older STORE write from deleting a reward.
+// Receipts are immutable per identity. Keeping them after folding prevents a
+// construction rollback or an older STORE write from deleting a reward.
+// Receipts are immutable per identity. Keeping them after folding prevents a
+// construction rollback or an older STORE write from deleting a reward.
+function castleJournal(){
+ const receipt="weightplayCastleReceiptV1:",observation="weightplayCastleObservationV1:";
+ const valid=(g,c)=>typeof g==="string"&&typeof c==="string"&&/^[a-z0-9][a-z0-9-]{0,63}$/i.test(g)&&/^[a-z0-9][a-z0-9._-]{0,63}$/i.test(c);
+ const observedLegacy=new Set(["animal-bus-jam","animal-folded-field","animal-skybridge-rivals","shadow-wolf"]);
+ const legacy=new Set(["animal-bus-jam","animal-carnival-claw","animal-dawn-shutters","animal-echo-orchard","animal-folded-field","animal-skybridge-rivals","shadow-wolf"]);
+ function scan(fresh=false){
+  const length=localStorage.length;
+  if(!Number.isSafeInteger(length)||length<0)throw Error("invalid storage");
+  if(!fresh&&castleJournalCache?.length===length)return castleJournalCache;
+  castleJournalCache=null;
+  const receipts=new Map(),observed=new Map();
+  for(let i=0;i<length;i++){
+   const key=localStorage.key(i);
+   if(key==null)throw Error("storage changed");
+   const prefix=key.startsWith(receipt)?receipt:key.startsWith(observation)?observation:null;
+   if(!prefix)continue;
+   const [g,c,stampKey,token,...extra]=key.slice(prefix.length).split(":");
+   const stamp=Number(localStorage.getItem(key));
+   if(extra.length||!valid(g,c)||!Number.isSafeInteger(stamp)||stamp<=0||
+      ((stampKey!==undefined||token!==undefined)&&(!token||!/^[a-z0-9]+$/.test(token)||Number(stampKey)!==stamp)))throw Error("invalid receipt");
+   const list=prefix===receipt?receipts:observed,id=g+":"+c,prior=list.get(id);
+   if(!prior||stamp<prior[2]||(stamp===prior[2]&&key<prior[3]))list.set(id,[g,c,stamp,key]);
+  }
+  if(localStorage.length!==length)throw Error("storage changed");
+  const sort=items=>[...items.values()].sort((a,b)=>a[2]-b[2]||a[3].localeCompare(b[3],"en"));
+  return castleJournalCache={length,receipts:sort(receipts),observed:sort(observed)};
+ }
+ function entries(prefix){const data=scan();return prefix===receipt?data.receipts:data.observed}
+ function write(prefix,g,c){
+  if(!valid(g,c))throw Error("invalid receipt");
+  const find=()=>entries(prefix).find(([a,b])=>a===g&&b===c);
+  if(find())return false;
+  const journal=scan(true);
+  const latest=[...journal.receipts,...journal.observed].reduce((n,item)=>Math.max(n,item[2]),0);
+  const stamp=Math.max(Date.now(),latest+1),token=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
+  if(!Number.isSafeInteger(stamp)||stamp<=0||!token)throw Error("invalid receipt");
+  const key=prefix+g+":"+c+":"+stamp+":"+token;
+  try{localStorage.setItem(key,String(stamp))}catch(error){if(localStorage.getItem(key)!==String(stamp))throw error}finally{castleJournalCache=null}
+  if(localStorage.getItem(key)!==String(stamp))throw Error("unconfirmed receipt");
+  return find()?.[3]===key;
+ }
+ function merge(s,fresh=false){
+  const {receipts,observed}=scan(fresh);
+  const result={...s,completions:{...s.completions},badges:[...s.badges],legacyClearObservations:{...s.legacyClearObservations}};
+  const seen=new Map();
+  for(const [g,c] of Object.entries(result.legacyClearObservations))seen.set(g,new Set([c]));
+  for(const [g,c] of observed){
+   if(seen.has(g))continue;
+   seen.set(g,new Set([c]));result.legacyClearObservations[g]=c;
+  }
+  const times=new Map(receipts.map(([g,c,stamp])=>[g+":"+c,stamp]));
+  const byGame=new Map();
+  for(const [g,c] of receipts){if(!byGame.has(g))byGame.set(g,[]);byGame.get(g).push(c)}
+  const add=(g,c)=>{
+   const key=g+":"+c;
+   if(Object.hasOwn(result.completions,key))return;
+   result.completions[key]=times.get(key);
+   if(!result.badges.includes(g))result.badges.push(g);
+   result.ownedBlocks++;result.castleMaterials++;
+   if(!Number.isSafeInteger(result.ownedBlocks)||!Number.isSafeInteger(result.castleMaterials))throw Error("invalid balance");
+  };
+  for(const [g,ids] of byGame){
+   if(!legacy.has(g.toLowerCase())){for(const c of ids)add(g,c);continue}
+   const generic=g+":first-completion",prefix=g+":stage-";
+   const oldGeneric=Object.hasOwn(s.completions,generic);
+   const oldStages=Object.keys(s.completions).some(key=>key.startsWith(prefix));
+   const stages=ids.filter(c=>/^stage-[1-9][0-9]*$/.test(c));
+   const hasGeneric=oldGeneric||(!oldStages&&ids.includes("first-completion"));
+   if(hasGeneric&&!oldGeneric)add(g,"first-completion");
+   let ignored=seen.get(g);
+   if(observedLegacy.has(g.toLowerCase())&&hasGeneric&&!ignored&&stages.some(c=>!Object.hasOwn(s.completions,g+":"+c))){
+    const first=stages.find(c=>!Object.hasOwn(s.completions,g+":"+c));
+    ignored=new Set([first]);seen.set(g,ignored);result.legacyClearObservations[g]=first;
+   }
+   for(const c of ids){
+    if(c==="first-completion")continue;
+    if(ignored?.has(c))continue;
+    add(g,c);
+   }
+  }
+  if(!Object.keys(result.legacyClearObservations).length)delete result.legacyClearObservations;
+  return result;
+ }
+ function settle(base,g,c,observeOnly=false){
+  const s=merge(base,true),key=g+":"+c;
+  if(Object.hasOwn(s.completions,key))return{credited:false,reason:"already-claimed",store:s};
+  if(legacy.has(g.toLowerCase())){
+   const generic=g+":first-completion",prefix=g+":stage-";
+   if(c==="first-completion"&&Object.keys(s.completions).some(id=>id.startsWith(prefix)))
+    return{credited:false,reason:"ambiguous-legacy-completion",store:s};
+   if(/^stage-[1-9][0-9]*$/.test(c)&&Object.hasOwn(s.completions,generic)){
+    const previous=s.legacyClearObservations?.[g];
+    if(observedLegacy.has(g.toLowerCase())&&!previous&&observeOnly){
+     write(observation,g,c);
+     return{credited:false,reason:"legacy-clear-observed",store:merge(s)};
+    }
+    if(observedLegacy.has(g.toLowerCase())&&previous===c)
+     return{credited:false,reason:"legacy-clear-observed",store:s};
+   }
+  }
+  if(observeOnly)return{credited:false,reason:"observation-only",store:s};
+  const written=write(receipt,g,c);
+  if(!written)return{credited:false,reason:"already-claimed",store:merge(s)};
+  const after=merge(s);
+  if(!Object.hasOwn(after.completions,key))return{credited:false,reason:"legacy-clear-observed",store:after};
+  return{credited:true,amount:1,currency:"castle-block",store:after};
+ }
+ return {merge,settle};
+}
+function withCastleLock(action){
+ if(!globalThis.navigator?.locks?.request)return Promise.reject(Error("WEB_LOCKS_REQUIRED"));
+ return navigator.locks.request("weightplay-castle-v1",()=>{castleJournalCache=null;return action()});
+}
+// Notice claims are serialized separately so synchronous game APIs remain usable.
+const scheduleCastleNotice=window.__weightPlayScheduleCastleNotice ||= (g,c,notify)=>{
+ const pending=window.__weightPlayCastleQueuedNotices ||= new Map();
+ const entry={dismissed:false},list=pending.get(g)||new Set();
+ list.add(entry);pending.set(g,list);
+ const finish=()=>{list.delete(entry);if(!list.size)pending.delete(g)};
+ if(!globalThis.navigator?.locks?.request){finish();return}
+ void navigator.locks.request("weightplay-castle-v1",()=>{
+  const key="weightplayCastleNoticesV1",id=g+":"+c;
+  const saved=JSON.parse(localStorage.getItem(key)||"{}");
+  if(!saved||typeof saved!=="object"||Array.isArray(saved)||Object.hasOwn(saved,id))return;
+  saved[id]=true;
+  const raw=JSON.stringify(saved);localStorage.setItem(key,raw);
+  if(localStorage.getItem(key)!==raw)return;
+  notify(entry.dismissed);
+ }).catch(()=>{}).finally(finish);
+};
+function lockedCastleAction(action,failure){
+ return async(...args)=>{try{return await withCastleLock(()=>action(...args))}catch{return{...failure,reason:"storage-unavailable"}}};
+}
 const REWARD=1,LEGACY=5,BOARD=11,MAXY=16,MAXBLOCKS=2048,FOV=.88;
 const worldLevels=[{required:0,radius:6},{required:12,radius:7},{required:36,radius:8},{required:80,radius:9},{required:150,radius:10},{required:260,radius:11}];
 const materials=[
@@ -108,10 +254,11 @@ const clean=n=>Math.max(0,Math.floor(Number(n)||0));
 function empty(){return{version:2,worldSchema:1,worldLevel:1,ownedBlocks:0,castleMaterials:0,completions:{},badges:[],buildings:["hall"]}}
 function normBuildings(v,legacy=false){const a=Array.isArray(v)?v:[];if(legacy){const old=["tower","garden","library","observatory","gate"].filter(x=>a.includes(x)).length;return["hall",...buildings.slice(0,old).map(x=>x.id)]}const s=new Set(a.map(x=>x==="library"?"bridge":x));return["hall",...buildings.map(x=>x.id).filter(x=>s.has(x))]}
 // Keep the reward store's version 2 readable by game tabs using the previous runtime.
-function read(){try{const s=JSON.parse(localStorage.getItem(STORE)||"null");if(!s||![1,2,3].includes(s.version))return empty();const legacyBuildings=normBuildings(s.buildings,s.version===1),castleMaterials=s.castleMaterials==null?Math.floor(clean(s.starSand)/LEGACY):clean(s.castleMaterials),completions=s.completions&&typeof s.completions==="object"&&!Array.isArray(s.completions)?{...s.completions}:{};let builder=null;try{builder=JSON.parse(localStorage.getItem(BUILD)||localStorage.getItem(PREVIOUSBUILD)||localStorage.getItem(OLDERBUILD)||localStorage.getItem(LEGACYBUILD)||"null")}catch{}let owned=clean(s.ownedBlocks);if(s.worldSchema!==1&&s.version!==3){if(builder?.version===2&&builder.worldLevel){owned=clean(builder.ownedBlocks)+Math.max(0,Object.keys(completions).length-clean(builder.creditedCount))}else{const placed=Array.isArray(builder?.blocks)?builder.blocks.filter(b=>b&&b.source!=="starter").length:0;owned=Math.max(Object.keys(completions).length,castleMaterials+placed+buildings.filter(b=>legacyBuildings.includes(b.id)).reduce((n,b)=>n+b.cost,0))}}return{...(s.legacyClearObservations==null?{}:{legacyClearObservations:s.legacyClearObservations}),version:2,worldSchema:1,worldLevel:Math.max(1,Math.min(6,Math.max(clean(s.worldLevel),clean(builder?.worldLevel),legacyBuildings.length))),ownedBlocks:owned,castleMaterials,completions,badges:Array.isArray(s.badges)?[...new Set(s.badges.filter(x=>typeof x==="string"))]:[],buildings:legacyBuildings}}catch{return empty()}}
+function readBase(){try{const s=JSON.parse(localStorage.getItem(STORE)||"null");if(!s||![1,2,3].includes(s.version))return empty();const legacyBuildings=normBuildings(s.buildings,s.version===1),castleMaterials=s.castleMaterials==null?Math.floor(clean(s.starSand)/LEGACY):clean(s.castleMaterials),completions=s.completions&&typeof s.completions==="object"&&!Array.isArray(s.completions)?{...s.completions}:{};let builder=null;try{builder=JSON.parse(localStorage.getItem(BUILD)||localStorage.getItem(PREVIOUSBUILD)||localStorage.getItem(OLDERBUILD)||localStorage.getItem(LEGACYBUILD)||"null")}catch{}let owned=clean(s.ownedBlocks);if(s.worldSchema!==1&&s.version!==3){if(builder?.version===2&&builder.worldLevel){owned=clean(builder.ownedBlocks)+Math.max(0,Object.keys(completions).length-clean(builder.creditedCount))}else{const placed=Array.isArray(builder?.blocks)?builder.blocks.filter(b=>b&&b.source!=="starter").length:0;owned=Math.max(Object.keys(completions).length,castleMaterials+placed+buildings.filter(b=>legacyBuildings.includes(b.id)).reduce((n,b)=>n+b.cost,0))}}return{...s,...(s.legacyClearObservations==null?{}:{legacyClearObservations:s.legacyClearObservations}),version:2,worldSchema:1,worldLevel:Math.max(1,Math.min(6,Math.max(clean(s.worldLevel),clean(builder?.worldLevel),legacyBuildings.length))),ownedBlocks:owned,castleMaterials,completions,badges:Array.isArray(s.badges)?[...new Set(s.badges.filter(x=>typeof x==="string"))]:[],buildings:legacyBuildings}}catch{return empty()}}
+function read(){try{return castleJournal().merge(readBase())}catch{return{...empty(),available:false}}}
 
 function storeWritable(){try{const old=JSON.parse(localStorage.getItem(STORE)||"null");return !old||[1,2,3].includes(old.version)}catch{return false}}
-function save(s){if(!storeWritable())return false;try{localStorage.setItem(STORE,JSON.stringify(s));window.dispatchEvent(new Event("weightplay:castle-updated"));return true}catch{return false}}
+function save(s){if(s.available===false||!storeWritable())return false;try{localStorage.setItem(STORE,JSON.stringify(s));window.dispatchEvent(new Event("weightplay:castle-updated"));return true}catch{return false}}
 // A starter house uses only four level-one materials and complete unit cubes.
 function starterBlocks(){const blocks=[];const add=(x,y,z,type)=>blocks.push({id:`starter-${blocks.length}`,type,x,y,z,source:"starter"});for(let y=0;y<2;y++)for(let x=-2;x<=2;x++)for(let z=-3;z<=1;z++)if((Math.abs(x)===2||z===-3||z===1)&&!(x===0&&z===1)){add(x,y,z,y===1&&z===1&&Math.abs(x)===1?"glass":(Math.abs(x)===2&&Math.abs(z+1)===2?"wood":"stone"))}for(let layer=0;layer<3;layer++)for(let x=-2+layer;x<=2-layer;x++)for(let z=-3+layer;z<=1-layer;z++)add(x,2+layer,z,"roof");return blocks}
 function normalizeStarter(b,s){if(b.presetRevision===2)return false;let changed=false;const pending=[];b.blocks=b.blocks.map(block=>{if(block.source!=="starter")return block;changed=true;const m=materials.find(m=>m.id===block.type),type=m?.level===1?block.type:(["gold","leaf","copper"].includes(block.type)?"wood":"stone"),unit={...block,type};delete unit.color;if(block.size?.some(v=>Math.abs(v-.94)>.001)){unit.x=Math.round(block.x);unit.y=Math.max(0,Math.round(block.y));unit.z=Math.round(block.z);delete unit.size;pending.push(unit);return null}delete unit.size;return unit}).filter(Boolean);for(const unit of pending){if(b.blocks.some(other=>overlaps(voxelBox(unit),voxelBox(other))))s.castleMaterials++;else b.blocks.push(unit)}b.presetRevision=2;return changed}
@@ -208,13 +355,13 @@ function creditSnapshot(){
  for(const key of [BUILD,PREVIOUSBUILD,OLDERBUILD,LEGACYBUILD]){const value=get(key);if(value!==null){builder=JSON.parse(value);if(!record(builder)||![1,2].includes(builder.version)||![builder.worldLevel,builder.ownedBlocks,builder.creditedCount].every(number)||(builder.blocks!=null&&!Array.isArray(builder.blocks)))throw Error("invalid builder data");break}}
  // A builder without its receipt ledger cannot prove which rewards were claimed.
  if(!saved&&builder)throw Error("missing castle ledger");
- if(!saved)return{store:empty(),snapshot};
+ if(!saved)return{store:castleJournal().merge(empty(),true),snapshot};
  const legacyBuildings=normBuildings(saved.buildings,saved.version===1),castleMaterials=saved.castleMaterials==null?Math.floor(clean(saved.starSand)/LEGACY):clean(saved.castleMaterials),completions=saved.completions?{...saved.completions}:{};
  let owned=clean(saved.ownedBlocks);
  if(saved.worldSchema!==1&&saved.version!==3){if(builder?.version===2&&builder.worldLevel)owned=clean(builder.ownedBlocks)+Math.max(0,Object.keys(completions).length-clean(builder.creditedCount));else{const placed=Array.isArray(builder?.blocks)?builder.blocks.filter(b=>b&&b.source!=="starter").length:0;owned=Math.max(Object.keys(completions).length,castleMaterials+placed+buildings.filter(b=>legacyBuildings.includes(b.id)).reduce((n,b)=>n+b.cost,0))}}
  const store={...saved,version:2,worldSchema:1,worldLevel:Math.max(1,Math.min(6,Math.max(clean(saved.worldLevel),clean(builder?.worldLevel),legacyBuildings.length))),ownedBlocks:owned,castleMaterials,completions,badges:Array.isArray(saved.badges)?[...new Set(saved.badges)]:[],buildings:legacyBuildings};
  if(!Number.isSafeInteger(store.ownedBlocks)||!Number.isSafeInteger(store.castleMaterials))throw Error("invalid castle balance");
- return{store,snapshot};
+ return{store:castleJournal().merge(store,true),snapshot};
 }
 // Replayed wins may prove current progress but can never authorize a payment.
 // Keep the check and observation inside the same snapshot as normal settlement.
@@ -223,56 +370,37 @@ function observeLegacyClear(gameId,stageId){
  return creditFirstClear(gameId,"stage-"+stageId,true);
 }
 function creditFirstClear(gameId,completionId="first-completion",observeOnly=false){
+ const g=String(gameId||"").trim();
+ if(["animal-bus-jam","animal-folded-field","animal-skybridge-rivals","shadow-wolf"].includes(g.toLowerCase()))
+  return withCastleLock(()=>creditFirstClearLocked(g,completionId,observeOnly))
+   .catch(()=>({credited:false,reason:"storage-unavailable"}));
+ return creditFirstClearLocked(g,completionId,observeOnly);
+}
+function creditFirstClearLocked(gameId,completionId,observeOnly){
  const g=String(gameId||"").trim(),c=String(completionId||"first-completion").trim();
  if(window.__weightPlayTabletopGameIds.has(g.toLowerCase()))return{credited:false,reason:"tabletop-excluded"};
  if(window.__weightPlayCastleBlockRewardExcludedGameIds.has(g.toLowerCase()))return{credited:false,reason:"game-reward-excluded"};
  if(!/^[a-z0-9][a-z0-9-]{0,63}$/i.test(g)||!/^[a-z0-9][a-z0-9._-]{0,63}$/i.test(c))return{credited:false,reason:"invalid"};
  if(["stage-endless","stage-infinite","stage-survival","endless","infinite","survival"].includes(c.toLowerCase()))return{credited:false,reason:"non-stage-clear"};
- let s,snapshot;try{({store:s,snapshot}=creditSnapshot())}catch{return{credited:false,reason:"storage-unavailable"}}
- const key=`${g}:${c}`;if(Object.prototype.hasOwnProperty.call(s.completions,key))return{credited:false,reason:"already-claimed",store:s};
- // Older game pages can emit an unqualified completion even on replay.
- // Once a stage-specific receipt exists, that legacy event cannot prove a new
- // first clear and must not add a second block for the same progress.
- if(["animal-bus-jam","animal-carnival-claw","animal-dawn-shutters","animal-echo-orchard","animal-folded-field"].includes(g.toLowerCase())&&c.toLowerCase()==="first-completion"&&Object.keys(s.completions).some(id=>id.toLowerCase().startsWith(`${g.toLowerCase()}:stage-`)))return{credited:false,reason:"ambiguous-legacy-completion",store:s};
- // A generic grant funds one clear. Preserve it unassigned and record the
- // first distinct modern observation outside the financial receipt ledger.
- if(["animal-bus-jam","animal-folded-field","animal-skybridge-rivals","shadow-wolf"].includes(g)){
-  if(c==="first-completion"&&Object.keys(s.completions).some(id=>id.startsWith(g+":stage-")))return{credited:false,reason:"ambiguous-legacy-completion",store:s};
-  if(/^stage-[1-9]\d*$/.test(c)&&Object.hasOwn(s.completions,g+":first-completion")){
-   const seen=s.legacyClearObservations??{};
-   if(typeof seen!=="object"||Array.isArray(seen))return{credited:false,reason:"invalid-castle-store"};
-   if(!Object.hasOwn(seen,g)){
-    try{
-     const raw=snapshot.find(([key])=>key===STORE)[1];
-     const bytes=JSON.stringify({...JSON.parse(raw),legacyClearObservations:{...seen,[g]:c}});
-     if(snapshot.some(([key,value])=>localStorage.getItem(key)!==value))return{credited:false,reason:"storage-unavailable"};
-     localStorage.setItem(STORE,bytes);
-     if(localStorage.getItem(STORE)!==bytes)return{credited:false,reason:"storage-unavailable"};
-    }catch{return{credited:false,reason:"storage-unavailable"}}
-    return{credited:false,reason:"legacy-clear-observed"};
-   }
-   if(!/^stage-[1-9]\d*$/.test(seen[g])||seen[g]===c)return{credited:false,reason:"legacy-clear-observed",store:s};
-  }
- }
- if(observeOnly)return{credited:false,reason:"observation-only"};
- if(!Number.isSafeInteger(s.castleMaterials+REWARD)||!Number.isSafeInteger(s.ownedBlocks+REWARD))return{credited:false,reason:"storage-unavailable"};
- s.completions[key]=Date.now();if(!s.badges.includes(g))s.badges.push(g);s.castleMaterials+=REWARD;s.ownedBlocks+=REWARD;
- let bytes;try{bytes=JSON.stringify(s);if(snapshot.some(([key,value])=>localStorage.getItem(key)!==value))return{credited:false,reason:"storage-unavailable"}}catch{return{credited:false,reason:"storage-unavailable"}}
- // Some storage implementations commit and then throw; only exact readback is
- // evidence of a committed receipt, regardless of setItem's return value.
- try{localStorage.setItem(STORE,bytes)}catch{}
- try{if(localStorage.getItem(STORE)!==bytes)return{credited:false,reason:"storage-unavailable"}}catch{return{credited:false,reason:"storage-unavailable"}}
- window.dispatchEvent(new Event("weightplay:castle-updated"));
- window.WonderAnalytics?.track?.("castle_first_clear_reward",{game_id:g,completion_id:c,reward_amount:1,reward_type:"castle_block"});
- window.dispatchEvent(new CustomEvent("weightplay:castle-reward",{detail:{gameId:g,completionId:c,amount:1,currency:"castle-block"}}));
- return{credited:true,amount:1,currency:"castle-block",store:s};
+ let result;try{
+  const {store,snapshot}=creditSnapshot();
+  if(snapshot.some(([key,value])=>localStorage.getItem(key)!==value))return{credited:false,reason:"storage-unavailable"};
+  result=castleJournal().settle(store,g,c,observeOnly);
+ }catch{return{credited:false,reason:"storage-unavailable"}}
+ if(!result.credited)return result;
+ scheduleCastleNotice(g,c,silent=>{
+  window.dispatchEvent(new Event("weightplay:castle-updated"));
+  window.WonderAnalytics?.track?.("castle_first_clear_reward",{game_id:g,completion_id:c,reward_amount:1,reward_type:"castle_block"});
+  window.dispatchEvent(new CustomEvent("weightplay:castle-reward",{detail:{gameId:g,completionId:c,amount:1,currency:"castle-block",silent}}));
+ });
+ return result;
 }
 function upgradeWorld(expectedLevel){const s=read(),next=nextWorldLevel(s);if(!next)return{upgraded:false,reason:"max-level"};if(expectedLevel!=null&&Number(expectedLevel)!==next.level)return{upgraded:false,reason:"stale"};if(ownedBlocks(s)<next.required)return{upgraded:false,reason:"not-enough",required:next.required,store:s};const previous=worldLevel(s);s.worldLevel=next.level;s.buildings=["hall",...buildings.slice(0,next.level-1).map(b=>b.id)];return save(s)?{upgraded:true,previous,level:next.level,store:s}:{upgraded:false,reason:"storage-unavailable"}}
 function build(){const z=upgradeWorld();return{...z,built:z.upgraded}}
 function voxelBox(b){const size=b.size||[.94,.94,.94];return{center:[b.x,b.y+.47,b.z],size:clean(b.rotation)%2?[size[2],size[1],size[0]]:size}}
 function overlaps(a,b){return a.center.every((v,i)=>Math.abs(v-b.center[i])<(a.size[i]+b.size[i])/2-.06)}
 function touches(a,b){return a.center.some((v,axis)=>{const gap=Math.abs(v-b.center[axis])-(a.size[axis]+b.size[axis])/2;return gap>=-.08&&gap<=.2&&a.center.every((q,i)=>i===axis||Math.abs(q-b.center[i])<(a.size[i]+b.size[i])/2-.16)})}
-function commitConstruction(b,s,restoring=false){const previous=!restoring&&UI?.edit?readBuild():null;if(!storeWritable()||b.available===false)return false;b.worldLevel=worldLevel(s);b.ownedBlocks=ownedBlocks(s);b.creditedCount=Object.keys(s.completions).length;let oldBuild,oldStore,ready=false;try{oldBuild=localStorage.getItem(BUILD);oldStore=localStorage.getItem(STORE);ready=true;localStorage.setItem(STORE,JSON.stringify(s));localStorage.setItem(BUILD,JSON.stringify(b))}catch{if(ready)for(const [key,value] of [[STORE,oldStore],[BUILD,oldBuild]])try{value==null?localStorage.removeItem(key):localStorage.setItem(key,value)}catch{}return false}rememberLayout(previous,b);window.dispatchEvent(new Event("weightplay:castle-updated"));return true}
+function commitConstruction(b,s,restoring=false){const previous=!restoring&&UI?.edit?readBuild():null;if(s.available===false||!storeWritable()||b.available===false)return false;b.worldLevel=worldLevel(s);b.ownedBlocks=ownedBlocks(s);b.creditedCount=Object.keys(s.completions).length;let oldBuild,oldStore,ready=false;try{oldBuild=localStorage.getItem(BUILD);oldStore=localStorage.getItem(STORE);ready=true;localStorage.setItem(STORE,JSON.stringify(s));localStorage.setItem(BUILD,JSON.stringify(b))}catch{if(ready)for(const [key,value] of [[STORE,oldStore],[BUILD,oldBuild]])try{value==null?localStorage.removeItem(key):localStorage.setItem(key,value)}catch{}return false}rememberLayout(previous,b);window.dispatchEvent(new Event("weightplay:castle-updated"));return true}
 // Undo stores only local layout snapshots. Never roll back earnings, unlocks or claims.
 const undoStack=[],redoStack=[];
 function rememberLayout(before,after){
@@ -408,8 +536,8 @@ function claimNow(){
 async function claimDailyReward(){try{return navigator.locks?.request?await navigator.locks.request("weightplay-daily-reward",claimNow):claimNow()}catch{return{claimed:false,reason:"storage-unavailable"}}}
 // A game with committed shared Result feedback may dismiss its duplicate notice.
 // Keep ownership of the notice markup here; never dismiss another game's reward.
-function dismissRewardNotice(gameId){const id=String(gameId||"").trim();if(!id)return 0;let removed=0;for(const notice of document.querySelectorAll(".wpb-toast")){if(notice.dataset.wpbRewardGame!==id)continue;notice.remove();removed++}return removed}
-const api=Object.freeze({key:STORE,builderKey:BUILD,builderVersion:12,rewardPerClear:1,read,readBuilder:readBuild,creditFirstClear,observeLegacyClear,dismissRewardNotice,build,upgradeWorld,worldLevel,ownedBlocks,landSize,placeBlock:place,removeBlock:remove,rotateBlock:turnBlock,setCharacter,resetWorld,dailyDiamondBonus,dailyDiamonds,dailyRewardState,claimDailyReward,refresh:()=>render()});window.WeightPlayCastle=api;
+function dismissRewardNotice(gameId){const id=String(gameId||"").trim();if(!id)return 0;let removed=0;for(const entry of window.__weightPlayCastleQueuedNotices?.get(id)||[])entry.dismissed=true;const pending=window.__weightPlayCastlePendingNotices,waiting=pending?.get(id);if(waiting){for(const ready of waiting){window.removeEventListener("weightplay:castle-ready",ready);removed++}pending.delete(id)}for(const notice of document.querySelectorAll(".wpb-toast")){if(notice.dataset.wpbRewardGame!==id)continue;notice.remove();removed++}return removed}
+const api=Object.freeze({key:STORE,builderKey:BUILD,builderVersion:13,rewardPerClear:1,read,readBuilder:readBuild,creditFirstClear,observeLegacyClear,dismissRewardNotice,build:lockedCastleAction(build,{built:false,upgraded:false}),upgradeWorld:lockedCastleAction(upgradeWorld,{upgraded:false}),worldLevel,ownedBlocks,landSize,placeBlock:lockedCastleAction(place,{placed:false}),removeBlock:lockedCastleAction(remove,{removed:false}),rotateBlock:lockedCastleAction(turnBlock,{rotated:false}),setCharacter:lockedCastleAction(setCharacter,{saved:false}),resetWorld:lockedCastleAction(resetWorld,{reset:false}),dailyDiamondBonus,dailyDiamonds,dailyRewardState,claimDailyReward,refresh:()=>render()});window.WeightPlayCastle=api;
 
 const CUBE="/assets/weightplay-block-world-cube-v1.svg?v=20260930-publish-path-v2";
 // The same small original pixel patterns power inventory icons and scene surfaces.
@@ -609,7 +737,7 @@ this.releasePointers=()=>{
 window.addEventListener("blur",this.releasePointers);
 c.addEventListener("pointerdown",e=>{if(!this.active||e.button!==0||this.ptr.size>=2)return;c.setPointerCapture(e.pointerId);this.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,tap:true});if(this.ptr.size>1){for(const p of this.ptr.values())p.tap=false;const p=[...this.ptr.values()];this.lastPinch=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}});
 c.addEventListener("pointermove",e=>{if(!this.active)return;const old=this.ptr.get(e.pointerId);if(!old)return;const now={...old,x:e.clientX,y:e.clientY};if(Math.hypot(now.x-now.sx,now.y-now.sy)>7){now.tap=false;if(UI)UI.mouseTap=null;}this.ptr.set(e.pointerId,now);if(this.ptr.size===1&&!now.tap){this.autoCamera=false;this.yaw-=(now.x-old.x)*.008;this.pitch=Math.max(.2,Math.min(1.15,this.pitch+(now.y-old.y)*.006))}else if(this.ptr.size===2){this.autoCamera=false;const p=[...this.ptr.values()],d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);if(d>1&&this.lastPinch>1)this.zoom=Math.max(6,Math.min(140,this.zoom*this.lastPinch/d));this.lastPinch=d}this.draw()});
-const end=(e,cancel=false)=>{if(!this.active)return;const p=this.ptr.get(e.pointerId),tap=!cancel&&p?.tap&&this.ptr.size===1&&Math.hypot(e.clientX-p.sx,e.clientY-p.sy)<=7;this.ptr.delete(e.pointerId);if(this.ptr.size<2)this.lastPinch=0;if(!tap&&UI)UI.mouseTap=null;if(tap&&UI?.edit){const hit=this.pick(e.clientX,e.clientY),last=UI.mouseTap,now=performance.now(),double=UI.mode==="place"&&e.pointerType==="mouse"&&hit?.kind==="block"&&last?.id===hit.id&&now-last.time<=450&&Math.hypot(e.clientX-last.x,e.clientY-last.y)<=7;UI.mouseTap=e.pointerType==="mouse"&&hit?.kind==="block"&&!double?{id:hit.id,time:now,x:e.clientX,y:e.clientY}:null;UI.selection=hit;if(CHARACTERS[hit?.kind])UI.mode="place";if(double){const z=remove(hit.id);if(z.removed)UI.selection=null;UI.status=z.removed?"✓ "+t("remove")+" +1":constructionError(z.reason)}else UI.status=CHARACTERS[hit?.kind]?t(hit.kind):"";render()}};
+const end=(e,cancel=false)=>{if(!this.active)return;const p=this.ptr.get(e.pointerId),tap=!cancel&&p?.tap&&this.ptr.size===1&&Math.hypot(e.clientX-p.sx,e.clientY-p.sy)<=7;this.ptr.delete(e.pointerId);if(this.ptr.size<2)this.lastPinch=0;if(!tap&&UI)UI.mouseTap=null;if(tap&&UI?.edit){const hit=this.pick(e.clientX,e.clientY),last=UI.mouseTap,now=performance.now(),double=UI.mode==="place"&&e.pointerType==="mouse"&&hit?.kind==="block"&&last?.id===hit.id&&now-last.time<=450&&Math.hypot(e.clientX-last.x,e.clientY-last.y)<=7;UI.mouseTap=e.pointerType==="mouse"&&hit?.kind==="block"&&!double?{id:hit.id,time:now,x:e.clientX,y:e.clientY}:null;UI.selection=hit;if(CHARACTERS[hit?.kind])UI.mode="place";if(double){void lockedCastleAction(remove,{removed:false})(hit.id).then(z=>{if(!UI)return;if(z.removed)UI.selection=null;UI.status=z.removed?"✓ "+t("remove")+" +1":constructionError(z.reason);render()})}else UI.status=CHARACTERS[hit?.kind]?t(hit.kind):"";render()}};
 c.addEventListener("pointerup",e=>end(e));c.addEventListener("pointercancel",e=>end(e,true));c.addEventListener("lostpointercapture",e=>{this.ptr.delete(e.pointerId);if(this.ptr.size<2)this.lastPinch=0});
 c.addEventListener("wheel",e=>{if(!this.active)return;e.preventDefault();if(UI)UI.mouseTap=null;this.autoCamera=false;this.zoom=Math.max(6,Math.min(140,this.zoom*Math.exp(Math.max(-120,Math.min(120,e.deltaY))*.0015)));this.draw()},{passive:false});
 c.addEventListener("keydown",e=>{if(!this.active)return;if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","+","-","=","Enter"].includes(e.key))return;e.preventDefault();if(UI)UI.mouseTap=null;this.autoCamera=false;if(e.key==="ArrowLeft")this.yaw-=.15;if(e.key==="ArrowRight")this.yaw+=.15;if(e.key==="ArrowUp")this.pitch=Math.min(1.15,this.pitch+.08);if(e.key==="ArrowDown")this.pitch=Math.max(.2,this.pitch-.08);if(["+","=","-"].includes(e.key))this.zoom=Math.max(6,Math.min(140,this.zoom+(e.key==="-"?2:-2)));this.draw();if(e.key==="Enter"&&UI?.edit){const r=c.getBoundingClientRect();UI.selection=this.pick(r.left+r.width/2,r.top+r.height/2);if(CHARACTERS[UI.selection?.kind])UI.mode="place";UI.status="";render();document.querySelector(".wpb-editor canvas")?.focus({preventScroll:true})}})
@@ -699,7 +827,7 @@ function render(){
  }else{
   scene?.dispose();try{scene=new Scene(m.querySelector("canvas"));if(camera){Object.assign(scene,camera);scene.draw()}}catch{scene=null}
  }
- m.onclick=async e=>{if(!worldHallActive())return;const q=e.target.closest("[data-a]");if(!q||q.disabled)return;const a=q.dataset.a;UI.mouseTap=null;
+ const handleClick=async e=>{if(!worldHallActive())return;const q=e.target.closest("[data-a]");if(!q||q.disabled)return;const a=q.dataset.a;UI.mouseTap=null;
  if(a==="mode"){
   UI.group=false;UI.paintType=null;UI.mode=q.dataset.type;UI.status="";if(UI.mode==="cabin"&&UI.selection?.kind!=="ground")UI.selection=null;render();return
  }
@@ -732,17 +860,23 @@ function render(){
  if(a==="turn"){if(UI.mode==="cabin"&&!CHARACTERS[UI.selection?.kind]){UI.toolRotation=(clean(UI.toolRotation)+1)%4;UI.status="";render();return}if(CHARACTERS[UI.selection?.kind]){const kind=UI.selection.kind,current=readBuild()[kind];if(!current)return;const z=setCharacter(kind,{...current,rotation:(current.rotation+1)%4});if(z.saved)UI.selection=characterSelection(kind,z.character);UI.status=z.saved?"":constructionError(z.reason)}else if(UI.selection?.kind==="block"){const z=turnBlock(UI.selection.id);if(z.rotated){UI.toolRotation=z.rotation;UI.selection={...UI.selection,...z.block,...voxelBox(z.block)};UI.status=t("turned",{n:z.rotation*90})}else UI.status=constructionError(z.reason)}else{UI.toolRotation=(clean(UI.toolRotation)+1)%4;UI.status=t("turned",{n:UI.toolRotation*90})}render();return}
  if(a==="remove"&&CHARACTERS[UI.selection?.kind]){const z=setCharacter(UI.selection.kind,null);if(z.saved)UI.selection=null;UI.status=z.saved?"":constructionError(z.reason);render();return}
  if(a==="remove"&&UI.selection?.kind==="block"){const z=remove(UI.selection.id);if(z.removed)UI.selection=null;UI.status=z.removed?"✓ "+t("remove")+" +1":constructionError(z.reason);render()}
- }
+ };
+ m.onclick=e=>{
+  const a=e.target.closest("[data-a]")?.dataset.a;
+  if(["apply","build-cabin","undo","redo","confirm-reset","confirm-upgrade","character","character-action","mat","turn","remove"].includes(a)){
+   void withCastleLock(()=>handleClick(e)).catch(()=>{if(UI){UI.status=t("save");render()}});
+  }else void handleClick(e);
+ };
 }
 function dismissUpgrade(){UI.upgrade=null;render();const scope=UI.edit?document.querySelector(".wpb-editor"):document.querySelector("#weightplayCastle");(scope?.querySelector('[data-a="upgrade"]:not(:disabled)')||scope?.querySelector(UI.edit?'[data-a="close"]':'[data-a="edit"]'))?.focus({preventScroll:true})}
 
 function schedule(){clearTimeout(midnight);if(!document.querySelector("#weightplayCastle"))return;const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);midnight=setTimeout(()=>{render();schedule()},d-n+150)}
-function mount(){const old=document.querySelector("#weightplayCastle"),dailyNode=document.querySelector("#dailyReward");if(!old&&!dailyNode)return;const m=old||document.createElement("section");if(!old){m.id="weightplayCastle";dailyNode.after(m)}document.querySelector("#lobbyAccountStrip")?.remove();dailyNode?.remove();const ready=initializeWorld();if(!ready){UI=UI||{type:"stone",selection:null,edit:false,status:""};UI.status=t("save");m.className="wpb"}render();schedule();if(location.hash==="#castle")m.scrollIntoView({block:"start"})}
+async function mount(){const old=document.querySelector("#weightplayCastle"),dailyNode=document.querySelector("#dailyReward");if(!old&&!dailyNode)return;const m=old||document.createElement("section");if(!old){m.id="weightplayCastle";dailyNode.after(m)}document.querySelector("#lobbyAccountStrip")?.remove();dailyNode?.remove();let ready=false;try{ready=await withCastleLock(initializeWorld)}catch{}if(!ready){UI=UI||{type:"stone",selection:null,edit:false,status:""};UI.status=t("save");m.className="wpb"}render();schedule();if(location.hash==="#castle")m.scrollIntoView({block:"start"})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
 window.addEventListener("weightplay:castle-updated",()=>{if(document.querySelector("#weightplayCastle"))render()});
 window.addEventListener("weightplay:hall-change",syncWorldHall);
-window.addEventListener("weightplay:game-completed",e=>{const d=e.detail||{},o=String(d.outcome||"").toLowerCase();if(d.cleared===false||d.success===false||d.won===false||["fail","failed","loss","lose","defeat"].includes(o))return;const g=d.gameId||location.pathname.match(/\/games\/([^/]+)/)?.[1];if(!g)return;const raw=d.stageId??d.stage_id??d.levelId??d.level_id??d.stage??d.level,txt=(typeof raw==="string"||typeof raw==="number")?String(raw).trim():"",id=d.completionId??(txt?(txt.toLowerCase().startsWith("stage-")?txt:`stage-${txt.toLowerCase().replace(/[^a-z0-9._-]+/g,"-").slice(0,54)}`):"first-completion");creditFirstClear(g,id)});
-window.addEventListener("weightplay:castle-reward",e=>{if(document.querySelector("#weightplayCastle"))return;document.querySelectorAll(".wpb-toast").forEach(x=>x.remove());const n=document.createElement("div");n.className="wpb-toast";n.dataset.wpbRewardGame=String(e.detail?.gameId||"");n.setAttribute("role","status");n.innerHTML=`${icon()}<span>${t("clear",{n:e.detail?.amount||1})}</span><a href="/${seg[loc()]}/#castle">${t("visit")}</a>`;document.body.append(n);setTimeout(()=>n.remove(),6500)});
-window.addEventListener("wonder:locale-change",()=>render());window.addEventListener("storage",e=>{if([STORE,BUILD,PREVIOUSBUILD,OLDERBUILD,LEGACYBUILD,DAILY,"weightplayWallet"].includes(e.key)||e.key==null)render()});window.addEventListener("pagehide",()=>{scene?.dispose();scene=null;editorScroll(false);clearTimeout(midnight)});window.addEventListener("pageshow",()=>{render();schedule()});
+window.addEventListener("weightplay:game-completed",e=>{const d=e.detail||{},o=String(d.outcome||"").toLowerCase();if(d.cleared===false||d.success===false||d.won===false||["fail","failed","loss","lose","defeat"].includes(o))return;const g=d.gameId||location.pathname.match(/\/games\/([^/]+)/)?.[1];if(!g)return;const raw=d.stageId??d.stage_id??d.levelId??d.level_id??d.stage??d.level,txt=(typeof raw==="string"||typeof raw==="number")?String(raw).trim():"",id=d.completionId??(txt?(txt.toLowerCase().startsWith("stage-")?txt:`stage-${txt.toLowerCase().replace(/[^a-z0-9._-]+/g,"-").slice(0,54)}`):"first-completion");void api.creditFirstClear(g,id)});
+window.addEventListener("weightplay:castle-reward",e=>{if(e.detail?.silent||document.querySelector("#weightplayCastle"))return;document.querySelectorAll(".wpb-toast").forEach(x=>x.remove());const n=document.createElement("div");n.className="wpb-toast";n.dataset.wpbRewardGame=String(e.detail?.gameId||"");n.setAttribute("role","status");n.innerHTML=`${icon()}<span>${t("clear",{n:e.detail?.amount||1})}</span><a href="/${seg[loc()]}/#castle">${t("visit")}</a>`;document.body.append(n);setTimeout(()=>n.remove(),6500)});
+window.addEventListener("wonder:locale-change",()=>render());window.addEventListener("storage",e=>{if([STORE,BUILD,PREVIOUSBUILD,OLDERBUILD,LEGACYBUILD,DAILY,"weightplayWallet"].includes(e.key)||e.key?.startsWith("weightplayCastleReceiptV1:")||e.key?.startsWith("weightplayCastleObservationV1:")||e.key==null)render()});window.addEventListener("pagehide",()=>{scene?.dispose();scene=null;editorScroll(false);clearTimeout(midnight)});window.addEventListener("pageshow",()=>{render();schedule()});
 window.dispatchEvent(new Event("weightplay:castle-ready"));
 })();

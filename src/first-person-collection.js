@@ -45,7 +45,7 @@
     try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
   }
   function readProgress() {
-    const castle = read(sources[0]), counts = {}, cleared = {};
+    const castle = window.WeightPlayCastle?.read?.() ?? read(sources[0]), counts = {}, cleared = {};
     const records = [1,2,3].includes(castle?.version) ? Object.entries(castle.completions || {}) : [];
     for (const game of games()) {
       const stages = new Set();

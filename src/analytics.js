@@ -1,10 +1,10 @@
-// BEGIN generated from src/lobby-data.js?wp-media=f76c9dce60d25340 audiences.tabletopGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=a0306f4bece10f81
+// BEGIN generated from src/lobby-data.js?wp-media=f76c9dce60d25340 audiences.tabletopGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=043c700bdc8b0138
 if (!window.__weightPlayTabletopGameIds) window.__weightPlayTabletopGameIds = new Set(["klondike-solitaire","spider-solitaire","freecell-solitaire","pyramid-solitaire","tripeaks-solitaire","golf-solitaire","yukon-solitaire","hearts","spades","gin-rummy","crazy-eights","cribbage","go-fish","war","speed","old-maid","casino","checkers","tic-tac-toe","peg-solitaire","reversi","four-in-a-row","chess","mahjong-solitaire","hearthloop","perchweave","harbor-stacks"]);
 // END generated tabletop classification
-// BEGIN generated from src/lobby-data.js?wp-media=f76c9dce60d25340 audiences.castleBlockRewardExcludedGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=a0306f4bece10f81
+// BEGIN generated from src/lobby-data.js?wp-media=f76c9dce60d25340 audiences.castleBlockRewardExcludedGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=043c700bdc8b0138
 if (!window.__weightPlayCastleBlockRewardExcludedGameIds) window.__weightPlayCastleBlockRewardExcludedGameIds = new Set(["animal-crownfall"]);
 // END generated Castle Block reward exclusions
-// BEGIN generated from src/lobby-data.js?wp-media=f76c9dce60d25340 audiences.topicGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=a0306f4bece10f81
+// BEGIN generated from src/lobby-data.js?wp-media=f76c9dce60d25340 audiences.topicGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=043c700bdc8b0138
 if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(["stamp-overprint","rally-darts","ember-rounds","folio-relay","rotation-crown","lightday-dispatch","glowtide-parade","last-quarter-relay","parcel-pact","sunshift-commons","traffic-jam-diner","robot-dog-showtime","flying-tram","smallwood-lives","gilded-gathering","tomorrow-share","rainline-chase","tidegate-relay","silicon-shift"]);
 // END generated topic classification
 (function () {
@@ -24,8 +24,10 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
     || document.body?.dataset?.audience === "kids"
     || document.querySelector('meta[name="weightplay-audience"]')?.content === "kids";
   function choice() {
-    if (kidsPage || window.navigator?.globalPrivacyControl === true) return "deny";
+    if (kidsPage || window.navigator?.globalPrivacyControl === true || window.__wpAnalyticsChoiceDenied) return "deny";
     try {
+      if (String(document.cookie).split(";").some(part => part.trim() === "wp_analytics_denied=1") ||
+          sessionStorage.getItem("wp.analytics.denied") === "1") return "deny";
       const value = localStorage.getItem(preference);
       if (value == null) return "pending";
       if (value === "deny" || value === "allow") return "deny"; // Undated legacy grants require renewal.
@@ -110,10 +112,32 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
       localStorage.setItem("weightplayRecentGames", JSON.stringify([gameId, ...recent].slice(0, 8)));
     } catch { /* Recent history is optional and local only. */ }
   }
+  const scheduleCastleNotice=window.__weightPlayScheduleCastleNotice ||= (g,c,notify)=>{
+   const pending=window.__weightPlayCastleQueuedNotices ||= new Map();
+   const entry={dismissed:false},list=pending.get(g)||new Set();
+   list.add(entry);pending.set(g,list);
+   const finish=()=>{list.delete(entry);if(!list.size)pending.delete(g)};
+   if(!globalThis.navigator?.locks?.request){finish();return}
+   void navigator.locks.request("weightplay-castle-v1",()=>{
+    const key="weightplayCastleNoticesV1",id=g+":"+c;
+    const saved=JSON.parse(localStorage.getItem(key)||"{}");
+    if(!saved||typeof saved!=="object"||Array.isArray(saved)||Object.hasOwn(saved,id))return;
+    saved[id]=true;
+    const raw=JSON.stringify(saved);localStorage.setItem(key,raw);
+    if(localStorage.getItem(key)!==raw)return;
+    notify(entry.dismissed);
+   }).catch(()=>{}).finally(finish);
+  };
   function announceCastleReward(detail) {
     const notify = () => window.dispatchEvent(new CustomEvent("weightplay:castle-reward", { detail }));
-    notify();
-    if (!window.WeightPlayCastle) window.addEventListener("weightplay:castle-ready", notify, { once: true });
+    if (window.WeightPlayCastle) notify();
+    else {
+      const pending = window.__weightPlayCastlePendingNotices ||= new Map();
+      const notices = pending.get(detail.gameId) || new Set();
+      const ready = () => { notices.delete(ready); if (!notices.size) pending.delete(detail.gameId); notify(); };
+      notices.add(ready); pending.set(detail.gameId, notices);
+      window.addEventListener("weightplay:castle-ready", ready, { once: true });
+    }
   }
   function reportedStageId(params = {}) {
     return params.stage_id ?? params.level_id ?? params.stage ?? params.level ?? params.room_id ?? params.room ?? params.floor_id ?? params.floor ?? params.chapter_id ?? params.chapter ?? params.start_stage;
@@ -548,7 +572,7 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
   window.addEventListener("storage", event => {
     const domains = Object.entries(collectionDomainConfig).filter(([, value]) => event.key === value.key).map(([domain]) => domain);
     const active = currentLobbyDomain();
-    if (active && (event.key === null || domains.includes(active) || collectionModules.get(active)?.sources?.includes(event.key))) {
+    if (active && (event.key === null || domains.includes(active) || event.key?.startsWith("weightplayCastleReceiptV1:") || event.key?.startsWith("weightplayCastleObservationV1:") || collectionModules.get(active)?.sources?.includes(event.key))) {
       ensureCollectionLauncher();
       if (active === collectionDomain) renderCollection();
     }
@@ -611,6 +635,127 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
     if (topicGameIds().has(gameId)) return { credited: false, reason: "topic-hall-excluded" };
     return creditCastleFirstClear(normalized);
   }
+let castleJournalCache=null;
+window.addEventListener("storage",event=>{
+ if(event.key===null||event.key?.startsWith("weightplayCastleReceiptV1:")||event.key?.startsWith("weightplayCastleObservationV1:"))castleJournalCache=null;
+});
+// Receipts are immutable per identity. Keeping them after folding prevents a
+// construction rollback or an older STORE write from deleting a reward.
+// Receipts are immutable per identity. Keeping them after folding prevents a
+// construction rollback or an older STORE write from deleting a reward.
+// Receipts are immutable per identity. Keeping them after folding prevents a
+// construction rollback or an older STORE write from deleting a reward.
+// Receipts are immutable per identity. Keeping them after folding prevents a
+// construction rollback or an older STORE write from deleting a reward.
+function castleJournal(){
+ const receipt="weightplayCastleReceiptV1:",observation="weightplayCastleObservationV1:";
+ const valid=(g,c)=>typeof g==="string"&&typeof c==="string"&&/^[a-z0-9][a-z0-9-]{0,63}$/i.test(g)&&/^[a-z0-9][a-z0-9._-]{0,63}$/i.test(c);
+ const observedLegacy=new Set(["animal-bus-jam","animal-folded-field","animal-skybridge-rivals","shadow-wolf"]);
+ const legacy=new Set(["animal-bus-jam","animal-carnival-claw","animal-dawn-shutters","animal-echo-orchard","animal-folded-field","animal-skybridge-rivals","shadow-wolf"]);
+ function scan(fresh=false){
+  const length=localStorage.length;
+  if(!Number.isSafeInteger(length)||length<0)throw Error("invalid storage");
+  if(!fresh&&castleJournalCache?.length===length)return castleJournalCache;
+  castleJournalCache=null;
+  const receipts=new Map(),observed=new Map();
+  for(let i=0;i<length;i++){
+   const key=localStorage.key(i);
+   if(key==null)throw Error("storage changed");
+   const prefix=key.startsWith(receipt)?receipt:key.startsWith(observation)?observation:null;
+   if(!prefix)continue;
+   const [g,c,stampKey,token,...extra]=key.slice(prefix.length).split(":");
+   const stamp=Number(localStorage.getItem(key));
+   if(extra.length||!valid(g,c)||!Number.isSafeInteger(stamp)||stamp<=0||
+      ((stampKey!==undefined||token!==undefined)&&(!token||!/^[a-z0-9]+$/.test(token)||Number(stampKey)!==stamp)))throw Error("invalid receipt");
+   const list=prefix===receipt?receipts:observed,id=g+":"+c,prior=list.get(id);
+   if(!prior||stamp<prior[2]||(stamp===prior[2]&&key<prior[3]))list.set(id,[g,c,stamp,key]);
+  }
+  if(localStorage.length!==length)throw Error("storage changed");
+  const sort=items=>[...items.values()].sort((a,b)=>a[2]-b[2]||a[3].localeCompare(b[3],"en"));
+  return castleJournalCache={length,receipts:sort(receipts),observed:sort(observed)};
+ }
+ function entries(prefix){const data=scan();return prefix===receipt?data.receipts:data.observed}
+ function write(prefix,g,c){
+  if(!valid(g,c))throw Error("invalid receipt");
+  const find=()=>entries(prefix).find(([a,b])=>a===g&&b===c);
+  if(find())return false;
+  const journal=scan(true);
+  const latest=[...journal.receipts,...journal.observed].reduce((n,item)=>Math.max(n,item[2]),0);
+  const stamp=Math.max(Date.now(),latest+1),token=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
+  if(!Number.isSafeInteger(stamp)||stamp<=0||!token)throw Error("invalid receipt");
+  const key=prefix+g+":"+c+":"+stamp+":"+token;
+  try{localStorage.setItem(key,String(stamp))}catch(error){if(localStorage.getItem(key)!==String(stamp))throw error}finally{castleJournalCache=null}
+  if(localStorage.getItem(key)!==String(stamp))throw Error("unconfirmed receipt");
+  return find()?.[3]===key;
+ }
+ function merge(s,fresh=false){
+  const {receipts,observed}=scan(fresh);
+  const result={...s,completions:{...s.completions},badges:[...s.badges],legacyClearObservations:{...s.legacyClearObservations}};
+  const seen=new Map();
+  for(const [g,c] of Object.entries(result.legacyClearObservations))seen.set(g,new Set([c]));
+  for(const [g,c] of observed){
+   if(seen.has(g))continue;
+   seen.set(g,new Set([c]));result.legacyClearObservations[g]=c;
+  }
+  const times=new Map(receipts.map(([g,c,stamp])=>[g+":"+c,stamp]));
+  const byGame=new Map();
+  for(const [g,c] of receipts){if(!byGame.has(g))byGame.set(g,[]);byGame.get(g).push(c)}
+  const add=(g,c)=>{
+   const key=g+":"+c;
+   if(Object.hasOwn(result.completions,key))return;
+   result.completions[key]=times.get(key);
+   if(!result.badges.includes(g))result.badges.push(g);
+   result.ownedBlocks++;result.castleMaterials++;
+   if(!Number.isSafeInteger(result.ownedBlocks)||!Number.isSafeInteger(result.castleMaterials))throw Error("invalid balance");
+  };
+  for(const [g,ids] of byGame){
+   if(!legacy.has(g.toLowerCase())){for(const c of ids)add(g,c);continue}
+   const generic=g+":first-completion",prefix=g+":stage-";
+   const oldGeneric=Object.hasOwn(s.completions,generic);
+   const oldStages=Object.keys(s.completions).some(key=>key.startsWith(prefix));
+   const stages=ids.filter(c=>/^stage-[1-9][0-9]*$/.test(c));
+   const hasGeneric=oldGeneric||(!oldStages&&ids.includes("first-completion"));
+   if(hasGeneric&&!oldGeneric)add(g,"first-completion");
+   let ignored=seen.get(g);
+   if(observedLegacy.has(g.toLowerCase())&&hasGeneric&&!ignored&&stages.some(c=>!Object.hasOwn(s.completions,g+":"+c))){
+    const first=stages.find(c=>!Object.hasOwn(s.completions,g+":"+c));
+    ignored=new Set([first]);seen.set(g,ignored);result.legacyClearObservations[g]=first;
+   }
+   for(const c of ids){
+    if(c==="first-completion")continue;
+    if(ignored?.has(c))continue;
+    add(g,c);
+   }
+  }
+  if(!Object.keys(result.legacyClearObservations).length)delete result.legacyClearObservations;
+  return result;
+ }
+ function settle(base,g,c,observeOnly=false){
+  const s=merge(base,true),key=g+":"+c;
+  if(Object.hasOwn(s.completions,key))return{credited:false,reason:"already-claimed",store:s};
+  if(legacy.has(g.toLowerCase())){
+   const generic=g+":first-completion",prefix=g+":stage-";
+   if(c==="first-completion"&&Object.keys(s.completions).some(id=>id.startsWith(prefix)))
+    return{credited:false,reason:"ambiguous-legacy-completion",store:s};
+   if(/^stage-[1-9][0-9]*$/.test(c)&&Object.hasOwn(s.completions,generic)){
+    const previous=s.legacyClearObservations?.[g];
+    if(observedLegacy.has(g.toLowerCase())&&!previous&&observeOnly){
+     write(observation,g,c);
+     return{credited:false,reason:"legacy-clear-observed",store:merge(s)};
+    }
+    if(observedLegacy.has(g.toLowerCase())&&previous===c)
+     return{credited:false,reason:"legacy-clear-observed",store:s};
+   }
+  }
+  if(observeOnly)return{credited:false,reason:"observation-only",store:s};
+  const written=write(receipt,g,c);
+  if(!written)return{credited:false,reason:"already-claimed",store:merge(s)};
+  const after=merge(s);
+  if(!Object.hasOwn(after.completions,key))return{credited:false,reason:"legacy-clear-observed",store:after};
+  return{credited:true,amount:1,currency:"castle-block",store:after};
+ }
+ return {merge,settle};
+}
   function creditCastleFirstClear(params = {}) {
     const outcome = String(params.outcome || "").toLowerCase();
     if (params.cleared === false || params.success === false || params.won === false || ["fail", "failed", "loss", "lose", "defeat"].includes(outcome)) return { credited: false, reason: "not-cleared" };
@@ -624,72 +769,45 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
     const rawStage = reportedStageId(params);
     const stageText = typeof rawStage === "string" || typeof rawStage === "number" ? String(rawStage).trim() : "";
     const normalizedStage = stageText.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").slice(0, 54);
-    const completionId = stageText
-      ? (normalizedStage.startsWith("stage-") ? normalizedStage : `stage-${normalizedStage}`)
-      : "first-completion";
+    const completionId = stageText ? (normalizedStage.startsWith("stage-") ? normalizedStage : `stage-${normalizedStage}`) : "first-completion";
     if (["stage-", "stage-endless", "stage-infinite", "stage-survival"].includes(completionId)) return { credited: false, reason: "non-stage-clear" };
-    if (window.WeightPlayCastle?.creditFirstClear) {
-      return window.WeightPlayCastle.creditFirstClear(gameId, completionId);
+    if (window.WeightPlayCastle?.creditFirstClear) return window.WeightPlayCastle.creditFirstClear(gameId, completionId);
+    if (["animal-bus-jam","animal-folded-field","animal-skybridge-rivals","shadow-wolf"].includes(gameId.toLowerCase())) {
+      if (!globalThis.navigator?.locks?.request) return Promise.resolve({ credited: false, reason: "storage-unavailable" });
+      return navigator.locks.request("weightplay-castle-v1", () => {
+        castleJournalCache = null;
+        return creditCastleFallback(gameId, completionId);
+      }).catch(() => ({ credited: false, reason: "storage-unavailable" }));
     }
+    return creditCastleFallback(gameId, completionId);
+  }
+  function creditCastleFallback(gameId, completionId) {
     try {
-      const key = "weightplayCastleV1";
-      const raw = localStorage.getItem(key);
+      const raw = localStorage.getItem("weightplayCastleV1");
       const saved = raw === null ? null : JSON.parse(raw);
-      // A present but unreadable, future, or malformed ledger is not an empty
-      // castle. Keep its bytes intact and let the owner runtime recover it.
-      const object = value => value !== null && typeof value === "object" && !Array.isArray(value);
-      const validNumber = value => value == null || ((typeof value === "number" || typeof value === "string") && String(value).trim() !== "" && Number.isFinite(Number(value)) && Number(value) >= 0);
-      if (raw !== null && (!object(saved) || ![1, 2, 3].includes(saved.version)
-          || (saved.worldSchema != null && saved.worldSchema !== 1)
+      const record = value => value !== null && typeof value === "object" && !Array.isArray(value);
+      const number = value => value == null || ((typeof value === "number" || typeof value === "string") && String(value).trim() !== "" && Number.isFinite(Number(value)) && Number(value) >= 0);
+      if (raw !== null && (!record(saved) || ![1, 2, 3].includes(saved.version) || (saved.worldSchema != null && saved.worldSchema !== 1)
           || ((saved.worldSchema === 1 || saved.version === 3) && saved.ownedBlocks == null)
-          || (saved.completions != null && !object(saved.completions))
+          || (saved.completions != null && !record(saved.completions))
           || (saved.badges != null && !Array.isArray(saved.badges))
           || (saved.buildings != null && !Array.isArray(saved.buildings))
-          || ![saved.castleMaterials, saved.starSand, saved.ownedBlocks, saved.worldLevel].every(validNumber))) {
+          || ![saved.castleMaterials, saved.starSand, saved.ownedBlocks, saved.worldLevel].every(number)))
         return { credited: false, reason: "invalid-castle-store" };
-      }
-      // Preserve the original version and all unrelated fields. For legacy
-      // stores the Castle runtime reconstructs ownedBlocks from its builder
-      // and receipts; writing worldSchema here would prevent that migration.
-      const store = saved ? { ...saved } : { version: 2, worldSchema: 1, worldLevel: 1, ownedBlocks: 0, buildings: ["hall"] };
-      store.completions = saved?.completions ? { ...saved.completions } : {};
-      store.badges = saved?.badges ? [...saved.badges] : [];
-      const clean = value => Math.max(0, Math.floor(Number(value) || 0));
-      store.castleMaterials = saved?.castleMaterials == null ? Math.floor(clean(saved?.starSand) / 5) : clean(saved.castleMaterials);
-      const completionKey = `${gameId}:${completionId}`;
-      if (Object.hasOwn(store.completions, completionKey)) return { credited: false, reason: "already-claimed" };
-      // Keep this rule in sync with Castle's creditFirstClear while its script loads.
-      // A legacy grant proves one clear, but not which stage. Count distinct
-      // confirmed clears without rewriting that receipt or paying for it twice.
-      if (["animal-bus-jam", "animal-folded-field", "animal-skybridge-rivals", "shadow-wolf"].includes(gameId)) {
-        if (completionId === "first-completion" && Object.keys(store.completions).some(k => k.startsWith(gameId + ":stage-"))) {
-          return { credited: false, reason: "ambiguous-legacy-completion" };
-        }
-        if (/^stage-[1-9]\d*$/.test(completionId) && Object.hasOwn(store.completions, gameId + ":first-completion")) {
-          const seen = store.legacyClearObservations ?? {};
-          if (!object(seen) || !store.completions[gameId + ":first-completion"]) return { credited: false, reason: "invalid-castle-store" };
-          if (!Object.hasOwn(seen, gameId)) {
-            // A non-monetary observation is not a historical stage receipt.
-            const bytes = JSON.stringify({ ...saved, legacyClearObservations: { ...seen, [gameId]: completionId } });
-            if (localStorage.getItem(key) !== raw) return { credited: false, reason: "storage-unavailable" };
-            localStorage.setItem(key, bytes);
-            if (localStorage.getItem(key) !== bytes) return { credited: false, reason: "storage-unavailable" };
-            return { credited: false, reason: "legacy-clear-observed" };
-          }
-          if (!/^stage-[1-9]\d*$/.test(seen[gameId]) || seen[gameId] === completionId)
-            return { credited: false, reason: "legacy-clear-observed" };
-        }
-      }
-      store.completions[completionKey] = Date.now();
-      if (!store.badges.includes(gameId)) store.badges.push(gameId);
-      store.castleMaterials += 1;
-      if (store.worldSchema === 1 || store.version === 3) store.ownedBlocks = clean(store.ownedBlocks) + 1;
-      const serialized = JSON.stringify(store);
-      localStorage.setItem(key, serialized);
-      if (localStorage.getItem(key) !== serialized) return { credited: false, reason: "storage-unavailable" };
-      announceCastleReward({ gameId, completionId, amount: 1, currency: "castle-material" });
+      if (!saved && ["weightplayBlockWorldBuilderV3", "weightplayBlockWorldBuilderV2", "weightplayBlockWorldBuilderV1", "weightplayCastleBuilderV1"].some(key => localStorage.getItem(key) !== null))
+        return { credited: false, reason: "storage-unavailable" };
+      // Only receipt identities are needed in this path. The Castle runtime
+      // reconstructs balances from the original ledger and builder on load.
+      const projection = { completions: { ...saved?.completions }, badges: [...(saved?.badges || [])],
+        legacyClearObservations: { ...saved?.legacyClearObservations }, ownedBlocks: 0, castleMaterials: 0 };
+      const result = castleJournal().settle(projection, gameId, completionId);
+      if (!result.credited) return { credited: false, reason: result.reason };
+      scheduleCastleNotice(gameId, completionId, silent => {
+        window.dispatchEvent(new Event("weightplay:castle-updated"));
+        announceCastleReward({ gameId, completionId, amount: 1, currency: "castle-material", silent });
+      });
       return { credited: true, amount: 1, currency: "castle-material" };
-    } catch { return { credited: false, reason: "storage-unavailable" }; /* Local progression is optional and must never interrupt a game. */ }
+    } catch { return { credited: false, reason: "storage-unavailable" }; }
   }
   let tagReady = false;
   let pageMeasured = false;
@@ -738,7 +856,7 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
     if (!/(?:^|\/)games\/[^/]+\/?$/i.test(location.pathname) || window.WeightPlayCastle || document.querySelector("[data-weightplay-castle-runtime]")) return;
     try {
       const script = document.createElement("script");
-      script.src = "/src/weightplay-castle.js?v=20261117-folded-legacy-reward-v1&wp-media=95e6fdca897a68df";
+      script.src = "/src/weightplay-castle.js?v=20261117-folded-legacy-reward-v1&wp-media=daa977d1909e7902";
       script.async = true;
       script.dataset.weightplayCastleRuntime = "true";
       document.head.append(script);
@@ -1109,6 +1227,18 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
   window.addEventListener("wp-privacy-change", refreshConsent);
   window.addEventListener("storage", e => { if (!e.key || e.key === preference) refreshConsent(); });
   window.addEventListener("pageshow", refreshConsent);
+  try {
+    const choiceChannel = new BroadcastChannel("wp.analytics.choice");
+    choiceChannel.addEventListener("message", ({data}) => {
+      if (!data || !["allow", "deny"].includes(data.value)) return;
+      if (data.failed || data.value === "deny") window.__wpAnalyticsChoiceDenied = true;
+      else {
+        window.__wpAnalyticsChoiceDenied = false;
+        try { sessionStorage.removeItem("wp.analytics.denied"); } catch {}
+      }
+      refreshConsent();
+    });
+  } catch { /* Storage and pageshow still synchronize choices without BroadcastChannel. */ }
   window.WonderAnalytics = {
     track, trackPrivacySafe, completeStage, counts: loadCounts, hasGoogleAnalytics: googleAnalyticsEnabled, game,
     setEnabled(enabled) {
