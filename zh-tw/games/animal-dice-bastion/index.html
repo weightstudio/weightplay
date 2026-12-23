@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=7d48b07010606605`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=26dfc84a1efddcdc`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -205,7 +205,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <meta name="robots" content="index,follow" />
   <meta name="weightplay-audience" content="general">
   <meta name="theme-color" content="#071c2d">
-  <meta name="weightplay-game-version" content="v59">
+  <meta name="weightplay-game-version" content="v61">
   <meta name="weightplay-interface-version" content="11">
   <title data-runtime-localize="off">骰子塔防 – 隨機合成塔防 | WeightPlay</title>
   <meta name="description" content="隨機召喚守衛，合併相同階級，再下達戰術指令。依召喚結果和下一波敵人調整防線。" />
@@ -213,7 +213,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <link rel="stylesheet" href="../../src/stage-selector-standard.css?wp-media=feada70a1a9f2a59" data-wp-stage-standard data-wp-entry-required="">
   <link rel="stylesheet" href="../../src/battle-canvas-standard.css?wp-media=6bd8d284694a2c35" data-wp-battle-standard data-wp-entry-required="">
   <link rel="stylesheet" href="../../src/game-page-info.css?v=20261014-guide-related-i9-v1&wp-media=2f8bc5fe09056fe6" data-wp-entry-required="">
-  <link rel="stylesheet" href="style.css?v=i11-23e236e4b4de&amp;wp-build=a80f374e31d9837e&wp-media=f3e330d0cf515708" data-wp-entry-required="">
+  <link rel="stylesheet" href="style.css?v=i11-dd0f86956a9b&amp;wp-build=738d91af193f8b18&wp-media=b36e42abb3bac4fe" data-wp-entry-required="">
 
 
 
@@ -231,7 +231,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <style data-wp-name-layout>html[data-wp-official-name] body [data-wp-frame="2"] [data-wp-frame-title],html[data-wp-official-name] .wp-main-shell-header :is(.wp-shell-main-title,.wp-generated-main-title,[data-wp-game-title]),html[data-wp-official-name] .wp-shell-main-title[data-wp-game-title]{white-space:normal!important;overflow-wrap:anywhere!important;font-size:clamp(14px,3.4vw,20px)!important;line-height:1.15!important}</style>
 <script defer src="/src/game-official-name.js?v=20260908-approved-game-names1-search20&wp-media=3ef36a4903118daa"></script>
 </head>
-<body data-screen="main" data-game-id="animal-dice-bastion" data-wp-game-id="animal-dice-bastion" data-wp-game-version="v60" data-wp-interface-version="11" data-wp-combined-sound="true" data-runtime-localize="off" class="wp-frame-main-active" data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="骰子塔防" data-state="loading" data-error-title="遊戲載入失敗" data-error-message="部分遊戲資源無法載入。請重試或返回大廳。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">正在載入骰子塔防…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="正在載入骰子塔防…" aria-valuetext="正在載入骰子塔防…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">重試</button><a class="wp-game-entry-loader-button" href="/zh-tw/">返回大廳</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>部分遊戲資源無法載入。請重試或返回大廳。 <a href="/zh-tw/">返回大廳</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-19a7eda6123c&wp-media=e2c1078f1cdd0809" data-wp-entry-required></script><!-- wp-entry-initial-body:end --><script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required></script><script src="/src/field-teaching-copy.js?v=20261110-reroll-availability-v42&wp-media=9cd5e02ecdfcd6db" data-wp-entry-required></script>
+<body data-screen="main" data-game-id="animal-dice-bastion" data-wp-game-id="animal-dice-bastion" data-wp-game-version="v61" data-wp-interface-version="11" data-wp-combined-sound="true" data-runtime-localize="off" class="wp-frame-main-active" data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="骰子塔防" data-state="loading" data-error-title="遊戲載入失敗" data-error-message="部分遊戲資源無法載入。請重試或返回大廳。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">正在載入骰子塔防…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="正在載入骰子塔防…" aria-valuetext="正在載入骰子塔防…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">重試</button><a class="wp-game-entry-loader-button" href="/zh-tw/">返回大廳</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>部分遊戲資源無法載入。請重試或返回大廳。 <a href="/zh-tw/">返回大廳</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-19a7eda6123c&wp-media=e2c1078f1cdd0809" data-wp-entry-required></script><!-- wp-entry-initial-body:end --><script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required></script><script src="/src/field-teaching-copy.js?v=20261110-reroll-availability-v42&wp-media=9cd5e02ecdfcd6db" data-wp-entry-required></script>
   <section id="loadingPanel" class="loading-panel" role="status" aria-live="polite">
     <div class="loading-card">
       <img src="../../assets/weightplay-logo.png.webp?wp-media=f20dea6b0fa26c33" alt="">
@@ -417,7 +417,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <script src="/src/game-play-ui.js?v=i10-acaa4652983e&wp-media=f5f773e2e7f9cda4" data-wp-entry-required=""></script>
   <script src="/games/animal-dice-bastion/stage-config.js?v=entry-initial-62607d6fa158&amp;wp-build=80d8ef161f58a8eb&wp-media=c11df061c5a0ba23" data-wp-entry-required=""></script>
   <script src="frame.js?v=entry-initial-e3440ca2f839&amp;wp-build=c6eb6e81848ba0ef&wp-media=10dacb651e383da6" data-wp-entry-required=""></script>
-  <script src="game.js?v=v60-d73c2457ad13&amp;wp-build=9675e08771c1f863&wp-media=211bf0b73fd9aa5c" data-wp-entry-required=""></script>
+  <script src="game.js?v=v61-90eec02d3194&amp;wp-build=340528bb92a32eeb&wp-media=994f53e15f12640b" data-wp-entry-required=""></script>
   <script src="../../src/stage-selector-standard.js?v=20260809-stage-v6-2&wp-media=f7aec167d2b13542" data-wp-stage-standard></script>
   <script src="../../src/battle-canvas-standard.js?wp-media=1c26d15110084f05" data-wp-battle-standard data-wp-entry-required=""></script>
   <script src="../../src/game-page-info.js?v=20261014-guide-related-i9-v1-search20-snippets-names-guide-tags2-geo-access-retained&wp-media=30b9b9ef308f23e0" charset="utf-8"></script>
