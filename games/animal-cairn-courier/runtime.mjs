@@ -41,6 +41,7 @@ let lessonReplay=false;
 const lessonText=()=>window.WeightPlayStageLessonCopy[state.locale]||window.WeightPlayStageLessonCopy.en;
 const lessonHost=document.createElement('div');lessonHost.id='cairnLesson';lessonHost.className='battle-status';$('battleStatus').after(lessonHost);
 const replayLesson=document.createElement('button');replayLesson.id='replayActionTutorial';replayLesson.type='button';replayLesson.hidden=practiceRequested;replayLesson.onclick=()=>startRound(0,{teachingReplay:true});$('startBtn').after(replayLesson);
+replayLesson.dataset.wpMetalButton='';
 const actionGuide=window.WeightPlayTutorial.createActionGuide({gameId:'animal-cairn-courier',revision:1,host:lessonHost,steps:[
   {id:'place',title:()=>lessonText()[0],instruction:()=>lessonText()[1],target:()=>buttons.get(plan().stones[0])},
   {id:'undo',title:()=>lessonText()[2],instruction:()=>lessonText()[3],target:()=>$('undoBtn')},
@@ -52,6 +53,29 @@ function notifyMeasurement(){if(practiceRequested)return;try{window.WonderAnalyt
 window.addEventListener('weightplay:analytics-ready',notifyMeasurement);notifyMeasurement();
 const contract=(p,stack)=>p.id>30?passContract(p,stack,state.route):originalContract(p,stack);
 const validate=(p,stack)=>p.id>30?passValidate(p,stack,state.route):originalValidate(p,stack);
+const prefixCache=new Map();
+function invalidPrefix(p,stack){
+  if(!stack.length)return null;
+  const key=p.id+':'+state.route;
+  if(!prefixCache.has(key)){
+    const valid=new Set();
+    const visit=(prefix,remaining)=>{
+      if(!remaining.length){
+        if(validate(p,prefix))for(let n=0;n<=prefix.length;n++)valid.add(prefix.slice(0,n).join(','));
+        return;
+      }
+      for(const id of remaining)visit([...prefix,id],remaining.filter(x=>x!==id));
+    };
+    visit([],p.stones);
+    prefixCache.set(key,valid);
+  }
+  const valid=prefixCache.get(key);
+  if(!valid.has(''))return null;
+  for(let i=0;i<stack.length;i++)if(!valid.has(stack.slice(0,i+1).join(',')))
+    return {stone:stack[i],count:stack.length-i};
+  return null;
+}
+for(const id of ['undoBtn','clearBtn','checkBtn'])$(id).dataset.wpMetalButton='';
 if(!window.__WEIGHTPLAY_ROUTE_LOCALE__)try{const locale=localStorage.getItem('weightplayLocale');if(dictionaries[locale])state.locale=locale;}catch{}
 const text=(key,vars={})=>{
   let str=window.CAIRN_REBUILD_COPY[state.locale]?.[key]||dictionaries[state.locale]?.[key]||window.ANIMAL_CAIRN_COURIER_I9_COPY[state.locale]?.[key]||window.CAIRN_REBUILD_COPY.en[key]||dictionaries.en[key]||window.ANIMAL_CAIRN_COURIER_I9_COPY.en[key]||key;
@@ -173,10 +197,11 @@ function buildBattle(){
 }
 function updateBattle(success=false){
   const p=plan(),rules=contract(p,state.stack);
+  const invalid=actionGuide.active?null:invalidPrefix(p,state.stack);
   rules.forEach((rule,i)=>{const n=ruleNodes[i];if(n){n.dataset.status=rule.status;n.textContent=(rule.status==='good'?'✓ ':rule.status==='bad'?'! ':'· ')+ruleLabel(rule);}});
   for(const [id,b] of buttons){b.disabled=state.stack.includes(id)||state.settled;b.setAttribute('aria-pressed',String(state.stack.includes(id)));}
   if(p.id>30)renderPassTools();
-  const count=state.stack.length+'/'+p.stones.length+(p.loadLimit!==undefined?' · '+load(state.stack)+'/'+p.loadLimit:'');
+  const count=state.stack.length+'/'+p.stones.length+' · ✓ '+rules.filter(r=>r.status==='good').length+'/'+rules.length+(p.loadLimit!==undefined?' · '+load(state.stack)+'/'+p.loadLimit:'');
   $('selectionCount').textContent=state.locale==='ar'?'\u2066'+count+'\u2069':count;
   $('stack').replaceChildren(...state.stack.map((id,i)=>{const li=document.createElement('li');li.textContent=(i+1)+' '+stoneName(id);return li;}));
   $('stack').classList.toggle('empty',!state.stack.length);
@@ -184,7 +209,8 @@ function updateBattle(success=false){
   $('checkBtn').disabled=state.stack.length!==p.stones.length||state.settled;
   $('undoBtn').disabled=$('clearBtn').disabled=state.stack.length===0||state.settled;
   const broken=actionGuide.active?null:rules.find(rule=>rule.status==='bad');
-  const status=state.status||(broken?text('fixRule',{rule:ruleLabel(broken)}):'');
+  const status=state.status||(invalid?stoneName(invalid.stone)+' · '+text('undo')+' '+invalid.count:broken?text('fixRule',{rule:ruleLabel(broken)}):'');
+  $('undoBtn').textContent=text('undo')+(invalid&&invalid.count>1?' '+invalid.count:'');
   $('battleStatus').textContent=status||text(state.stack.length===p.stones.length?'ready':'chooseStone');
   $('battleStatus').dataset.bad=String(Boolean(status));
   if(actionGuide.active){
@@ -275,7 +301,7 @@ function renderFinishes(){
     const row=document.createElement('div');row.className='finish-row';row.dataset.finish=name;
     const image=document.createElement('img');image.src='/assets/interface7-redrawn/animal-cairn-courier.webp?wp-media=91c447f80581e4ba';image.alt='';row.append(image);
     const label=document.createElement('strong');label.textContent=text(name);row.append(label);
-    const b=document.createElement('button');b.type='button';b.textContent=saved.finish===name?'✓ '+text('owned'):owned?text('equip'):name==='alpine'?text('earned'):text('purchase');
+    const b=document.createElement('button');b.type='button';b.dataset.wpMetalButton='';b.textContent=saved.finish===name?'✓ '+text('owned'):owned?text('equip'):name==='alpine'?text('earned'):text('purchase');
     if(!owned&&name==='aurora'){const diamond=document.createElement('img');diamond.src='/assets/weightplay-diamond.svg';diamond.alt=text('balance');diamond.width=18;diamond.height=18;b.prepend(diamond);}
     b.disabled=finishWritesUncertain||saved.finish===name||(!owned&&name==='alpine');b.onclick=()=>chooseFinish(name);row.append(b);$('finishChoices').append(row);
   }
@@ -311,7 +337,14 @@ function applyLocale(){
 $('startBtn').onclick=()=>{if(practiceRequested&&!practice)return;selectedStage=Math.min(STAGES.length-1,STAGES.findIndex(p=>!solved.has(p.id)));if(selectedStage<0)selectedStage=practice?STAGES.length-1:29;show('stage');renderStages();};
 $('stageBackBtn').onclick=()=>{show('main');$('startBtn').focus({preventScroll:true});};
 $('battleBackBtn').onclick=guardReturn;
-$('checkBtn').onclick=check;$('undoBtn').onclick=()=>undo();$('clearBtn').onclick=()=>undo(true);
+$('checkBtn').onclick=check;$('undoBtn').onclick=()=>{
+  const invalid=!actionGuide.active&&invalidPrefix(plan(),state.stack);
+  if(!invalid||invalid.count===1){undo();return;}
+  if(!acceptsInput())return;
+  const first=state.stack.length-invalid.count,id=state.stack[first];
+  state.stack.splice(first);state.edits+=invalid.count;state.status='';
+  updateBattle();cue('board.undo');buttons.get(id)?.focus({preventScroll:true});
+};$('clearBtn').onclick=()=>undo(true);
 $('leaveContinueBtn').onclick=closeLeave;$('leaveStagesBtn').onclick=()=>{state.stack=[];show('stage');renderStages();};
 $('resultStagesBtn').onclick=()=>{selectedStage=Math.min(practice?STAGES.length-1:29,state.round+1);show('stage');renderStages();};
 $('resultNextBtn').onclick=()=>{if(!lessonReplay&&(practiceRequested||measurement.saveSucceeded)&&state.screen==='result'&&state.round<(practice?STAGES.length-1:29))void startRound(state.round+1);};
