@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=a0846ce4ada3e796`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=aab7a4de11291019`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -247,7 +247,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <link rel="stylesheet" href="/src/tutorial.css?v=20261107-action-guide-v1&wp-media=29f5bae8c10b8e32" data-wp-entry-required="">
 <link rel="stylesheet" href="/games/skyclover-park/style.css?v=32c55f1c597c&amp;wp-build=51e2e7638a32dc01&wp-media=f49c06afa138f4f9" data-wp-entry-required="">
 <script src="/src/game-layout-config.js?wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
-<script src="/src/weightplay-audio.js?wp-media=c970bd26c8025a65" data-wp-entry-required></script>
+<script src="/src/weightplay-audio.js?wp-media=2e22c84cc6b1ae77" data-wp-entry-required></script>
 <script src="/src/site-config.js?wp-media=aa9785270a1ea8db" data-wp-entry-required></script>
 <script src="/src/i18n.js?wp-media=ced087f05b8da8bc"></script>
 <script src="/src/wallet.js?wp-media=12395c7791872b91"></script>

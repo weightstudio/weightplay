@@ -66,7 +66,7 @@
     "imageGeneration": true,
     "licenseStatus": "Original project-authored geometry. No claim of exclusive rights or name clearance. Repository ownership and applicable service terms govern generated source.",
     "termsReview": "Built-in imagegen; generation/source/prompt/hash recorded by canonical poster writer. No new third-party game assets or music. No global exclusivity or legal-clearance claim.",
-    "reference": "assets/weightplay-character-boom-mane-lion-block-v1.webp?wp-media=205e62846bf5d99c inspected. Realtime source is original game-owned procedural block geometry. Poster provenance and full prompt live in docs/game-poster-records/orbit-menders.md."
+    "reference": "assets/weightplay-character-boom-mane-lion-block-v1.webp?wp-media=de20ad3ce294622a inspected. Realtime source is original game-owned procedural block geometry. Poster provenance and full prompt live in docs/game-poster-records/orbit-menders.md."
   },
   "resources": [
     {
@@ -90,7 +90,7 @@
     {
       "file": "defense-art.mjs?wp-media=a0984e3a62e20924",
       "export": "createDefender",
-      "usage": "Shared Boom Mane Leo anatomy and cape from src/boom-mane-leo.mjs?wp-media=205e62846bf5d99c, posed at the game-owned cannon. The wave banner portrait at /assets/boom-mane-leo-model-portrait.webp?wp-media=249de15342835bd4 is rendered from the same mesh.",
+      "usage": "Shared Boom Mane Leo anatomy and cape from src/boom-mane-leo.mjs?wp-media=de20ad3ce294622a, posed at the game-owned cannon. The wave banner portrait at /assets/boom-mane-leo-model-portrait.webp?wp-media=249de15342835bd4 is rendered from the same mesh.",
       "reference": "/assets/weightplay-character-boom-mane-lion-block-v1.webp?wp-media=1c529a0d1aea8d38",
       "dimensions": "Feet at origin, +Z forward, shared bind skeleton scaled by 0.60 under the 1.6 battle root."
     },
@@ -126,7 +126,7 @@
       "dimensions": "480x480,25fps,7.40s,VP8,yuv420p,muted/no audio stream",
       "bytes": 191731,
       "sha256": "1d668a241983d49e9de96f417aeb9f7a2838fae27d7ae8e749acf797b2d5720f",
-      "recorder": "scripts/record-orbit-menders-lobby-preview.mjs?wp-media=205e62846bf5d99c",
+      "recorder": "scripts/record-orbit-menders-lobby-preview.mjs?wp-media=de20ad3ce294622a",
       "source": "Current project-owned3D assets and gameplay capture; no external game footage"
     },
     {
@@ -134,7 +134,7 @@
       "usage": "Existing shared Stage background"
     },
     {
-      "file": "/src/weightplay-audio.js?wp-media=c970bd26c8025a65",
+      "file": "/src/weightplay-audio.js?wp-media=2e22c84cc6b1ae77",
       "usage": "Existing catalog SFX, original/CC0 sources maintained by shared audio manifests; no new private audio engine"
     },
     {
@@ -143,7 +143,7 @@
       "dimensions": "1254x1254",
       "bytes": 266144,
       "sha256": "d729639d1481fed7ec6ac6f88e8712302b8a73caf781bb8f0920e8977bb99824",
-      "source": "Assets/orbit-menders-poster-block-v1.png.webp?wp-media=205e62846bf5d99c; canonical generation record docs/game-poster-records/orbit-menders.md"
+      "source": "Assets/orbit-menders-poster-block-v1.png.webp?wp-media=de20ad3ce294622a; canonical generation record docs/game-poster-records/orbit-menders.md"
     },
     {
       "file": "/assets/lobby-thumbs/w480/assets__orbit-menders-poster-block-v1.webp?wp-media=e20e147b2f153aec",
@@ -222,7 +222,7 @@
   },
   "centralTurretExpansion": {
     "date": "2026-10-28",
-    "source": "Original procedural Three.js models rendered locally by scripts/render-orbit-upgrade-icons.mjs?wp-media=205e62846bf5d99c",
+    "source": "Original procedural Three.js models rendered locally by scripts/render-orbit-upgrade-icons.mjs?wp-media=de20ad3ce294622a",
     "iconSize": [
       256,
       256
