@@ -169,12 +169,12 @@
     // Some standalone entries declare neither the site config nor the frame bootstrap.
     const ensureSite = () => {
       if (!/^https?:$/.test(location.protocol) || window.WONDER_SITE || window.__weightPlaySiteConfigRequested
-        || document.querySelector('script[src*="site-config.js?wp-media=aa9785270a1ea8db"],script[src*="shared-interface-bootstrap.js?wp-media=aa9785270a1ea8db"]')
+        || document.querySelector('script[src*="site-config.js?wp-media=0c6390282a465caa"],script[src*="shared-interface-bootstrap.js?wp-media=0c6390282a465caa"]')
         || document.querySelector('meta[name="weightplay-audience"]')?.content === "kids"
         || document.body?.dataset?.audience === "kids" || /\/kids\//i.test(path)) return;
       window.__weightPlaySiteConfigRequested = true;
       const config = document.createElement("script");
-      config.src = "/src/site-config.js?wp-media=aa9785270a1ea8db";
+      config.src = "/src/site-config.js?wp-media=0c6390282a465caa";
       document.head.append(config);
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ensureSite, {once:true});
@@ -199,6 +199,7 @@
     };
     const begin = (total) => {
       state.engineOwned = true;
+      stopAuto();
       state.failed = false;
       state.loaded = 0;
       state.total = Number.isFinite(total) && total > 0 ? Math.floor(total) : null;
@@ -273,8 +274,8 @@
       // Existing unmarked engine/resource failures keep their recovery path.
       if (failed.getAttribute?.("data-wp-entry-optional") === "diamond-special" &&
           document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-          [`/games/${GAME_ID}/diamond-special.js?wp-media=030f6a080bd46a98`, "/src/diamond-special-progression.js?wp-media=6efe3ab60720abba"].includes(new URL(source, window.location.origin).pathname)) return;
-      if (failed.hasAttribute("data-wp-entry-required") || source.includes(`/games/${GAME_ID}/`) || source.includes("/src/game-screen-frame.js?wp-media=aa9785270a1ea8db")) {
+          [`/games/${GAME_ID}/diamond-special.js?wp-media=f97a3341cb6223d6`, "/src/diamond-special-progression.js?wp-media=6efe3ab60720abba"].includes(new URL(source, window.location.origin).pathname)) return;
+      if (failed.hasAttribute("data-wp-entry-required") || source.includes(`/games/${GAME_ID}/`) || source.includes("/src/game-screen-frame.js?wp-media=0c6390282a465caa")) {
         fail(undefined, () => window.location.reload());
       }
     }
@@ -293,7 +294,19 @@
     // Existing games keep their readiness logic. The shared bridge observes
     // the old panel's engine-owned completion flag, never our CSS visibility.
     let autoFrame = 0;
-    const observer = new MutationObserver(scheduleAuto);
+    const mainSelector = '[data-wp-frame-scene="main"],[data-wp-frame-main],[data-screen="main"],#main,#mainScreen,.main-screen,.main-canvas,main.main,.wp-standard-main-screen';
+    const panelSelector = '#loadingPanel,.loading-panel';
+    const startSelector = '[data-wp-main-start],[data-wp-frame-action="primary"],.standard-main-start,#startBtn,#startGameBtn,#startGame,#start,#playBtn,#beginBtn,#showStageBtn,button[data-start-game]';
+    const relevantSelector = `${mainSelector},${panelSelector},${startSelector},img`;
+    const containsRelevant = node => node instanceof Element
+      && (node.matches(relevantSelector) || Boolean(node.querySelector(relevantSelector)));
+    // Legacy games can mount their Main after document load. Keep watching for
+    // its arrival, but ignore unrelated DOM updates such as game HUD text.
+    const observer = new MutationObserver(records => {
+      if (records.some(record => record.type === 'attributes'
+        ? containsRelevant(record.target)
+        : [...record.addedNodes, ...record.removedNodes].some(containsRelevant))) scheduleAuto();
+    });
     const autoTimeout = window.setTimeout(() => {
       if (!state.ready && !state.engineOwned && !state.failed) fail();
     }, 20000);
@@ -301,6 +314,7 @@
       observer.disconnect();
       window.clearTimeout(autoTimeout);
       cancelAnimationFrame(autoFrame);
+      autoFrame = 0;
       window.removeEventListener('load', scheduleAuto);
       document.removeEventListener('load', onMainImageSettled, true);
       document.removeEventListener('error', onMainImageSettled, true);
@@ -322,7 +336,7 @@
     function checkAuto() {
       autoFrame = 0;
       if (state.ready || state.failed || state.engineOwned || document.readyState !== 'complete') return;
-      const panels = [...document.querySelectorAll('#loadingPanel,.loading-panel')];
+      const panels = [...document.querySelectorAll(panelSelector)];
       if (panels.some(panel => panel.classList.contains('has-error'))) { fail(); return; }
       if (panels.some(panel => !legacyPanelFinished(panel))) return;
       const visible = node => Boolean(node && !node.closest('[hidden]') && node.getClientRects().length
@@ -330,10 +344,10 @@
       // autoMountDocument supports legacy game-owned Main roots as well as
       // explicit mount() scenes. I9 metadata does not rewrite every legacy DOM
       // into data-wp-frame-scene, so readiness must accept both input forms.
-      const main = [...document.querySelectorAll('[data-wp-frame-scene="main"],[data-wp-frame-main],[data-screen="main"],#main,#mainScreen,.main-screen,.main-canvas,main.main,.wp-standard-main-screen')]
+      const main = [...document.querySelectorAll(mainSelector)]
         .find(node => node !== document.body && node !== document.documentElement && visible(node));
       if (!main) return;
-      const start = [...main.querySelectorAll('[data-wp-main-start],[data-wp-frame-action="primary"],.standard-main-start,#startBtn,#startGameBtn,#startGame,#start,#playBtn,#beginBtn,#showStageBtn,button[data-start-game]')].find(visible);
+      const start = [...main.querySelectorAll(startSelector)].find(visible);
       if (!start || start.disabled || start.getAttribute('aria-disabled') === 'true') return;
       const images = [...main.querySelectorAll('img:not([loading="lazy"])')].filter(visible);
       if (images.some(img => !img.complete)) return;
@@ -343,7 +357,7 @@
     function onMainImageSettled(event) {
       // An image inserted/replaced after window.load can finish without any
       // attribute mutation. Recheck actual readiness on its native load/error.
-      if (event.target instanceof HTMLImageElement) scheduleAuto();
+      if (event.target instanceof HTMLImageElement && event.target.closest(mainSelector)) scheduleAuto();
     }
     observer.observe(document.documentElement, {childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style','disabled','aria-disabled','aria-hidden','src']});
     window.addEventListener('load', scheduleAuto, {once:true});
@@ -410,12 +424,12 @@
       const currentProbe = navigationProbe;
       navTimer = window.setTimeout(failNavigation, 20000);
       document.addEventListener("keydown", onLobbyKeydown, true);
-      // Probe only the same-origin response headers. A GET here would download
-      // the full document and then make navigation download it again.
+      // Probe headers to avoid downloading the document twice. Servers that
+      // explicitly reject HEAD can still serve the browser's native GET.
       fetch(targetUrl, { method: "HEAD", cache: "no-store", credentials: "same-origin", signal: currentProbe.signal })
         .then((response) => {
           if (!active || navigationProbe !== currentProbe) return;
-          if (!response.ok) { failNavigation(); return; }
+          if (!response.ok && response.status !== 405 && response.status !== 501) { failNavigation(); return; }
           window.clearTimeout(navTimer);
           navTimer = 0;
           navigationProbe = null;

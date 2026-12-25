@@ -230,16 +230,16 @@ function aggregateMetrics(report = {}) {
   };
 }
 
-async function writeReport(stats, games, note = "") {
+async function writeReport(stats, games, note = "", sync = null) {
   try {
     await fs.access(path.dirname(reportPath));
   } catch {
     return;
   }
-  await fs.writeFile(reportPath, buildAnalyticsReport(stats, games, note), "utf8");
+  await fs.writeFile(reportPath, buildAnalyticsReport(stats, games, note, sync), "utf8");
 }
 
-export function buildAnalyticsReport(stats, games, note = "") {
+export function buildAnalyticsReport(stats, games, note = "", sync = null) {
   const startsArePrimary = stats.metric === "game_start";
   const pageViews7d = Number(stats.totals?.pageViews7d ?? (!startsArePrimary ? stats.totals?.plays7d : 0)) || 0;
   const pageViewsTotal = Number(stats.totals?.pageViewsTotal ?? (!startsArePrimary ? stats.totals?.playsTotal : 0)) || 0;
@@ -249,6 +249,7 @@ export function buildAnalyticsReport(stats, games, note = "") {
     `Updated: ${stats.updatedAt}`,
     `Source: ${stats.source}`,
     `Metric: ${stats.metric || "game_page_view"}`,
+    ...(sync ? [`Sync status: ${sync.status}`, `Sync checked at: ${sync.checkedAt}`] : []),
     `Window: Last ${stats.windowDays} days`,
     `Page views: ${pageViews7d} in 7d, ${pageViewsTotal} total`,
     `Lobby visits: ${stats.totals?.lobbyVisits7d || 0} in 7d, ${stats.totals?.lobbyVisitsTotal || 0} total`,
@@ -285,7 +286,7 @@ async function main() {
       const existing = JSON.parse(await fs.readFile(statsPath, "utf8"));
       if (existing?.games && Object.keys(existing.games).length > 0) {
         console.warn("GA4 secrets are not configured. Keeping existing game stats and refreshing the diagnostic report.");
-        await writeReport(existing, games, note);
+        await writeReport(existing, games, note, { status: "missing-credentials", checkedAt: new Date().toISOString() });
         return;
       }
     } catch {
@@ -293,7 +294,7 @@ async function main() {
     }
     const stats = emptyStats(games, "pending");
     await fs.writeFile(statsPath, `${JSON.stringify(stats, null, 2)}\n`, "utf8");
-    await writeReport(stats, games, note);
+    await writeReport(stats, games, note, { status: "missing-credentials", checkedAt: new Date().toISOString() });
     return;
   }
 
@@ -316,7 +317,7 @@ async function main() {
       totalLobby,
     });
     await fs.writeFile(statsPath, `${JSON.stringify(stats, null, 2)}\n`, "utf8");
-    await writeReport(stats, games);
+    await writeReport(stats, games, "", { status: "success", checkedAt: new Date().toISOString() });
     // Reuse the authenticated token. Detailed reports never enter public assets.
     if (process.env.GA4_BEHAVIOR_REPORT_PATH) {
       try {
@@ -345,11 +346,11 @@ async function main() {
     console.warn(note);
     try {
       const existing = JSON.parse(await fs.readFile(statsPath, "utf8"));
-      await writeReport(existing, games, note);
+      await writeReport(existing, games, note, { status: "failed", checkedAt: new Date().toISOString() });
     } catch {
       const stats = emptyStats(games, "ga4-error");
       await fs.writeFile(statsPath, `${JSON.stringify(stats, null, 2)}\n`, "utf8");
-      await writeReport(stats, games, note);
+      await writeReport(stats, games, note, { status: "failed", checkedAt: new Date().toISOString() });
     }
   }
 }

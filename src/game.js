@@ -878,6 +878,9 @@ function registerWonderCombatUpgrades() {
   });
 }
 
+// Never replace a profile that could not be read or parsed with defaults.
+let profileStorageBlocked = false;
+let loaded = false;
 let highestUnlocked = loadHighestUnlocked();
 let profile = loadProfile();
 saveProfile();
@@ -917,7 +920,6 @@ const drag = {
 
 let state = makeState(0);
 let lastTime = performance.now();
-let loaded = false;
 let hudElapsed = 0;
 
 setLoadingProgress(0);
@@ -1110,7 +1112,7 @@ async function preload() {
   loadingPanel?.classList.add("hidden");
   if(!wonderTrial)window.WonderAnalytics?.track("game_ready", { game_id: "wonder-crash" });
   showWonderMain();
-  animationFrame = requestAnimationFrame(loop);
+  if (profileStorageBlocked && !wonderTrial) showFloatingMessage(unlockSaveWarning());
 }
 
 function setLoadingProgress(progress) {
@@ -1203,6 +1205,7 @@ async function startLevel(levelIndex) {
   pauseReturnIntent = false;
   state = makeState(levelIndex);
   state.running = true;
+  scheduleGameLoop();
   setPauseBattleAccessibility(false);
   canvas.dataset.heroX = String(state.hero.x);
   setBattleShellActive(true);
@@ -1240,8 +1243,8 @@ window.addEventListener("keydown", (event) => {
 window.addEventListener('keyup', event => movementKeys.delete(event.code));
 window.addEventListener('blur', () => { movementKeys.clear(); if (state.running) showPauseMenu(); });
 document.addEventListener('visibilitychange', () => { movementKeys.clear(); if (document.hidden && state.running) showPauseMenu(); lastTime = performance.now(); });
-window.addEventListener('pagehide', () => { cancelAnimationFrame(animationFrame); animationFrame = 0; disposeDefense(); });
-window.addEventListener('pageshow', event => { if (event.persisted && loaded && !animationFrame) { if (state.running) showPauseMenu(); lastTime=performance.now(); animationFrame=requestAnimationFrame(loop); } });
+window.addEventListener('pagehide', () => { stopGameLoop(); disposeDefense(); });
+window.addEventListener('pageshow', event => { if (event.persisted && loaded && state.running) showPauseMenu(); });
 
 startBtn.addEventListener("click", () => {
   if (state.won && state.levelIndex + 1 < LEVELS.length) {
@@ -1364,15 +1367,28 @@ canvas.addEventListener("lostpointercapture", stopDrag);
 document.addEventListener("pointerup", stopDrag);
 document.addEventListener("pointercancel", stopDrag);
 
+function scheduleGameLoop() {
+  if (!loaded || !state.running || document.hidden || animationFrame) return;
+  lastTime = performance.now();
+  animationFrame = requestAnimationFrame(loop);
+}
+
+function stopGameLoop() {
+  if (animationFrame) cancelAnimationFrame(animationFrame);
+  animationFrame = 0;
+}
+
 function loop(now) {
+  animationFrame = 0;
+  if (!loaded || !state.running || document.hidden) return;
   const dt = Math.min((now - lastTime) / 1000, 0.033);
   lastTime = now;
 
-  defenseHelp.textContent = defenseText(1);
-  if (loaded && state.running && !document.hidden) { update(dt); draw(); }
-  else {
-  }
-  animationFrame = requestAnimationFrame(loop);
+  const helpText = defenseText(1);
+  if (defenseHelp.textContent !== helpText) defenseHelp.textContent = helpText;
+  update(dt);
+  draw();
+  if (state.running && !document.hidden && !animationFrame) animationFrame = requestAnimationFrame(loop);
 }
 
 function update(dt) {
@@ -2992,6 +3008,7 @@ function chooseUpgrade(id) {
   clearSettlementLayout();
   overlay.removeAttribute("role");
   state.running = true;
+  scheduleGameLoop();
   window.WonderCrashFrame?.activate("battle");
   setBattleShellActive(true);
   document.body.classList.add("wonder-tutorial-hidden");
@@ -3014,6 +3031,7 @@ function showPauseMenu(returnIntent = false) {
   clearSettlementLayout();
   overlay.removeAttribute("role");
   state.running = false;
+  stopGameLoop();
   syncPassiveAccessibility();
   document.body.classList.add("wonder-tutorial-hidden");
   backToMenuBtn.classList.add("hidden");
@@ -3054,6 +3072,7 @@ function resumeBattle() {
   battleHud.classList.remove("hidden");
   menuCoinLine.classList.add("hidden");
   state.running = true;
+  scheduleGameLoop();
   requestAnimationFrame(() => canvas.focus({ preventScroll: true }));
 }
 
@@ -3901,12 +3920,22 @@ function getWeaponTierColors(level) {
 }
 
 function loadHighestUnlocked() {if(wonderTrial)return 1;
-  const saved = Number(localStorage.getItem(SAVE_KEY) || 1);
-  return clamp(Math.floor(saved), 1, LEVELS ? LEVELS.length + 1 : 11);
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (raw === null) return 1;
+    if (!/^[1-9]\d*$/.test(raw)) throw new Error("Invalid campaign progress");
+    const saved = Number(raw);
+    if (!Number.isSafeInteger(saved) || saved > LEVELS.length + 1) throw new Error("Invalid campaign progress");
+    return saved;
+  } catch {
+    profileStorageBlocked = true;
+    return 1;
+  }
 }
 
 function confirmHighestUnlock(target) {
   try {
+    if (profileStorageBlocked) return { ok: false, previous: highestUnlocked };
     const read = () => {
       const raw = localStorage.getItem(SAVE_KEY);
       if (raw === null) return 1;
@@ -3947,7 +3976,9 @@ function unlockSaveWarning() {
 
 function loadProfile() {
   try {
-    const saved = wonderTrial?{}:JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
+    const raw = wonderTrial ? null : localStorage.getItem(PROFILE_KEY);
+    const saved = raw === null ? {} : JSON.parse(raw);
+    if (!saved || typeof saved !== "object" || Array.isArray(saved)) throw new Error("Invalid profile");
     const oldHeroLevel = Math.max(1, Number(saved.heroLevel) || 1);
     const oldWallLevel = Math.max(1, Number(saved.wallLevel) || 1);
     return {
@@ -3969,12 +4000,21 @@ function loadProfile() {
       backpackItems: normalizeBackpackItems(saved.backpackItems, saved.weaponBag, saved.equippedWeapons),
     };
   } catch {
+    profileStorageBlocked = true;
     return createDefaultProfile();
   }
 }
 
 function saveProfile() {if(wonderTrial)return;
-  localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+  if (profileStorageBlocked) return false;
+  try {
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+    return true;
+  } catch {
+    profileStorageBlocked = true;
+    if (loaded) showFloatingMessage(unlockSaveWarning());
+    return false;
+  }
 }
 
 function readWallet() {if(wonderTrial)return {diamonds:0};
