@@ -12,7 +12,7 @@
   const root = document.documentElement;
   if (root.dataset.wpSharedInterfaceBootstrapped === "7") return;
 
-  // site-config.js?wp-media=c341cfb9f1cca181 is also used by lobby and utility pages. Restrict the
+  // site-config.js?wp-media=f97924981cc2d325 is also used by lobby and utility pages. Restrict the
   // complete runtime and token delivery to canonical/localized game routes;
   // lobby presentation has a separate owner and does not consume this frame.
   const isGameRoute = /(?:^|\/)games\/[^/]+(?:\/|$)/i.test(location.pathname);
@@ -23,11 +23,11 @@
   window.__weightPlaySharedInterfaceRequested = true;
   // A few authored entries load this bootstrap directly, without site-config.
   // Reuse the canonical config/collector rather than defining a second GA4 tag.
-  if (/^https?:$/.test(location.protocol) && !window.WONDER_SITE && !document.querySelector('script[src*="site-config.js?wp-media=c341cfb9f1cca181"]')
+  if (/^https?:$/.test(location.protocol) && !window.WONDER_SITE && !document.querySelector('script[src*="site-config.js?wp-media=f97924981cc2d325"]')
     && !window.__weightPlaySiteConfigRequested) {
     window.__weightPlaySiteConfigRequested = true;
     const configScript = document.createElement("script");
-    configScript.src = new URL("/src/site-config.js?wp-media=c341cfb9f1cca181", location.origin).href;
+    configScript.src = new URL("/src/site-config.js?wp-media=f97924981cc2d325", location.origin).href;
     configScript.async = true;
     document.head.append(configScript);
   }
@@ -163,10 +163,10 @@
   };
 
   const ensureFrameRuntime = () => {
-    if (!document.querySelector('script[src*="game-screen-frame.js?wp-media=c341cfb9f1cca181"]') && !window.__weightPlayScreenFrameRequested) {
+    if (!document.querySelector('script[src*="game-screen-frame.js?wp-media=f97924981cc2d325"]') && !window.__weightPlayScreenFrameRequested) {
       window.__weightPlayScreenFrameRequested = true;
       const script = document.createElement("script");
-      script.src = assetUrl('game-screen-frame.js?v=20261103-initial-entry-dom-ready1&wp-media=c341cfb9f1cca181');
+      script.src = assetUrl('game-screen-frame.js?v=20261103-initial-entry-dom-ready1&wp-media=f97924981cc2d325');
       script.dataset.wpSharedInterface = "7";
       document.body.append(script);
       return;

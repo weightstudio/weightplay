@@ -169,12 +169,12 @@
     // Some standalone entries declare neither the site config nor the frame bootstrap.
     const ensureSite = () => {
       if (!/^https?:$/.test(location.protocol) || window.WONDER_SITE || window.__weightPlaySiteConfigRequested
-        || document.querySelector('script[src*="site-config.js?wp-media=c341cfb9f1cca181"],script[src*="shared-interface-bootstrap.js?wp-media=c341cfb9f1cca181"]')
+        || document.querySelector('script[src*="site-config.js?wp-media=f97924981cc2d325"],script[src*="shared-interface-bootstrap.js?wp-media=f97924981cc2d325"]')
         || document.querySelector('meta[name="weightplay-audience"]')?.content === "kids"
         || document.body?.dataset?.audience === "kids" || /\/kids\//i.test(path)) return;
       window.__weightPlaySiteConfigRequested = true;
       const config = document.createElement("script");
-      config.src = "/src/site-config.js?wp-media=c341cfb9f1cca181";
+      config.src = "/src/site-config.js?wp-media=f97924981cc2d325";
       document.head.append(config);
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ensureSite, {once:true});
@@ -274,8 +274,8 @@
       // Existing unmarked engine/resource failures keep their recovery path.
       if (failed.getAttribute?.("data-wp-entry-optional") === "diamond-special" &&
           document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-          [`/games/${GAME_ID}/diamond-special.js?wp-media=023b88e809b409be`, "/src/diamond-special-progression.js?wp-media=6efe3ab60720abba"].includes(new URL(source, window.location.origin).pathname)) return;
-      if (failed.hasAttribute("data-wp-entry-required") || source.includes(`/games/${GAME_ID}/`) || source.includes("/src/game-screen-frame.js?wp-media=c341cfb9f1cca181")) {
+          [`/games/${GAME_ID}/diamond-special.js?wp-media=c2c92ab9ceda9874`, "/src/diamond-special-progression.js?wp-media=6efe3ab60720abba"].includes(new URL(source, window.location.origin).pathname)) return;
+      if (failed.hasAttribute("data-wp-entry-required") || source.includes(`/games/${GAME_ID}/`) || source.includes("/src/game-screen-frame.js?wp-media=f97924981cc2d325")) {
         fail(undefined, () => window.location.reload());
       }
     }
@@ -424,22 +424,28 @@
       const currentProbe = navigationProbe;
       navTimer = window.setTimeout(failNavigation, 20000);
       document.addEventListener("keydown", onLobbyKeydown, true);
+      const enterGame = () => {
+        if (!active || navigationProbe !== currentProbe) return;
+        window.clearTimeout(navTimer);
+        navTimer = 0;
+        navigationProbe = null;
+        window.dispatchEvent(new CustomEvent("weightplay:leaving-for-game", {
+          detail: { gameId: selectedGameId, anchor: selectedAnchor }
+        }));
+        window.location.assign(targetUrl);
+      };
       // Some servers deny HEAD while permitting the browser's native GET.
       fetch(targetUrl, { method: "HEAD", cache: "no-store", credentials: "same-origin", signal: currentProbe.signal })
         .then((response) => {
           if (!active || navigationProbe !== currentProbe) return;
           if (!response.ok && ![403, 405, 501].includes(response.status)) { failNavigation(); return; }
-          window.clearTimeout(navTimer);
-          navTimer = 0;
-          navigationProbe = null;
-          window.dispatchEvent(new CustomEvent("weightplay:leaving-for-game", {
-            detail: { gameId: selectedGameId, anchor: selectedAnchor }
-          }));
-          window.location.assign(targetUrl);
+          enterGame();
         })
         .catch((error) => {
           if (!active || navigationProbe !== currentProbe || error?.name === "AbortError") return;
-          failNavigation();
+          // HEAD may fail at the connection level while native GET still works.
+          // Let the browser navigate once; cancellation and timeout remain guarded.
+          enterGame();
         });
     });
   };

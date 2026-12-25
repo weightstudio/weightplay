@@ -11,7 +11,7 @@ const firstPersonTag = "First Person";
 const searchableGenreIds = [...gameGenres.genreIds, firstPersonTag];
 const officialGameTitles = window.WEIGHTPLAY_GAME_TITLES || {};
 // BEGIN GENERATED METEOR ACTIVITY ENTRY
-// Updated by scripts/build-meteor-barrage-locales.mjs?wp-media=ebffc629f55b029a from activity-owned copy.
+// Updated by scripts/build-meteor-barrage-locales.mjs?wp-media=9faa22ca9f3f510b from activity-owned copy.
 const meteorActivityCopy = {
   "en": {
     "title": "Meteor Barrage",
@@ -3166,14 +3166,16 @@ function renderCatalog(isFiltered) {
   }
   const shown = matches.slice(0, catalogBatchSize() * catalogRevealedBatches);
   const existing = [...gameGrid.children];
+  const focused = gameGrid.contains(document.activeElement) ? document.activeElement : null;
+  const focusedCard = focused?.closest(".game-card");
+  const focusedIndex = focusedCard ? existing.indexOf(focusedCard) : -1;
+  const focusFavorite = Boolean(focused?.closest(".favorite-toggle"));
   const canAppend = !catalogNeedsRebuild && existing.length <= shown.length
     && existing.every((card, index) => card.dataset.gameId === shown[index].id);
   if (canAppend) {
     gameGrid.append(...shown.slice(existing.length).map(createGameCard));
   } else if (!catalogNeedsRebuild) {
-    // Reuse cards when sorting or filtering changes. Moving a focused node can
-    // blur it in some browsers, so restore focus if it remains in the result.
-    const focused = gameGrid.contains(document.activeElement) ? document.activeElement : null;
+    // Reuse cards when sorting or filtering changes.
     const byId = new Map(existing.map(card => [card.dataset.gameId, card]));
     const next = shown.map(game => byId.get(game.id) || createGameCard(game));
     const retained = new Set(next);
@@ -3185,10 +3187,20 @@ function renderCatalog(isFiltered) {
     next.forEach((card, index) => {
       if (gameGrid.children[index] !== card) gameGrid.insertBefore(card, gameGrid.children[index] || null);
     });
-    if (focused?.isConnected && document.activeElement !== focused) focused.focus({ preventScroll: true });
   } else {
     gameGrid.querySelectorAll("video").forEach((video) => video.releaseLobbyPreview?.());
     gameGrid.replaceChildren(...shown.map(createGameCard));
+  }
+  if (focused && document.activeElement !== focused) {
+    if (focused.isConnected) focused.focus({ preventScroll: true });
+    else {
+      // Sorting can move the focused card beyond the rendered batch.
+      // Keep keyboard navigation at the nearest remaining card.
+      const next = gameGrid.children[Math.min(Math.max(focusedIndex, 0), gameGrid.children.length - 1)];
+      const target = (focusFavorite && next?.querySelector(".favorite-toggle"))
+        || next?.querySelector(".game-card-link") || document.getElementById("catalogHeading");
+      target?.focus({ preventScroll: true });
+    }
   }
   catalogNeedsRebuild = false;
   const moreButton = catalogPagination.querySelector("button");
@@ -3895,7 +3907,7 @@ setupLobbyScenery();
 loadGameStats();
 if (!document.querySelector('[data-wp-game-entry-loader-bootstrap="true"]')) {
   const entryLoaderScript = document.createElement("script");
-  entryLoaderScript.src = "/src/game-entry-loader.js?v=20261118-discovery-return1&wp-media=c341cfb9f1cca181";
+  entryLoaderScript.src = "/src/game-entry-loader.js?v=20261118-discovery-return1&wp-media=f97924981cc2d325";
   entryLoaderScript.dataset.wpGameEntryLoaderBootstrap = "true";
   document.head.append(entryLoaderScript);
 }
