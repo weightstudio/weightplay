@@ -11,7 +11,7 @@ const firstPersonTag = "First Person";
 const searchableGenreIds = [...gameGenres.genreIds, firstPersonTag];
 const officialGameTitles = window.WEIGHTPLAY_GAME_TITLES || {};
 // BEGIN GENERATED METEOR ACTIVITY ENTRY
-// Updated by scripts/build-meteor-barrage-locales.mjs?wp-media=ff29d3e0a7fb55aa from activity-owned copy.
+// Updated by scripts/build-meteor-barrage-locales.mjs?wp-media=ebffc629f55b029a from activity-owned copy.
 const meteorActivityCopy = {
   "en": {
     "title": "Meteor Barrage",
@@ -304,7 +304,8 @@ catalogPagination.querySelector("button").addEventListener("click", () => {
   applyFilter();
   // Keep keyboard/assistive navigation at the newly revealed games, including
   // the last batch where the More button disappears.
-  gameGrid.children[firstNewIndex]?.focus({ preventScroll: true });
+  const firstNewCard = gameGrid.children[firstNewIndex];
+  (firstNewCard?.querySelector(".game-card-link") || firstNewCard)?.focus({ preventScroll: true });
 });
 // Recalculate only on width changes; card height changes must not cause a
 // render/observer loop. No polling, new media context or pagination cache.
@@ -523,6 +524,9 @@ let activeSkill = "all";
 let activeLibrary = "all";
 let activeAvailability = "all";
 let activeSearch = "";
+let searchComposing = false;
+let lastReportedSearch = "";
+let searchReportTimer = 0;
 let hallSearchDisplay;
 let toastTimer = null;
 let toastDeadline = 0;
@@ -1539,6 +1543,33 @@ function statFor(game) {
   return gameStats.games?.[game.id] || { plays7d: 0, playsTotal: 0, users7d: 0, rank7d: null, rankTotal: null };
 }
 
+function refreshCatalogStats() {
+  const games = new Map(catalogGames.map(game => [game.id, game]));
+  const ranked = hasRankedPopularGames() ? popularGames(5) : [];
+  for (const card of gameGrid.children) {
+    const game = games.get(card.dataset.gameId);
+    if (!game) continue;
+    const stats = statFor(game);
+    card.dataset.rankTotal = String(stats.rankTotal || 9999);
+    card.dataset.playsTotal = String(stats.playsTotal || 0);
+    const plays = card.querySelector(".game-card-plays");
+    if (plays) plays.textContent = playCountText(game);
+    const badges = card.querySelector(".game-card-badges");
+    if (!badges) continue;
+    const rank = ranked.findIndex(item => item.id === game.id) + 1;
+    let badge = badges.querySelector(".popular-card-badge");
+    if (!rank) badge?.remove();
+    else {
+      if (!badge) {
+        badge = document.createElement("span");
+        badge.className = "popular-card-badge";
+        badges.insertBefore(badge, badges.lastElementChild);
+      }
+      badge.textContent = rankLabel(game, rank);
+    }
+  }
+}
+
 function hasRealStats() {
   const updated = Date.parse(gameStats.updatedAt || "");
   const age = Date.now() - updated;
@@ -1765,13 +1796,14 @@ async function loadGameStats() {
       },
       games: stats.games || {},
     };
-    renderLobby();
+    refreshCatalogStats();
+    renderLobby({ preserveCatalog: true });
   } catch {
     // Stats are optional and must never block the lobby.
   }
 }
 
-function openGame(game, title, ageLabel, card = null) {
+function trackGameOpen(game, title, ageLabel) {
   window.WeightPlayAudio?.play("ui.click");
   window.WonderAnalytics?.track("game_open", {
     game_id: game.id,
@@ -1781,8 +1813,16 @@ function openGame(game, title, ageLabel, card = null) {
     locale: i18n.locale(),
     from_library: activeLibrary,
   });
+}
+
+function gameTargetUrl(game) {
   const gameUrl = new URL(game.href, document.baseURI);
-  const targetUrl = new URL(i18n.localizedPath(i18n.actualLocale(), `${gameUrl.pathname}${gameUrl.search}${gameUrl.hash}`), gameUrl.origin).href;
+  return new URL(i18n.localizedPath(i18n.actualLocale(), `${gameUrl.pathname}${gameUrl.search}${gameUrl.hash}`), gameUrl.origin).href;
+}
+
+function openGame(game, title, ageLabel, card = null) {
+  trackGameOpen(game, title, ageLabel);
+  const targetUrl = gameTargetUrl(game);
   if (window.WeightPlayGameEntryLoader?.navigateTo?.({ url: targetUrl, gameId: game.id, title, anchor: card })) return;
   rememberLobbyEntry(game.id, card);
   window.location.href = targetUrl;
@@ -1795,18 +1835,35 @@ function rememberLobbyEntry(gameId, anchor) {
   if (isKidsLobby || ownerPreviewMode) return;
   try {
     const region = anchor?.parentElement?.closest("[id]");
-    sessionStorage.setItem(lobbyReturnKey, JSON.stringify({
+    const saved = {
       gameId, locale: i18n.actualLocale(), search: location.search, hash: location.hash,
       batches: catalogRevealedBatches, top: lobbyScrollOffset().top,
       regionId: region?.id, cardTop: anchor?.getBoundingClientRect().top,
       railLeft: region?.scrollLeft
-    }));
+    };
+    sessionStorage.setItem(lobbyReturnKey, JSON.stringify(saved));
+    history.replaceState({ ...history.state, wpLobbyReturn: saved }, "");
   } catch { /* The normal lobby link also works with storage disabled. */ }
+}
+
+function takeHistoryLobbyReturn() {
+  const saved = history.state?.wpLobbyReturn;
+  if (!saved || saved.locale !== i18n.actualLocale()) return null;
+  const { wpLobbyReturn, ...state } = history.state;
+  history.replaceState(state, "");
+  return saved;
 }
 
 function takeLobbyReturn() {
   if (isKidsLobby || ownerPreviewMode) return null;
   try {
+    if (performance.getEntriesByType("navigation")[0]?.type === "back_forward") {
+      const saved = takeHistoryLobbyReturn();
+      if (saved) {
+        sessionStorage.removeItem(lobbyReturnKey);
+        return saved;
+      }
+    }
     const saved = JSON.parse(sessionStorage.getItem(lobbyReturnKey));
     sessionStorage.removeItem(lobbyReturnKey);
     if (!saved || saved.locale !== i18n.actualLocale()) return null;
@@ -1833,7 +1890,7 @@ function restoreLobbyPosition(saved) {
     ? lobbyScrollOffset().top + card.getBoundingClientRect().top - saved.cardTop : saved.top;
   window.scrollTo({ top, behavior: "instant" });
   if (document.body.scrollHeight > document.body.clientHeight) document.body.scrollTop = top;
-  card?.focus({ preventScroll: true });
+  (card?.querySelector(".game-card-link") || card)?.focus({ preventScroll: true });
 }
 
 window.addEventListener("weightplay:leaving-for-game", ({ detail }) => rememberLobbyEntry(detail.gameId, detail.anchor));
@@ -1842,7 +1899,8 @@ function matchesCatalogSearch(card, query) {
   if (!query) return true;
   const genre = searchableGenreIds.find((id) =>
     normalizeSearch(id) === query || normalizeSearch(categoryText(id)) === query);
-  return genre ? gameGenres.matches(card.dataset.gameId, genre) : card.dataset.search.includes(query);
+  return genre ? gameGenres.matches(card.dataset.gameId, genre)
+    : query.split(/\s+/u).every(token => card.dataset.search.includes(token));
 }
 
 function cardMatchesFilterState(card, state) {
@@ -1929,7 +1987,7 @@ function toggleFavorite(game, title, card, button) {
     locale: i18n.locale(),
   });
   showToast(i18n.t(wasFavorite ? "toast.favorite_removed" : "toast.favorite_added", { title }), wasFavorite ? "removed" : "saved");
-  if (isKidsLobby || hallMotion) {
+  if (hallMotion) {
     renderLobby();
     return;
   }
@@ -1999,15 +2057,16 @@ function createGameCard(game) {
   card.dataset.rankTotal = String(stats.rankTotal || 9999);
   card.dataset.playsTotal = String(stats.playsTotal || 0);
 
-  card.tabIndex = 0;
-  card.setAttribute("role", isPlayable ? "link" : "button");
-  const activateCard = isPlayable ? () => openGame(game, title, ageLabel, card) : () => showPlannedGame(game);
-  card.addEventListener("click", activateCard);
-  card.addEventListener("keydown", event => {
-    if (event.target !== card || (event.key !== "Enter" && event.key !== " ")) return;
-    event.preventDefault();
-    activateCard();
-  });
+  if (!isPlayable) {
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.addEventListener("click", () => showPlannedGame(game));
+    card.addEventListener("keydown", event => {
+      if (event.target !== card || (event.key !== "Enter" && event.key !== " ")) return;
+      event.preventDefault();
+      showPlannedGame(game);
+    });
+  }
 
   const localizedMeta = text(game.meta);
   const meta = isPlayable && Array.isArray(localizedMeta)
@@ -2107,6 +2166,28 @@ function createGameCard(game) {
     </div>
   `;
 
+  if (isPlayable) {
+    const link = document.createElement("a");
+    link.className = "game-card-link";
+    link.href = gameTargetUrl(game);
+    link.setAttribute("aria-label", discoveryLabel);
+    link.style.cssText = "position:absolute;inset:0;z-index:2;border-radius:inherit;outline-offset:-3px";
+    const linkTitle = document.createElement("span");
+    linkTitle.className = "game-title";
+    linkTitle.hidden = true;
+    linkTitle.textContent = title;
+    link.append(linkTitle);
+    link.addEventListener("click", event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      // The entry loader may already have handled this click in capture.
+      if (event.defaultPrevented) trackGameOpen(game, title, ageLabel);
+      else {
+        event.preventDefault();
+        openGame(game, title, ageLabel, link);
+      }
+    });
+    card.append(link);
+  }
   card.querySelector(".favorite-toggle").addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
@@ -2465,7 +2546,7 @@ function renderLobby(options = {}) {
 
 hallMotionQuery.addEventListener('change', () => { if (hallMotionQuery.matches) settleHallMotion(); });
 
-function renderLobbyContent({ historyMode = "replace" } = {}) {
+function renderLobbyContent({ historyMode = "replace", preserveCatalog = false } = {}) {
   recentGameIds = readRecentGames();
   syncGenreFilters();
   if (gameSearch && hallSearchDisplay !== undefined) gameSearch.value = hallSearchDisplay;
@@ -2476,7 +2557,7 @@ function renderLobbyContent({ historyMode = "replace" } = {}) {
   setActiveButtons(libraryButtons, "libraryTab", activeLibrary);
   setActiveButtons(availabilityButtons, "availabilityFilter", activeAvailability);
   catalogSearchIndex.clear();
-  catalogNeedsRebuild = true;
+  if (!preserveCatalog) catalogNeedsRebuild = true;
   applyStaticTranslations();
   syncHallPresentation();
   if (publisherStory) publisherStory.hidden = !isKidsLobby && activeHall !== "games";
@@ -3089,6 +3170,22 @@ function renderCatalog(isFiltered) {
     && existing.every((card, index) => card.dataset.gameId === shown[index].id);
   if (canAppend) {
     gameGrid.append(...shown.slice(existing.length).map(createGameCard));
+  } else if (!catalogNeedsRebuild) {
+    // Reuse cards when sorting or filtering changes. Moving a focused node can
+    // blur it in some browsers, so restore focus if it remains in the result.
+    const focused = gameGrid.contains(document.activeElement) ? document.activeElement : null;
+    const byId = new Map(existing.map(card => [card.dataset.gameId, card]));
+    const next = shown.map(game => byId.get(game.id) || createGameCard(game));
+    const retained = new Set(next);
+    for (const card of existing) {
+      if (retained.has(card)) continue;
+      card.querySelectorAll("video").forEach(video => video.releaseLobbyPreview?.());
+      card.remove();
+    }
+    next.forEach((card, index) => {
+      if (gameGrid.children[index] !== card) gameGrid.insertBefore(card, gameGrid.children[index] || null);
+    });
+    if (focused?.isConnected && document.activeElement !== focused) focused.focus({ preventScroll: true });
   } else {
     gameGrid.querySelectorAll("video").forEach((video) => video.releaseLobbyPreview?.());
     gameGrid.replaceChildren(...shown.map(createGameCard));
@@ -3137,6 +3234,23 @@ function applyFilter({ historyMode = "replace" } = {}) {
       if (card.closest("#upcomingGames")) upcomingVisibleCount += 1;
     }
   });
+
+  // Report only settled results and keep the query in the browser.
+  window.clearTimeout(searchReportTimer);
+  if (!activeSearch) lastReportedSearch = "";
+  else if (!isKidsLobby && !searchComposing && window.WonderAnalytics?.hasGoogleAnalytics?.()) {
+    const signature = JSON.stringify([activeSearch, currentDiscoveryState(), visibleCount, i18n.locale()]);
+    if (signature !== lastReportedSearch) {
+      const result_bucket = visibleCount === 0 ? "zero" : visibleCount <= 5 ? "one_to_five"
+        : visibleCount <= 20 ? "six_to_twenty" : "over_twenty";
+      const locale = i18n.locale();
+      searchReportTimer = window.setTimeout(() => {
+        if (!window.WonderAnalytics?.hasGoogleAnalytics?.()) return;
+        lastReportedSearch = signature;
+        window.WonderAnalytics.track("lobby_search_result", { result_bucket, locale });
+      }, 400);
+    }
+  }
 
   document.body.classList.toggle("discovery-filtered", isFiltered);
   const catalogHeading = document.querySelector(".catalog-heading h2");
@@ -3526,10 +3640,23 @@ availabilityButtons.forEach((button) => {
   });
 });
 
-gameSearch?.addEventListener("input", () => {
+function commitLobbySearch() {
+  const next = normalizeSearch(gameSearch.value);
+  if (next === activeSearch) return;
   hallSearchDisplay = undefined;
-  activeSearch = normalizeSearch(gameSearch.value);
+  activeSearch = next;
   applyFilter();
+}
+gameSearch?.addEventListener("compositionstart", () => {
+  searchComposing = true;
+  window.clearTimeout(searchReportTimer);
+});
+gameSearch?.addEventListener("compositionend", () => {
+  searchComposing = false;
+  commitLobbySearch();
+});
+gameSearch?.addEventListener("input", event => {
+  if (!searchComposing && !event.isComposing) commitLobbySearch();
 });
 
 quickPickBtn?.addEventListener("click", () => { settleHallMotion(); openQuickPick(); });
@@ -3686,10 +3813,25 @@ if (returningEntry) {
 }
 window.addEventListener("pageshow", (event) => {
   if (!event.persisted) return;
+  const returning = !isKidsLobby && !ownerPreviewMode ? takeHistoryLobbyReturn() : null;
   const nextRecent = readRecentGames();
-  if (JSON.stringify(nextRecent) === JSON.stringify(recentGameIds)) return;
-  recentGameIds = nextRecent;
-  renderLobbyContent();
+  if (JSON.stringify(nextRecent) !== JSON.stringify(recentGameIds)) {
+    const focused = document.activeElement;
+    const focusedCard = focused?.closest(".game-card[data-game-id]");
+    const focusedRegion = focusedCard?.parentElement?.closest("[id]")?.id;
+    const focusedId = focusedCard?.dataset.gameId;
+    const focusedFavorite = focused?.matches(".favorite-toggle");
+    recentGameIds = nextRecent;
+    renderLobbyContent();
+    if (focusedId && focusedRegion && !focused?.isConnected) {
+      const region = document.getElementById(focusedRegion);
+      const replacement = [...(region?.querySelectorAll(".game-card[data-game-id]") || [])]
+        .find(card => card.dataset.gameId === focusedId);
+      replacement?.querySelector(focusedFavorite ? ".favorite-toggle" : ".game-card-link")
+        ?.focus({ preventScroll: true });
+    }
+  }
+  if (returning) restoreLobbyPosition(returning);
 });
 // A separate, inert foreground keeps the poster, links and hall crossfade intact.
 function setupLobbyScenery() {
@@ -3753,7 +3895,7 @@ setupLobbyScenery();
 loadGameStats();
 if (!document.querySelector('[data-wp-game-entry-loader-bootstrap="true"]')) {
   const entryLoaderScript = document.createElement("script");
-  entryLoaderScript.src = "/src/game-entry-loader.js?v=20261118-discovery-return1&wp-media=0c6390282a465caa";
+  entryLoaderScript.src = "/src/game-entry-loader.js?v=20261118-discovery-return1&wp-media=c341cfb9f1cca181";
   entryLoaderScript.dataset.wpGameEntryLoaderBootstrap = "true";
   document.head.append(entryLoaderScript);
 }

@@ -168,7 +168,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=abed05224582c4b1`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=6e2c4af7bc8af52f`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -195,7 +195,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <link rel="stylesheet" href="/src/tutorial.css?v=20261107-action-guide-v1&wp-media=29f5bae8c10b8e32" data-wp-entry-required="">
 <link rel="stylesheet" href="/games/silicon-shift/game.css?v=fdb5fd3d1874&amp;wp-build=3cfdcc3c9c110a99&wp-media=d8a1102cf4dbb028" data-wp-entry-required="">
 <script src="/src/game-layout-config.js?wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
-<script src="/src/site-config.js?wp-media=0c6390282a465caa" data-wp-entry-required></script>
+<script src="/src/site-config.js?wp-media=c341cfb9f1cca181" data-wp-entry-required></script>
 <script src="/src/weightplay-audio.js?wp-media=2e22c84cc6b1ae77" data-wp-entry-required></script>
 <script src="/src/i18n.js?v=20261111-search20-authored-meta&wp-media=ced087f05b8da8bc"></script>
 <script src="/src/wallet.js?wp-media=12395c7791872b91"></script>
@@ -236,7 +236,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <meta name="weightplay-game-version" content="v4"><meta name="weightplay-interface-version" content="10">
   <link rel="icon" type="image/webp" sizes="32x32" href="/assets/favicon-32.png.webp?v=20260702-logo1&wp-media=74773e502a884543">
 </head>
-<body class="wp-frame-main-active" data-wp-game-owned-guide  data-wp-play-ui="1" data-wp-game-id="silicon-shift" data-game-id="silicon-shift" data-audience="general" data-has-stage="true" data-wp-game-version="v4" data-game-version="v4" data-wp-interface-version="10" data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="电路解谜" data-state="loading" data-error-title="游戏载入失败" data-error-message="部分游戏资源无法载入。请重试或返回大厅。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">正在载入电路解谜…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="正在载入硅光校准…" aria-valuetext="正在载入硅光校准…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">重试</button><a class="wp-game-entry-loader-button" href="/zh-cn/">返回大厅</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>部分游戏资源无法载入。请重试或返回大厅。 <a href="/zh-cn/">返回大厅</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=0c6390282a465caa" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+<body class="wp-frame-main-active" data-wp-game-owned-guide  data-wp-play-ui="1" data-wp-game-id="silicon-shift" data-game-id="silicon-shift" data-audience="general" data-has-stage="true" data-wp-game-version="v4" data-game-version="v4" data-wp-interface-version="10" data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="电路解谜" data-state="loading" data-error-title="游戏载入失败" data-error-message="部分游戏资源无法载入。请重试或返回大厅。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">正在载入电路解谜…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="正在载入硅光校准…" aria-valuetext="正在载入硅光校准…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">重试</button><a class="wp-game-entry-loader-button" href="/zh-cn/">返回大厅</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>部分游戏资源无法载入。请重试或返回大厅。 <a href="/zh-cn/">返回大厅</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=c341cfb9f1cca181" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
 <div id="gameFrame" data-wp-stage-tools data-wp-frame-root data-wp-entry-root="" data-wp-frame="2">
   <div id="mainGroup" class="wp-frame-main-flow">
     <main id="mainScreen" class="main-screen" data-wp-frame-scene="main">
@@ -311,7 +311,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
 <script src="/src/game-play-ui.js?v=i10-acaa4652983e&wp-media=f5f773e2e7f9cda4" data-wp-entry-required=""></script>
 <script src="/src/battle-canvas-standard.js?wp-media=1c26d15110084f05" data-wp-entry-required=""></script>
-<script src="/src/game-screen-frame.js?v=i10-19ecd7a11c8c-search20-geo-access-retained&wp-media=0c6390282a465caa" data-wp-entry-required=""></script>
+<script src="/src/game-screen-frame.js?v=i10-19ecd7a11c8c-search20-geo-access-retained&wp-media=c341cfb9f1cca181" data-wp-entry-required=""></script>
 <script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>
 <script type="module" src="/games/silicon-shift/game.mjs?v=a28c7c83f7e0&amp;wp-build=ba991ef8a2af9e2e&wp-media=79a4eb38db26bead" data-wp-entry-required=""></script>
 </body>
