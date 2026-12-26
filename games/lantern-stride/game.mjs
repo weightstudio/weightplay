@@ -5,6 +5,36 @@ import {createStore,highestUnlocked} from './save.mjs?v=27&wp-media=c51598a4e610
 import {createRenderer} from './render.mjs?v=34&wp-media=6d8162455212e474';
 
 
+// WP-GAME-ANALYTICS-ADAPTER — only accepted controller transitions own a round.
+let playRound = null;
+function notifyPlay() {
+  window.WonderAnalytics?.game?.observeState?.(() => {
+    const owner = screen || null;
+    const round = owner === 'battle' ? playRound : null;
+    return {
+      screen: owner, node: document.body, roundKey: round, started: !!round, ended: !!round?.outcome,
+      stageId: round?.stageId ?? null, stageIdAuthoritative: true,
+      paused: !!round && Boolean(modal), outcome: round?.outcome,
+      restart: !!round?.restart, resumed: !!round?.resumed,
+    };
+  });
+}
+function beginPlay(stageId, restart = false, resumed = false) {
+  playRound = { stageId, restart, resumed };
+  notifyPlay();
+}
+// Reward handling stays in the original settlement path. A pass is telemetry only.
+function finishPlay(outcome) {
+  if (playRound) playRound.outcome = outcome === 'win' ? 'passed' : outcome;
+  notifyPlay();
+}
+function clearPlay() {
+  playRound = null;
+  notifyPlay();
+}
+window.addEventListener('weightplay:analytics-ready', notifyPlay);
+
+
 function ghostDistance(race){
   const ghost=race.ghost;if(!ghost)return null;
   if(race.elapsed>=ghost.time)return race.stage.distance;
@@ -81,7 +111,7 @@ function activate(next){
   if(next!=='battle')++startSerial;if(next!=='stage')++purchaseSerial;
   cancelAnimationFrame(raf);raf=0;last=0;if(modal){$(modal).hidden=true;modal=null;}
   if(next!=='battle'){renderer?.dispose();renderer=null;race=null;}
-  screen=next;document.body.dataset.screen=next;
+  screen=next;document.body.dataset.screen=next; clearPlay();
   $('mainGroup').hidden=next!=='main';$('mainScreen').hidden=next!=='main';$('stageScreen').hidden=next!=='stage';$('battleScreen').hidden=next!=='battle';
   frame.activate(next);
   // Synchronize shared Battle Canvas ownership in the same scene transaction.
@@ -90,10 +120,10 @@ function activate(next){
   $('mainProgress').textContent=tr('stage',{n:`\u2066${highestUnlocked(store.progress)} / 60\u2069`});rewardNotice();
 }
 function focusModal(id){const panel=$(id),button=[...panel.querySelectorAll('button:not([disabled])')].find(node=>node.getClientRects().length);if(button)button.focus();else{panel.tabIndex=-1;panel.focus();}}
-function openModal(id){actionGuide?.pause(true);if(screen!=='stage'&&!race)return;if(!modal)previousFocus=document.activeElement;else if(modal!==id)$(modal).hidden=true;modal=id;$(id).hidden=false;setModalInert(screen,true);cancelAnimationFrame(raf);raf=0;last=0;focusModal(id);}
+function openModal(id){actionGuide?.pause(true);if(screen!=='stage'&&!race)return;if(!modal)previousFocus=document.activeElement;else if(modal!==id)$(modal).hidden=true;modal=id; notifyPlay();$(id).hidden=false;setModalInert(screen,true);cancelAnimationFrame(raf);raf=0;last=0;focusModal(id);}
 function syncHelpScrollHint(){const scroll=$('helpPanel').querySelector('.dialog-scroll'),hint=$('helpScrollHint');if(hint)hint.hidden=scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight<=1;}
 function showHelp(intro=false){const scroll=$('helpPanel').querySelector('.dialog-scroll'),body=scroll.querySelector('p');const key=intro?'tutorialIntro':'helpText';body.dataset.t=key;body.textContent=tr(key)+(race?.stage.chapter===1?` ${tr('dashExplain')}`:'')+(!intro&&race?.stage.id>=11?` ${tr('markHelp')}`:'');$('ghostOptions').hidden=intro||!race?.ghost;$('timeStarHelp').hidden=intro;$('featherHelp').hidden=intro||race?.stage.chapter!==2;openModal('helpPanel');scroll.scrollTop=0;requestAnimationFrame(syncHelpScrollHint);}
-function closeModal(){if(!modal)return;actionGuide?.pause(false);$(modal).hidden=true;modal=null;setModalInert(screen,false);last=0;const target=previousFocus;previousFocus=null;if(target?.isConnected&&target.getClientRects().length&&!target.disabled)target.focus({preventScroll:true});else if(race?.status==='running')$('leftBtn').focus({preventScroll:true});if(race?.status==='running'&&!document.hidden)schedule();}
+function closeModal(){if(!modal)return;actionGuide?.pause(false);$(modal).hidden=true;modal=null;setModalInert(screen,false); notifyPlay();last=0;const target=previousFocus;previousFocus=null;if(target?.isConnected&&target.getClientRects().length&&!target.disabled)target.focus({preventScroll:true});else if(race?.status==='running')$('leftBtn').focus({preventScroll:true});if(race?.status==='running'&&!document.hidden)schedule();}
 function setTab(name){
   rail?.cancel();tab=name;
   for(const id of ['shoes','stages','collection']){const active=id===name,panel=$(id+'Panel');panel.hidden=!active;panel.classList.toggle('hidden',!active);panel.inert=!active;panel.setAttribute('aria-hidden',String(!active));$(id+'Tab').setAttribute('aria-selected',String(active));$(id+'Tab').tabIndex=active?0:-1;}
@@ -181,14 +211,15 @@ function action(foot){if(screen!=='battle'||!race||modal||document.hidden||setti
 async function persist(){if(!pending||pending.busy)return;const item=pending;item.busy=true;$('resultStages').disabled=true;$('resultReplay').disabled=true;$('retrySave').disabled=true;if(modal==='resultPanel'&&(!$('resultPanel').contains(document.activeElement)||!document.activeElement?.getClientRects().length||document.activeElement?.disabled))focusModal('resultPanel');const result=await store.complete(item.id,item.outcome);item.busy=false;let reward=null;if(result.ok){reward=(await flushPendingRewards(item.id))?.awarded;if(pending===item)pending=null;}if(item.owner!==race||screen!=='battle'||modal!=='resultPanel')return;$('resultStages').disabled=false;$('resultReplay').disabled=false;$('retrySave').disabled=false;saved=result.ok;resultReward=reward?.credited===true&&reward.amount===1&&['castle-block','castle-material'].includes(reward.currency);$('saveStatus').textContent=saved?savedMessage()+(rewardOutstanding?' · '+tr(progressUnavailable?'progressUnavailableShort':'rewardPendingShort'):''):tr('saveFailed');if(resultReward){const icon=W.ShowResultGet?.('lantern-stride',true);if(icon?.isConnected)W.WeightPlayCastle?.dismissRewardNotice?.('lantern-stride');}$('retrySave').hidden=saved&&!rewardRecoverable;$('retrySave').textContent=tr(saved&&!progressUnavailable?'retryReward':'retrySave');$('resultNext').disabled=!saved||item.id>=60;if(!$('resultPanel').contains(document.activeElement)||!document.activeElement?.getClientRects().length||document.activeElement===$('resultPanel')||document.activeElement?.disabled)focusModal('resultPanel');}
 function renderResult(){if(!race?.result)return;const r=race.result;$('resultArt').hidden=!r.won&&!$('resultArt').querySelector('canvas');$('resultStarGuide').textContent=tr('starGoals',{n:starTimeLimit(race.stage)});$('resultStars').textContent=r.won?'★'.repeat(r.stars)+'☆'.repeat(3-r.stars):'';$('resultTitle').textContent=tr(r.won?'complete':'tryAgain');const reason=r.reason==='timeout'?'reasonTimeout':r.reason==='missed-gate'?'reasonGate':r.reason==='finish'?'reasonFinish':'reasonObjective';const markResult=r.won&&race.landmarks.length?` · ${tr('markResult',{n:race.landmarks.filter(m=>m.collected).length,total:race.landmarks.length})}`:'';$('resultDetails').textContent=`${tr('distance')} ${Math.floor(race.distance)} / ${race.stage.distance} m · ${r.elapsed.toFixed(1)} s · ${tr('stars',{n:r.stars})} · ${tr(reason)}${markResult}${!r.won&&['timing','same-foot','stumble','bridge-closed','gate-missed'].includes(race.lastFeedback)?' · '+tr(race.lastFeedback==='timing'&&timingHint?timingHint:feedback[race.lastFeedback]):''}`;}
 async function finish(){
+  const finishedRound = playRound;
   $('resultPanel').dataset.outcome=race.result.won?'win':'loss';
   audio(race.result.won?'result.win':'result.lose');saved=practiceRun&&race.result.won;pending=race.result.won&&!practiceRun?{id:selected,owner:race,outcome:{...race.result,bestTrace:race.trace},busy:false}:null;
   const art=$('resultArt');art.replaceChildren();const portrait=renderer?.capturePortrait?.();if(portrait)art.append(portrait);art.style.backgroundImage=portrait?'none':'';
   renderResult();
   $('saveStatus').textContent=practiceRun?'LOCAL PRACTICE · no progress or rewards saved':'';$('resultStages').disabled=false;$('resultReplay').disabled=false;$('retrySave').hidden=true;$('resultNext').disabled=!saved||selected>=60;resultReward=false;openModal('resultPanel');W.ShowResultGet?.('lantern-stride',false);
-  if(pending)await persist();
+  if(pending)await persist();if (finishedRound === playRound && race?.result) finishPlay(race.result.won?'win':'loss');
 }
-async function startStage(id,{asPractice=practice}={}){
+async function startStage(id,{asPractice=practice,retry=false,lesson=false}={}){
   const serial=++startSerial;
   if(id<1||id>60)return;
   if(practiceRequested){
@@ -200,7 +231,7 @@ async function startStage(id,{asPractice=practice}={}){
   actionGuide?.stop();$('firstActionGuide')?.setAttribute('hidden','');document.body.classList.remove('action-teaching');
   practiceRun=asPractice;
   selected=id;activate('battle');renderer?.dispose();renderer=null;race=createRace(id,store.progress.equippedShoe);const record=store.progress.records[id];race.ghost=record?.bestTrace?{kind:'best',time:record.bestTime,trace:record.bestTrace}:record?.referenceRun?{kind:'recorded',...record.referenceRun}:null;race.ghostPosition=ghostVisible&&race.ghost?0:null;race.trace={route:race.stage.route.join(','),samples:[0]};pending=null;saved=false;
-  try{renderer=createRenderer($('arena'),()=>{if(screen==='battle'&&race?.status==='running')openModal('graphicsPanel');});renderer.setTrail(store.progress.equippedTrail==='star'&&W.WeightPlayWallet?.owns(SKU)===true);renderer.draw(race);update();if(!practiceRun)W.WonderAnalytics?.track?.('stage_start',{stage_id:`stage-${id}`});audio('game.start');if(!practiceRun&&id===1)actionGuide.start();$('leftBtn').focus({preventScroll:true});schedule();}
+  try{renderer=createRenderer($('arena'),()=>{if(screen==='battle'&&race?.status==='running')openModal('graphicsPanel');});renderer.setTrail(store.progress.equippedTrail==='star'&&W.WeightPlayWallet?.owns(SKU)===true);renderer.draw(race);update();if(!practiceRun)W.WonderAnalytics?.track?.('stage_start',{stage_id:`stage-${id}`});if(!practiceRun&&!lesson) beginPlay('stage-'+id,retry);audio('game.start');if(!practiceRun&&id===1)actionGuide.start();$('leftBtn').focus({preventScroll:true});schedule();}
   catch(error){console.error('Renderer could not start',error);openModal('graphicsPanel');}
 }
 function toStages(){++startSerial;activate('stage');}
@@ -219,9 +250,9 @@ function bind(){
   });
   $('stageBack').addEventListener('click',()=>activate('main'));$('battleBack').addEventListener('click',()=>openModal('leavePanel'));
   $('helpBtn').addEventListener('click',()=>showHelp());$('helpClose').addEventListener('click',()=>{if(modal==='helpPanel')closeModal();});
-  $('graphicsRetry').addEventListener('click',()=>startStage(selected,{asPractice:practiceRun}));$('graphicsStages').addEventListener('click',toStages);
+  $('graphicsRetry').addEventListener('click',()=>startStage(selected,{asPractice:practiceRun,retry:true}));$('graphicsStages').addEventListener('click',toStages);
   $('continueBtn').addEventListener('click',closeModal);$('leaveBtn').addEventListener('click',toStages);
-  $('resultStages').addEventListener('click',toStages);$('resultReplay').addEventListener('click',()=>startStage(selected,{asPractice:practiceRun}));$('resultNext').addEventListener('click',()=>{if(saved)startStage(selected+1,{asPractice:practiceRun});});$('retrySave').addEventListener('click',()=>{if(pending)void persist();else void flushPendingRewards();});
+  $('resultStages').addEventListener('click',toStages);$('resultReplay').addEventListener('click',()=>startStage(selected,{asPractice:practiceRun,retry:true}));$('resultNext').addEventListener('click',()=>{if(saved)startStage(selected+1,{asPractice:practiceRun});});$('retrySave').addEventListener('click',()=>{if(pending)void persist();else void flushPendingRewards();});
   // Touch contacts must act independently. Browsers may suppress click events
   // when a second finger lands before the first is released.
   const bindRaceControl=(button,run)=>{
@@ -266,7 +297,7 @@ async function boot(){
     onStep(){guideHost.hidden=false;document.body.classList.add('action-teaching');renderer?.resize();},
     onComplete(){guideHost.hidden=true;document.body.classList.remove('action-teaching');renderer?.resize();update();last=performance.now();schedule();}});
   const guideReplay=document.createElement('button');guideReplay.type='button';guideReplay.id='firstActionReplay';guideReplay.textContent=`↻ ${tr('replay')} · ${tr('helpTitle')}`;
-  guideReplay.addEventListener('click',async()=>{closeModal();await startStage(1,{asPractice:practiceRun});if(race?.stage.id===1){actionGuide.start({replay:true});schedule();}});$('helpClose').after(guideReplay);
+  guideReplay.addEventListener('click',async()=>{closeModal();await startStage(1,{asPractice:practiceRun,lesson:true});if(race?.stage.id===1){actionGuide.start({replay:true});schedule();}});$('helpClose').after(guideReplay);
   W.addEventListener('wonder:locale-change',()=>{guideReplay.textContent=`↻ ${tr('replay')} · ${tr('helpTitle')}`;actionGuide.refresh();});
   bind();activate('main');localize();void flushPendingRewards();W.addEventListener('weightplay:castle-ready',()=>{if(screen==='main')void flushPendingRewards()});W.addEventListener('focus',()=>{if(screen==='main')void flushPendingRewards()});const props=new Image();props.src=new URL('assets/props.webp?wp-media=14713e3eda26a0d3',import.meta.url).href;await Promise.all([$('poster').decode(),props.decode()]);W.WeightPlayGameEntryLoader?.assetProgress(2,2);entryReady=true;syncStart();W.WeightPlayGameEntryLoader?.ready();
   if(practiceRequested){

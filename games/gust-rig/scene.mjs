@@ -11,7 +11,7 @@ function dimensions(height, tilt) {
   return [tilt * 0.28, 1.9 + height * 0.36];
 }
 
-export function mountRig(container, { onLoss, onRestore, harbor = false }) {
+export function mountRig(container, { onLoss, onRestore, harbor = false, routeVariant = 0 }) {
   const scene = new THREE.Scene();
   const sky = harbor ? 0x353454 : palette.dusk;
   scene.background = new THREE.Color(sky);
@@ -96,6 +96,28 @@ export function mountRig(container, { onLoss, onRestore, harbor = false }) {
   for (let index = 0; index < 14; index += 1) {
     const z = -2.0 - Math.floor(index / 5) * 0.57;
     put(scene, index % 3 === 0 ? 'glow' : 'depth', (index % 5 - 2) * 0.95, -0.066, z, 0.39, 0.018, 0.045);
+  }
+  // Distinct districts preserve the same playable gate geometry.
+  for (let i = 0; i < 7; i++) {
+    const x = (i - 3) * 1.16, z = -4.9 - (i % 2) * 0.38;
+    if (routeVariant === 0) {
+      put(scene, 'bronze', x, 2.2, z, 0.10, 2.1, 0.10);
+      put(scene, 'glow', x, 3.22, z, 0.31, 0.40, 0.31, quilted);
+      put(scene, 'roof', x, 3.46, z, 0.46, 0.10, 0.46);
+    } else if (routeVariant === 1) {
+      put(scene, 'stone', x, 2.35, z, 0.75, 2.3, 0.68);
+      put(scene, 'bronze', x, 3.55, z, 0.94, 0.15, 0.84);
+      put(scene, 'mint', x, 2.9, z + 0.36, 0.30, 0.46, 0.05);
+    } else if (routeVariant === 2) {
+      put(scene, 'bark', x, 1.9, z, 0.18, 1.7, 0.18);
+      put(scene, 'teal', x, 2.8, z, 0.89, 0.85, 0.76, quilted);
+      put(scene, 'mint', x + 0.19, 3.15, z, 0.49, 0.47, 0.49, quilted);
+    } else {
+      put(scene, 'edge', x, 2.2, z, 0.86, 2.2, 0.71);
+      put(scene, 'saffron', x, 3.34, z, 0.94, 0.19, 0.84);
+      put(scene, 'glow', x, 2.75, z + 0.37, 0.41, 0.41, 0.05);
+      put(scene, 'ink', x, 2.75, z + 0.41, 0.035, 0.32, 0.03);
+    }
   }
   for (const material of Object.values(materials)) {
     const group = scene.children.filter(node => node.isMesh && node.geometry === cube && node.material === material);

@@ -33,6 +33,7 @@ let feedbackUntil=0,keyboard=new Set(),pointer=null,generation=0,saveFailed=fals
   }
 const measurement={screen:'main',roundKey:null,started:false,ended:false,outcome:'abandon',stageId:null,stageIdAuthoritative:true,rewardEligible:false,saveSucceeded:false};
 const readMeasurement=()=>({...measurement,paused:document.hidden||!!modal||settingsPaused||suspended,node:document.body,activityMode:'input',idleSeconds:300});
+/* WP-GAME-ANALYTICS-ADAPTER */
 function notifyMeasurement(){if(isolated)return;try{window.WonderAnalytics?.game?.observeState(readMeasurement)}catch{/* Optional shared telemetry. */}}
 window.addEventListener('weightplay:analytics-ready',notifyMeasurement);notifyMeasurement();
 function storedStageCleared(index){if(isolated)return false;try{const raw=localStorage.getItem(SAVE_KEY);if(raw===null)return false;const value=JSON.parse(raw),star=value?.stars?.[index];if(!value||!Array.isArray(value.stars)||!Number.isInteger(star)||star<0||star>3)return null;return star>0;}catch{return null;}}
@@ -214,7 +215,7 @@ function loop(now){
   if(run?.ended)settling=Math.max(0,settling-dt);
   if(animating)schedule();else last=0;
 }
-async function startBattle(index,replay=false){
+async function startBattle(index,replay=false,restart=false){
   if(starting||disposed)return;
   starting=true;const stamp=generation;
   try{
@@ -226,7 +227,7 @@ async function startBattle(index,replay=false){
     if(selected===0&&!everPractice&&teachingDrop)teaching?.start({replay:replay===true});
     showScreen('battle');refreshTeaching();
     const stored=storedStageCleared(selected);if(!isolated)window.WeightPlayCastle?.dismissRewardNotice?.(GAME);
-    Object.assign(measurement,{screen:'battle',roundKey:{},started:true,ended:false,outcome:'abandon',stageId:selected+1,rewardEligible:!everPractice&&stored===false,saveSucceeded:false});notifyMeasurement();
+    Object.assign(measurement,{screen:'battle',roundKey:{},restart,started:true,ended:false,outcome:'abandon',stageId:selected+1,rewardEligible:!everPractice&&stored===false,saveSucceeded:false});notifyMeasurement();
     renderHUD();feedback(t('ready'));play('game.start');
     $('rainCanvas').focus({preventScroll:true});
     window.dispatchEvent(new CustomEvent('weightplay:battle-open',{detail:{gameId:GAME}}));
@@ -324,7 +325,7 @@ listen($('battleBack'),'click',()=>{if(run?.ended){selected=Math.min(29,save.unl
 listen($('keepPlaying'),'click',()=>closeModal());listen($('confirmLeave'),'click',()=>showScreen('stage'));
 listen($('resumeButton'),'click',()=>{suspended=false;closeModal();$('rainCanvas').focus({preventScroll:true})});
 listen($('resultStages'),'click',()=>{selected=Math.min(29,save.unlocked-1);showScreen('stage')});
-listen($('replayButton'),'click',()=>startBattle(selected));
+listen($('replayButton'),'click',()=>startBattle(selected,false,true));
 listen($('nextButton'),'click',()=>{if(run?.result?.win&&selected<29&&!saveFailed)startBattle(selected+1)});
 listen($('lanternButton'),'click',()=>{
   if(everPractice||purchaseUncertain)return;

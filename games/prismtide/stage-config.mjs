@@ -1,3 +1,3 @@
 import {STAGES} from './campaign.mjs?v=b195c3ef20b5&wp-media=5ff2204401c5df34';
-import {text} from './i18n.mjs?wp-media=4022978c27483f83';
+import {text} from './i18n.mjs?wp-media=6c0d89e811b0e452';
 export function stageConfig(locale,save,practice){const t=(k,v)=>text(locale,k,v);return{count:STAGES.length,poster:'/games/prismtide/art/cover.webp?wp-media=b8510052e60494fb',background:'/games/prismtide/art/cover.webp?wp-media=b8510052e60494fb',stage:i=>{const s=STAGES[i],kind=s.rooms[0].kind;return{id:s.id,kicker:t('chapter',{n:s.chapter}),title:s.title[locale]||t('chamber',{n:s.id}),subtitle:t('chamber',{n:s.id}),summary:t(s.objective),details:[t(s.chapter===1?'chapterOne':'chapterTwo'),t('hint'+kind[0].toUpperCase()+kind.slice(1))],status:save.cleared[s.id]?(save.bestMoves?.[s.id]?t('best',{n:save.bestMoves[s.id]}):t('cleared')):s.id>save.unlocked&&!practice?t('locked'):t('chamber',{n:s.id}),locked:s.id>save.unlocked&&!practice,cleared:!!save.cleared[s.id]};}};}

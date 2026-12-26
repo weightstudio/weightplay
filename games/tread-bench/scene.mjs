@@ -213,6 +213,23 @@ export function createBench(host, reducedMotion) {
   for (let i = 0; i < 7; i++) {
     lamps.push(box(screenStand, (i - 3) * .16, 1.9, .15, .092, .12 + i * .034, .028, haze));
   }
+  const dialNeedles = [];
+  const dialFace = geometry(new T.CylinderGeometry(1, 1, 1, 32));
+  for (const x of [-1.38, 0, 1.38]) {
+    const dial = group(scene, x, 2.62, -4.22);
+    const rim = mesh(dial, dialFace, brass, 0, 0, 0);
+    rim.rotation.x = Math.PI / 2; rim.scale.set(.36, .11, .36);
+    const faceplate = mesh(dial, dialFace, ink, 0, 0, .068);
+    faceplate.rotation.x = Math.PI / 2; faceplate.scale.set(.29, .045, .29);
+    for (let tick = 0; tick < 7; tick++) {
+      const angle = -.9 + tick * .3;
+      const mark = box(dial, Math.sin(angle) * .23, Math.cos(angle) * .23, .102, .028, .064, .018, workLight);
+      mark.rotation.z = -angle;
+    }
+    const needle = group(dial, 0, 0, .119);
+    box(needle, 0, .095, 0, .035, .22, .026, danger);
+    dialNeedles.push(needle);
+  }
   const wetSurface = box(scene, -.09, .53, .12, 2.32, .015, 2.15, cyan);
   const roughSurface = group(scene, -.15, .524, -.06);
   for (let i = 0; i < 9; i++) box(roughSurface, 0, .017, (i - 4) * .24, 2.51, .041, .04, brass);
@@ -260,7 +277,7 @@ export function createBench(host, reducedMotion) {
     const aspect = width / height;
     const displayRatio = host.getBoundingClientRect().width / width;
     renderer.setPixelRatio(Math.min(1.75, (devicePixelRatio || 1) * Math.max(1,displayRatio)));
-    const view = Math.max(2.9, 3.83 / aspect);
+    const view = Math.max(3.85, 4.15 / aspect);
     camera.left = -view * aspect;
     camera.right = view * aspect;
     camera.top = view;
@@ -280,6 +297,9 @@ export function createBench(host, reducedMotion) {
     rubber.emissive.set(run.sliding ? '#5d2514' : '#1e0905');
     rubber.emissiveIntensity = Math.max(0, (run.heat-47)/40);
     taskLight.intensity = run.sliding ? 24 : 17;
+    [run.load / 100, run.heat / 100, run.air / run.kit.capacity].forEach((value,i) => {
+      dialNeedles[i].rotation.z = .9 - Math.max(0, Math.min(1, value)) * 1.8;
+    });
     blades.rotation.x = -run.fanSpin;
     lever.rotation.x = 0.55 - run.load * .014;
     arm.rotation.x = -.88 + run.load * .0047;

@@ -173,6 +173,7 @@
     "hexa-sort": Object.freeze({ bannerAds: false }),
     "klondike-solitaire": Object.freeze({ bannerAds: false }),
     "lights-out": Object.freeze({ bannerAds: false }),
+    "loop-survey": Object.freeze({ bannerAds: false }),
     "mahjong-solitaire": Object.freeze({ bannerAds: false }),
     "maze-chase": Object.freeze({ bannerAds: false }),
     "minefield-logic": Object.freeze({ bannerAds: false }),

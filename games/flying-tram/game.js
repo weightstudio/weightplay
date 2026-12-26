@@ -1,1 +1,1 @@
-import("./app.mjs?v=i10-c1902663dae8&wp-media=a044ef174578af71").catch(error=>{console.error("Flying Tram could not start",error),window.WeightPlayGameEntryLoader?.fail?.("Unable to load the sky line. Please reload.",()=>location.reload())});
+import("./app.mjs?v=i10-c1902663dae8&wp-media=3572d14eeb3690c2").catch(error=>{console.error("Flying Tram could not start",error),window.WeightPlayGameEntryLoader?.fail?.("Unable to load the sky line. Please reload.",()=>location.reload())});

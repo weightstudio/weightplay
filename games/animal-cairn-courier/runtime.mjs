@@ -48,7 +48,8 @@ const actionGuide=window.WeightPlayTutorial.createActionGuide({gameId:'animal-ca
 ]});
 // World credit belongs to saved campaign rounds, never local practice.
 const measurement={screen:'main',roundKey:null,started:false,ended:false,outcome:'abandon',stageId:null,stageIdAuthoritative:true,rewardEligible:false,saveSucceeded:false};
-const readMeasurement=()=>({...measurement,paused:document.hidden,node:document.body,activityMode:'input',idleSeconds:300});
+const readMeasurement=()=>({...measurement,paused:document.hidden||!$('leaveConfirm').hidden,node:document.body,activityMode:'input',idleSeconds:300});
+/* WP-GAME-ANALYTICS-ADAPTER */
 function notifyMeasurement(){if(practiceRequested)return;try{window.WonderAnalytics?.game?.observeState(readMeasurement);}catch{/* Optional shared telemetry. */}}
 window.addEventListener('weightplay:analytics-ready',notifyMeasurement);notifyMeasurement();
 const contract=(p,stack)=>p.id>30?passContract(p,stack,state.route):originalContract(p,stack);
@@ -133,7 +134,7 @@ function updateMain(){
   $('mainProgress').textContent=text('stagesV7',{current:solved.size,total:STAGES.length})+' · '+text('seals')+' '+Object.values(saved.seals).reduce((a,b)=>a+Number(b||0),0)+'/'+(practice?STAGES.length*3:90);
 }
 function setModal(id,open){
-  $(id).hidden=!open;
+  $(id).hidden=!open;notifyMeasurement();
   const isBattle=id==='leaveConfirm';
   const owner=$(isBattle?'battleScreen':'stageScreen');
   for(const child of owner.children)if(child!==$(id))child.inert=open;
@@ -223,7 +224,7 @@ function updateBattle(success=false){
   $('battleScreen').classList.toggle('cairn-teaching',actionGuide.active);actionGuide.refresh();
   scene?.update(state.stack,{success,skin:saved.finish});
 }
-async function startRound(index,{teachingReplay=false}={}){
+async function startRound(index,{teachingReplay=false,restart=false}={}){
   if(teachingReplay&&practiceRequested)return false;
   if(starting||!Number.isInteger(index)||!STAGES[index]||(practiceRequested&&(!practice||window.__cairnPracticeAnalyticsSafe!==true)))return false;
   if(practiceRequested){
@@ -232,7 +233,7 @@ async function startRound(index,{teachingReplay=false}={}){
   }else if(index>0&&!solved.has(STAGES[index-1].id))return false;
   window.WeightPlayCastle?.dismissRewardNotice?.('animal-cairn-courier');
   actionGuide.stop();lessonReplay=teachingReplay;
-  Object.assign(measurement,{roundKey:{},started:true,ended:false,outcome:'abandon',stageId:STAGES[index].id,rewardEligible:!lessonReplay&&!practiceRequested&&!solved.has(STAGES[index].id),saveSucceeded:false});
+  Object.assign(measurement,{roundKey:{},restart,started:true,ended:false,outcome:'abandon',stageId:STAGES[index].id,rewardEligible:!lessonReplay&&!practiceRequested&&!solved.has(STAGES[index].id),saveSucceeded:false});
   state.round=index;selectedStage=index;state.stack=[];state.picks=state.mistakes=state.edits=0;state.status='';state.settled=false;state.route='outbound';state.pinUses=2;
   show('battle');buildBattle();if(index===0&&!practiceRequested)actionGuide.start({replay:lessonReplay});updateBattle();cue('game.start');(actionGuide.active?buttons.get(plan().stones[0]):buttons.values().next().value)?.focus({preventScroll:true});
   return true;
@@ -351,7 +352,7 @@ $('checkBtn').onclick=check;$('undoBtn').onclick=()=>{
 $('leaveContinueBtn').onclick=closeLeave;$('leaveStagesBtn').onclick=()=>{state.stack=[];show('stage');renderStages();};
 $('resultStagesBtn').onclick=()=>{selectedStage=Math.min(practice?STAGES.length-1:29,state.round+1);show('stage');renderStages();};
 $('resultNextBtn').onclick=()=>{if(!lessonReplay&&(practiceRequested||measurement.saveSucceeded)&&state.screen==='result'&&state.round<(practice?STAGES.length-1:29))void startRound(state.round+1);};
-$('resultReplayBtn').onclick=()=>{if(state.screen==='result')startRound(state.round,{teachingReplay:lessonReplay});};
+$('resultReplayBtn').onclick=()=>{if(state.screen==='result')startRound(state.round,{teachingReplay:lessonReplay,restart:true});};
 finishButton.onclick=()=>{if(!practiceRequested)showFinishes();};
 $('finishClose').onclick=()=>{setModal('finishPanel',false);finishButton.focus({preventScroll:true});};
 $('localeSelect').onchange=e=>{state.locale=dictionaries[e.target.value]?e.target.value:'en';if(!practiceRequested)try{localStorage.setItem('weightplayLocale',state.locale);}catch{}applyLocale();};

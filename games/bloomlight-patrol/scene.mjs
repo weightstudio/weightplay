@@ -96,6 +96,28 @@ export function openGarden(host, stage, reduced) {
     paths.setMatrixAt(i, m.matrix);
   }
   scene.add(paths);
+  // Low inlaid flowers mark the interior paths without hiding gate or stand cues.
+  const inlayPetals = new T.InstancedMesh(oct, color(0xffffff), 35 * 6);
+  const inlayCores = new T.InstancedMesh(oct, color(0xffc781,.28), 35);
+  const inlay = new T.Object3D();
+  for (let row = 0; row < 7; row++) for (let col = 0; col < 5; col++) {
+    const x = (col - 2) * 2.08, z = (row - 3) * 2.36;
+    const index = row * 5 + col;
+    inlay.position.set(x, .064, z);
+    inlay.scale.set(.105, .022, .105);
+    inlay.rotation.y = 0;
+    inlay.updateMatrix(); inlayCores.setMatrixAt(index, inlay.matrix);
+    for (let petal = 0; petal < 6; petal++) {
+      const angle = petal * Math.PI / 3 + (row % 2) * Math.PI / 6;
+      inlay.position.set(x + Math.sin(angle) * .23, .065, z + Math.cos(angle) * .23);
+      inlay.scale.set(.095, .018, .18);
+      inlay.rotation.y = angle;
+      inlay.updateMatrix();
+      inlayPetals.setMatrixAt(index * 6 + petal, inlay.matrix);
+      inlayPetals.setColorAt(index * 6 + petal, new T.Color([0xc78672,0x719b87,0xb67a9d][(row + col) % 3]));
+    }
+  }
+  scene.add(inlayPetals, inlayCores);
   if (stage.shelter) {
     const fabric = color(0x386d66);
     mesh(scene, fabric, -4.65, .07, 0, 2.1, .07, 2.4);
@@ -116,7 +138,9 @@ export function openGarden(host, stage, reduced) {
     const wing = color(0xb36745);
     const a = mesh(scene, wing, gate.center - .8, .34, gate.z, 1.65, .56, .21);
     const b = mesh(scene, wing, gate.center + .8, .34, gate.z, 1.65, .56, .21);
-    return { a, b, gate };
+    const markers = [-.34, .34].map(offset =>
+      mesh(scene, color(GOLD,.5), gate.center, .09, gate.z + offset, 3.2, .035, .055));
+    return { a, b, gate, markers };
   });
 
   const player = new T.Group();
@@ -247,6 +271,7 @@ export function openGarden(host, stage, reduced) {
     last = { ...run.lamp };
     player.position.set(run.lamp.x, .08, run.lamp.z);
     lanternGlow.position.set(run.lamp.x, 1.35, run.lamp.z);
+    lanternGlow.intensity = 21 + (reduced.matches ? 0 : Math.sin(clock * 3) * 2);
     shadow.position.set(run.lamp.x,.105,run.lamp.z + .22);
     player.rotation.y = yaw;
     paws.forEach((paw,i) => {
@@ -259,8 +284,11 @@ export function openGarden(host, stage, reduced) {
     const tint = run.filter ? (run.focus ? 0xf39ed9 : GOLD) : MINT;
     auraMat.color.setHex(boosted ? (run.kit.id === 'wind' ? 0x9ef5ff : 0xffedbf) : tint);
     auraMat.opacity = run.ability > 0 ? .9 : run.following ? .67 : .38;
+    const nearestGate = gates.filter(item => Math.abs(item.gate.z-run.lamp.z)<3)
+      .sort((a,b) => Math.abs(a.gate.z-run.lamp.z)-Math.abs(b.gate.z-run.lamp.z))[0];
     for (const item of gates) {
       const state = gateState(item.gate,run.elapsed);
+      item.markers.forEach(marker => { marker.visible = item === nearestGate; });
       item.a.position.x = item.gate.center - (state.open ? 1.97 : .81);
       item.b.position.x = item.gate.center + (state.open ? 1.97 : .81);
       item.a.material = item.b.material = color(state.warning ? GOLD : state.open ? MINT : COPPER,.2);

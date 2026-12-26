@@ -168,7 +168,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=296c546039a13467`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=0b95d5cba39b2956`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -204,20 +204,20 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 
 
 <link rel="icon" href="/assets/weightplay-logo.png.webp?wp-media=f20dea6b0fa26c33">
-<link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-138e68a795e4&wp-media=6d9e5d0945123bd6" data-wp-entry-required="">
+<link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-88aea3692c0b&wp-media=6d9e5d0945123bd6" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/game-ui-icons.css?v=i10-f31eced2718c&wp-media=08578acea34db389" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/game-page-info.css?v=i10-493baf5f681a&wp-media=2f8bc5fe09056fe6" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/game-play-ui.css?v=i10-a9c0e10d90fb&wp-media=37547031fe461095" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/battle-canvas-standard.css?wp-media=6bd8d284694a2c35" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/tutorial.css?wp-media=29f5bae8c10b8e32" data-wp-entry-required="">
 <link rel="stylesheet" href="/games/lightday-dispatch/game.css?v=b1d2915c5d95&amp;wp-build=8a96007fdb2b6e32&wp-media=5c04ad301d6d7b8b" data-wp-entry-required="">
-<script src="/src/site-config.js?wp-media=921e0dc6e47d5aa4" data-wp-entry-required></script>
-<script src="/src/game-layout-config.js?wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
+<script src="/src/site-config.js?wp-media=56454780b2f162d1" data-wp-entry-required></script>
+<script src="/src/game-layout-config.js?wp-media=69c7d14719aeee9f" data-wp-entry-required=""></script>
 <script src="/src/i18n.js?wp-media=ced087f05b8da8bc"></script>
-<script src="/src/weightplay-audio.js?wp-media=2033fc78a4e80aa1" data-wp-entry-required></script>
+<script src="/src/weightplay-audio.js?wp-media=0e9b58275a2a5025" data-wp-entry-required></script>
 <script src="/src/wallet.js?wp-media=12395c7791872b91"></script>
 <script src="/src/weightplay-castle.js?wp-media=b72ac0f830a7439f" data-weightplay-castle-runtime></script>
-<script src="/src/analytics.js?wp-media=94655bb36893ed78"></script>
+<script src="/src/analytics.js?wp-media=1044bc4dff142c47"></script>
 <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=27eecb53e3c92a3d"></script>
 
 
@@ -360,7 +360,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <script defer src="/src/game-official-name.js?v=20260908-approved-game-names1-search20&wp-media=3ef36a4903118daa"></script>
 <meta name="weightplay-game-version" content="v5"><meta name="weightplay-interface-version" content="10">
 </head>
-<body data-wp-game-version="v5" data-game-id="lightday-dispatch" data-wp-game-id="lightday-dispatch" data-wp-interface-version="10" data-wp-audience="general" data-tutorial-owner="action-guide" data-tutorial-auto-show="false" data-screen="main" class="wp-frame-main-active"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="宇宙からの信号" data-state="loading" data-error-title="ゲームを読み込めませんでした" data-error-message="一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">宇宙からの信号を読み込み中…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="一光日のこだまを読み込み中…" aria-valuetext="一光日のこだまを読み込み中…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">再試行</button><a class="wp-game-entry-loader-button" href="/ja/">ロビーに戻る</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。 <a href="/ja/">ロビーに戻る</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=921e0dc6e47d5aa4" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+<body data-wp-game-version="v5" data-game-id="lightday-dispatch" data-wp-game-id="lightday-dispatch" data-wp-interface-version="10" data-wp-audience="general" data-tutorial-owner="action-guide" data-tutorial-auto-show="false" data-screen="main" class="wp-frame-main-active"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="宇宙からの信号" data-state="loading" data-error-title="ゲームを読み込めませんでした" data-error-message="一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">宇宙からの信号を読み込み中…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="一光日のこだまを読み込み中…" aria-valuetext="一光日のこだまを読み込み中…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">再試行</button><a class="wp-game-entry-loader-button" href="/ja/">ロビーに戻る</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。 <a href="/ja/">ロビーに戻る</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=56454780b2f162d1" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
 <div id="gameFrame" data-wp-stage-tools data-wp-frame-root data-wp-entry-root="" data-wp-frame="2">
   <div id="mainGroup" class="wp-frame-main-flow">
     <section id="mainScreen" data-wp-frame-scene="main">
@@ -410,8 +410,8 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
 <script src="/src/game-play-ui.js?v=i10-acaa4652983e&wp-media=f5f773e2e7f9cda4" data-wp-entry-required=""></script>
 <script src="/src/battle-canvas-standard.js?wp-media=1c26d15110084f05" data-wp-entry-required=""></script>
-<script src="/src/game-screen-frame.js?v=i10-19ecd7a11c8c-search20-geo-access-retained&wp-media=921e0dc6e47d5aa4" data-wp-entry-required=""></script>
+<script src="/src/game-screen-frame.js?v=i10-cee3509b2632-search20-geo-access-retained&wp-media=56454780b2f162d1" data-wp-entry-required=""></script>
 <script src="/src/tutorial.js?wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>
-<script type="module" src="/games/lightday-dispatch/game.mjs?v=717e99a4281e&amp;wp-build=6fab43168c1f560e&wp-media=4a687437332ed444" data-wp-entry-required=""></script>
+<script type="module" src="/games/lightday-dispatch/game.mjs?v=717e99a4281e&amp;wp-build=13d4728f0dab9ba6&wp-media=b5c074a291d63976" data-wp-entry-required=""></script>
 </body>
 </html>

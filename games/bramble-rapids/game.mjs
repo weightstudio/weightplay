@@ -149,9 +149,17 @@ function observeCastleReady(){
   queueResultRewardSync();
 }
 function clearInput(){keys.clear();jumpQueued=false;anchorHeld=false;joystick?.reset();for(const id of ['jumpBtn','anchorBtn'])$(id).dataset.held='false';}
-function notify(){W.dispatchEvent(new Event('weightplay:stage-sync'));}
+// WP-GAME-ANALYTICS-ADAPTER
+let replayRace = false, teachingRace = false;
+function notifyRace() {
+  if (practiceRequested) return;
+  W.WonderAnalytics?.game?.observeState?.(()=>({screen,node:document.body,restart:replayRace,roundKey:practiceRun||teachingRace||!renderer?null:race?`bramble-${round}`:null,stageId:race?.stage.id,started:!practiceRun&&!teachingRace&&!!renderer&&!!race,ended:!practiceRun&&!!race?.result,outcome:race?.result?.won?'passed':'lose',paused:!runnable(),locale,activityMode:'state',keyboardKeys:['ArrowLeft','ArrowRight','KeyA','KeyD','Space','KeyX']}));
+}
+window.addEventListener('weightplay:analytics-ready', notifyRace);
+function notify(){notifyRace();W.dispatchEvent(new Event('weightplay:stage-sync'));}
 function clearFrame(){cancelAnimationFrame(raf);raf=0;lastFrame=0;}
 function syncPause(){
+  notifyRace();
   syncMotionPause();
   if(!race||screen!=='battle')return;
   const paused=!!modal||document.hidden||settingsOpen();actionGuide?.pause(paused);
@@ -381,13 +389,13 @@ function tick(now){
   else if(actionGuide?.active&&actionGuide.stepId==='right'&&race.player.x>=0)actionGuide.accept('right',{accepted:true});
   renderer?.render(race,dt);updateHUD();processEvents();schedule();
 }
-async function startStage(id,{practice:asPractice=practice,restart=false}={}){
+async function startStage(id,{practice:asPractice=practice,restart=false,lessonOnly=false}={}){
   if(busy)return;id=Number(id);if(!getStage(id))return;
   if(practiceRequested){
     const ticket=++practiceTicket;
     if(!practice||!asPractice||!await practiceAdapter.validate()||ticket!==practiceTicket||busy)return;
   }else if(asPractice||id>store.persistedSnapshot.unlocked)return;
-  if(restart&&!asPractice)W.WonderAnalytics?.game?.markRestart();
+  replayRace=restart;teachingRace=lessonOnly;
   actionGuide?.stop();$('firstActionGuide').hidden=true;selected=id;practiceRun=asPractice;resultSaved=false;renderer?.dispose();renderer=null;activate('battle');
   feedbackUntil=0;
   $('feedback').textContent='';
@@ -503,7 +511,7 @@ async function boot(){
   joystick=W.WeightPlayJoystick.create({surface:$('riverArena'),container:$('riverArena'),mode:'floating',anchor:{left:76,bottom:76},allowSecondaryTouch:true,enabled:false,isEnabled:runnable});
   const host=document.createElement('div');host.id='firstActionGuide';host.hidden=true;$('battleLive').prepend(host);
   actionGuide=W.WeightPlayTutorial.createActionGuide({gameId:'bramble-rapids',revision:1,host,canPersist:()=>!practiceRun,steps:['left','right','jump'].map((id,index)=>({id,title:()=>tr('help'),instruction:()=>TEACHING_COPY[locale][index],target:()=>$(id==='jump'?'jumpBtn':'riverArena')})),onStep(){host.hidden=false;race.teaching=true;clearInput();},onComplete(){host.hidden=true;race.teaching=false;clearInput();if(!practiceRun)void store.markTutorialComplete();}});
-  const actions=document.createElement('div');actions.className='dialog-actions';const replay=document.createElement('button');replay.type='button';replay.id='firstActionReplay';replay.textContent='↻ '+tr('replay')+' · '+tr('help');$('helpClose').before(actions);actions.append(replay,$('helpClose'));listen(replay,'click',async()=>{closeModal();if(!await startStage(1,{practice}))return;actionGuide.start({replay:true});schedule();});
+  const actions=document.createElement('div');actions.className='dialog-actions';const replay=document.createElement('button');replay.type='button';replay.id='firstActionReplay';replay.textContent='↻ '+tr('replay')+' · '+tr('help');$('helpClose').before(actions);actions.append(replay,$('helpClose'));listen(replay,'click',async()=>{closeModal();if(!await startStage(1,{practice,lessonOnly:true}))return;actionGuide.start({replay:true});schedule();});
   bind();localize();activate('main');selectTab('stages');
   for(const card of document.querySelectorAll('.dialog-card')){
     const footer=card.querySelector(':scope > .dialog-actions,:scope > button:last-child');
@@ -535,7 +543,7 @@ async function boot(){
   $('startBtn').disabled=practiceRequested&&!practice;
   W.WeightPlayGameEntryLoader?.ready();
   if(practiceRequested)return;
-  W.WonderAnalytics?.game?.observeState(()=>({screen,roundKey:practiceRun?null:race?`bramble-${round}`:null,stageId:race?.stage.id,started:!practiceRun&&!!race,ended:!practiceRun&&!!race?.result&&(!race.result.won||resultSaved),outcome:race?.result?.won?'win':'lose',paused:!runnable(),locale,activityMode:'state',keyboardKeys:['ArrowLeft','ArrowRight','KeyA','KeyD','Space','KeyX']}));
+  notifyRace();
 }
 // Observation only: no unlock, input injection, save mutation or simulation controls.
 W.brambleRapidsSnapshot=()=>Object.freeze({screen,tab,modal,practice,practiceRun,selected,resultSaved,progress:store.snapshot,persistedProgress:store.persistedSnapshot,savePending:store.getPending().dirty,race:race?{status:race.status,stage:race.stage.id,boardId:race.boardId,activeTime:race.activeTime,penaltyTime:race.penaltyTime,rank:race.rank,player:{s:race.player.s,x:race.player.x,y:race.player.y,flags:[...race.player.flags],stability:race.player.stability,landings:race.player.landings,falls:race.player.falls,anchorUsed:race.player.anchorUsed,anchored:race.player.anchored},result:race.result?{...race.result,flags:[...race.result.flags]}:null}:null,render:renderer?.measure()||null,rafActive:!!raf});

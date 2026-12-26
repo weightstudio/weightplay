@@ -996,6 +996,23 @@ function castleJournal(){
       round = null; roundRewardEligible = true; roundEligibilitySnapshotActive = false; pauses.clear();
       return true;
     }
+    // Reconcile a confirmed 2048 save without opening or replacing a measured
+    // round. The normal first-clear journal still owns deduplication and credit.
+    function retrySavedCompletion(stageId) {
+      if (!allowed() || gameId !== "animal-2048" || !Number.isInteger(stageId) || stageId < 1 || stageId > 60
+        || kidsPage || testContext || query.has("practice") || document.body?.dataset?.forestPractice
+        || !/\/games\/animal-2048\/?$/.test(location.pathname)) return false;
+      try {
+        const save = JSON.parse(localStorage.getItem("weightplay_animal_2048_v1") || "null");
+        const index = stageId - 1;
+        if (!save || !save.cleared || Array.isArray(save.cleared) || !Object.hasOwn(save.cleared, index)
+          || save.cleared[index] !== true || !Number.isInteger(save.unlocked) || save.unlocked < stageId
+          || save.unlocked > 60 || ![1, 2, 3].includes(save.stars?.[index]) || Array.isArray(save.stars)) return false;
+        const domain = currentLaunchDomain(gameId);
+        if (domain && domain !== "general") return false;
+        return creditCastleFirstClear({ game_id: gameId, stage_id: stageId }).credited === true;
+      } catch { return false; }
+    }
     function start(options = {}) {
       if (!allowed()) return null;
       const key = options.roundKey ?? null;
@@ -1190,6 +1207,7 @@ function castleJournal(){
     return Object.freeze({
       supportsRewardEligibility: true,
       supportsSavedCompletionGate: true,
+      ...(gameId === "animal-2048" ? { retrySavedCompletion } : {}),
       screen: setScreen, start, restart, pause, resume, end, activity, configure, flush, collectionChanged, observeState, markRestart,
       complete: () => end("complete"),
       snapshot: () => ({ gameId, screen, roundActive: round !== null, paused: pauses.size > 0, mode }),
