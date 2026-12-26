@@ -3,8 +3,7 @@
   "use strict";
   const labelStyle=document.createElement('style');
   labelStyle.textContent=`@media(max-width:600px) and (orientation:portrait){
-    body .battle-info-field:has(#mapName){height:42px!important;max-height:42px!important;align-content:center!important}
-    html body #battleHeaderInfo #mapName,html body .battle-info-field #mapName{font-size:12px!important;line-height:14px!important;white-space:normal!important;overflow-wrap:anywhere;max-height:42px!important;height:auto!important;display:block!important}
+    html body #battleHeaderInfo #mapName,html body .battle-info-field #mapName{font-size:11px!important;line-height:12px!important;white-space:normal!important;overflow-wrap:anywhere;max-height:36px!important;height:auto!important;display:block!important}
     body .battle-info-field:has(#mapName) small{display:none!important}
     body #battleContent .choice-card h3{padding-inline:5px!important}
   }`;
@@ -48,7 +47,7 @@
       { layout: "horizontal", animals: ["fox", "owl", "rabbit"], clues: [["fox", "left", "owl"], ["rabbit", "right", "owl"]] },
       { layout: "vertical", animals: ["deer", "otter", "hare"], clues: [["deer", "above", "otter"], ["hare", "below", "otter"]] },
       { layout: "horizontal", animals: ["owl", "bear", "mole"], clues: [["owl", "left", "bear"], ["mole", "right", "bear"]] },
-      { layout: "vertical", animals: ["rabbit", "fox", "deer"], clues: [["rabbit", "above", "fox"], ["deer", "below", "fox"]] },
+      { layout: "cross", animals: ["rabbit", "fox", "deer"], clues: [["rabbit", "above", "fox"], ["deer", "right", "fox"]] },
       { layout: "horizontal", animals: ["hare", "owl", "otter"], checkpoint: true, checkpointKey: "checkpoint5", clues: [["hare", "left", "owl"], ["otter", "right", "owl"]] },
     ] },
     { arc: 2, arcKey: "arc2Name", mechanicKey: "mechanicCross", stages: [
@@ -142,6 +141,11 @@
   gameFrame.dataset.wpStageTools = "";
   const start=$('startBtn');start.dataset.wpMainStartArt="";start.dataset.wpIcon="map";start.classList.add('wp-icon-leading');$('mainContent').querySelector('[data-wp-frame-copy]').append(start);
   const result=$('resultScreen');result.dataset.wpResultScreen="";
+  const resultNext = $('resultPrimaryBtn');
+  for (const [property, value] of Object.entries({
+    background: '#ffd166', color: '#172335', border: '2px solid #ffe39a',
+    'text-shadow': 'none', transition: 'none', animation: 'none', opacity: '1'
+  })) resultNext.style.setProperty(property, value, 'important');
   for(const [id,icon] of [['resultPrimaryBtn','next'],['resultMapBtn','map'],['resultReplayBtn','retry']]){const button=$(id);button.dataset.wpIcon=icon;button.classList.add('wp-icon-leading');}
   const sharedFrame = window.WeightPlayScreenFrame?.mount?.({
     root: gameFrame,
@@ -158,7 +162,7 @@
     throw new Error("Shared I9 screen frame unavailable");
   }
   const t = (key, vars = {}) => { const table = locales[state.locale] || locales.en || {}; let value = table[key] || locales.en?.[key] || key; Object.entries(vars).forEach(([name, replacement]) => { value = value.replaceAll(`{${name}}`, String(replacement)); }); return value; };
-  const track = (event, detail = {}) => { if(practiceRequested)return;window.dispatchEvent(new CustomEvent("weightplay:analytics", { detail: { game: "animal-constellation-keeper", game_version: "v24", interface_version: 10, event, ...detail } })); };
+  const track = (event, detail = {}) => { if(practiceRequested)return;const version=document.body.dataset;window.dispatchEvent(new CustomEvent("weightplay:analytics", { detail: { game: "animal-constellation-keeper", game_version: version.wpGameVersion, interface_version: Number(version.wpInterfaceVersion), event, ...detail } })); };
   const tone = (cue = "ui.click") => { return window.WeightPlayAudio?.play(cue); };
   window.WeightPlayAudio.preload(["feedback.hint", "game.checkpoint", "result.win"]);
 
@@ -197,7 +201,7 @@
   const saveProgress = () => { if(practiceRequested)return false;let attempted=false;try { const prior=readProgressStrict();if(prior===null)return false;state.completed=Math.max(state.completed,prior);attempted=true;localStorage.setItem(PROGRESS_KEY, String(state.completed)); const raw=localStorage.getItem(PROGRESS_KEY);if(raw!==null&&/^\d+$/.test(raw)&&Number(raw)>=state.map+1)return true; } catch (_) {} if(!attempted)return false;const confirmed=readProgressStrict();return confirmed!==null&&confirmed>=state.map+1; };
   const announce = (key, vars = {}, kind = "") => { const node = $("battleStatus"); node.textContent = t(key, vars); node.dataset.kind = kind;placePracticeBadge();stellar.enter(node); };
   const mirrorText=()=>mirrorCopy?.[state.locale]||mirrorCopy?.en;
-  const renderCheckCount=()=>{const full=t('checksLabel',{count:state.mapChecks}),short={es:'Intentos: {count}','pt-BR':'Tentativas: {count}',fr:'Essais : {count}',ar:'فحوص: {count}'};const node=$('checkCount');node.textContent=practiceEnabled&&short[state.locale]?short[state.locale].replace('{count}',String(state.mapChecks)):full;node.setAttribute('aria-label',full);};
+  const renderCheckCount=()=>{const full=t('checksLabel',{count:state.mapChecks}),short={es:'Intentos: {count}','pt-BR':'Tentativas: {count}',fr:'Essais : {count}',ar:'فحوص: {count}'};const node=$('checkCount');node.textContent=practiceEnabled&&short[state.locale]?short[state.locale].replace('{count}',String(state.mapChecks)):full;node.setAttribute('aria-label',full);let mobile=$("ckMobileChecks");if(!mobile){mobile=document.createElement("span");mobile.id="ckMobileChecks";}mobile.textContent=full;$("mapIntro").append(mobile);};
   const describeRelation = ([subject, relation, object]) => {const index=mirrorRelations?.indexOf(relation)??-1;if(practiceEnabled&&index>=0)return mirrorText()[4][index].replaceAll('{a}',t(subject)).replaceAll('{b}',t(object));return t(`relation${relation[0].toUpperCase()}${relation.slice(1)}`, { subject: t(subject), object: t(object) });};
   const lensButton=document.createElement('button');lensButton.type='button';lensButton.id='ckMirrorLens';lensButton.hidden=true;
   const lensHelp=document.createElement('p');lensHelp.id='ckMirrorLensHelp';lensHelp.hidden=true;document.querySelector('.rule-card').append(lensHelp);
@@ -297,7 +301,7 @@
   // Native clue buttons retain their position and focus across every selection/check.
   ["ruleOne", "ruleTwo"].forEach((id, index) => {
     const old = $(id); const button = document.createElement("button");
-    button.id = id; button.type = "button"; button.className = "ck-clue";
+    button.id = id; button.type = "button"; button.className = "ck-clue"; button.dataset.wpMetalButton = "";
     button.addEventListener("click", () => focusClue(index)); old.replaceWith(button);
   });
   const observatory = document.createElement("div"); observatory.className = "ck-observatory";
@@ -313,6 +317,13 @@
     mapLabel.setAttribute("aria-label", mapLabel.title);
     mapLabel.dir = "ltr";
     $("mapIntro").textContent = mirror?`${current.checkpoint?t('checkpoint')+' · ':''}${mirrorText()[0]}`:`${current.checkpoint ? `${t("checkpoint")}: ${t(current.checkpointKey)} — ` : ""}${t(current.layout === "cross" ? current.mechanicKey : current.introKey)}`;
+    const narrow=matchMedia("(max-width:600px) and (orientation:portrait)").matches;
+    const nameField=$("mapName").parentElement;
+    if(narrow){
+      nameField.style.setProperty("display","none","important");
+      const title=document.createElement("strong");title.className="ck-mobile-map-title";
+      title.textContent=mirror?mirrorText()[0]:t(current.nameKey);$("mapIntro").prepend(title);
+    }else{nameField.style.removeProperty("display");}
     if(mirror)placePracticeBadge();
     lensButton.hidden=!mirror;lensHelp.hidden=!mirror;if(mirror){lensLabel.textContent=mirrorText()[1];lensHelp.textContent=mirrorGuide[state.locale]||mirrorGuide.en;lensButton.setAttribute('aria-describedby','ckMirrorLensHelp');lensButton.disabled=Boolean(state.lensUsed)||!current.options.some(o=>!state.evaluations[o.id]&&!mirrorAssess(current,o).every(Boolean));}
     const evaluation = state.evaluations[state.selected];
@@ -369,6 +380,9 @@
     $("clearBtn").disabled = !state.selected || Boolean(teaching?.active);refreshTeaching();
     battleRoot.style.setProperty("--arc-hue", String(175 + current.arc * 21));
   };
+  matchMedia("(max-width:600px) and (orientation:portrait)").addEventListener("change", () => {
+    if (state.screen === "battle") renderBattle();
+  });
   const resultSaveWarning={"en":"Progress could not be saved. Restore storage and replay this map.","zh-Hant":"\u9032\u5ea6\u7121\u6cd5\u5132\u5b58\u3002\u8acb\u6062\u5fa9\u5132\u5b58\u529f\u80fd\u4e26\u91cd\u73a9\u9019\u5f35\u5730\u5716\u3002","zh-Hans":"\u8fdb\u5ea6\u65e0\u6cd5\u4fdd\u5b58\u3002\u8bf7\u6062\u590d\u5b58\u50a8\u529f\u80fd\u5e76\u91cd\u73a9\u8fd9\u5f20\u5730\u56fe\u3002","ja":"\u9032\u884c\u72b6\u6cc1\u3092\u4fdd\u5b58\u3067\u304d\u307e\u305b\u3093\u3067\u3057\u305f\u3002\u4fdd\u5b58\u6a5f\u80fd\u3092\u5fa9\u65e7\u3057\u3066\u3001\u3053\u306e\u30de\u30c3\u30d7\u3092\u3082\u3046\u4e00\u5ea6\u30d7\u30ec\u30a4\u3057\u3066\u304f\u3060\u3055\u3044\u3002","ko":"\uc9c4\ud589 \uc0c1\ud669\uc744 \uc800\uc7a5\ud558\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4. \uc800\uc7a5 \uae30\ub2a5\uc744 \ubcf5\uad6c\ud55c \ud6c4 \uc774 \uc9c0\ub3c4\ub97c \ub2e4\uc2dc \ud50c\ub808\uc774\ud558\uc138\uc694.","es":"No se pudo guardar el progreso. Restablece el almacenamiento y vuelve a jugar este mapa.","pt-BR":"N\u00e3o foi poss\u00edvel salvar o progresso. Restaure o armazenamento e jogue este mapa novamente.","fr":"Impossible d\u2019enregistrer la progression. R\u00e9tablissez le stockage et rejouez cette carte.","de":"Der Fortschritt konnte nicht gespeichert werden. Stelle den Speicher wieder her und spiele diese Karte erneut.","it":"Impossibile salvare i progressi. Ripristina l\u2019archiviazione e rigioca questa mappa.","ru":"\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0441\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c \u043f\u0440\u043e\u0433\u0440\u0435\u0441\u0441. \u0412\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u0435 \u0445\u0440\u0430\u043d\u0438\u043b\u0438\u0449\u0435 \u0438 \u043f\u0440\u043e\u0439\u0434\u0438\u0442\u0435 \u044d\u0442\u0443 \u043a\u0430\u0440\u0442\u0443 \u0441\u043d\u043e\u0432\u0430.","hi":"\u092a\u094d\u0930\u0917\u0924\u093f \u0938\u0939\u0947\u091c\u0940 \u0928\u0939\u0940\u0902 \u091c\u093e \u0938\u0915\u0940\u0964 \u0938\u0902\u0917\u094d\u0930\u0939\u0923 \u092c\u0939\u093e\u0932 \u0915\u0930\u0947\u0902 \u0914\u0930 \u092f\u0939 \u092e\u093e\u0928\u091a\u093f\u0924\u094d\u0930 \u092b\u093f\u0930 \u0916\u0947\u0932\u0947\u0902\u0964","ar":"\u062a\u0639\u0630\u0651\u0631 \u062d\u0641\u0638 \u0627\u0644\u062a\u0642\u062f\u0645. \u0627\u0633\u062a\u0639\u062f \u0627\u0644\u062a\u062e\u0632\u064a\u0646 \u0648\u0623\u0639\u062f \u0644\u0639\u0628 \u0647\u0630\u0647 \u0627\u0644\u062e\u0631\u064a\u0637\u0629."};
   const renderResult = () => {
     const complete = state.map === maps.length - 1;
@@ -383,7 +397,7 @@
     const rating = document.createElement("p"); rating.className = "ck-rating";
     rating.textContent = "★".repeat(stars) + "☆".repeat(3 - stars); rating.setAttribute("aria-label", t("starsEarned", { count: stars }));
     const detail = document.createElement("p"); detail.className = "ck-result-detail";
-    detail.textContent = `${current.checkpoint ? `${t("checkpoint")}: ${t(current.checkpointKey)} · ` : ""}${t(state.mapChecks === 1 ? "perfectRead" : "skyRestored")} · ${t("checksLabel", { count: state.mapChecks })}`;
+    detail.textContent = `${current.checkpoint ? `${t("checkpoint")}: ${t(current.checkpointKey)} · ` : ""}${t(state.mapChecks === 1 ? "perfectRead" : "skyRestored")} · ${t("checksLabel", { count: state.mapChecks })}${state.mapChecks > 1 ? ` · ★★★ ${t("perfectRead")} (${t("checksLabel", { count: 1 })})` : ""}`;
     if(practiceEnabled){detail.textContent=`${t('checksLabel',{count:state.mapChecks})}${state.lensUsed?' · '+mirrorText()[2]:''}`;$("resultText").textContent="";}
     const progress = document.createElement("div"); progress.className = "ck-progress";
     progress.hidden=practiceEnabled;progress.setAttribute("role", "progressbar"); progress.setAttribute("aria-label", t("maps")); progress.setAttribute("aria-valuemin", "0"); progress.setAttribute("aria-valuemax", String(maps.length)); progress.setAttribute("aria-valuenow", String(state.completed));

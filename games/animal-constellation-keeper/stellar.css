@@ -148,6 +148,31 @@ html[data-wp-shared-interface] body[data-wp-game-id="animal-constellation-keeper
 }
 #resultScreen .result-card > span { display: none; }
 #resultScreen .result-actions { width: 100%; margin-top: 18px; }
+#resultScreen #resultPrimaryBtn:not(:disabled) {
+  background:#f8cc62!important; color:#182538!important; border-color:#ffdf91!important;
+  text-shadow:none!important;
+}
+#resultScreen #resultPrimaryBtn:focus-visible { outline:3px solid #fff1ba!important; outline-offset:2px; }
+@media (max-width:600px) and (orientation:portrait) {
+  .ck-mobile-map-title { display:block; color:#f4d681; font-size:15px; line-height:1.25; margin-bottom:3px; }
+  html body[data-wp-game-id="animal-constellation-keeper"] #battleHeader #battleHeaderInfo {
+    min-width:0!important; flex:1 1 auto!important;
+  }
+  html body[data-wp-game-id="animal-constellation-keeper"] #battleHeaderInfo [data-wp-frame-group] {
+    display:grid!important; grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:center!important; gap:4px!important; width:100%!important; min-width:0!important;
+  }
+  html body[data-wp-game-id="animal-constellation-keeper"] #battleHeaderInfo [data-wp-frame-stat]:has(#mapName) {
+    display:flex!important; min-width:0!important; width:auto!important; max-width:none!important;
+    overflow:visible!important; padding:0!important;
+  }
+  #ckMobileChecks { display:inline-block; margin-inline-start:8px; color:#f4d681; }
+  html body[data-wp-game-id="animal-constellation-keeper"] #battleHeaderInfo #mapName {
+    font-size:11px!important; line-height:12px!important; white-space:normal!important;
+    overflow-wrap:anywhere!important; max-height:none!important; height:auto!important;
+  }
+}
+@media (min-width:601px), (orientation:landscape) { #ckMobileChecks { display:none; } }
 #resultScreen h2 { font-size: 23px; margin: 15px 0 6px; }
 #resultScreen #resultText { font-size: 13px; color: #abc4de; }
 @media (hover:hover) {
@@ -189,4 +214,24 @@ html[data-wp-shared-interface] body[data-wp-game-id="animal-constellation-keeper
 @media (prefers-reduced-motion:reduce) {
   .ck-clue, .constellation-choice, .ck-link, .ck-animal { transition-duration: .01ms !important; }
   .ck-particle { display: none; }
+}
+
+body[data-wp-game-id="animal-constellation-keeper"] .constellation-choice .ck-animal {
+  width: clamp(28px, 8.5vw, 42px); height: clamp(28px, 8.5vw, 42px);
+}
+.constellation-choice[data-state="selected"] .star-board {
+  animation: ck-selection-trace 280ms ease-out;
+  outline: 2px solid #efc665; outline-offset: -2px;
+}
+@keyframes ck-selection-trace {
+  from { filter: brightness(1.55); }
+  to { filter: brightness(1); }
+}
+@media (orientation: landscape) and (max-height: 590px) {
+  body[data-wp-game-id="animal-constellation-keeper"] .constellation-choice .ck-animal {
+    width: 28px; height: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .constellation-choice[data-state="selected"] .star-board { animation: none; }
 }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "gameId": "animal-crownfall",
   "audience": "general",
-  "interfaceVersion": 10,
+  "interfaceVersion": 11,
   "flow": "main-stage-battle",
   "stage": {
     "enabled": true,

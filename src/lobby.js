@@ -526,6 +526,7 @@ let activeAvailability = "all";
 let activeSearch = "";
 let searchComposing = false;
 let lastReportedSearch = "";
+let pendingSearchReport = null;
 let searchReportTimer = 0;
 let hallSearchDisplay;
 let toastTimer = null;
@@ -3249,18 +3250,21 @@ function applyFilter({ historyMode = "replace" } = {}) {
 
   // Report only settled results and keep the query in the browser.
   window.clearTimeout(searchReportTimer);
+  pendingSearchReport = null;
   if (!activeSearch) lastReportedSearch = "";
-  else if (!isKidsLobby && !searchComposing && window.WonderAnalytics?.hasGoogleAnalytics?.()) {
+  else if (!isKidsLobby && window.WonderAnalytics?.hasGoogleAnalytics?.()) {
     const signature = JSON.stringify([activeSearch, currentDiscoveryState(), visibleCount, i18n.locale()]);
     if (signature !== lastReportedSearch) {
       const result_bucket = visibleCount === 0 ? "zero" : visibleCount <= 5 ? "one_to_five"
         : visibleCount <= 20 ? "six_to_twenty" : "over_twenty";
       const locale = i18n.locale();
-      searchReportTimer = window.setTimeout(() => {
+      pendingSearchReport = () => {
+        pendingSearchReport = null;
         if (!window.WonderAnalytics?.hasGoogleAnalytics?.()) return;
         lastReportedSearch = signature;
         window.WonderAnalytics.track("lobby_search_result", { result_bucket, locale });
-      }, 400);
+      };
+      if (!searchComposing) schedulePendingSearchReport();
     }
   }
 
@@ -3652,6 +3656,11 @@ availabilityButtons.forEach((button) => {
   });
 });
 
+function schedulePendingSearchReport() {
+  window.clearTimeout(searchReportTimer);
+  searchReportTimer = window.setTimeout(pendingSearchReport, 400);
+}
+
 function commitLobbySearch() {
   const next = normalizeSearch(gameSearch.value);
   if (next === activeSearch) return;
@@ -3665,7 +3674,10 @@ gameSearch?.addEventListener("compositionstart", () => {
 });
 gameSearch?.addEventListener("compositionend", () => {
   searchComposing = false;
-  commitLobbySearch();
+  // Cancelling composition can leave the query unchanged, without a new input.
+  if (pendingSearchReport && normalizeSearch(gameSearch.value) === activeSearch) {
+    schedulePendingSearchReport();
+  } else commitLobbySearch();
 });
 gameSearch?.addEventListener("input", event => {
   if (!searchComposing && !event.isComposing) commitLobbySearch();
@@ -3907,7 +3919,7 @@ setupLobbyScenery();
 loadGameStats();
 if (!document.querySelector('[data-wp-game-entry-loader-bootstrap="true"]')) {
   const entryLoaderScript = document.createElement("script");
-  entryLoaderScript.src = "/src/game-entry-loader.js?v=20261118-discovery-return1&wp-media=f97924981cc2d325";
+  entryLoaderScript.src = "/src/game-entry-loader.js?v=20261226-entry-3ce50d20b8a8&wp-media=f97924981cc2d325";
   entryLoaderScript.dataset.wpGameEntryLoaderBootstrap = "true";
   document.head.append(entryLoaderScript);
 }
