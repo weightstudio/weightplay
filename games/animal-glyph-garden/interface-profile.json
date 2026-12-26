@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "gameId": "animal-glyph-garden",
-  "interfaceVersion": "9",
+  "interfaceVersion": "11",
   "audience": "general",
   "flow": "MAIN_STAGE_BATTLE",
   "stage": { "enabled": true, "leftWorkspace": "collection", "rightWorkspace": "themes" },

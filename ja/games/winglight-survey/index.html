@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=0c1e34ba851b21d0`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=e54afea40c547370`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -237,7 +237,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <meta name="twitter:image" content="https://weightplay.com/games/winglight-survey/art/cover.webp?wp-media=105037b59fd38b44">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"翼を追う撮影隊","url":"https://weightplay.com/ja/games/winglight-survey/","image":"https://weightplay.com/games/winglight-survey/art/cover.webp?wp-media=105037b59fd38b44","description":"鳥に並んで飛び、翼を広げた瞬間を撮ろう。風を読み、見通しのよい場面にフィルムを残そう。","inLanguage":"ja","genre":["アクションゲーム","飛行撮影アクション"],"gamePlatform":"Web browser","applicationCategory":"GameApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"WeightStudio","url":"https://weightplay.com/"},"audience":{"@type":"PeopleAudience","audienceType":"General players"}},{"@type":"FAQPage","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"枝や逆光で撮れないときは？","acceptedAnswer":{"@type":"Answer","text":"高度を変えて枝を避けましょう。第2章では逆光時にフィルターを使うか、光が弱まるのを待ちます。"}},{"@type":"Question","name":"進行は保存されますか？","acceptedAnswer":{"@type":"Answer","text":"はい。このブラウザーにフライト、星、装備を保存します。"}},{"@type":"Question","name":"ダイヤを使う必要がありますか？","acceptedAnswer":{"@type":"Answer","text":"全60フライトを無料でクリアできます。ダイヤは翼の恒久カラーに使えます。"}}]}]}</script>
 <!-- winglight-survey-meta:end -->
-<script src="/src/game-title-registry.js?wp-media=e14b1522ee13740e" data-wp-game-title-registry></script>
+<script src="/src/game-title-registry.js?wp-media=21bebc6dfe54ca6f" data-wp-game-title-registry></script>
 <link rel="stylesheet" href="/src/game-page-info.css?v=i10-493baf5f681a&wp-media=2f8bc5fe09056fe6" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/stage-selector-standard.css?wp-media=feada70a1a9f2a59" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/battle-canvas-standard.css?wp-media=6bd8d284694a2c35" data-wp-entry-required="">
@@ -248,18 +248,18 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <link rel="stylesheet" href="/src/tutorial.css?v=20261107-action-guide-v1&wp-media=29f5bae8c10b8e32" data-wp-entry-required="">
 <link rel="stylesheet" href="/games/winglight-survey/style.css?v=i10-bf1de001ef4b&amp;wp-build=159d739078418a25&wp-media=77e46472882f4512" data-wp-entry-required="">
 <script src="/src/game-layout-config.js?wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
-<script src="/src/weightplay-audio.js?wp-media=2e22c84cc6b1ae77" data-wp-entry-required></script>
-<script src="/src/site-config.js?wp-media=f97924981cc2d325" data-wp-entry-required></script>
+<script src="/src/weightplay-audio.js?wp-media=2033fc78a4e80aa1" data-wp-entry-required></script>
+<script src="/src/site-config.js?wp-media=921e0dc6e47d5aa4" data-wp-entry-required></script>
 <script src="/src/i18n.js?wp-media=ced087f05b8da8bc"></script>
 <script src="/src/wallet.js?wp-media=12395c7791872b91"></script>
-<script src="/src/weightplay-castle.js?wp-media=daa977d1909e7902" data-weightplay-castle-runtime></script>
-<script src="/src/analytics.js?wp-media=23236b0c8c25f06b"></script>
+<script src="/src/weightplay-castle.js?wp-media=b72ac0f830a7439f" data-weightplay-castle-runtime></script>
+<script src="/src/analytics.js?wp-media=94655bb36893ed78"></script>
 <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=27eecb53e3c92a3d"></script>
 <script defer src="/src/game-official-name.js?v=20260908-approved-game-names1-search20&wp-media=3ef36a4903118daa"></script>
   <script src="/src/i18n-ja.js?v=20260719-ja1&wp-media=a912aae3bcbffe60"></script>
 <meta name="weightplay-game-version" content="v4"><meta name="weightplay-interface-version" content="10">
 </head>
-<body class="wp-frame-main-active" data-wp-game-version="v5" data-wp-interface-version="10"  data-game-id="winglight-survey" data-wp-game-id="winglight-survey" data-wp-audience="general" data-screen="main" data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="翼を追う撮影隊" data-state="loading" data-error-title="ゲームを読み込めませんでした" data-error-message="一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">翼を追う撮影隊を読み込み中…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="翼を追う撮影隊を読み込み中…" aria-valuetext="翼を追う撮影隊を読み込み中…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">再試行</button><a class="wp-game-entry-loader-button" href="/ja/">ロビーに戻る</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。 <a href="/ja/">ロビーに戻る</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=f97924981cc2d325" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+<body class="wp-frame-main-active" data-wp-game-version="v5" data-wp-interface-version="10"  data-game-id="winglight-survey" data-wp-game-id="winglight-survey" data-wp-audience="general" data-screen="main" data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="翼を追う撮影隊" data-state="loading" data-error-title="ゲームを読み込めませんでした" data-error-message="一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">翼を追う撮影隊を読み込み中…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="翼を追う撮影隊を読み込み中…" aria-valuetext="翼を追う撮影隊を読み込み中…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">再試行</button><a class="wp-game-entry-loader-button" href="/ja/">ロビーに戻る</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。 <a href="/ja/">ロビーに戻る</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=921e0dc6e47d5aa4" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
 <div id="gameFrame" data-wp-stage-tools data-wp-frame-root data-wp-entry-root="" data-wp-frame="2">
   <div id="mainGroup" class="wp-frame-main-flow">
     <section id="mainScreen" data-wp-frame-scene="main">
@@ -361,7 +361,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
 <script src="/src/game-play-ui.js?v=i10-acaa4652983e&wp-media=f5f773e2e7f9cda4" data-wp-entry-required=""></script>
 <script src="/src/battle-canvas-standard.js?wp-media=1c26d15110084f05" data-wp-entry-required=""></script>
-<script src="/src/game-screen-frame.js?v=i10-19ecd7a11c8c-search20-geo-access-retained&wp-media=f97924981cc2d325" data-wp-entry-required=""></script>
+<script src="/src/game-screen-frame.js?v=i10-19ecd7a11c8c-search20-geo-access-retained&wp-media=921e0dc6e47d5aa4" data-wp-entry-required=""></script>
 <script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>
 <script type="module" src="/games/winglight-survey/game.mjs?v=i10-b4457a42c710&amp;wp-build=a106f2d57b225f57&wp-media=62f2e0db868ea71c" data-wp-entry-required=""></script>
 </body>

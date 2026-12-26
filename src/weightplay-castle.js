@@ -1,7 +1,7 @@
-// BEGIN generated from src/lobby-data.js?wp-media=f76c9dce60d25340 audiences.tabletopGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=2316207540cde603
+// BEGIN generated from src/lobby-data.js?wp-media=f495dc3ce8177b1f audiences.tabletopGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=60f47239aea8cf0c
 if (!window.__weightPlayTabletopGameIds) window.__weightPlayTabletopGameIds = new Set(["klondike-solitaire","spider-solitaire","freecell-solitaire","pyramid-solitaire","tripeaks-solitaire","golf-solitaire","yukon-solitaire","hearts","spades","gin-rummy","crazy-eights","cribbage","go-fish","war","speed","old-maid","casino","checkers","tic-tac-toe","peg-solitaire","reversi","four-in-a-row","chess","mahjong-solitaire","hearthloop","perchweave","harbor-stacks"]);
 // END generated tabletop classification
-// BEGIN generated from src/lobby-data.js?wp-media=f76c9dce60d25340 audiences.castleBlockRewardExcludedGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=2316207540cde603
+// BEGIN generated from src/lobby-data.js?wp-media=f495dc3ce8177b1f audiences.castleBlockRewardExcludedGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=60f47239aea8cf0c
 if (!window.__weightPlayCastleBlockRewardExcludedGameIds) window.__weightPlayCastleBlockRewardExcludedGameIds = new Set(["animal-crownfall"]);
 // END generated Castle Block reward exclusions
 (function(){

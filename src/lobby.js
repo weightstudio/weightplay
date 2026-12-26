@@ -11,7 +11,7 @@ const firstPersonTag = "First Person";
 const searchableGenreIds = [...gameGenres.genreIds, firstPersonTag];
 const officialGameTitles = window.WEIGHTPLAY_GAME_TITLES || {};
 // BEGIN GENERATED METEOR ACTIVITY ENTRY
-// Updated by scripts/build-meteor-barrage-locales.mjs?wp-media=9faa22ca9f3f510b from activity-owned copy.
+// Updated by scripts/build-meteor-barrage-locales.mjs?wp-media=90573849be88e9be from activity-owned copy.
 const meteorActivityCopy = {
   "en": {
     "title": "Meteor Barrage",
@@ -3091,6 +3091,7 @@ function catalogSearchText(game) {
       ...(game.categories || []).map(categoryText), ...(game.categories || []),
       ...(game.skills || []).map(skillText), ...(game.skills || []),
       ...(Array.isArray(game.searchAliases) ? game.searchAliases : []),
+      ...(initialLobbyData.previousTitles?.[game.id] || []),
     ].join(" ")));
   }
   return catalogSearchIndex.get(game.id);
@@ -3919,7 +3920,7 @@ setupLobbyScenery();
 loadGameStats();
 if (!document.querySelector('[data-wp-game-entry-loader-bootstrap="true"]')) {
   const entryLoaderScript = document.createElement("script");
-  entryLoaderScript.src = "/src/game-entry-loader.js?v=20261226-entry-3ce50d20b8a8&wp-media=f97924981cc2d325";
+  entryLoaderScript.src = "/src/game-entry-loader.js?v=20261226-entry-3ce50d20b8a8&wp-media=921e0dc6e47d5aa4";
   entryLoaderScript.dataset.wpGameEntryLoaderBootstrap = "true";
   document.head.append(entryLoaderScript);
 }

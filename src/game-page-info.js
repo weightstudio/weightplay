@@ -3896,7 +3896,7 @@
     "animal-habitat-mahjong": "animal-habitat-mahjong-cover.webp",
     "animal-hidden-safari": "animal-hidden-safari-cover.webp",
     "animal-crystal-survivor": "animal-crystal-survivor-otter-cover-v26.webp",
-    "animal-guard-yard": "interface7-redrawn/animal-guard-yard.webp?wp-media=ceebd4c8aef80cd6",
+    "animal-guard-yard": "interface7-redrawn/animal-guard-yard.webp?wp-media=7449b484588fd96a",
     "animal-quiz": "quiz-cover.webp",
     "zoo-helper-day": "zoo-helper-day-cover.webp",
     "shape-train": "shape-train-cover.webp",
@@ -3907,9 +3907,9 @@
     "animal-orb-fortress": "animal-orb-fortress-cover-block-v1.webp",
     "animal-auto-squad": "animal-auto-squad-cover-block-v2.webp",
     "beast-tactician": "beast-tactician-cover.webp",
-    "animal-prism-battalion": "animal-prism-battalion/cover.webp?wp-media=ceebd4c8aef80cd6",
-    "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=ceebd4c8aef80cd6",
-    "animal-cratebound": "animal-cratebound/cover.webp?wp-media=ceebd4c8aef80cd6",
+    "animal-prism-battalion": "animal-prism-battalion/cover.webp?wp-media=7449b484588fd96a",
+    "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=7449b484588fd96a",
+    "animal-cratebound": "animal-cratebound/cover.webp?wp-media=7449b484588fd96a",
     "animal-bamboo-pipes": "animal-bamboo-pipes-cover.webp",
     "shadow-wolf": "shadow-wolf-cover.webp",
   };
@@ -6513,9 +6513,9 @@
     if (ready()) return Promise.resolve(true);
     if (relatedRegistryLoadPromise) return relatedRegistryLoadPromise;
     relatedRegistryLoadPromise = Promise.all([
-      ["WEIGHTPLAY_PUBLIC_GAME_CATALOG", "public-game-catalog.js?wp-media=a8b5d2a1725f5f61", "data-wp-public-game-catalog"],
-      ["WEIGHTPLAY_GAME_TITLES", "game-title-registry.js?wp-media=e14b1522ee13740e", "data-wp-game-title-registry"],
-      ["WEIGHTPLAY_INTERFACE7_POSTERS", "interface7-poster-registry.js?wp-media=0fda6fa63452cdcc", "data-wp-interface7-poster-registry"],
+      ["WEIGHTPLAY_PUBLIC_GAME_CATALOG", "public-game-catalog.js?wp-media=29c7cee156f104fe", "data-wp-public-game-catalog"],
+      ["WEIGHTPLAY_GAME_TITLES", "game-title-registry.js?wp-media=21bebc6dfe54ca6f", "data-wp-game-title-registry"],
+      ["WEIGHTPLAY_INTERFACE7_POSTERS", "interface7-poster-registry.js?wp-media=08e688e9d26df8d6", "data-wp-interface7-poster-registry"],
     ].map(([globalName, filename, dataAttribute]) => {
       if (window[globalName]) return Promise.resolve(true);
       return new Promise((resolve) => {
@@ -6873,8 +6873,8 @@
     genre: ["Strategy", "Spatial Inventory", "Roguelite", "Animal"],
     relatedIds: ["animal-rift-salvage", "animal-cratebound", "animal-bamboo-pipes"],
     relatedCoverMap: {
-      "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=ceebd4c8aef80cd6",
-      "animal-cratebound": "animal-cratebound/cover.webp?wp-media=ceebd4c8aef80cd6",
+      "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=7449b484588fd96a",
+      "animal-cratebound": "animal-cratebound/cover.webp?wp-media=7449b484588fd96a",
       "animal-bamboo-pipes": "animal-bamboo-pipes-cover.webp",
     },
     skills: ["Planning", "Spatial Reasoning", "Adaptation"],

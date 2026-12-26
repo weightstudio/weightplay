@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=6f9e9713c91ed340`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=38ace1fff737c375`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -217,7 +217,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <meta name="twitter:image" content="https://weightplay.com/games/cloudbreak-patrol/assets/cover.webp?wp-media=d2701233d55301e8">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"云隙空战","url":"https://weightplay.com/zh-cn/games/cloudbreak-patrol/","description":"操舵穿过云隙，用光脉冲打退风翼，护送货艇抵达。","image":"https://weightplay.com/games/cloudbreak-patrol/assets/cover.webp?wp-media=d2701233d55301e8","inLanguage":"zh-Hans","genre":["动作游戏","飞行射击"],"gamePlatform":"Web browser","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"WeightStudio","url":"https://weightplay.com"},"audience":{"@type":"PeopleAudience","audienceType":"General players"}},{"@type":"FAQPage","inLanguage":"zh-Hans","mainEntity":[{"@type":"Question","name":"瞄准圈为什么消失？","acceptedAnswer":{"@type":"Answer","text":"云挡住了视线。离开遮蔽或沿云边飞，就能再次瞄准。"}},{"@type":"Question","name":"如何获得更好的机翼？","acceptedAnswer":{"@type":"Answer","text":"完成第 5、20、40 航后，在机库装上解锁的机翼。"}}]}]}</script>
 <!-- cloudbreak-meta:end -->
-  <link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-2c486c976503&wp-media=6d9e5d0945123bd6" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-88aea3692c0b&wp-media=6d9e5d0945123bd6" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-page-info.css?wp-media=2f8bc5fe09056fe6" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-play-ui.css?wp-media=37547031fe461095" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-ui-theme.css?wp-media=fcf833e9b1c24851" data-wp-entry-required="">
@@ -225,18 +225,18 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <link rel="stylesheet" href="/src/game-ui-icons.css?wp-media=08578acea34db389" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/tutorial.css?wp-media=29f5bae8c10b8e32" data-wp-entry-required="">
   <link rel="stylesheet" href="/games/cloudbreak-patrol/style.css?v=17da36af678e&amp;wp-build=166796ff4a3f8acc&wp-media=faa178d54c90e789" data-wp-entry-required="">
-  <script src="/src/game-title-registry.js?wp-media=e14b1522ee13740e" data-wp-game-title-registry></script>
+  <script src="/src/game-title-registry.js?wp-media=21bebc6dfe54ca6f" data-wp-game-title-registry></script>
   <script src="/src/game-layout-config.js?wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
-  <script src="/src/weightplay-audio.js?wp-media=2e22c84cc6b1ae77" data-wp-entry-required></script>
+  <script src="/src/weightplay-audio.js?wp-media=2033fc78a4e80aa1" data-wp-entry-required></script>
   <script src="/src/game-official-name.js?v=20261111-search20&wp-media=3ef36a4903118daa"></script>
-  <script src="/src/site-config.js?wp-media=f97924981cc2d325" data-wp-entry-required></script>
+  <script src="/src/site-config.js?wp-media=921e0dc6e47d5aa4" data-wp-entry-required></script>
   <script src="/src/i18n.js?v=20261111-search20-authored-meta&wp-media=ced087f05b8da8bc" data-wp-entry-required></script>
   <script src="/src/wallet.js?wp-media=12395c7791872b91" data-wp-entry-required></script>
-  <script src="/src/weightplay-castle.js?wp-media=daa977d1909e7902" data-wp-entry-required></script>
-  <script src="/src/analytics.js?wp-media=23236b0c8c25f06b"></script>
+  <script src="/src/weightplay-castle.js?wp-media=b72ac0f830a7439f" data-wp-entry-required></script>
+  <script src="/src/analytics.js?wp-media=94655bb36893ed78"></script>
   <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=27eecb53e3c92a3d"></script>
 </head>
-<body class="wp-frame-main-active" data-screen="main" data-game-id="cloudbreak-patrol" data-wp-game-id="cloudbreak-patrol" data-wp-game-version="v3" data-wp-interface-version="11" data-wp-audience="general" data-wp-frame-initial="main"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="云隙空战" data-state="loading" data-error-title="游戏载入失败" data-error-message="部分游戏资源无法载入。请重试或返回大厅。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">正在载入云隙空战…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="正在载入云隙空战…" aria-valuetext="正在载入云隙空战…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">重试</button><a class="wp-game-entry-loader-button" href="/zh-cn/">返回大厅</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>部分游戏资源无法载入。请重试或返回大厅。 <a href="/zh-cn/">返回大厅</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=f97924981cc2d325" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+<body class="wp-frame-main-active" data-screen="main" data-game-id="cloudbreak-patrol" data-wp-game-id="cloudbreak-patrol" data-wp-game-version="v3" data-wp-interface-version="11" data-wp-audience="general" data-wp-frame-initial="main"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="云隙空战" data-state="loading" data-error-title="游戏载入失败" data-error-message="部分游戏资源无法载入。请重试或返回大厅。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">正在载入云隙空战…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="正在载入云隙空战…" aria-valuetext="正在载入云隙空战…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">重试</button><a class="wp-game-entry-loader-button" href="/zh-cn/">返回大厅</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>部分游戏资源无法载入。请重试或返回大厅。 <a href="/zh-cn/">返回大厅</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=921e0dc6e47d5aa4" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
   <div id="gameFrame" data-wp-frame-root data-wp-stage-tools data-wp-entry-root="" data-wp-frame="2">
     <div id="mainGroup">
       <section id="mainScreen" data-wp-frame-scene="main">
@@ -317,7 +317,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
   <script src="/src/game-play-ui.js?wp-media=f5f773e2e7f9cda4" data-wp-entry-required=""></script>
   <script src="/src/battle-canvas-standard.js?wp-media=1c26d15110084f05" data-wp-entry-required=""></script>
-  <script src="/src/game-screen-frame.js?v=entry-initial-19ecd7a11c8c-search20-geo-access-retained&wp-media=f97924981cc2d325" data-wp-entry-required=""></script>
+  <script src="/src/game-screen-frame.js?v=entry-initial-19ecd7a11c8c-search20-geo-access-retained&wp-media=921e0dc6e47d5aa4" data-wp-entry-required=""></script>
   <script src="/src/tutorial.js?wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>
   <script type="module" src="/games/cloudbreak-patrol/game.mjs?v=entry-initial-6a045188f5c9&amp;wp-build=b862166fded0f12c&wp-media=8497f04e72d491a2" data-wp-entry-required=""></script>
 </body>

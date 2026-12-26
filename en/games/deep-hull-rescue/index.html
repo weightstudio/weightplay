@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=936744be18c06254`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=0c311ffd3d1cf0f4`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -219,7 +219,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <meta name="twitter:image" content="https://weightplay.com/games/deep-hull-rescue/assets/cover.webp?wp-media=9a42934ad301999a">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Deep Hull Rescue","url":"https://weightplay.com/en/games/deep-hull-rescue/","description":"Assign your crew to seal leaks, repel reef beasts and tow stranded rescue pods to safety.","image":"https://weightplay.com/games/deep-hull-rescue/assets/cover.webp?wp-media=9a42934ad301999a","inLanguage":"en","genre":["Strategy Game","Simulation Game","Submarine strategy"],"gamePlatform":"Web browser","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"WeightStudio","url":"https://weightplay.com"},"audience":{"@type":"PeopleAudience","audienceType":"General players"}},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"When should I close a door?","acceptedAnswer":{"@type":"Answer","text":"Close a door to stop water spreading into a compartment you still need. Open it if you want water to flow toward the pump."}},{"@type":"Question","name":"Can I clear every mission with the standard submarine?","acceptedAnswer":{"@type":"Answer","text":"Yes. Earn optional equipment by completing missions, then try it on an earlier route from the mission map."}}]}]}</script>
 <!-- rescue-meta:end -->
-  <link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-2c486c976503&wp-media=6d9e5d0945123bd6" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-88aea3692c0b&wp-media=6d9e5d0945123bd6" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-page-info.css?wp-media=2f8bc5fe09056fe6" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-play-ui.css?wp-media=37547031fe461095" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-ui-theme.css?wp-media=fcf833e9b1c24851" data-wp-entry-required="">
@@ -227,18 +227,18 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <link rel="stylesheet" href="/src/game-ui-icons.css?wp-media=08578acea34db389" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/tutorial.css?wp-media=29f5bae8c10b8e32" data-wp-entry-required="">
   <link rel="stylesheet" href="/games/deep-hull-rescue/style.css?v=3&amp;wp-build=6b28d258d5bafb0c&wp-media=05175eb32f2663a3" data-wp-entry-required="">
-  <script src="/src/game-title-registry.js?wp-media=e14b1522ee13740e" data-wp-game-title-registry></script>
+  <script src="/src/game-title-registry.js?wp-media=21bebc6dfe54ca6f" data-wp-game-title-registry></script>
   <script src="/src/game-layout-config.js?wp-media=5caf3447ccfc144e" data-wp-entry-required=""></script>
-  <script src="/src/weightplay-audio.js?wp-media=2e22c84cc6b1ae77" data-wp-entry-required></script>
+  <script src="/src/weightplay-audio.js?wp-media=2033fc78a4e80aa1" data-wp-entry-required></script>
   <script src="/src/game-official-name.js?v=20261111-search20&wp-media=3ef36a4903118daa"></script>
-  <script src="/src/site-config.js?wp-media=f97924981cc2d325" data-wp-entry-required></script>
+  <script src="/src/site-config.js?wp-media=921e0dc6e47d5aa4" data-wp-entry-required></script>
   <script src="/src/i18n.js?wp-media=ced087f05b8da8bc" data-wp-entry-required></script>
   <script src="/src/wallet.js?wp-media=12395c7791872b91" data-wp-entry-required></script>
-  <script src="/src/weightplay-castle.js?wp-media=daa977d1909e7902" data-wp-entry-required></script>
-  <script src="/src/analytics.js?wp-media=23236b0c8c25f06b"></script>
+  <script src="/src/weightplay-castle.js?wp-media=b72ac0f830a7439f" data-wp-entry-required></script>
+  <script src="/src/analytics.js?wp-media=94655bb36893ed78"></script>
   <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=27eecb53e3c92a3d"></script>
 </head>
-<body class="wp-frame-main-active" data-screen="main" data-game-id="deep-hull-rescue" data-wp-game-id="deep-hull-rescue" data-wp-game-version="v3" data-wp-interface-version="11" data-wp-audience="general" data-wp-frame-initial="main"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Deep Hull Rescue" data-state="loading" data-error-title="Game could not be loaded" data-error-message="Some game resources could not be loaded. Retry or return to the lobby." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Loading Deep Hull Rescue…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Loading Deep Hull Rescue…" aria-valuetext="Loading Deep Hull Rescue…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Retry</button><a class="wp-game-entry-loader-button" href="/en/">Back to lobby</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>Some game resources could not be loaded. Retry or return to the lobby. <a href="/en/">Back to lobby</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=f97924981cc2d325" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+<body class="wp-frame-main-active" data-screen="main" data-game-id="deep-hull-rescue" data-wp-game-id="deep-hull-rescue" data-wp-game-version="v3" data-wp-interface-version="11" data-wp-audience="general" data-wp-frame-initial="main"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Deep Hull Rescue" data-state="loading" data-error-title="Game could not be loaded" data-error-message="Some game resources could not be loaded. Retry or return to the lobby." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Loading Deep Hull Rescue…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Loading Deep Hull Rescue…" aria-valuetext="Loading Deep Hull Rescue…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Retry</button><a class="wp-game-entry-loader-button" href="/en/">Back to lobby</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>Some game resources could not be loaded. Retry or return to the lobby. <a href="/en/">Back to lobby</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=921e0dc6e47d5aa4" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
   <div id="gameFrame" data-wp-frame-root data-wp-stage-tools data-wp-entry-root="" data-wp-frame="2">
     <div id="mainGroup">
       <section id="mainScreen" data-wp-frame-scene="main">
@@ -318,7 +318,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
   <script src="/src/game-play-ui.js?wp-media=f5f773e2e7f9cda4" data-wp-entry-required=""></script>
   <script src="/src/battle-canvas-standard.js?wp-media=1c26d15110084f05" data-wp-entry-required=""></script>
-  <script src="/src/game-screen-frame.js?v=i10-e13c8d45d410&wp-media=f97924981cc2d325" data-wp-entry-required=""></script>
+  <script src="/src/game-screen-frame.js?v=i10-cee3509b2632&wp-media=921e0dc6e47d5aa4" data-wp-entry-required=""></script>
   <script src="/src/tutorial.js?wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>
   <script type="module" src="/games/deep-hull-rescue/game.mjs?v=entry-initial-acb86aee8a5d&amp;wp-build=4bcbb4e19c1e564c&wp-media=f6cf5d19b7e5aeca" data-wp-entry-required=""></script>
 </body>

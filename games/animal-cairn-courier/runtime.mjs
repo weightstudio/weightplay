@@ -114,6 +114,7 @@ $('sceneReload').onclick=()=>location.reload();
 const stageText=(p,field)=>p.id>30?(field==='title'?passText('chapter'):passText('route')):field!=='title'?text(p.arcKey):
   window.CAIRN_REBUILD_COPY[state.locale]?.[p.titleKey]||dictionaries[state.locale]?.[p.titleKey]||text(p.arcKey)+' '+((p.id-1)%5+1);
 const ruleText=p=>contract(p,[]).map(rule=>ruleLabel(rule,p)).join(' · ');
+const ruleSummary=p=>{const first=contract(p,[])[1]??contract(p,[])[0];return first?ruleLabel(first,p):'';};
 const statusFor=(p,i)=>solved.has(p.id)?text('complete'):practice||i===0||solved.has(STAGES[i-1].id)?text('open'):text('locked');
 let selector=null,selectedStage=0;
 const sharedStageTab=document.createElement('button');sharedStageTab.type='button';sharedStageTab.id='sharedStageTab';frame.commonDownButton.registerTab(sharedStageTab,{icon:'map',label:text('stages'),panel:$('stageWorkspace')});
@@ -124,7 +125,7 @@ function renderStages(){
   stageProgress.textContent=text('stagesV7',{current:solved.size,total:STAGES.length});
   window.WeightPlayPlayUI.illustrateButton(finishButton,'workshop',text('finishTitle'));window.WeightPlayPlayUI.illustrateTab(sharedStageTab,'map',text('stages'));finishButton.disabled=practiceRequested;
   if(!selector)selector=window.WeightPlayPlayUI.mountStage({page:$('stageWorkspace'),rail:$('stageList'),
-    config:window.AnimalCairnCourierStageConfig({stages:STAGES,solved,stageText,ruleText,statusFor,text,practice}),selected:selectedStage,
+    config:window.AnimalCairnCourierStageConfig({stages:STAGES,solved,stageText,ruleText,ruleSummary,statusFor,text,practice}),selected:selectedStage,
     isActive:()=>state.screen==='stage'&&$('finishPanel').hidden,onSelect:i=>selectedStage=i,onStart:startRound});
   selector.refresh(selectedStage);
 }
@@ -209,7 +210,9 @@ function updateBattle(success=false){
   $('checkBtn').disabled=state.stack.length!==p.stones.length||state.settled;
   $('undoBtn').disabled=$('clearBtn').disabled=state.stack.length===0||state.settled;
   const broken=actionGuide.active?null:rules.find(rule=>rule.status==='bad');
-  const status=state.status||(invalid?stoneName(invalid.stone)+' · '+text('undo')+' '+invalid.count:broken?text('fixRule',{rule:ruleLabel(broken)}):'');
+  const invalidStatus=invalid?[stoneName(invalid.stone),text('undo')+' '+invalid.count,
+    broken?text('fixRule',{rule:ruleLabel(broken)}):''].filter(Boolean).join(' · '):'';
+  const status=state.status||invalidStatus||(broken?text('fixRule',{rule:ruleLabel(broken)}):'');
   $('undoBtn').textContent=text('undo')+(invalid&&invalid.count>1?' '+invalid.count:'');
   $('battleStatus').textContent=status||text(state.stack.length===p.stones.length?'ready':'chooseStone');
   $('battleStatus').dataset.bad=String(Boolean(status));

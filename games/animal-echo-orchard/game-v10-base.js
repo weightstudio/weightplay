@@ -251,7 +251,7 @@
       status: locked && blockedByRecovery(index) ? (backupMapCopy[locale] || backupMapCopy.en).replace("{stage}", String(blockingStage(index) + 1))
         : cleared ? campaign().complete : locked ? campaign().locked : "",
       summary: stageHint(index),
-      details: "",
+      details: [stageHint(index), copy("readyHelp"), copy("repeatHelp")],
       locked,
       cleared,
       poster: "/assets/interface7-redrawn/animal-echo-orchard.webp?wp-media=07fa457473fd6768",
@@ -423,7 +423,8 @@
     ensureBattleUI();
     const grove = groves[groveIndex];
     $("battleScreen").dataset.echoPhase = phase;$("battleScreen").classList.toggle("echo-teaching",actionGuide.active);
-    $("roundTitle").textContent = stageTitle(groveIndex);
+    // The adjacent counter already names the stage and its number.
+    $("roundTitle").textContent = campaign().arcs[groves[groveIndex].arc - 1];
     $("progressPill").textContent = `${campaign().stage} ${grove.id} / ${groves.length}`;
     const title = phase === "ready" ? copy("readyTitle") : copy(feedback === "selection" ? "yourTurn" : feedback || "watch");
     $("prompt").textContent = title;
@@ -436,6 +437,7 @@
     }
     $("echoPhase").querySelector(".echo-phase-number").textContent = phase === "complete" ? "✓" : phase === "pause" ? "↻" : phase === "repeat" ? "2" : "1";
     const slots = $("patternSlots"); slots.classList.add("echo-sequence");
+    slots.classList.toggle("is-long-sequence", grove.pattern.length > 6);
     slots.style.setProperty("--echo-count", grove.pattern.length);
     if (slots.children.length !== grove.pattern.length) slots.replaceChildren(...grove.pattern.map(() => document.createElement("span")));
     [...slots.children].forEach((slot, index) => {
