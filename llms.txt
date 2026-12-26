@@ -387,20 +387,26 @@ Games with local saves keep progress in the current browser.
 ## Current Playable Games
 
 - Peach Garden Oath: https://weightplay.com/en/games/animal-peach-oath/ — Vertical Idle Squad RPG. Build your squad, equip heroes and win automatic battles to advance through the campaign.
+- Tennis: https://weightplay.com/en/games/canopy-tennis/ — Draw the raccoon to one side, then swipe into the open corner.
 - Grooveglass Garden: https://weightplay.com/en/games/grooveglass-garden/ — Catch pollen to the beat and share resonance between flower beds. Grow the required blooms before the song ends.
 - Silkline Bastion: https://weightplay.com/en/games/silkline-bastion/ — Stretch silk between posts to stop invading beetles and protect the greenhouse.
-- Switchrail Striker: https://weightplay.com/en/games/switchrail-striker/ — Switch rails to dodge workshop machines, strike from the other track and open the exit.
+- Switchrail Striker: https://weightplay.com/en/games/switchrail-striker/ — Switch rails to dodge. Get close to machines on your rail and strike to open the exit.
 - Winddeck Tactics: https://weightplay.com/en/games/winddeck-tactics/ — Move squads and swing the windbridge to escort couriers past mechanical beetles.
 - Spring Workshop: https://weightplay.com/en/games/boughwright/ — Fit a spring arm, break the crystals and fend off crystal beetles.
 - Floatbridge Traverse: https://weightplay.com/en/games/floatbridge-traverse/ — Cross tilting bridges, grip the rail, and shift the counterweight to deliver your cargo.
 - Kelp Surge: https://weightplay.com/en/games/kelp-surge/ — Coat the tidepool, slide to recharge, and bring its pumps back online.
+- Tread Bench: https://weightplay.com/en/games/tread-bench/ — Move the load into the sampling band. Cool the tyre before heat and slip wear down the tread.
 - Arcstep Vanguard: https://weightplay.com/en/games/arcstep-vanguard/ — Dash through charge gates to power up. Break enemy attacks and protect the relay.
 - Sundrift Hunt: https://weightplay.com/en/games/sundrift-hunt/ — Aim and dodge while sunlight sweeps across the arena. Cool down in moving shade and earn gear by defeating guardians.
+- Bloomlight Patrol: https://weightplay.com/en/games/bloomlight-patrol/ — Lead a flock of little lights into the flower stands. Gather stragglers before crossing the wind gates.
 - Axle Circuit: https://weightplay.com/en/games/axle-circuit/ — Drive into the arena, knock parts off rival cars and bring the scraps back to repair yours.
 - Cloudbreak Patrol: https://weightplay.com/en/games/cloudbreak-patrol/ — Steer through cloud gaps, hit stormwings with light pulses, and escort the courier craft.
 - Loop Survey: https://weightplay.com/en/games/loop-survey/ — Survey a looping cavern. Save your discoveries, then rewind to reach the relay when it opens.
+- Price Tag Check: https://weightplay.com/en/games/price-tag-check/ — Compare old receipts and stamp each price claim with proof.
 - Reservoir Shift: https://weightplay.com/en/games/reservoir-shift/ — Store rain for dry shifts, then share the reservoir between two nurseries and a waterwheel workshop.
 - Village Expeditions: https://weightplay.com/en/games/grove-expeditions/ — Dodge woodland beasts, bring supplies home, and prepare the village for your next expedition.
+- Deep Hull Rescue: https://weightplay.com/en/games/deep-hull-rescue/ — Assign your crew to seal leaks, repel reef beasts and tow stranded rescue pods to safety.
+- Gust Rig: https://weightplay.com/en/games/gust-rig/ — Adjust two winches to guide a festival balloon through changing wind and gate shapes.
 - Harbor Stacks: https://weightplay.com/en/games/harbor-stacks/ — Stack crew and supplies, run two docks and ship crates with the tide.
 - Moss Trail Patrol: https://weightplay.com/en/games/moss-trail-patrol/ — Build along a forest trail, fight through encounters, and use the shards you earn to prepare the road ahead.
 - Pennant Riders: https://weightplay.com/en/games/pennant-riders/ — Charge from the saddle, signal your squads, and break the enemy line.
@@ -444,7 +450,7 @@ Games with local saves keep progress in the current browser.
 - Wildlife Reserve: https://weightplay.com/en/games/groveward/ — Restore corridors, build bridges and survey wildlife as the seasons change.
 - Element Paths: https://weightplay.com/en/games/lumenwell-paths/ — Freeze pools, bend light and power wet circuits to recover the wellstones.
 - Space Signals: https://weightplay.com/en/games/lightday-dispatch/ — Send commands ahead of time and tune the dish to catch their delayed echoes.
-- Mountain Tower Defense: https://weightplay.com/en/games/ridgewatch-keep/ — Build towers by day and protect both mountain passes at night.
+- Mountain Tower Defense: https://weightplay.com/en/games/ridgewatch-keep/ — Build and gather by day, defend the mountain routes by night.
 - Cargo Sailing: https://weightplay.com/en/games/brinehold/ — Plan tide routes, rotate cargo to fit the hold, and unload at the right harbor before the deadline.
 - Power Wash: https://weightplay.com/en/games/brookwash-works/ — Wash muddy stonework, catch runoff and save enough water to finish each job.
 - Parade Planner: https://weightplay.com/en/games/glowtide-parade/ — Turn on lantern towers, redirect flexible visitors and give waiting groups a place at the show.
@@ -589,7 +595,7 @@ Games with local saves keep progress in the current browser.
 - Reef Fisher: https://weightplay.com/en/games/animal-reef-fisher/ — Fishing and Line Control. Choose a reef fishing spot and aim your cast. Once a fish bites, keep the line tension in the green band while reeling it in. Collect sea creatures and upgrade your gear.
 - Checkers: https://weightplay.com/en/games/checkers/ — Play a full 8×8 Checkers match: plan legal diagonals, make every available capture, continue multi-jumps, and promote pieces to kings.
 - Hangman: https://weightplay.com/en/games/hangman/ — Read the word pattern, choose letters, and solve a complete Hangman round before six misses build the final clue.
-- Tic-Tac-Toe: https://weightplay.com/en/games/tic-tac-toe/ — Place X and read the rival's immediate O reply across nine squares; make three in a row, block the threat, or settle a draw.
+- Tic-Tac-Toe: https://weightplay.com/en/games/tic-tac-toe/ — Place X and read the rival's O reply across nine squares; make three in a row, block the threat, or settle a draw.
 - Cafe Rush: https://weightplay.com/en/games/animal-cafe-rush/ — Cafe Time Management. Serve pictured food orders across 30 cafe days, follow recipe order and guest priorities, and spend coins on three local upgrades.
 - Hero Trials: https://weightplay.com/en/games/animal-hero-trials/ — Hero Action Roguelite. Pick a hero with a different skill and fight through connected rooms. Dodge enemy attacks and build mastery for the next trial.
 - Backpack Tactics: https://weightplay.com/en/games/animal-gearpack-expedition/ — Backpack Strategy. Fit weapons and gear into your pack, make room for useful combinations, and test your loadout against changing expedition threats.

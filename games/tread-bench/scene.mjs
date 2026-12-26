@@ -5,7 +5,7 @@ export function createBench(host, reducedMotion) {
   const renderer = new T.WebGLRenderer({antialias: true, powerPreference: 'low-power'});
   renderer.setPixelRatio(Math.min(1.75, devicePixelRatio || 1));
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.38;
+  renderer.toneMappingExposure = 1.44;
   host.append(renderer.domElement);
   const scene = new T.Scene();
   scene.background = new T.Color('#142933');
@@ -14,7 +14,7 @@ export function createBench(host, reducedMotion) {
   camera.position.set(7, 6.3, 10.3);
   camera.lookAt(0, 1.35, 0.05);
 
-  const fill = new T.HemisphereLight('#d9f7ff', '#27202d', 1.35);
+  const fill = new T.HemisphereLight('#d9f7ff', '#465271', 1.64);
   scene.add(fill);
   function lamp(color, power, x, y, z) {
     const light = new T.DirectionalLight(color, power);
@@ -44,24 +44,24 @@ export function createBench(host, reducedMotion) {
     return m;
   }
   const ink = material('#1c2832', .45);
-  const steel = material('#759aa4', .62, .42);
+  const steel = material('#90aebd', .52, .4);
   const teal = material('#167978', .40, .38);
   const amber = material('#f4a541', .3, .38);
   const brass = material('#b1723a', .5, .35);
   const black = material('#182029', .02, .86);
-  const rubber = material('#26353a', .02, .94);
+  const rubber = material('#3a4251', .02, .94);
   const face = material('#ebdec4');
-  const skin = material('#b2b5bd');
-  const sleeve = material('#24616a');
+  const skin = material('#d8d4cd');
+  const sleeve = material('#11687a');
   const visor = material('#ffb557', .35, .3);
   const light = lightMaterial('#8affb4');
   const danger = lightMaterial('#ffa64c');
   const cyan = lightMaterial('#40cde6', .54);
   const haze = lightMaterial('#253643', .47);
-  const ground = material('#252f3a', .35, .60);
+  const ground = material('#374964', .25, .55);
   const wall = material('#202e38', .26);
   const panel = material('#293e47', .32);
-  const glass = lightMaterial('#2b616d');
+  const glass = lightMaterial('#367e92');
   const workLight = lightMaterial('#ffe39d');
   const cube = geometry(new T.BoxGeometry());
   function mesh(parent, shape, surface, x, y, z) {
@@ -88,27 +88,119 @@ export function createBench(host, reducedMotion) {
     object.scale.set(radius, length, radius);
     return object;
   }
-  box(scene, 0, -.19, 0, 27, .3, 24, ground);
-  box(scene, 0, 3.5, -4.8, 23, 7, .32, wall);
-  for (let i = -3; i <= 3; i++) {
-    const position = i * 2.8;
-    box(scene, position, 3.4, -4.55, .17, 7, .21, steel);
-    box(scene, position + .93, 4.7, -4.53, 1.67, 1.71, .105, ink);
-    box(scene, position + .93, 4.7, -4.46, 1.51, 1.53, .07, glass);
-    box(scene, position + .93, 4.98, -4.4, 1.5, .07, .07, steel);
-    box(scene, position + .93, 1.27, -4.51, 1.88, 1.88, .13, panel);
-    box(scene, position + .92, .03, .5, .028, .017, 11.3, ink);
+  // Bake stationary details into one batch per geometry and finish. Parts
+  // that move or change material keep their own pivots and draw calls.
+  const batches = [];
+  function batch(parts) {
+    const sets = new Map();
+    for (const part of parts.children) {
+      if (!part.isMesh || part.isInstancedMesh || part.material.transparent) continue;
+      const id = part.geometry.id + '/' + part.material.id;
+      if (!sets.has(id)) sets.set(id, []);
+      sets.get(id).push(part);
+    }
+    for (const set of sets.values()) {
+      if (set.length < 2) continue;
+      const meshes = new T.InstancedMesh(set[0].geometry, set[0].material, set.length);
+      set.forEach((part, i) => {
+        part.updateMatrix();
+        meshes.setMatrixAt(i, part.matrix);
+        parts.remove(part);
+      });
+      batches.push(meshes);
+      parts.add(meshes);
+    }
   }
-  for (let i = 0; i < 10; i++) {
-    box(scene, (i - 4.5) * .55, .015, 2.36, .32, .016, .085, amber);
-  }
-  for (const x of [-3.9,0,3.9]) {
-    box(scene, x, 3.14, -4.37, .27, .48, .24, ink);
-    box(scene, x, 2.18, -4.36, .98, .21, .31, ink);
-    box(scene, x, 2.14, -4.16, .76, .08, .1, workLight);
-  }
-  shaft(scene, 0, 3.15, -4.26, .11, 20, brass);
 
+  const bay = group(scene, 0, 0, 0);
+  const cobalt = material('#316baf', .29, .41);
+  const enamel = material('#087c90', .19, .35);
+  const pale = material('#b3c8c6', .37, .47);
+  const seam = material('#102333', .23);
+  const skylight = lightMaterial('#65b9ca');
+  const pipe = material('#338486', .46, .38);
+  const stripe = material('#de9347', .25, .56);
+  const led = lightMaterial('#8ef5ee');
+  const rose = material('#d67c70');
+  const dialBack = material('#304e61', .28);
+  box(bay, 0, -.19, 0, 32, .3, 31, ground);
+  box(bay, 0, 4.3, -4.8, 28, 8.7, .32, wall);
+
+  // Clerestory, trusses and service cabinets above and behind the rig.
+  for (let i = -4; i <= 2; i++) {
+    const x = 3.2 * i;
+    box(bay, x, 4.95, -4.55, 2.93, 3.5, .16, ink);
+    box(bay, x, 5.04, -4.45, 2.68, 3.16, .09, glass);
+    box(bay, x, 5.79, -4.39, 2.65, 1.5, .045, skylight);
+    for (const dx of [-.46,.46]) box(bay, x + dx, 5.04, -4.35, .08, 3.18, .11, panel);
+    for (const y of [4.19, 5, 5.84]) box(bay, x, y, -4.34, 2.79, .09, .11, panel);
+    const sill = i === 0 || i === 1 ? 3.26 : 0;
+    box(bay, x - 1.59, (7 + sill) / 2, -4.41, .22, 7 - sill, .4, steel);
+    box(bay, x - 1.59, (7 + sill) / 2, -4.15, .32, 7 - sill, .13, panel);
+    box(bay, x - 1.59, .845, -4.01, .45, 1.69, .28, ink);
+    box(bay, x, .81, -4.09, 2.5, 1.64, .92, dialBack);
+    box(bay, x, 1.66, -4.05, 2.64, .12, 1.06, steel);
+    for (let n = 0; n < 4; n++) {
+      box(bay, x, .35 + n * .35, -3.59, 2.3, .31, .08, panel);
+      box(bay, x, .41 + n * .35, -3.52, .99, .057, .06, steel);
+    }
+    if (i === 0) continue;
+    box(bay, x, 2.64, -4.42, 2.5, 1.42, .18, panel);
+    box(bay, x, 3.24, -4.06, 1.84, .16, .59, ink);
+    box(bay, x, 3.15, -3.87, 1.52, .12, .19, workLight);
+    for (let j = -2; j <= 2; j++) {
+      const px = x + j * .36;
+      box(bay, px, 2.52, -4.27, .09, .6 - j * .07, .11, steel);
+      box(bay, px, 2.81, -4.25, .19, .15, .12, pale);
+      box(bay, px, 2.23 + j * .035, -4.26, .14, .24, .14, j % 2 ? brass : pipe);
+    }
+  }
+  shaft(bay, 0, 3.54, -4, .082, 24, brass);
+  box(bay, 0, 2.62, -4.46, 4.26, 1.14, .22, ink);
+  box(bay, 0, 2.62, -4.34, 4.11, 1, .055, dialBack);
+  for (const x of [-1.38, 0, 1.38]) {
+    box(bay, x, 1.968, -4.237, .1, .6, .095, brass);
+    box(bay, x, 2.62, -4.3, .89, .89, .1, seam);
+  }
+
+  // Two recessed maintenance pits, grating and a piped manifold frame
+  // the floor even on tall screens, where the foreground is fully visible.
+  for (let i = -5; i <= 5; i++) {
+    box(bay, i * 2, -.033, 2, .026, .01, 13, seam);
+    box(bay, 0, -.031, i * 2, 24, .01, .033, seam);
+  }
+  for (const side of [-1,1]) {
+    const x = side * 4.78;
+    box(bay, x, .006, 1.35, 1, .085, 8.4, ink);
+    for (let i = 0; i < 32; i++) box(bay, x, .052, -2.6 + i * .25, .88, .048, .128, panel);
+    box(bay, x - side * .62, -.012, 1.35, .086, .036, 8.4, stripe);
+    box(bay, x + side * .58, -.01, 1.35, .09, .04, 8.4, steel);
+    for (let i = 0; i < 3; i++) {
+      const post = x + side * .88;
+      const z = .18 + i * 2.58;
+      box(bay, post, .62, z, .14, 1.29, .15, stripe);
+      box(bay, post, .13, z, .38, .3, .36, panel);
+    }
+    for (const y of [.63,1.22]) box(bay, x + side * .88, y, 2.77, .13, .13, 5.36, stripe);
+  }
+  for (const z of [2.65, 4.62]) {
+    box(bay, 0, .01, z, 8.1, .07, .15, stripe);
+    box(bay, 0, .025, z + .14, 8.1, .085, .05, panel);
+  }
+  box(bay, 0, .035, 3.63, 8.28, .14, 1.4, seam);
+  for (let i = 0; i < 3; i++) shaft(bay, 0, .16, 3.19 + i * .43, .122, 8.2, i === 1 ? brass : pipe);
+  for (const x of [-3.64,-1.85,0,1.85,3.64]) {
+    box(bay, x, .24, 3.62, .32, .29, 1.52, panel);
+    for (const z of [3.05,4.2]) box(bay, x, .4, z, .14, .054, .13, steel);
+  }
+  for (const x of [-3.85,3.85]) {
+    box(bay, x, .08, -.93, 1.09, .23, 2.39, ink);
+    for (let i = 0; i < 3; i++) {
+      const y = .4 + i * .43;
+      shaft(bay, x, y, -1.03, .2, .84, pipe);
+      shaft(bay, x + .43, y, -1.03, .165, .065, brass);
+    }
+  }
   const contactCanvas = document.createElement('canvas');
   contactCanvas.width = contactCanvas.height = 64;
   const inkCanvas = contactCanvas.getContext('2d');
@@ -124,95 +216,111 @@ export function createBench(host, reducedMotion) {
   const floorPlane = geometry(new T.PlaneGeometry());
   const contact = mesh(scene,floorPlane,contactMaterial,.03,-.021,.1);
   contact.rotation.x = -Math.PI/2;
-  contact.scale.set(7.0,4.65,1);
-  const rabbitShadow = mesh(scene,floorPlane,contactMaterial,2.65,.006,.77);
+  contact.scale.set(9.6,6.75,1);
+  const rabbitShadow = mesh(scene,floorPlane,contactMaterial,3.49,.117,1.23);
   rabbitShadow.rotation.x = -Math.PI/2;
-  rabbitShadow.scale.set(1.55,1.31,1);
-  box(scene, 0, .16, 0, 5.15, .4, 3.18, ink);
-  const base = box(scene, 0, .43, 0, 4.95, .19, 3.04, teal);
-  box(scene, 0, .56, 1.38, 4.86, .07, .12, steel);
-  box(scene, 0, .52, -1.3, 4.9, .17, .12, brass);
-  const trackMarks = new T.InstancedMesh(cube, amber, 14);
-  scene.add(trackMarks);
-  const decal = new T.Object3D();
-  for (let i = 0; i < trackMarks.count; i++) {
-    decal.position.set((i-6.5)*.322,.305,1.596);
-    decal.rotation.z = -.43;
-    decal.scale.set(.073,.19,.015);
-    decal.updateMatrix();
-    trackMarks.setMatrixAt(i,decal.matrix);
-  }
-  trackMarks.instanceMatrix.needsUpdate = true;
-  const rollers = [];
-  for (const z of [-.72, .69]) {
-    const cylinder = group(scene, -.2, .74, z);
-    shaft(cylinder, 0, 0, 0, .34, 2.35, steel);
-    for (const x of [-.93,-.69,-.45,-.21,.03,.27,.51,.75,.99]) {
-      shaft(cylinder, x, 0, 0, .358, .045, ink);
+  rabbitShadow.scale.set(1.98,1.69,1);
+  // Powder-coated plinth, service doors and the recessed sampling strip.
+  box(bay, -.45, .16, 0, 6.52, .38, 3.85, ink);
+  box(bay, -.45, .36, 0, 6.37, .34, 3.69, steel);
+  const base = box(scene, -.45, .54, 0, 6.36, .18, 3.68, teal);
+  box(bay, -.44, .63, 0, 4.1, .05, 2.88, seam);
+  box(bay, -.44, .56, 1.84, 6.32, .078, .082, pale);
+  box(bay, -.45, .32, 1.9, 6.26, .34, .16, ink);
+  for (const side of [-1,1]) {
+    for (let i = 0; i < 5; i++) {
+      box(bay, -.45 + side * (1.32 + i * .34), .31, 1.997, .16, .26, .04, amber).rotation.z = -.41;
     }
-    box(cylinder, 0, .352, 0, 2.18, .025, .065, amber);
+    const x = -.46 + side * 1.61;
+    for (const z of [-.91, .91]) {
+      box(bay, x, .81, z, .35, .49, .88, steel);
+      box(bay, x, 1.11, z, .34, .17, .65, pale);
+      shaft(bay, x, .96, z, .265, .46, ink);
+      shaft(bay, x + .25, .96, z, .19, .12, brass);
+      shaft(bay, x + .327, .96, z, .075, .044, steel);
+    }
+    box(bay, -.45 + side * 2.88, .32, 1.98, .38, .43, .16, steel);
+    box(bay, -.45 + side * 2.88, .33, 2.08, .16, .16, .08, brass);
+  }
+  const lamps = [];
+  for (let i = 0; i < 7; i++) {
+    lamps.push(box(scene, -.45 + (i - 3) * .278, .31, 2.01, .22, .181, .035, haze));
+  }
+  const rollers = [];
+  for (const z of [-.91,.91]) {
+    const cylinder = group(scene, -.46, .96, z);
+    shaft(cylinder, 0, 0, 0, .41, 2.91, cobalt);
+    for (let i = -7; i <= 7; i++) {
+      shaft(cylinder, i * .175, 0, 0, .421, .027, i === 0 ? brass : ink);
+    }
+    for (const x of [-1.37,1.37]) shaft(cylinder, x, 0, 0, .42, .14, brass);
+    box(cylinder, 0, .416, 0, 2.57, .022, .06, pale);
+    batch(cylinder);
     rollers.push(cylinder);
   }
-  const tyre = group(scene, -.22, 1.55, .03);
-  const rubberRing = geometry(new T.TorusGeometry(.62, .235, 14, 50));
+
+  // The rolling radius and axle height place the tread on both drums.
+  const radius = 1.34;
+  const axleY = .96 + Math.sqrt((radius + .42) ** 2 - .91 ** 2);
+  const tyre = group(scene, -.46, axleY, 0);
+  const rubberRing = geometry(new T.TorusGeometry(.985, .32, 16, 56));
   const rim = mesh(tyre, rubberRing, rubber, 0, 0, 0);
   rim.rotation.y = Math.PI / 2;
-  shaft(tyre, 0, 0, 0, .435, .46, ink);
-  shaft(tyre, .24, 0, 0, .365, .09, brass);
-  shaft(tyre, .3, 0, 0, .22, .07, steel);
-  shaft(tyre, .345, 0, 0, .101, .067, amber);
-  const rimBolts = new T.InstancedMesh(cube, amber, 5);
-  for (let i = 0; i < rimBolts.count; i++) {
-    const angle = i * Math.PI * 2 / rimBolts.count;
-    decal.position.set(.356,Math.cos(angle)*.274,Math.sin(angle)*.274);
-    decal.rotation.set(angle,0,0);
-    decal.scale.set(.062,.075,.083);
-    decal.updateMatrix();
-    rimBolts.setMatrixAt(i,decal.matrix);
+  rim.scale.z = 1.55;
+  shaft(tyre, 0, 0, 0, 1.24, .76, black);
+  shaft(tyre, .39, 0, 0, .81, .16, ink);
+  shaft(tyre, .476, 0, 0, .707, .096, brass);
+  shaft(tyre, .537, 0, 0, .58, .058, ink);
+  shaft(tyre, .585, 0, 0, .296, .12, steel);
+  shaft(tyre, .68, 0, 0, .19, .121, amber);
+  for (let i = 0; i < 6; i++) {
+    const angle = i * Math.PI / 3;
+    const spoke = box(tyre, .57, .39 * Math.cos(angle), .39 * Math.sin(angle), .084, .43, .13, brass);
+    spoke.rotation.x = angle;
+    shaft(tyre, .64, .43 * Math.cos(angle), .43 * Math.sin(angle), .071, .086, amber);
   }
-  rimBolts.instanceMatrix.needsUpdate = true;
-  tyre.add(rimBolts);
-  const tread = new T.InstancedMesh(cube, black, 42);
+  const tread = new T.InstancedMesh(cube, rubber, 44);
   const transform = new T.Object3D();
-  for (let i = 0; i < 42; i++) {
-    const angle = Math.floor(i / 3) * Math.PI / 7;
-    const lane = i % 3 - 1;
-    transform.position.set(lane * .14, Math.cos(angle + lane * .085) * .823, Math.sin(angle + lane * .085) * .823);
-    transform.rotation.set(angle, 0, lane * .27);
-    transform.scale.set(.132, .054, .19);
+  for (let i = 0; i < tread.count; i++) {
+    const angle = Math.floor(i / 2) * Math.PI / 11;
+    const lane = i % 2 ? 1 : -1;
+    transform.position.set(lane * .219, Math.cos(angle) * 1.276, Math.sin(angle) * 1.276);
+    transform.rotation.set(angle, lane * .31, 0, 'XYZ');
+    transform.scale.set(.454, .126, .244);
     transform.updateMatrix();
     tread.setMatrixAt(i, transform.matrix);
   }
   tyre.add(tread);
-  const clampArm = group(scene, 1.37, .53, -.62);
-  box(clampArm, 0, .62, 0, .29, 1.2, .29, ink);
-  box(clampArm, -.29, 1.12, 0, .83, .18, .3, steel);
-  box(clampArm, -.65, .95, .04, .27, .36, .37, amber);
+  batch(tyre);
 
-  const fan = group(scene, -1.78, 1.84, -.23);
-  shaft(fan, -.1, 0, 0, .37, .31, ink);
-  shaft(fan, .04, 0, 0, .31, .08, teal);
-  const blades = group(fan, .14, 0, 0);
-  for (let i = 0; i < 3; i++) {
-    const blade = group(blades, 0, 0, 0);
-    blade.rotation.x = i * Math.PI * 2 / 3;
-    box(blade, 0, .143, .03, .032, .247, .085, steel);
+  // Axle support stays behind the wheel so the brass hub remains exposed.
+  box(bay, -1.43, 1.51, -.2, .31, 1.78, .4, steel);
+  box(bay, -1.43, 2.3, -.2, .49, .58, .49, ink);
+  shaft(bay, -1.11, axleY, 0, .182, .81, brass);
+  const fan = group(scene, -2.88, 2.05, .05);
+  box(bay, -3.03, 1.18, .05, .29, 1.23, .39, steel);
+  box(bay, -3.03, .76, .05, .66, .25, .94, ink);
+  box(fan, -.16, 0, 0, .47, 1.58, 1.58, enamel);
+  shaft(fan, .09, 0, 0, .735, .15, ink);
+  shaft(fan, .165, 0, 0, .643, .055, teal);
+  for (const y of [-.672,.672]) {
+    for (const z of [-.672,.672]) shaft(fan, .09, y, z, .068, .11, amber);
   }
-  shaft(blades, .05, 0, 0, .085, .09, brass);
-  box(scene, -1.88, 1.06, -.34, .19, 1.03, .2, steel);
+  const blades = group(fan, .23, 0, 0);
+  for (let i = 0; i < 5; i++) {
+    const angle = i * 2 * Math.PI / 5;
+    box(blades, 0, .33 * Math.cos(angle), .33 * Math.sin(angle), .06, .46, .15, pale).rotation.x = angle + .36;
+  }
+  shaft(blades, .065, 0, 0, .172, .14, brass);
+  batch(fan);
+  batch(blades);
+  const fanRing = mesh(fan, geometry(new T.TorusGeometry(.677, .038, 8, 40)), steel, .237, 0, 0);
+  fanRing.rotation.y = Math.PI / 2;
   const wind = new T.InstancedMesh(cube, cyan, 18);
   scene.add(wind);
   const spark = new T.InstancedMesh(cube, danger, 10);
   scene.add(spark);
 
-  const screenStand = group(scene, 1.79, .6, -1.48);
-  box(screenStand, 0, .98, 0, .13, 1.98, .17, steel);
-  box(screenStand, 0, 1.9, 0, 1.48, .79, .21, ink);
-  box(screenStand, 0, 1.9, .116, 1.34, .65, .028, teal);
-  const lamps = [];
-  for (let i = 0; i < 7; i++) {
-    lamps.push(box(screenStand, (i - 3) * .16, 1.9, .15, .092, .12 + i * .034, .028, haze));
-  }
   const dialNeedles = [];
   const dialFace = geometry(new T.CylinderGeometry(1, 1, 1, 32));
   for (const x of [-1.38, 0, 1.38]) {
@@ -229,47 +337,101 @@ export function createBench(host, reducedMotion) {
     const needle = group(dial, 0, 0, .119);
     box(needle, 0, .095, 0, .035, .22, .026, danger);
     dialNeedles.push(needle);
+    batch(dial);
   }
-  const wetSurface = box(scene, -.09, .53, .12, 2.32, .015, 2.15, cyan);
-  const roughSurface = group(scene, -.15, .524, -.06);
-  for (let i = 0; i < 9; i++) box(roughSurface, 0, .017, (i - 4) * .24, 2.51, .041, .04, brass);
-  const fanShield = box(scene, -1.23, 1.64, .14, .07, .83, 1.55, haze);
+  const wetSurface = box(scene, -.46, .667, 0, 3.92, .017, 2.84, cyan);
+  const roughSurface = group(scene, -.46, .675, 0);
+  for (let i = 0; i < 9; i++) box(roughSurface, 0, 0, (i - 4) * .34, 3.92, .041, .08, brass);
+  batch(roughSurface);
+  const fanShield = box(scene, -2.18, 2.04, 0, .07, 1.45, 1.82, haze);
+  // Mist comes from the brass nozzle on the opposite side of the rig.
+  box(bay, 1.65, 1.53, -1.34, .33, 1.82, .39, ink);
+  box(bay, 1.65, 1.55, -1.13, .151, 1.39, .063, pipe);
+  box(bay, 1.65, 2.47, -1.34, .497, .41, .517, steel);
+  shaft(bay, 1.123, 2.47, -1.34, .121, .741, pipe);
+  shaft(bay, .78, 2.47, -1.34, .173, .253, brass);
+  const nozzle = box(scene, 1.65, 2.47, -1.067, .229, .163, .044, steel);
+  const spray = new T.InstancedMesh(cube, cyan, 12);
+  scene.add(spray);
 
-  const tech = group(scene, 2.58, .045, .69);
-  tech.rotation.y = .32;
-  const ankle = [box(tech, -.21, .17, .12, .35, .37, .46, ink), box(tech, .21, .17, .12, .35, .37, .46, ink)];
-  box(tech, 0, .66, 0, .75, .82, .58, sleeve);
-  box(tech, 0, .54, .3, .74, .147, .044, brass);
-  box(tech, .05, .81, -.3, .42, .43, .21, teal);
-  box(tech, 0, .87, .307, .29, .25, .05, amber);
-  const arm = group(tech, -.46, .95, 0);
-  box(arm, 0, -.18, .02, .28, .54, .35, sleeve);
-  box(arm, 0, -.44, .04, .29, .22, .34, skin);
-  box(tech, .46, .73, .05, .26, .6, .36, sleeve);
-  box(tech, .46, .41, .07, .28, .21, .36, skin);
-  const head = group(tech, 0, 1.41, .043);
-  box(head, 0, 0, 0, .89, .7, .71, skin);
-  box(head, 0, -.15, .368, .49, .3, .25, face);
-  box(head, 0, -.081, .504, .16, .105, .041, ink);
-  box(head, 0, -.215, .502, .184, .062, .033, ink);
-  box(head, -.052, -.2, .523, .065, .054, .025, face);
-  box(head, .052, -.2, .523, .065, .054, .025, face);
-  box(head, 0, .105, .367, .866, .258, .07, amber);
-  for (const x of [-.219,.219]) {
-    box(head, x, .107, .41, .307, .192, .035, visor);
-    box(head, x + .032, .108, .435, .066, .095, .019, ink);
-    box(head, x - .022, .154, .446, .036, .043, .014, face);
+  // A grounded, wide stance on the operator's separate footplate. The
+  // belt, wrench and two-tone ears carry the same cues as the cover.
+  box(bay, 3.49, .025, 1.23, 1.84, .13, 1.89, panel);
+  for (let i = 0; i < 9; i++) box(bay, 3.49, .09, .53 + i * .179, 1.75, .04, .08, steel);
+  const tech = group(scene, 3.49, .112, 1.23);
+  tech.scale.setScalar(1.26);
+  const uniform = group(tech, 0, 0, 0);
+  for (const side of [-1,1]) {
+    const x = .275 * side;
+    const z = -.079 * side;
+    box(uniform, x, .118, z + .06, .392, .232, .526, ink);
+    box(uniform, x, .041, z + .067, .407, .082, .55, black);
+    box(uniform, x, .242, z, .32, .114, .375, amber);
+    box(uniform, x * .87, .363, z, .361, .295, .396, sleeve).rotation.z = side * .21;
   }
-  for (const side of [-1, 1]) {
-    const ear = group(head, side * .275, .38, -.05);
-    ear.rotation.z = side * -.115;
-    box(ear, 0, .342, 0, .26, .73, .25, skin);
-    box(ear, 0, .36, .133, .202, .55, .032, teal);
-    box(ear, 0, .755, 0, .237, .155, .246, amber);
+  box(uniform, 0, .743, 0, .742, .595, .556, sleeve);
+  box(uniform, 0, .565, 0, .798, .146, .601, ink);
+  box(uniform, .021, .562, .309, .193, .122, .057, amber);
+  box(uniform, .405, .567, .119, .226, .286, .341, brass);
+  box(uniform, .484, .748, .268, .078, .27, .105, steel).rotation.z = -.24;
+  box(uniform, .51, .847, .268, .16, .102, .097, pale);
+  box(uniform, 0, .874, .288, .067, .406, .036, ink);
+  box(uniform, -.228, .899, .291, .146, .06, .036, amber);
+  box(uniform, 0, 1.032, .016, .65, .127, .535, enamel);
+  box(uniform, .02, .756, -.321, .487, .488, .18, teal);
+  box(uniform, .2, .474, -.35, .29, .249, .274, face);
+  const freeArm = group(tech, .489, .957, -.025);
+  box(freeArm, 0, -.146, 0, .27, .427, .353, sleeve);
+  box(freeArm, 0, -.294, 0, .29, .102, .364, enamel);
+  box(freeArm, 0, -.456, .032, .268, .227, .304, face);
+  box(freeArm, 0, -.031, .178, .224, .077, .021, amber);
+  const head = group(tech, 0, 1.432, .025);
+  box(head, 0, 0, 0, .966, .733, .718, skin);
+  box(head, 0, -.158, .369, .611, .321, .224, face);
+  box(head, 0, -.201, .488, .224, .114, .032, ink);
+  box(head, 0, -.087, .509, .156, .099, .052, rose);
+  for (const side of [-1,1]) {
+    const x = side * .22;
+    box(head, side * .045, -.181, .511, .072, .059, .034, face);
+    box(head, side * .49, .088, -.028, .068, .18, .657, ink);
+    box(head, side * .505, .09, .213, .078, .136, .15, brass);
+    box(head, x, .115, .386, .431, .316, .093, amber);
+    box(head, x, .115, .438, .334, .234, .038, visor);
+    box(head, x - .021, .106, .468, .089, .131, .021, ink);
+    box(head, x - .042, .146, .481, .033, .043, .014, face);
+    box(head, x - .018, .197, .471, .194, .034, .021, ink).rotation.z = side * .23;
   }
-  const lever = group(scene, 1.82, .85, 1.55);
-  box(lever, 0, .175, 0, .095, .41, .094, steel);
-  box(lever, 0, .399, 0, .31, .138, .178, amber);
+  const ears = [];
+  for (const side of [-1,1]) {
+    const ear = group(head, side * .236, .343, -.06);
+    box(ear, 0, .323, 0, .278, .733, .231, enamel);
+    box(ear, 0, .321, .109, .163, .538, .052, face);
+    box(ear, 0, .71, 0, .281, .144, .236, amber);
+    ears.push(ear);
+  }
+  batch(head);
+  const lever = group(tech, -.68, .526, .714);
+  box(uniform, -.68, .248, .714, .474, .494, .596, ink);
+  box(uniform, -.68, .148, .714, .563, .085, .68, steel);
+  shaft(uniform, -.68, .488, .714, .179, .416, brass);
+  box(lever, 0, .239, 0, .112, .485, .109, amber);
+  box(lever, 0, .478, 0, .483, .161, .174, brass);
+  box(lever, 0, .485, .018, .272, .224, .261, face);
+  box(lever, .126, .47, .084, .099, .151, .125, skin);
+  const shoulder = new T.Vector3(-.437, .917, .073);
+  const grip = new T.Vector3();
+  const elbow = new T.Vector3();
+  const forearm = box(tech, 0, 0, 0, .237, .26, 1, enamel);
+  const upperArm = box(tech, 0, 0, 0, .284, .296, 1, sleeve);
+  function sleeveBetween(segment, start, end) {
+    segment.position.lerpVectors(start, end, .5);
+    segment.scale.z = start.distanceTo(end) + .066;
+    // Both points are local to the technician. The +Z axis points at the glove.
+    segment.lookAt(tech.localToWorld(gripTarget.copy(end)));
+  }
+  const gripTarget = new T.Vector3();
+  batch(uniform);
+  batch(bay);
 
   function resize() {
     const width = Math.max(1, host.clientWidth);
@@ -288,12 +450,12 @@ export function createBench(host, reducedMotion) {
   function draw(run, fitted) {
     const phase = band(run) ?? band(run, run.stage.route.length - 1, 0);
     const reduced = reducedMotion.matches;
-    const fanning = run.fan && run.air > .035 && !run.outcome;
+    const fanning = run.stage.id >= 6 && run.fan && run.air > .03 && !run.outcome;
     base.material = fitted ? brass : teal;
     tyre.rotation.x = run.spin;
-    rollers.forEach(roller => { roller.rotation.x = -run.spin * 1.8; });
-    tyre.position.z = run.sliding && !reduced ? Math.sin(run.spin * 17) * .025 : .03;
-    rubber.color.set(run.heat > 76 ? '#593338' : '#26353a');
+    rollers.forEach(roller => { roller.rotation.x = -run.spin * radius / .42; });
+    tyre.position.z = run.sliding && !reduced ? Math.sin(run.spin * 2) * .027 : 0;
+    rubber.color.set(run.heat > 76 ? '#593338' : '#3a4251');
     rubber.emissive.set(run.sliding ? '#5d2514' : '#1e0905');
     rubber.emissiveIntensity = Math.max(0, (run.heat-47)/40);
     taskLight.intensity = run.sliding ? 24 : 17;
@@ -301,11 +463,26 @@ export function createBench(host, reducedMotion) {
       dialNeedles[i].rotation.z = .9 - Math.max(0, Math.min(1, value)) * 1.8;
     });
     blades.rotation.x = -run.fanSpin;
-    lever.rotation.x = 0.55 - run.load * .014;
-    arm.rotation.x = -.88 + run.load * .0047;
-    arm.rotation.z = -.28;
-    head.rotation.z = run.sliding ? .12 : -.035;
-    ankle[0].rotation.x = run.sliding && !reduced ? -.07 : 0;
+    const load = run.load / 100;
+    const reaction = reduced ? 0 : Math.min(1, run.effect * 2);
+    const lean = reduced ? 0 : Math.sin(run.spin * .51) * .017;
+    lever.rotation.x = .5 - load * 1.08;
+    grip.set(0, .485, .018).applyQuaternion(lever.quaternion).add(lever.position);
+    elbow.lerpVectors(shoulder, grip, .51);
+    elbow.x -= .106;
+    elbow.y -= .162 + load * .078;
+    sleeveBetween(upperArm, shoulder, elbow);
+    sleeveBetween(forearm, elbow, grip);
+    freeArm.rotation.x = -.6 + load * .29 - reaction * .34;
+    freeArm.rotation.z = .196 + lean;
+    head.rotation.set(-.085 + load * .113 - reaction * .125, .197 - load * .225,
+      run.sliding ? .13 : -.039 + lean);
+    ears.forEach((ear, i) => {
+      ear.rotation.z = (i === 0 ? 1 : -1) * (.224 + reaction * .14 + lean);
+      ear.rotation.x = -.072 - load * .167 - (run.sliding ? .24 : 0);
+    });
+    fanRing.material = fanning ? led : steel;
+    nozzle.material = run.mist ? led : steel;
     fanShield.visible = phase?.code === 'E';
     wetSurface.visible = Boolean(phase?.water >= 20 || run.mist);
     roughSurface.visible = phase?.code === 'R';
@@ -314,15 +491,27 @@ export function createBench(host, reducedMotion) {
     lamps.forEach((meter,i) => {
       meter.material = run.sliding ? danger : meters * lamps.length >= i + 1 ? light : haze;
     });
-    wind.visible = (fanning || run.mist > 0) && !reduced;
+    spray.visible = run.mist > 0 && !reduced;
+    if (spray.visible) {
+      for (let i = 0; i < spray.count; i++) {
+        const t = (i * .19 + (1.7 - run.mist) * 2) % 1;
+        transform.position.set(.645 - t * .86, 2.47 + (i % 4 - 1.5) * .175 * t, -1.34 + .47 * t);
+        transform.rotation.set(0, .45, 0);
+        transform.scale.set(.096, .048, .06);
+        transform.updateMatrix();
+        spray.setMatrixAt(i, transform.matrix);
+      }
+      spray.instanceMatrix.needsUpdate = true;
+    }
+    wind.visible = fanning && !reduced;
     spark.visible = run.sliding && !reduced;
     for (const [instances, active, isWind] of [[wind, wind.visible, true], [spark, spark.visible, false]]) {
       if (!active) continue;
       for (let i = 0; i < instances.count; i++) {
         const u = (i * .17 + run.spin * .12) % 1;
-        transform.position.set(isWind ? -1.5 + 1.9 * u : -.23 + u * .74,
-          isWind ? 1.55 + (i % 5) * .1 : .94 + .83 * u,
-          isWind ? -.42 + (i % 4) * .21 : .74 + (i % 3) * u * .17);
+        transform.position.set(isWind ? -2.53 + 1.6 * u : -.46 + u * .88,
+          isWind ? 1.71 + (i % 5) * .17 : 1.32 + .38 * u - .65 * u * u,
+          isWind ? -.38 + (i % 4) * .28 : .69 + (.69 + (i % 3) * .32) * u);
         transform.rotation.set(0, 0, isWind ? -.08 : .83);
         transform.scale.set(isWind ? .13 : .06, .026, .026);
         transform.updateMatrix();
@@ -339,9 +528,9 @@ export function createBench(host, reducedMotion) {
       for (const item of geometries) item.dispose();
       spark.dispose();
       wind.dispose();
+      spray.dispose();
       tread.dispose();
-      trackMarks.dispose();
-      rimBolts.dispose();
+      for (const meshes of batches) meshes.dispose();
       contactTexture.dispose();
       renderer.dispose();
       renderer.forceContextLoss();

@@ -565,6 +565,10 @@
       "date": "2026-11-20T00:49:39+08:00",
       "evidence": "git:61e11795a9318c0cb9d3c2b557adb28a71baef01"
     },
+    "canopy-tennis": {
+      "date": "2026-12-26T11:53:23.085Z",
+      "evidence": "canonical-public-catalog"
+    },
     "casino": {
       "date": "2026-09-07T19:54:12.128Z",
       "evidence": "canonical-public-catalog"

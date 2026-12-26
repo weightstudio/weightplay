@@ -315,7 +315,8 @@ window.WEIGHTPLAY_INTERFACE7_POSTERS = Object.freeze({
   "grooveglass-garden":"/games/grooveglass-garden/assets/cover.webp?wp-media=bd21c64307b31a3d",
   "riftfang":"/games/riftfang/cover.webp?wp-media=756de599fd2f3dad",
   "tidevault":"/games/tidevault/cover.webp?wp-media=0e0f785a9560ce1c",
-  "wicklash":"/games/wicklash/cover.webp?wp-media=11760e1de97fb384"
+  "wicklash":"/games/wicklash/cover.webp?wp-media=11760e1de97fb384",
+  "canopy-tennis":"/games/canopy-tennis/cover.webp?wp-media=a649dfd4a04d2a9a"
 });
 window.WEIGHTPLAY_INTERFACE7_POSTER_DELIVERIES = Object.freeze({
   "/games/nori-bankshot/art/poster.webp": "/assets/lobby-thumbs/w480/games__nori-bankshot__art__poster.webp?wp-media=bc90b242e66a1286",
@@ -638,5 +639,6 @@ window.WEIGHTPLAY_INTERFACE7_POSTER_DELIVERIES = Object.freeze({
   "/games/grooveglass-garden/assets/cover.webp":"/games/grooveglass-garden/assets/cover.webp?wp-media=bd21c64307b31a3d",
   "/games/riftfang/cover.webp":"/games/riftfang/cover.webp?wp-media=756de599fd2f3dad",
   "/games/tidevault/cover.webp":"/games/tidevault/cover.webp?wp-media=0e0f785a9560ce1c",
-  "/games/wicklash/cover.webp":"/games/wicklash/cover.webp?wp-media=11760e1de97fb384"
+  "/games/wicklash/cover.webp":"/games/wicklash/cover.webp?wp-media=11760e1de97fb384",
+  "/games/canopy-tennis/cover.webp":"/games/canopy-tennis/cover.webp?wp-media=a649dfd4a04d2a9a"
 });
