@@ -25,6 +25,7 @@
   // [stable catalog ID, one primary genre, optional secondary gameplay tags]
   // Keep this list curated alongside each game's actual playable loop.
   const entries = [
+    ["ridgekick", "Racing", "Timing"],
     ["canopy-tennis", "Sports", "Reaction"],
     ["wicklash", "Action", "Arcade"],
     ["tidevault", "RPG", "Adventure"],

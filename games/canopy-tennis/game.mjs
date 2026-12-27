@@ -44,13 +44,17 @@ export function start(canvas,opts){
   function aim(e){
     return gesture(e.clientX-drag.x,drag.y-e.clientY,canvas.clientWidth,canvas.clientHeight,e.timeStamp-drag.t)
   }
+  function swing(p){
+    const firstServe=s.phase==='serve'&&s.me+s.cpu===0
+    if(shoot(s,p)&&firstServe)opts.onFirstServe?.()
+  }
   bind(canvas,'pointermove',e=>{
     if(drag?.id===e.pointerId&&(!s.queue||s.racket===3))s.aim=projectShot(s,aim(e))
   })
   bind(canvas,'pointerup',e=>{
     if(drag?.id!==e.pointerId)return
     const p=aim(e)
-    if(p)shoot(s,p)
+    if(p)swing(p)
     else if(Math.hypot(drag.x-e.clientX,drag.y-e.clientY)<12){
       const at=scene.pick(e.clientX,e.clientY)
       if(at)position(s,at)
@@ -79,7 +83,7 @@ export function start(canvas,opts){
   bind(window,'keyup',e=>{
     arrows.delete(e.code)
     if(key?.code!==e.code)return
-    shoot(s,stroke(e.code,performance.now()-key.t))
+    swing(stroke(e.code,performance.now()-key.t))
     s.aim=s.queue;key=null
   })
   function draw(now){

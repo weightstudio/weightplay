@@ -11,7 +11,7 @@ const firstPersonTag = "First Person";
 const searchableGenreIds = [...gameGenres.genreIds, firstPersonTag];
 const officialGameTitles = window.WEIGHTPLAY_GAME_TITLES || {};
 // BEGIN GENERATED METEOR ACTIVITY ENTRY
-// Updated by scripts/build-meteor-barrage-locales.mjs?wp-media=053a4a4b5fe26bfa from activity-owned copy.
+// Updated by scripts/build-meteor-barrage-locales.mjs?wp-media=692f6a4d4b5614de from activity-owned copy.
 const meteorActivityCopy = {
   "en": {
     "title": "Meteor Barrage",
@@ -1043,7 +1043,8 @@ function lobbyThumbnail(source, width = 480) {
   const clean = String(source || "").split(/[?#]/, 1)[0].replace(/^\/+/, "");
   // The poster registry resolves existing derivatives, or the intact source
   // when a historical thumbnail is absent. Never request a guessed missing file.
-  const posterDelivery = window.WEIGHTPLAY_INTERFACE7_POSTER_DELIVERIES?.[`/${clean}`];
+  const posterDelivery = window.WEIGHTPLAY_INTERFACE7_POSTER_DELIVERIES?.[`/${clean}`]
+    || lobby.thumbnailOverrides?.[`/${clean}`];
   if (width === 480 && posterDelivery) return posterDelivery;
   if (!/^(?:assets|games)\/.+\.(?:avif|jpe?g|png|webp)$/i.test(clean)) return source;
   const encoded = clean.replace(/(\.(?:png|jpe?g|gif|avif))\.webp$/i, "$1").replace(/[^A-Za-z0-9._-]+/g, "__").replace(/\.[^.]+$/, ".webp");
@@ -3920,7 +3921,7 @@ setupLobbyScenery();
 loadGameStats();
 if (!document.querySelector('[data-wp-game-entry-loader-bootstrap="true"]')) {
   const entryLoaderScript = document.createElement("script");
-  entryLoaderScript.src = "/src/game-entry-loader.js?v=20261226-entry-3ce50d20b8a8&wp-media=634c08c47abc4cf3";
+  entryLoaderScript.src = "/src/game-entry-loader.js?v=20261226-entry-3ce50d20b8a8&wp-media=797a2cbe6a70ed2e";
   entryLoaderScript.dataset.wpGameEntryLoaderBootstrap = "true";
   document.head.append(entryLoaderScript);
 }

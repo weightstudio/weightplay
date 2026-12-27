@@ -1,4 +1,5 @@
 window.WEIGHTPLAY_GAME_TITLES = {
+  "ridgekick": {"__localizedExact":true,"en":"Dirt Bike","zh-Hant":"越野機車","zh-Hans":"越野摩托","ja":"モトクロス","ko":"모토크로스","es":"Motocross","pt-BR":"Motocross","fr":"Motocross","de":"Motocross","it":"Motocross","ru":"Мотокросс","hi":"मोटोक्रॉस","ar":"موتوكروس"},
   "canopy-tennis": {"__localizedExact":true,"en":"Tennis","zh-Hant":"網球","zh-Hans":"网球","ja":"テニス","ko":"테니스","es":"Tenis","pt-BR":"Tênis","fr":"Tennis","de":"Tennis","it":"Tennis","ru":"Теннис","hi":"टेनिस","ar":"التنس"},
   "wicklash": {"__localizedExact":true,"en":"Wicklash","zh-Hant":"燈鞭","zh-Hans":"灯鞭","ja":"灯の鞭","ko":"등불 채찍","es":"Látigo de luz","pt-BR":"Chicote de luz","fr":"Fouet de feu","de":"Lichtpeitsche","it":"Frusta di luce","ru":"Огненный хлыст","hi":"अग्नि चाबुक","ar":"سوط النور"},
   "tidevault": {"__localizedExact":true,"en":"Tidevault","zh-Hant":"潮藏","zh-Hans":"潮藏","ja":"潮の秘庫","ko":"밀물의 보물","es":"Tesoro abisal","pt-BR":"Tesouro Abissal","fr":"Trésor des marées","de":"Gezeitenschatz","it":"Tesoro abissale","ru":"Клад прилива","hi":"ज्वार निधि","ar":"كنز المد"},
