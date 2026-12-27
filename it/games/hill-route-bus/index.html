@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=b3739884b4fe2828`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=253b33678ea11d05`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -219,12 +219,12 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <!-- bus-meta:end -->
   <link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-88aea3692c0b&wp-media=6d9e5d0945123bd6" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-page-info.css?v=i10-493baf5f681a&wp-media=2f8bc5fe09056fe6" data-wp-entry-required="">
-  <link rel="stylesheet" href="/src/game-play-ui.css?v=i10-a9c0e10d90fb&wp-media=37547031fe461095" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-play-ui.css?v=i11-6a6131065b67&wp-media=37547031fe461095" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-ui-theme.css?v=i10-7d95604542e9&wp-media=fcf833e9b1c24851" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/interface9-shared-screens.css?v=i10-ade402c90273&wp-media=911b8d90babeac8a" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-ui-icons.css?v=i10-f31eced2718c&wp-media=08578acea34db389" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/tutorial.css?wp-media=29f5bae8c10b8e32" data-wp-entry-required="">
-  <link rel="stylesheet" href="/games/hill-route-bus/style.css?v=f2cc40e7fbdd&amp;wp-build=8c2a69a6fd107eb1&wp-media=d8d73e036526124a" data-wp-entry-required="">
+  <link rel="stylesheet" href="/games/hill-route-bus/style.css?v=eb920352097c&amp;wp-build=65f0a12ad554c24b&wp-media=9d0d73b2484e5a90" data-wp-entry-required="">
   <script src="/src/game-title-registry.js?wp-media=d01cdbc028a10aef" data-wp-game-title-registry></script>
   <script src="/src/game-layout-config.js?wp-media=69c7d14719aeee9f" data-wp-entry-required=""></script>
   <script src="/src/weightplay-audio.js?wp-media=2c3ac7b4c1ffe404" data-wp-entry-required></script>
@@ -234,11 +234,11 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <script src="/src/wallet.js?wp-media=12395c7791872b91" data-wp-entry-required></script>
   <script src="/src/weightplay-castle.js?wp-media=fe80ef22196e3f7f" data-wp-entry-required></script>
   <script src="/src/analytics.js?wp-media=ddb63ab4eac72695"></script>
-  <meta name="weightplay-game-version" content="v4">
-  <meta name="weightplay-interface-version" content="10">
+  <meta name="weightplay-game-version" content="v5">
+  <meta name="weightplay-interface-version" content="11">
   <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=27eecb53e3c92a3d"></script>
 </head>
-<body class="wp-frame-main-active" data-screen="main" data-game-id="hill-route-bus" data-wp-game-id="hill-route-bus" data-wp-game-version="v4" data-wp-interface-version="10" data-wp-audience="general" data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Autobus di montagna" data-state="loading" data-error-title="Impossibile caricare il gioco" data-error-message="Alcune risorse non sono state caricate. Riprova o torna alla lobby." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Caricamento di Autobus di montagna…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Caricamento di Autobus di montagna…" aria-valuetext="Caricamento di Autobus di montagna…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Riprova</button><a class="wp-game-entry-loader-button" href="/it/">Torna alla lobby</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>Alcune risorse non sono state caricate. Riprova o torna alla lobby. <a href="/it/">Torna alla lobby</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=879711e8a71754be" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+<body class="wp-frame-main-active" data-screen="main" data-game-id="hill-route-bus" data-wp-game-id="hill-route-bus" data-wp-game-version="v5" data-wp-interface-version="11" data-wp-audience="general" data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Autobus di montagna" data-state="loading" data-error-title="Impossibile caricare il gioco" data-error-message="Alcune risorse non sono state caricate. Riprova o torna alla lobby." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Caricamento di Autobus di montagna…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Caricamento di Autobus di montagna…" aria-valuetext="Caricamento di Autobus di montagna…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Riprova</button><a class="wp-game-entry-loader-button" href="/it/">Torna alla lobby</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>Alcune risorse non sono state caricate. Riprova o torna alla lobby. <a href="/it/">Torna alla lobby</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=879711e8a71754be" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
   <div id="gameFrame" data-wp-stage-tools data-wp-frame-root data-wp-entry-root="" data-wp-frame="2">
     <div id="mainGroup" class="wp-frame-main-flow">
       <section id="mainScreen" data-wp-frame-scene="main">
@@ -268,8 +268,8 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     </div>
     <section id="stageScreen" class="stage-canvas" data-wp-standard-stage-screen data-wp-stage-art="/games/hill-route-bus/assets/cover.webp?wp-media=7fed8c6f8d3ad17c" hidden>
       <header id="stageHeader"><button id="stageBack" type="button" data-wp-return="stage" data-wp-frame-action="secondary" data-aria-word="back" aria-label="Indietro">←</button><strong data-wp-frame-title hidden></strong></header>
-      <div id="stageWorkspace"><div id="stagePage"><div id="stageRail"></div></div></div>
-      <nav id="stageTabs" data-wp-frame-stage-nav><button id="stageTab" type="button" aria-selected="true" data-word="stages">Percorsi</button><button id="stageShop" type="button" data-word="garage">Garage</button></nav>
+      <div id="stageWorkspace"><div id="stagePage"><div id="stageRail"></div><button id="stageShop" type="button" data-word="garage" data-wp-frame-action="secondary">Garage</button></div></div>
+      <nav id="stageTabs" data-wp-frame-stage-nav><button id="stageTab" type="button" aria-selected="true" data-word="stages">Percorsi</button></nav>
     </section>
     <section id="battleScreen" class="battle-canvas" data-wp-logical-battle-canvas data-wp-battle-canvas-root data-wp-canvas-max-width="920" data-wp-battle-min-width="390" data-wp-battle-min-height="560" data-wp-battle-landscape-width="760" data-wp-battle-landscape-height="320" hidden>
       <header id="battleHeader"><button id="battleBack" type="button" data-wp-return="battle" data-wp-frame-action="secondary" data-aria-word="pause" aria-label="Pausa">←</button><strong data-wp-frame-title hidden></strong></header>
@@ -281,26 +281,26 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
             <div id="roadCue" class="road-cue">
               <b id="stopLabel"></b><span id="roadLabel"></span>
             </div>
-            <div class="route-help"><button id="helpBtn" type="button" data-word="guide">Guida al gioco</button></div>
+            <div class="route-help"><button data-wp-metal-button id="helpBtn" type="button" data-word="guide">Guida al gioco</button></div>
           </div>
           <p id="notice" role="status" aria-live="polite"></p>
-          <button id="recover" type="button" data-action="turnBack" data-word="turnBack" hidden>Torna indietro</button>
+          <button data-wp-metal-button id="recover" type="button" data-action="turnBack" data-word="turnBack" hidden>Torna indietro</button>
         </section>
         <div class="route-details">
           <span id="timeDetail"></span><span id="groupsDetail"></span>
         </div>
         <div id="controls">
           <div class="route-pedals">
-            <button type="button" data-action="drive" data-word="drive">Accelera</button>
-            <button type="button" data-action="coast" data-word="coast">Rilascia</button>
-            <button type="button" data-action="brake" data-word="brake">Frena</button>
-            <button type="button" data-action="doors" data-word="doors">Apri porte</button>
+            <button data-wp-metal-button type="button" data-action="drive" data-word="drive">Accelera</button>
+            <button data-wp-metal-button type="button" data-action="coast" data-word="coast">Rilascia</button>
+            <button data-wp-metal-button type="button" data-action="brake" data-word="brake">Frena</button>
+            <button data-wp-metal-button type="button" data-action="doors" data-word="doors">Apri porte</button>
           </div>
           <div class="route-lanes">
-            <button type="button" data-action="main" data-word="main">Corsia sinistra</button>
-            <button type="button" data-action="bay" data-word="bay">Corsia destra</button>
-            <button id="extra" type="button" data-action="optional" data-word="optional" hidden>Gruppo aggiuntivo</button>
-            <button id="tool" type="button" data-action="retarder" hidden></button>
+            <button data-wp-metal-button type="button" data-action="main" data-word="main">Corsia sinistra</button>
+            <button data-wp-metal-button type="button" data-action="bay" data-word="bay">Corsia destra</button>
+            <button data-wp-metal-button id="extra" type="button" data-action="optional" data-word="optional" hidden>Gruppo aggiuntivo</button>
+            <button data-wp-metal-button id="tool" type="button" data-action="retarder" hidden></button>
           </div>
         </div>
       </main>
@@ -331,6 +331,6 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <script src="/src/battle-canvas-standard.js?wp-media=1c26d15110084f05" data-wp-entry-required=""></script>
   <script src="/src/game-screen-frame.js?v=entry-initial-cee3509b2632-search20-geo-access-retained&wp-media=879711e8a71754be" data-wp-entry-required=""></script>
   <script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>
-  <script type="module" src="/games/hill-route-bus/game.mjs?v=entry-initial-fb82b06d5afa&amp;wp-build=eec8b4f3815be53b&wp-media=1d0341276e7dcb23" data-wp-entry-required=""></script>
+  <script type="module" src="/games/hill-route-bus/game.mjs?v=entry-initial-174acb1b63e3&amp;wp-build=65ae8044655f20ad&wp-media=8b8392b05920e021" data-wp-entry-required=""></script>
 </body>
 </html>

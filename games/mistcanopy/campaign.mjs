@@ -1,6 +1,6 @@
-const i=`W0|3|4|1|1|clear|W
+const i=`W0|4|4|1|1|clear|W
 H1 W3|4|4|1|2|clear|HW
-M4 W6|4|4|2|2|clear|HW
+M4 W6|5|4|2|2|clear|HW
 D3 H5 W7|5|5|2|3|clear|HW
 M0 H4 D8|5|5|2|3|clear|HW
 W2 F4 W6|5|4|2|3|shade|HW

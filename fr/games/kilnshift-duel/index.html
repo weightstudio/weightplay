@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=ac3de3b694bdd8a8`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=45a2951eef007d91`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -240,11 +240,11 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <link rel="stylesheet" href="/src/stage-selector-standard.css?wp-media=feada70a1a9f2a59" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/battle-canvas-standard.css?wp-media=6bd8d284694a2c35" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-88aea3692c0b&wp-media=6d9e5d0945123bd6" data-wp-entry-required="">
-<link rel="stylesheet" href="/src/game-ui-icons.css?v=i10-f31eced2718c&wp-media=08578acea34db389" data-wp-entry-required=""><link rel="stylesheet" href="/src/game-play-ui.css?v=i10-a9c0e10d90fb&wp-media=37547031fe461095" data-wp-entry-required="">
+<link rel="stylesheet" href="/src/game-ui-icons.css?v=i10-f31eced2718c&wp-media=08578acea34db389" data-wp-entry-required=""><link rel="stylesheet" href="/src/game-play-ui.css?v=i11-6a6131065b67&wp-media=37547031fe461095" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/game-ui-theme.css?v=i10-7d95604542e9&wp-media=fcf833e9b1c24851" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/interface9-shared-screens.css?v=i10-ade402c90273&wp-media=911b8d90babeac8a" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/tutorial.css?wp-media=29f5bae8c10b8e32" data-wp-entry-required="">
-<link rel="stylesheet" href="/games/kilnshift-duel/style.css?v=221ba3513f2b&amp;wp-build=3b1d686b00e04ae7&wp-media=a0d9359e04cac6e4" data-wp-entry-required="">
+<link rel="stylesheet" href="/games/kilnshift-duel/style.css?v=0bdde1d8fed1&amp;wp-build=f82ae9330f96f918&wp-media=cac9dee8817dd21c" data-wp-entry-required="">
 <script src="/src/game-title-registry.js?wp-media=d01cdbc028a10aef" data-wp-game-title-registry></script>
 <script src="/src/game-layout-config.js?wp-media=69c7d14719aeee9f" data-wp-entry-required=""></script>
 <script src="/src/weightplay-audio.js?wp-media=2c3ac7b4c1ffe404" data-wp-entry-required></script>
@@ -254,10 +254,10 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <script src="/src/weightplay-castle.js?wp-media=fe80ef22196e3f7f" data-wp-entry-required></script>
 <script src="/src/analytics.js?wp-media=ddb63ab4eac72695"></script>
 <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=27eecb53e3c92a3d"></script>
-<meta name="weightplay-game-version" content="v4">
-<meta name="weightplay-interface-version" content="10">
+<meta name="weightplay-game-version" content="v5">
+<meta name="weightplay-interface-version" content="11">
 </head>
-<body class="wp-frame-main-active" data-game-id="kilnshift-duel" data-wp-game-id="kilnshift-duel" data-wp-game-version="v4" data-wp-interface-version="10" data-wp-audience="general" data-tutorial-owner="action-guide" data-tutorial-auto-start="off" data-screen="main"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Duel de la Fournaise" data-state="loading" data-error-title="Impossible de charger le jeu" data-error-message="Certaines ressources n’ont pas pu être chargées. Réessayez ou retournez au lobby." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Chargement de Duel de la Fournaise…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Chargement de Duel de la Fournaise…" aria-valuetext="Chargement de Duel de la Fournaise…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Réessayer</button><a class="wp-game-entry-loader-button" href="/fr/">Retour au lobby</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>Certaines ressources n’ont pas pu être chargées. Réessayez ou retournez au lobby. <a href="/fr/">Retour au lobby</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=879711e8a71754be" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+<body class="wp-frame-main-active" data-game-id="kilnshift-duel" data-wp-game-id="kilnshift-duel" data-wp-game-version="v5" data-wp-interface-version="11" data-wp-audience="general" data-tutorial-owner="action-guide" data-tutorial-auto-start="off" data-screen="main"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Duel de la Fournaise" data-state="loading" data-error-title="Impossible de charger le jeu" data-error-message="Certaines ressources n’ont pas pu être chargées. Réessayez ou retournez au lobby." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Chargement de Duel de la Fournaise…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Chargement de Duel de la Fournaise…" aria-valuetext="Chargement de Duel de la Fournaise…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Réessayer</button><a class="wp-game-entry-loader-button" href="/fr/">Retour au lobby</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>Certaines ressources n’ont pas pu être chargées. Réessayez ou retournez au lobby. <a href="/fr/">Retour au lobby</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=879711e8a71754be" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
 <div id="gameFrame" data-wp-stage-tools data-wp-frame-root data-wp-entry-root="" data-wp-frame="2" hidden>
   <div id="mainGroup" class="wp-frame-main-flow">
     <section id="mainScreen" data-wp-frame-scene="main">
@@ -296,11 +296,11 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     <main id="battleLive">
       <section id="arena" dir="ltr" data-aria-word="arena" aria-label="Arène du four">
         <div id="world" aria-hidden="true"></div>
-        <div id="duelBanner"><span id="round"></span><div><span id="timer"></span><button id="helpBtn" type="button" data-aria-word="guide" aria-label="Guide du jeu">?</button></div></div>
+        <div id="duelBanner"><span id="round"></span><div><span id="timer"></span><button data-wp-metal-button id="helpBtn" type="button" data-aria-word="guide" aria-label="Guide du jeu">?</button></div></div>
         <div id="laneDeck">
-          <button type="button" data-lane="0" data-aria-word="left" aria-label="Voie gauche">‹</button>
-          <button type="button" data-lane="1" data-aria-word="center" aria-label="Voie centrale">◆</button>
-          <button type="button" data-lane="2" data-aria-word="right" aria-label="Voie droite">›</button>
+          <button data-wp-metal-button type="button" data-lane="0" data-aria-word="left" aria-label="Voie gauche">‹</button>
+          <button data-wp-metal-button type="button" data-lane="1" data-aria-word="center" aria-label="Voie centrale">◆</button>
+          <button data-wp-metal-button type="button" data-lane="2" data-aria-word="right" aria-label="Voie droite">›</button>
         </div>
       </section>
       <div id="actionPanel">
@@ -319,7 +319,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
         <div class="result-actions">
           <button id="resultMap" class="wp-icon-leading" data-wp-icon="map" type="button" data-wp-frame-action="secondary" data-word="stages">Niveaux</button>
           <button id="resultRetry" class="wp-icon-leading" data-wp-icon="retry" type="button" data-wp-frame-action="secondary" data-word="retry">Réessayer</button>
-          <button id="resultNext" class="wp-icon-leading" data-wp-icon="next" type="button" data-wp-frame-action="primary" data-word="next">Duel suivant</button>
+          <button id="resultNext" style="color: #fff3d2 !important" class="wp-icon-leading" data-wp-icon="next" type="button" data-wp-frame-action="primary" data-word="next">Duel suivant</button>
         </div>
       </div>
     </section>
@@ -340,6 +340,6 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <script src="/src/battle-canvas-standard.js?wp-media=1c26d15110084f05" data-wp-entry-required=""></script>
 <script src="/src/game-screen-frame.js?v=entry-initial-cee3509b2632-search20-geo-access-retained&wp-media=879711e8a71754be" data-wp-entry-required=""></script>
 <script src="/src/tutorial.js?wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>
-<script type="module" src="/games/kilnshift-duel/game.mjs?v=819ed2aaf675&amp;wp-build=d528409519d67945&wp-media=76c0d4820ece244e" data-wp-entry-required=""></script>
+<script type="module" src="/games/kilnshift-duel/game.mjs?v=4ab183dfb3f4&amp;wp-build=fd5186239eb83eb8&wp-media=eb735e1cfb2fbbdd" data-wp-entry-required=""></script>
 </body>
 </html>
