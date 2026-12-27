@@ -7,4 +7,4 @@
     overflow-wrap:anywhere!important; flex-shrink:0!important;
   }
 }
-`,document.head.append(instructionStyle);const loadAfterAnchor=(src,onLoad)=>{const script=document.createElement("script");script.src=src,script.async=!1,onLoad&&script.addEventListener("load",onLoad,{once:!0}),anchor.after(script)};loadAfterAnchor("answer-slot-deck.js?v=20261124-crossed-v23&wp-media=4ad9d39a2785a61e",()=>{loadAfterAnchor("stellar-presentation.js?v=20261018-v11-i9&wp-media=7ab96a5b9e190fda",()=>{loadAfterAnchor("game-engine.js?v=v34-f091542148e9&wp-media=8caa374b98bae94d",installRelationMarkers)})})})();
+`,document.head.append(instructionStyle);const loadAfterAnchor=(src,onLoad)=>{const script=document.createElement("script");script.src=src,script.async=!1,onLoad&&script.addEventListener("load",onLoad,{once:!0}),anchor.after(script)};loadAfterAnchor("answer-slot-deck.js?v=20261124-crossed-v23&wp-media=4ad9d39a2785a61e",()=>{loadAfterAnchor("stellar-presentation.js?v=20261018-v11-i9&wp-media=7ab96a5b9e190fda",()=>{loadAfterAnchor("game-engine.js?v=v34-f091542148e9&wp-media=1488361275dd899e",installRelationMarkers)})})})();

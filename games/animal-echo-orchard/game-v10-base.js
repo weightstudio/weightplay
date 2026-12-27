@@ -499,6 +499,23 @@
     $("resultText").textContent = complete
       ? campaign().resultAll.replaceAll("{best}", bestValue()).replaceAll("{total}", String(groves.length))
       : campaign().result.replaceAll("{count}", String(solved.size)).replaceAll("{total}", String(groves.length)).replaceAll("{attempts}", String(attempts));
+    let recap = $("resultSequence");
+    if (!recap) {
+      recap = document.createElement("p");
+      recap.id = "resultSequence";
+      recap.className = "intro";
+      $("resultText").after(recap);
+    }
+    recap.replaceChildren();
+    recap.hidden = (lessonReplay && !isolated) || !entered.length;
+    if (!recap.hidden) {
+      entered.forEach((fruit, index) => {
+        if (index) recap.append(document.createTextNode(" · "));
+        const step = document.createElement("bdi");
+        step.textContent = String(index + 1) + ". " + fruitName(fruit);
+        recap.append(step);
+      });
+    }
     for (const [id,icon,key] of [["resultMapBtn","map","choose"],["nextBtn","next","next"],["resultReplayBtn","retry","reset"]]) window.WeightPlayPlayUI.illustrateButton($(id),icon,copy(key));
     $("resultMapBtn").hidden = false;
     $("nextBtn").hidden = false;

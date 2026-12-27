@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" dir="ltr" data-wp-official-name data-wp-entry-renderer="localize.mjs?wp-media=3d8c098a3d22a70d#renderEntry" data-wp-publication-locale-completion data-wp-shared-entry="9" data-wp-entry-poster="/games/kelp-surge/assets/cover.webp?wp-media=66778a49c7292832" class="wp-frame-main-flow" data-wp-entry-initial="1" data-wp-game-entry-loader-active="true" data-wp-shared-interface="7">
+<html lang="ko" dir="ltr" data-wp-official-name data-wp-entry-renderer="localize.mjs?wp-media=5e95662374d02db1#renderEntry" data-wp-publication-locale-completion data-wp-shared-entry="9" data-wp-entry-poster="/games/kelp-surge/assets/cover.webp?wp-media=66778a49c7292832" class="wp-frame-main-flow" data-wp-entry-initial="1" data-wp-game-entry-loader-active="true" data-wp-shared-interface="7">
 <head data-wp-search-copy="2.0" data-wp-search-locale="ko" data-wp-search-title="해조 돌격 – 조수 웅덩이 액션 | WeightPlay" data-wp-search-name="해조 돌격"><meta charset="utf-8"><meta name="weightplay-game-version" content="v3"><meta name="weightplay-interface-version" content="11"><!-- wp-entry-initial-head:start --><style data-wp-game-entry-loader-style="true" data-wp-game-entry-loader-style-ready="true">.wp-game-entry-loader {
   /* One loading palette, independent of lobby/game theme variables. */
   --wp-loading-card: rgb(14 27 46 / 96%);
@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=f77cb97bd26bdb7d`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=5dcd8c21c19aaa7d`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -227,7 +227,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <link rel="stylesheet" href="/src/game-ui-icons.css?wp-media=08578acea34db389" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/virtual-joystick.css?v=1.0.0&wp-media=8c5aa1cddd566468" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/tutorial.css?wp-media=29f5bae8c10b8e32" data-wp-entry-required="">
-  <link rel="stylesheet" href="/games/kelp-surge/style.css?v=e6036d66d764&amp;wp-build=eb4977cf5d16ec8e&wp-media=6b9fdd9445fec751" data-wp-entry-required="">
+  <link rel="stylesheet" href="/games/kelp-surge/style.css?v=7576e00a1a69&amp;wp-build=02b84c30c8b90590&wp-media=247559b9800ed0b1" data-wp-entry-required="">
   <script src="/src/game-title-registry.js?wp-media=d01cdbc028a10aef" data-wp-game-title-registry></script>
   <script src="/src/game-layout-config.js?wp-media=69c7d14719aeee9f" data-wp-entry-required=""></script>
   <script src="/src/weightplay-audio.js?wp-media=2c3ac7b4c1ffe404" data-wp-entry-required></script>
@@ -256,14 +256,18 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
           </div>
         </section>
       </section>
-      <section id="guideContent" class="game-page-info game-page-info-static" data-wp-game-guide data-wp-guide-renderer="localize.mjs?wp-media=3d8c098a3d22a70d#renderGuide" data-wp-entry-guide="" data-wp-preserve-static-guide aria-labelledby="guideTitle">
+      <section id="guideContent" class="game-page-info game-page-info-static" data-wp-game-guide data-wp-guide-renderer="localize.mjs?wp-media=5e95662374d02db1#renderGuide" data-wp-entry-guide="" data-wp-preserve-static-guide aria-labelledby="guideTitle">
         <h2 id="guideTitle" data-word="guide">플레이 방법</h2>
         <article class="game-info-section"><h3 data-word="goal">목표</h3><p data-word="goalText" data-wp-intro-faq-source>암초 괴물을 물리치고 출발점에서 펌프까지 해조 길을 연결하세요.</p></article>
         <article class="game-info-section"><h3 data-word="how">해조 길 깔기</h3><p data-word="howText">빛나는 바닥을 눌러 해조를 뿌리세요.</p></article>
         <article class="game-info-section"><h3 data-word="rules">조작과 규칙</h3><p data-word="rulesText">탭하거나 길게 눌러 조준하세요. 스틱, WASD, 방향키로 이동합니다. F나 분사를 길게 누르면 가까운 적을 겨냥합니다. E는 해조 파도, 2장 스페이스는 수문 쐐기입니다.</p></article>
         <article class="game-info-section"><h3 data-word="finish">별과 장비</h3><p data-word="finishText">괴물을 물리치고 펌프를 모두 연결하세요. 체력 3과 시간 4분의 1을 남기면 별 3개입니다. 3·15·45 스테이지에서 장비를 얻습니다.</p></article>
         <!-- kelp-field-guide:start -->
-<article class="game-info-section"><h3>해조 길 깔기</h3><p>움직이기 전에 밀물을 살펴보세요. 색칠한 지면은 노즐로 만드는 임시 길입니다. 시작 발판 근처에서 펌프 표시 쪽으로 끌어 각 구역이 앞 구역에 닿게 하세요. 사거리 밖에 칠한 땅은 연결을 완성하지 못합니다. 길을 늘리면서 펌프 수를 확인하세요. 수가 줄면 끊어진 곳이나 밀물에 씻긴 구역을 찾으세요. 연결된 쪽부터 다시 칠하고 펌프가 연결을 확인할 때까지 기다리세요. </p></article>\n<article class="game-info-section"><h3>미끄러져 충전하기</h3><p>길에서 에너지를 회복하세요. 방향 조작으로 이동하고 노즐 에너지가 부족하면 자신이 칠한 해초 위로 미끄러져 돌아오세요. 길을 지킬 때는 이동과 별도로 조준할 수 있습니다. Spray 또는 F를 누르고 있으면 가장 가까운 위협을 추적합니다. 손을 떼면 다시 땅을 칠할 수 있습니다. 껍질이 있는 적은 여러 번 맞혀야 합니다. 공격이 막히면 각도를 바꾸세요. 안전하게 충전하도록 시작 발판으로 돌아갈 길을 남겨 두세요.</p></article>\n<article class="game-info-section"><h3>조작과 규칙</h3><p>다음 구간으로 가기 전에 목표와 남은 시간을 확인하세요. 먼 곳에 에너지를 모두 쓰기 전에 길을 위협하는 적을 쫓아내세요. Surge는 에너지를 소모해 가까운 지면과 적에 영향을 줍니다. 펌프 연결이 끊길 때를 대비해 에너지를 남겨 두세요. 두 번째 장부터는 쐐기로 가까운 수로를 보호할 수 있습니다. 떠나기 전에 효과를 확인하세요. 밀물이 다른 곳을 다시 끊을 수 있습니다.</p></article>\n<article class="game-info-section"><h3>별과 장비</h3><p>결과와 장비를 확인하세요. 승리하려면 필요한 펌프를 연결하고 적을 쫓아내야 합니다. 체력과 시간은 별 수에 영향을 줍니다. 같은 스테이지를 다시 하며 안전한 길과 빠른 길을 비교하세요. 장비 탭에서 잠금 해제된 노즐을 골라 장착 표시를 확인한 뒤 지도로 돌아가세요. 잠긴 항목에는 해제 조건이 표시됩니다.</p></article>\n<article class="game-info-section"><h3>장비</h3><p>노즐을 고를 때는 폭과 사거리를 비교하세요. 광폭 노즐은 넓은 띠를 칠하지만 기본 노즐보다 사거리가 조금 짧습니다. 바늘 노즐은 더 멀리 닿고 두 대상을 관통하지만 칠하는 폭이 좁습니다. 좁은 수로에서는 연결된 해초 가장자리부터 조금씩 늘려 앞서 칠한 부분에 닿는지 확인하세요. 적이 경로 옆에 있다면 먼저 방향을 돌려 분사한 다음 같은 길로 안전한 곳까지 돌아오세요. 장비 화면에는 각 노즐의 상태가 표시되며 지정된 스테이지를 완료하면 바꿀 수 있습니다. 선택 화면에서 스테이지 정보를 확인하고 전투 중에는 일시 정지하여 안내를 읽거나 지도로 돌아갈 수 있습니다. 돌아가기 전에 현재 목표를 확인하세요. 일시 정지만으로는 스테이지가 완료되지 않습니다.</p></article>
+<article class="game-info-section"><h3>해조 길 깔기</h3><p>움직이기 전에 밀물을 살펴보세요. 색칠한 지면은 노즐로 만드는 임시 길입니다. 시작 발판 근처에서 펌프 표시 쪽으로 끌어 각 구역이 앞 구역에 닿게 하세요. 사거리 밖에 칠한 땅은 연결을 완성하지 못합니다. 길을 늘리면서 펌프 수를 확인하세요. 수가 줄면 끊어진 곳이나 밀물에 씻긴 구역을 찾으세요. 연결된 쪽부터 다시 칠하고 펌프가 연결을 확인할 때까지 기다리세요. </p></article>
+<article class="game-info-section"><h3>미끄러져 충전하기</h3><p>길에서 에너지를 회복하세요. 방향 조작으로 이동하고 노즐 에너지가 부족하면 자신이 칠한 해초 위로 미끄러져 돌아오세요. 길을 지킬 때는 이동과 별도로 조준할 수 있습니다. Spray 또는 F를 누르고 있으면 가장 가까운 위협을 추적합니다. 손을 떼면 다시 땅을 칠할 수 있습니다. 껍질이 있는 적은 여러 번 맞혀야 합니다. 공격이 막히면 각도를 바꾸세요. 안전하게 충전하도록 시작 발판으로 돌아갈 길을 남겨 두세요.</p></article>
+<article class="game-info-section"><h3>조작과 규칙</h3><p>다음 구간으로 가기 전에 목표와 남은 시간을 확인하세요. 먼 곳에 에너지를 모두 쓰기 전에 길을 위협하는 적을 쫓아내세요. Surge는 에너지를 소모해 가까운 지면과 적에 영향을 줍니다. 펌프 연결이 끊길 때를 대비해 에너지를 남겨 두세요. 두 번째 장부터는 쐐기로 가까운 수로를 보호할 수 있습니다. 떠나기 전에 효과를 확인하세요. 밀물이 다른 곳을 다시 끊을 수 있습니다.</p></article>
+<article class="game-info-section"><h3>별과 장비</h3><p>결과와 장비를 확인하세요. 승리하려면 필요한 펌프를 연결하고 적을 쫓아내야 합니다. 체력과 시간은 별 수에 영향을 줍니다. 같은 스테이지를 다시 하며 안전한 길과 빠른 길을 비교하세요. 장비 탭에서 잠금 해제된 노즐을 골라 장착 표시를 확인한 뒤 지도로 돌아가세요. 잠긴 항목에는 해제 조건이 표시됩니다.</p></article>
+<article class="game-info-section"><h3>장비</h3><p>노즐을 고를 때는 폭과 사거리를 비교하세요. 광폭 노즐은 넓은 띠를 칠하지만 기본 노즐보다 사거리가 조금 짧습니다. 바늘 노즐은 더 멀리 닿고 두 대상을 관통하지만 칠하는 폭이 좁습니다. 좁은 수로에서는 연결된 해초 가장자리부터 조금씩 늘려 앞서 칠한 부분에 닿는지 확인하세요. 적이 경로 옆에 있다면 먼저 방향을 돌려 분사한 다음 같은 길로 안전한 곳까지 돌아오세요. 장비 화면에는 각 노즐의 상태가 표시되며 지정된 스테이지를 완료하면 바꿀 수 있습니다. 선택 화면에서 스테이지 정보를 확인하고 전투 중에는 일시 정지하여 안내를 읽거나 지도로 돌아갈 수 있습니다. 돌아가기 전에 현재 목표를 확인하세요. 일시 정지만으로는 스테이지가 완료되지 않습니다.</p></article>
 <!-- kelp-field-guide:end -->
 <!-- kelp-guide:start -->
 <section class="game-info-section game-info-related-section" data-wp-guide-related-interface="9"><h3>관련 게임</h3><div class="game-info-related-cards"><a class="game-info-related-card" data-game-id="sundrift-hunt" data-wp-related-id="sundrift-hunt" href="/ko/games/sundrift-hunt/"><span class="game-info-related-poster"><img src="/games/sundrift-hunt/assets/cover.webp?wp-media=a077f95118c6f07e" alt="" loading="lazy" width="96" height="96"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">해그늘 사냥</strong></span></a><a class="game-info-related-card" data-game-id="arcstep-vanguard" data-wp-related-id="arcstep-vanguard" href="/ko/games/arcstep-vanguard/"><span class="game-info-related-poster"><img src="/games/arcstep-vanguard/assets/cover.webp?wp-media=51db20f8b64965c1" alt="" loading="lazy" width="96" height="96"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">아크 스텝</strong></span></a><a class="game-info-related-card" data-game-id="moss-trail-patrol" data-wp-related-id="moss-trail-patrol" href="/ko/games/moss-trail-patrol/"><span class="game-info-related-poster"><img src="/games/moss-trail-patrol/assets/cover.webp?wp-media=05bcfaa143503bb1" alt="" loading="lazy" width="96" height="96"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">이끼길 순찰</strong></span></a></div></section>
@@ -321,6 +325,6 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <script src="/src/game-screen-frame.js?v=entry-initial-cee3509b2632-search20-geo-access-retained&wp-media=879711e8a71754be" data-wp-entry-required=""></script>
   <script src="/src/virtual-joystick.js?v=1.1.0&wp-media=a0e51d6ddb948807" data-wp-entry-required></script>
   <script src="/src/tutorial.js?wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>
-  <script type="module" src="/games/kelp-surge/game.mjs?v=c8407c740e15&amp;wp-build=89b72a3b9187ce97&wp-media=cf2eed37b1dd65f6" data-wp-entry-required=""></script>
+  <script type="module" src="/games/kelp-surge/game.mjs?v=e4eef98387bb&amp;wp-build=a772467fcc85007f&wp-media=3840db46ac11ebc7" data-wp-entry-required=""></script>
 </body>
 </html>

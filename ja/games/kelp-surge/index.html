@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja" dir="ltr" data-wp-official-name data-wp-entry-renderer="localize.mjs?wp-media=3d8c098a3d22a70d#renderEntry" data-wp-publication-locale-completion data-wp-shared-entry="9" data-wp-entry-poster="/games/kelp-surge/assets/cover.webp?wp-media=66778a49c7292832" class="wp-frame-main-flow" data-wp-entry-initial="1" data-wp-game-entry-loader-active="true" data-wp-shared-interface="7">
+<html lang="ja" dir="ltr" data-wp-official-name data-wp-entry-renderer="localize.mjs?wp-media=5e95662374d02db1#renderEntry" data-wp-publication-locale-completion data-wp-shared-entry="9" data-wp-entry-poster="/games/kelp-surge/assets/cover.webp?wp-media=66778a49c7292832" class="wp-frame-main-flow" data-wp-entry-initial="1" data-wp-game-entry-loader-active="true" data-wp-shared-interface="7">
 <head data-wp-search-copy="2.0" data-wp-search-locale="ja" data-wp-search-title="藻のサージ – 潮だまりアクション | WeightPlay" data-wp-search-name="藻のサージ"><meta charset="utf-8"><meta name="weightplay-game-version" content="v3"><meta name="weightplay-interface-version" content="11"><!-- wp-entry-initial-head:start --><style data-wp-game-entry-loader-style="true" data-wp-game-entry-loader-style-ready="true">.wp-game-entry-loader {
   /* One loading palette, independent of lobby/game theme variables. */
   --wp-loading-card: rgb(14 27 46 / 96%);
@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=6dec421843ea6fab`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=a9b6fb4a00ce5ea5`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -227,7 +227,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <link rel="stylesheet" href="/src/game-ui-icons.css?wp-media=08578acea34db389" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/virtual-joystick.css?v=1.0.0&wp-media=8c5aa1cddd566468" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/tutorial.css?wp-media=29f5bae8c10b8e32" data-wp-entry-required="">
-  <link rel="stylesheet" href="/games/kelp-surge/style.css?v=e6036d66d764&amp;wp-build=eb4977cf5d16ec8e&wp-media=6b9fdd9445fec751" data-wp-entry-required="">
+  <link rel="stylesheet" href="/games/kelp-surge/style.css?v=7576e00a1a69&amp;wp-build=02b84c30c8b90590&wp-media=247559b9800ed0b1" data-wp-entry-required="">
   <script src="/src/game-title-registry.js?wp-media=d01cdbc028a10aef" data-wp-game-title-registry></script>
   <script src="/src/game-layout-config.js?wp-media=69c7d14719aeee9f" data-wp-entry-required=""></script>
   <script src="/src/weightplay-audio.js?wp-media=2c3ac7b4c1ffe404" data-wp-entry-required></script>
@@ -257,14 +257,18 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
           </div>
         </section>
       </section>
-      <section id="guideContent" class="game-page-info game-page-info-static" data-wp-game-guide data-wp-guide-renderer="localize.mjs?wp-media=3d8c098a3d22a70d#renderGuide" data-wp-entry-guide="" data-wp-preserve-static-guide aria-labelledby="guideTitle">
+      <section id="guideContent" class="game-page-info game-page-info-static" data-wp-game-guide data-wp-guide-renderer="localize.mjs?wp-media=5e95662374d02db1#renderGuide" data-wp-entry-guide="" data-wp-preserve-static-guide aria-labelledby="guideTitle">
         <h2 id="guideTitle" data-word="guide">遊び方</h2>
         <article class="game-info-section"><h3 data-word="goal">目標</h3><p data-word="goalText" data-wp-intro-faq-source>岩礁の敵を退け、出発台から藻の道をつないでポンプを動かそう。</p></article>
         <article class="game-info-section"><h3 data-word="how">藻の道を作る</h3><p data-word="howText">光る地面をタップして藻をまこう。</p></article>
         <article class="game-info-section"><h3 data-word="rules">操作とルール</h3><p data-word="rulesText">タップか長押しで照準。移動はスティック、WASD、矢印キー。Fまたは噴射を長押しすると最寄りの敵を狙います。Eで藻の波、第2章ではスペースで水門を固定できます。</p></article>
         <article class="game-info-section"><h3 data-word="finish">星と装備</h3><p data-word="finishText">敵を退け、すべてのポンプを接続。体力3と残り時間4分の1で星3つ。3・15・45面クリアで装備を解放。</p></article>
         <!-- kelp-field-guide:start -->
-<article class="game-info-section"><h3>藻の道を作る</h3><p>移動する前に潮の動きを見ましょう。色のついた地面はノズルで作る一時的な道です。開始地点の近くからポンプの印へドラッグし、前の区画に触れるように海藻を塗ります。射程の外に塗っても接続は完成しません。道を伸ばす間はポンプの数を確認してください。数が減ったら、切れ目や潮に流された区画を探します。つながっている側から塗り直し、接続が表示されるまで待ちましょう。</p></article>\n<article class="game-info-section"><h3>滑って補給する</h3><p>自分の海藻の上を滑ってエネルギーを回復します。方向入力で移動し、接続を守るときは移動と別に照準を合わせます。Spray または F を押し続けると近くの敵を追い、離すと地面を塗れます。殻のある敵は何度も攻撃に耐えます。弾が防がれたら角度を変えましょう。安全に補給できるよう、開始地点への道を残してください。</p></article>\n<article class="game-info-section"><h3>操作とルール</h3><p>次の区間へ進む前に目標と残り時間を確認します。道を壊そうとする敵を先に追い払い、遠くを塗るためにエネルギーを使い切らないようにします。Surge はエネルギーを使って近くの地面と敵に作用します。ポンプの接続が切れたときに備えて少し残しましょう。第2章からは楔で近くの水路を守れます。離れる前に効果を確かめてください。潮が別の場所に切れ目を作ることもあります。</p></article>\n<article class="game-info-section"><h3>星と装備</h3><p>結果ではポンプ、敵、体力、時間を確認します。必要なポンプをつなぎ、敵を追い払うと勝利です。体力と時間は星の数に影響します。同じステージを再挑戦して安全な道と速い道を比べましょう。装備タブで解放済みのノズルを選び、装備済みの表示を確認してからマップへ戻ります。鍵のついた項目には解放条件が表示されます。</p></article>\n<article class="game-info-section"><h3>装備</h3><p>ノズルを選ぶときは幅と射程を比べましょう。ワイドノズルは広い帯を塗れますが、標準より射程が少し短くなります。ニードルは遠くまで届き、二体を貫通できますが、塗れる幅は狭くなります。細い水路では、つながっている海藻の端から少しずつ伸ばし、次の部分が前の部分に触れているか確認してください。敵が経路のそばにいる場合は、先に向きを変えて噴射し、安全な場所まで同じ経路を戻ります。装備画面では各ノズルの状態が表示され、指定されたステージをクリアすると切り替えられます。ステージ選択で情報を確認し、戦闘中は一時停止してガイドを読むか、地図に戻れます。一時停止だけではクリアにならないので、現在の目標を確認してから戻りましょう。</p></article>
+<article class="game-info-section"><h3>藻の道を作る</h3><p>移動する前に潮の動きを見ましょう。色のついた地面はノズルで作る一時的な道です。開始地点の近くからポンプの印へドラッグし、前の区画に触れるように海藻を塗ります。射程の外に塗っても接続は完成しません。道を伸ばす間はポンプの数を確認してください。数が減ったら、切れ目や潮に流された区画を探します。つながっている側から塗り直し、接続が表示されるまで待ちましょう。</p></article>
+<article class="game-info-section"><h3>滑って補給する</h3><p>自分の海藻の上を滑ってエネルギーを回復します。方向入力で移動し、接続を守るときは移動と別に照準を合わせます。Spray または F を押し続けると近くの敵を追い、離すと地面を塗れます。殻のある敵は何度も攻撃に耐えます。弾が防がれたら角度を変えましょう。安全に補給できるよう、開始地点への道を残してください。</p></article>
+<article class="game-info-section"><h3>操作とルール</h3><p>次の区間へ進む前に目標と残り時間を確認します。道を壊そうとする敵を先に追い払い、遠くを塗るためにエネルギーを使い切らないようにします。Surge はエネルギーを使って近くの地面と敵に作用します。ポンプの接続が切れたときに備えて少し残しましょう。第2章からは楔で近くの水路を守れます。離れる前に効果を確かめてください。潮が別の場所に切れ目を作ることもあります。</p></article>
+<article class="game-info-section"><h3>星と装備</h3><p>結果ではポンプ、敵、体力、時間を確認します。必要なポンプをつなぎ、敵を追い払うと勝利です。体力と時間は星の数に影響します。同じステージを再挑戦して安全な道と速い道を比べましょう。装備タブで解放済みのノズルを選び、装備済みの表示を確認してからマップへ戻ります。鍵のついた項目には解放条件が表示されます。</p></article>
+<article class="game-info-section"><h3>装備</h3><p>ノズルを選ぶときは幅と射程を比べましょう。ワイドノズルは広い帯を塗れますが、標準より射程が少し短くなります。ニードルは遠くまで届き、二体を貫通できますが、塗れる幅は狭くなります。細い水路では、つながっている海藻の端から少しずつ伸ばし、次の部分が前の部分に触れているか確認してください。敵が経路のそばにいる場合は、先に向きを変えて噴射し、安全な場所まで同じ経路を戻ります。装備画面では各ノズルの状態が表示され、指定されたステージをクリアすると切り替えられます。ステージ選択で情報を確認し、戦闘中は一時停止してガイドを読むか、地図に戻れます。一時停止だけではクリアにならないので、現在の目標を確認してから戻りましょう。</p></article>
 <!-- kelp-field-guide:end -->
 <!-- kelp-guide:start -->
 <section class="game-info-section game-info-related-section" data-wp-guide-related-interface="9"><h3>関連ゲーム</h3><div class="game-info-related-cards"><a class="game-info-related-card" data-game-id="sundrift-hunt" data-wp-related-id="sundrift-hunt" href="/ja/games/sundrift-hunt/"><span class="game-info-related-poster"><img src="/games/sundrift-hunt/assets/cover.webp?wp-media=a077f95118c6f07e" alt="" loading="lazy" width="96" height="96"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">陽影の狩人</strong></span></a><a class="game-info-related-card" data-game-id="arcstep-vanguard" data-wp-related-id="arcstep-vanguard" href="/ja/games/arcstep-vanguard/"><span class="game-info-related-poster"><img src="/games/arcstep-vanguard/assets/cover.webp?wp-media=51db20f8b64965c1" alt="" loading="lazy" width="96" height="96"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">アークステップ</strong></span></a><a class="game-info-related-card" data-game-id="moss-trail-patrol" data-wp-related-id="moss-trail-patrol" href="/ja/games/moss-trail-patrol/"><span class="game-info-related-poster"><img src="/games/moss-trail-patrol/assets/cover.webp?wp-media=05bcfaa143503bb1" alt="" loading="lazy" width="96" height="96"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">苔の小径の見回り</strong></span></a></div></section>
@@ -322,6 +326,6 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <script src="/src/game-screen-frame.js?v=entry-initial-cee3509b2632-search20-geo-access-retained&wp-media=879711e8a71754be" data-wp-entry-required=""></script>
   <script src="/src/virtual-joystick.js?v=1.1.0&wp-media=a0e51d6ddb948807" data-wp-entry-required></script>
   <script src="/src/tutorial.js?wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>
-  <script type="module" src="/games/kelp-surge/game.mjs?v=c8407c740e15&amp;wp-build=89b72a3b9187ce97&wp-media=cf2eed37b1dd65f6" data-wp-entry-required=""></script>
+  <script type="module" src="/games/kelp-surge/game.mjs?v=e4eef98387bb&amp;wp-build=a772467fcc85007f&wp-media=3840db46ac11ebc7" data-wp-entry-required=""></script>
 </body>
 </html>

@@ -92,7 +92,7 @@ function startStage(n, practiceAuthorized=false, {teachingReplay=false}={}){if(_
     if(C.id==="animal-prism-breakers"){__wpMeasurement.prismStageId=n;__wpMeasurement.prismRewardEligible=!save.cleared[n]}
     __wpMeasurement.roundKey = {}; __wpMeasurement.restart = false; __wpMeasurement.started = true; __wpMeasurement.ended = false; __wpMeasurement.outcome = "complete"; __wpMeasurement.saveSucceeded = null; __wpMeasurement.screen = "battle"; __wpNotifyMeasurement();
 }
-function stopLoop(){running=false;cancelAnimationFrame(raf)}function loop(now){if(!running)return;const dt=Math.min(.033,(now-last)/1000||0);last=now;if(!document.hidden){update(dt);draw()}raf=requestAnimationFrame(loop)}
+function stopLoop(){clearBreakerInput();running=false;cancelAnimationFrame(raf)}function loop(now){if(!running)return;const dt=Math.min(.033,(now-last)/1000||0);last=now;if(!document.hidden){update(dt);draw()}raf=requestAnimationFrame(loop)}
 function complete(stats={}){if(!running)return;running=false;playPrismCue("result.win");
   const nextSave={...save,cleared:{...save.cleared,[selected]:true},unlocked:Math.max(save.unlocked,Math.min(__crateStageCount(),selected+1)),best:{...save.best,[selected]:Math.max(Number(save.best[selected])||0,Number(stats.score)||0)}};
   const checked=(C.id==="animal-cratebound"||C.id==="animal-mosaic-clues"||C.id==="animal-prism-breakers")&&!__cratePracticeRequested;
@@ -126,7 +126,7 @@ const lessonIds={crate:["move","undo"],mosaic:["paint","cross"],breaker:["move",
 const actionGuide=window.WeightPlayTutorial.createActionGuide({gameId:C.id,revision:1,host:lessonHost,steps:lessonIds.map((id,index)=>({
  id,title:()=>lessonText()[index*2],instruction:()=>lessonText()[index*2+1],
  target:()=>C.kind==="crate"?E.controls.querySelector(index?"#undoMove":".dpad"):C.kind==="mosaic"?(index&&engine.mode!==2?$("markMode"):null):index?$("launchBall"):E.canvas,
-})),onStep:()=>{if(engine.kind==="breaker")engine.keyLeft=engine.keyRight=false;syncLessonControls();},onComplete:syncLessonControls});
+})),onStep:syncLessonControls,onComplete:syncLessonControls});
 function lessonInputBlocked(){return document.hidden||!E.help.hidden||!E.leave.hidden||!E.result.hidden||Boolean(E.battle.querySelector('[data-wp-settings][aria-expanded="true"]'));}
 function syncLessonControls(){
  const id=actionGuide.stepId;
@@ -145,15 +145,16 @@ function mosaicLessonCell(){
  return null;
 }
 function breakerPaddle(value){
+ // Advancing the lesson unlocks Launch without interrupting a drag or held direction.
  const id=actionGuide.stepId;
- if(id==="launch")return;
  const before=engine.paddle.x;
  engine.paddle.x=Math.max(engine.paddle.w/2,Math.min(1-engine.paddle.w/2,value));
  if(id==="move"&&!engine.launched&&engine.paddle.x!==before)actionGuide.accept("move",{accepted:true});
 }
 function launchBreaker(){
  if(!running||lessonInputBlocked()||engine.launched||actionGuide.stepId==="move")return false;
- // Snap the serve origin before accepting a same-event pointer aim/launch.
+ // A button or keyboard serve consumes any pending tap, even if this orb is lost before release.
+ if(engine.aim)engine.aim.tap=false;
  if(C.id==="animal-prism-breakers")for(const ball of engine.balls)ball.x=engine.paddle.x;
  engine.launched=true;
  if(engine.balls.length&&engine.balls.some(ball=>ball.vy!==0))actionGuide.accept("launch",{accepted:true});
@@ -394,11 +395,44 @@ function draw(){if(!engine?.kind)return;if(engine.kind==="crate")drawCrate();els
 
 function update(dt){if(engine.kind==="crate")updateCrateMotion(dt);else if(engine.kind==="breaker")updateBreaker(dt)}
 function pointerToCanvas(event){const r=E.canvas.getBoundingClientRect();return{x:(event.clientX-r.left)/r.width,y:(event.clientY-r.top)/r.height}}
-E.canvas.addEventListener("pointerdown",e=>{if(!running||lessonInputBlocked())return;if(e.isTrusted)E.canvas.setPointerCapture?.(e.pointerId);const p=pointerToCanvas(e);if(engine.kind==="crate"){const{cell,ox,oy}=crateGeometry(),x=Math.floor((p.x*view.w-ox)/cell),y=Math.floor((p.y*view.h-oy)/cell);announce(crateCellHint(x,y))}else if(engine.kind==="mosaic"){const {cell,ox,oy}=mosaicGeometry();mosaicCell(Math.floor((p.x*view.w-ox)/cell),Math.floor((p.y*view.h-oy)/cell))}else if(engine.kind==="breaker"){const teaching=actionGuide.active;breakerPaddle(p.x);if(!teaching)launchBreaker()}});E.canvas.addEventListener("pointermove",e=>{if(engine.kind!=="breaker"||!running||lessonInputBlocked()||!(e.buttons||E.canvas.hasPointerCapture?.(e.pointerId)))return;breakerPaddle(pointerToCanvas(e).x)});
+function clearBreakerInput(){
+  if(engine.kind!=="breaker")return;
+  engine.aim=null;
+  engine.keyLeft=engine.keyRight=false;
+}
+E.canvas.addEventListener("pointerdown",e=>{
+  if(!running||lessonInputBlocked())return;
+  if(engine.kind==="breaker"){
+    if(engine.aim||e.button!==0)return;
+    engine.aim={id:e.pointerId,x:e.clientX,y:e.clientY,start:e.timeStamp,tap:!actionGuide.active&&!engine.launched};
+  }
+  if(e.isTrusted)E.canvas.setPointerCapture?.(e.pointerId);
+  const p=pointerToCanvas(e);
+  if(engine.kind==="crate"){const{cell,ox,oy}=crateGeometry(),x=Math.floor((p.x*view.w-ox)/cell),y=Math.floor((p.y*view.h-oy)/cell);announce(crateCellHint(x,y))}
+  else if(engine.kind==="mosaic"){const {cell,ox,oy}=mosaicGeometry();mosaicCell(Math.floor((p.x*view.w-ox)/cell),Math.floor((p.y*view.h-oy)/cell))}
+  else if(engine.kind==="breaker")breakerPaddle(p.x);
+});
+function trackBreakerAim(e){
+  const aim=engine.aim;
+  if(engine.kind!=="breaker"||!aim||aim.id!==e.pointerId)return;
+  if(e.type==="pointerup")engine.aim=null;
+  if(!running||lessonInputBlocked()){engine.aim=null;return}
+  // Once dragged, returning to the start point cannot turn this gesture into a tap.
+  if(Math.hypot(e.clientX-aim.x,e.clientY-aim.y)>8)aim.tap=false;
+  const p=pointerToCanvas(e);
+  breakerPaddle(p.x);
+  if(e.type==="pointerup"&&aim.tap&&e.timeStamp-aim.start<=400&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1)launchBreaker();
+}
+E.canvas.addEventListener("pointermove",trackBreakerAim);
+E.canvas.addEventListener("pointerup",trackBreakerAim);
+for(const type of ["pointercancel","lostpointercapture"])E.canvas.addEventListener(type,e=>{
+  if(engine.aim?.id===e.pointerId)engine.aim=null;
+});
+window.addEventListener("blur",clearBreakerInput);
 document.addEventListener("keydown",e=>{if(screen!=="battle"||!running||lessonInputBlocked()||e.target?.closest?.("input,select,textarea,.wp-frame-popover"))return;const map={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]};if(engine.kind==="crate"&&map[e.key]){e.preventDefault();crateMove(...map[e.key],e.shiftKey)}else if(engine.kind==="mosaic"&&e.target===E.canvas){
    // The Mosaic deduction adapter owns its existing keyboard cursor.
-  }else if(engine.kind==="breaker"){if(e.key==="ArrowLeft"||e.key==="a")engine.keyLeft=true;if(e.key==="ArrowRight"||e.key==="d")engine.keyRight=true;if(e.key===" "&&!e.repeat&&!e.target?.closest?.("button")){e.preventDefault();launchBreaker();}}});document.addEventListener("keyup",e=>{if(engine.kind!=="breaker")return;if(e.key==="ArrowLeft"||e.key==="a")engine.keyLeft=false;if(e.key==="ArrowRight"||e.key==="d")engine.keyRight=false});document.addEventListener("visibilitychange",()=>{last=performance.now();if(document.hidden&&engine.kind==="breaker")engine.keyLeft=engine.keyRight=false;});
-window.addEventListener("weightplay:interaction-state",()=>{if(lessonInputBlocked()&&engine.kind==="breaker")engine.keyLeft=engine.keyRight=false;});
+  }else if(engine.kind==="breaker"){if(e.key==="ArrowLeft"||e.key==="a")engine.keyLeft=true;if(e.key==="ArrowRight"||e.key==="d")engine.keyRight=true;if(e.key===" "&&!e.repeat&&!e.target?.closest?.("button")){e.preventDefault();launchBreaker();}}});document.addEventListener("keyup",e=>{if(engine.kind!=="breaker")return;if(e.key==="ArrowLeft"||e.key==="a")engine.keyLeft=false;if(e.key==="ArrowRight"||e.key==="d")engine.keyRight=false});document.addEventListener("visibilitychange",()=>{last=performance.now();if(document.hidden)clearBreakerInput();});
+window.addEventListener("weightplay:interaction-state",()=>{if(lessonInputBlocked())clearBreakerInput();});
 function selectStageForApp(index){const stage=Number(index);if(!Number.isInteger(stage)||stage<0||stage>=__crateStageCount())return false;centered=selected=stage+1;stageController?.refresh(stage);return true}
 function startStageForApp(index){const stage=Number(index),number=stage+1;if(!Number.isInteger(stage)||stage<0||stage>=__crateStageCount()||number>save.unlocked)return false;centered=selected=number;stageController?.refresh(stage);enterStage(number);return true}
 const productApp=Object.freeze({gameId:C.id,get stageCount(){return __crateStageCount()},selectedStage:()=>selected-1,highestUnlockedStage:()=>save.unlocked-1,stageProgress(index){const stage=Number(index),number=stage+1;if(!Number.isInteger(stage)||stage<0||stage>=__crateStageCount())return null;return Object.freeze({locked:number>save.unlocked,cleared:__cratePracticeActive?false:Boolean(save.cleared[number]),best:__cratePracticeActive?0:Number(save.best[number])||0})},selectStage:selectStageForApp,startStage:startStageForApp,attachStageController(controller){if(!controller||typeof controller.refresh!=="function")throw new TypeError("BLOCK_TRILOGY_STAGE_CONTROLLER_REQUIRED");stageController=controller;E.stageRail.dataset.wpStageCenterObserver="manual";controller.refresh(selected-1);return controller}});
