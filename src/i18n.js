@@ -2615,6 +2615,9 @@ const essentialLobbyCopy = {
       try { url = new URL(raw, document.baseURI); } catch { return; }
       if (url.origin !== window.location.origin) return;
       const path = url.pathname;
+      // The lobby builds this same-page shortcut from the current filter URL.
+      if (url.hash === "#catalogHeading" && path === window.location.pathname
+          && url.search === window.location.search && anchor.classList.contains("catalog-jump")) return;
       const isLocalizedSurface = path === "/" || path === "/kids/" || /^\/(?:en|zh-tw|zh-cn|ja|ko|es|pt-br|fr|de|it|ru|hi|ar)\/(?:kids\/)?$/i.test(path) || /^\/(?:en|zh-tw|zh-cn|ja|ko|es|pt-br|fr|de|it|ru|hi|ar)\/games\/[a-z0-9-]+\/$/i.test(path) || /^\/games\/[a-z0-9-]+\/$/i.test(path);
       if (!isLocalizedSurface) return;
       // The Castle runtime uses this one lobby fragment to open its world.

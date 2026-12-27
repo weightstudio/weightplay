@@ -2,7 +2,9 @@ export const kits=['base','quick','steady','soft'].map((id,i)=>({id,unlock:[0,5,
 // m stalker, r ram, s seer, g guard, h healer, b monarch
 const packs=[
  'mm mmm mm/m mmmm mm/mmm',
- 'rm mrm/mm rr/mm mmm/rr rbm',
+ // Introduce armor alone, then flank it with a ram. Stage 8 is a breather
+ // before the two-ram formation and the monarch's armored second phase.
+ 'g mgr/mm rr/mm rgr/mm rbm',
  'smm sm/rr ss/mm mrr/sm sbm',
  'gm gmm/r gg/sm sgm/rr gbm',
  'hmm hrm/s hgg/mm hs/rrg hbm',

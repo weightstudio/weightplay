@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
-import {advance,newRun,dash,target,readSave,STEP,distance} from './model.mjs?wp-media=70c515b0a374a908'
-import {stages,kits} from './levels.mjs?wp-media=141ec872db1dbf47'
+import {advance,newRun,dash,target,readSave,STEP,distance} from './model.mjs?wp-media=66a352d5e808e7c0'
+import {stages,kits} from './levels.mjs?wp-media=911f36ba1cff3b41'
 import {routes,words} from './copy.mjs?wp-media=8648960c5d73de5d'
 import fs from 'node:fs'
 assert.equal(stages.length,60)

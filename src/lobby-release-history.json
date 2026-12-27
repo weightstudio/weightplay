@@ -1025,6 +1025,10 @@
       "date": "2026-11-20T09:34:17+08:00",
       "evidence": "git:b715b8e4960467be029c187e6255d587c54dfb0b"
     },
+    "ridgekick": {
+      "date": "2026-12-27T05:09:00.383Z",
+      "evidence": "canonical-public-catalog"
+    },
     "ridgewatch-keep": {
       "date": "2026-11-14T16:47:11.357Z",
       "evidence": "canonical-public-catalog"

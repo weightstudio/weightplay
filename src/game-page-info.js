@@ -3896,7 +3896,7 @@
     "animal-habitat-mahjong": "animal-habitat-mahjong-cover.webp",
     "animal-hidden-safari": "animal-hidden-safari-cover.webp",
     "animal-crystal-survivor": "animal-crystal-survivor-otter-cover-v26.webp",
-    "animal-guard-yard": "interface7-redrawn/animal-guard-yard.webp?wp-media=33307681bd3868db",
+    "animal-guard-yard": "interface7-redrawn/animal-guard-yard.webp?wp-media=af30d02c8128f044",
     "animal-quiz": "quiz-cover.webp",
     "zoo-helper-day": "zoo-helper-day-cover.webp",
     "shape-train": "shape-train-cover.webp",
@@ -3907,9 +3907,9 @@
     "animal-orb-fortress": "animal-orb-fortress-cover-block-v1.webp",
     "animal-auto-squad": "animal-auto-squad-cover-block-v2.webp",
     "beast-tactician": "beast-tactician-cover.webp",
-    "animal-prism-battalion": "animal-prism-battalion/cover.webp?wp-media=33307681bd3868db",
-    "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=33307681bd3868db",
-    "animal-cratebound": "animal-cratebound/cover.webp?wp-media=33307681bd3868db",
+    "animal-prism-battalion": "animal-prism-battalion/cover.webp?wp-media=af30d02c8128f044",
+    "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=af30d02c8128f044",
+    "animal-cratebound": "animal-cratebound/cover.webp?wp-media=af30d02c8128f044",
     "animal-bamboo-pipes": "animal-bamboo-pipes-cover.webp",
     "shadow-wolf": "shadow-wolf-cover.webp",
   };
@@ -6513,7 +6513,7 @@
     if (ready()) return Promise.resolve(true);
     if (relatedRegistryLoadPromise) return relatedRegistryLoadPromise;
     relatedRegistryLoadPromise = Promise.all([
-      ["WEIGHTPLAY_PUBLIC_GAME_CATALOG", "public-game-catalog.js?wp-media=eba5d8cb1f58fe4c", "data-wp-public-game-catalog"],
+      ["WEIGHTPLAY_PUBLIC_GAME_CATALOG", "public-game-catalog.js?wp-media=342839c4774f07b3", "data-wp-public-game-catalog"],
       ["WEIGHTPLAY_GAME_TITLES", "game-title-registry.js?wp-media=d01cdbc028a10aef", "data-wp-game-title-registry"],
       ["WEIGHTPLAY_INTERFACE7_POSTERS", "interface7-poster-registry.js?wp-media=0d37e954e634110a", "data-wp-interface7-poster-registry"],
     ].map(([globalName, filename, dataAttribute]) => {
@@ -6873,8 +6873,8 @@
     genre: ["Strategy", "Spatial Inventory", "Roguelite", "Animal"],
     relatedIds: ["animal-rift-salvage", "animal-cratebound", "animal-bamboo-pipes"],
     relatedCoverMap: {
-      "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=33307681bd3868db",
-      "animal-cratebound": "animal-cratebound/cover.webp?wp-media=33307681bd3868db",
+      "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=af30d02c8128f044",
+      "animal-cratebound": "animal-cratebound/cover.webp?wp-media=af30d02c8128f044",
       "animal-bamboo-pipes": "animal-bamboo-pipes-cover.webp",
     },
     skills: ["Planning", "Spatial Reasoning", "Adaptation"],
@@ -16536,13 +16536,13 @@
     genre: ["Puzzle", "Spatial", "Animal"], skills: ["Spatial Reasoning", "Visual Planning", "Problem Solving"], relatedIds: ["animal-color-link", "animal-block-grove"],
     intro: "Panko's Tangram Trail is a thirty-shape spatial puzzle. Drag and rotate all seven classic tangram pieces until each one matches the faint animal silhouette.",
     story: ["Panko is rebuilding a woodland shape album one animal at a time. Every finished turtle, cat, bird, fox, fish, rabbit, and later compact silhouette restores another page of the trail."],
-    systems: ["Drag a colored piece over its matching faint target. Tap or keyboard-activate a piece to rotate it in 45-degree steps. A piece snaps only when both its center and angle match the authored target.", "Hint places one unresolved piece correctly. Reset restores the current authored shape, and every completed shape unlocks the next puzzle while keeping earlier shapes replayable."],
+    systems: ["Drag a colored piece over its matching faint target. Tap or keyboard-activate a piece to rotate it in 45-degree steps. A piece snaps only when both its center and angle match the authored target.", "Hint highlights a piece and its outline. Drag the piece or move it with the arrow keys. Tap or press Enter to turn it. Reset starts the shape over. Finish it to unlock the next puzzle. You can replay earlier shapes."],
     how: ["Choose an unlocked animal shape.", "Drag a colored piece toward its matching outline.", "Tap the piece until its angle matches.", "Place all seven pieces to complete the animal."],
     strategyTips: ["Place the two large triangles first.", "Use corners and straight edges to identify the square and parallelogram.", "If a piece looks aligned but does not snap, check its 45-degree rotation."],
     progression: ["Thirty authored shapes begin with roomy silhouettes and gradually introduce tighter overlaps, mirrored layouts, and compact animal outlines. Every unlocked shape remains available for replay."],
     designNote: "The same seven-piece geometry is used for the visible pieces, targets, snapping, touch, mouse, and keyboard input. There is no timer or random layout, so every attempt can be solved from visible spatial information.",
     parent: "This Kids puzzle is ad-free and requires no account. Shape progress stays in the current browser. It is a recreational spatial puzzle, not a formal ability assessment.",
-    faq: [["Must every piece be used?", "Yes. Every shape uses all seven classic tangram pieces."], ["Why did a piece not snap?", "Its center or rotation does not yet match the target."], ["Are hints limited?", "No. Hint places one unresolved piece correctly."], ["Can I replay a shape?", "Yes. Every unlocked shape remains available."]]
+    faq: [["Must every piece be used?", "Yes. Every shape uses all seven classic tangram pieces."], ["Why did a piece not snap?", "Its center or rotation does not yet match the target."], ["Are hints limited?", "No. Hints cost no moves. You still place each piece yourself."], ["Can I replay a shape?", "Yes. Every unlocked shape remains available."]]
   };
   localizedGames["zh-Hant"]["animal-tangram"] = {
     ...games["animal-tangram"],
@@ -16550,13 +16550,13 @@
     gameplay: "七片空間拼圖", genre: ["益智", "空間", "動物"], skills: ["空間推理", "視覺規劃", "問題解決"],
     intro: "《潘可的七巧板小徑》是一款包含三十個圖形的空間益智遊戲。拖曳並旋轉七片經典七巧板，讓每一片都與淡色動物輪廓吻合。",
     story: ["潘可正在逐頁重建森林圖形相簿。每完成一隻烏龜、貓、鳥、狐狸、魚、兔子或後期更緊密的動物輪廓，就能修復小徑中的一頁。"],
-    systems: ["把彩色板片拖到相同形狀的淡色目標上。點按或使用鍵盤操作板片，可讓它以 45 度為單位旋轉。只有中心與角度都符合關卡設定時，板片才會吸附。", "提示會放好一片尚未完成的板片；重設會還原目前的固定圖形。完成圖形後會解鎖下一關，已解鎖圖形仍可重玩。"],
+    systems: ["把彩色板片拖到相同形狀的淡色目標上。點按或使用鍵盤操作板片，可讓它以 45 度為單位旋轉。只有中心與角度都符合關卡設定時，板片才會吸附。", "提示會標出一塊拼片和對應的輪廓。拖曳或按方向鍵移動，點一下或按 Enter 旋轉。重設可從頭拼這一關。完成後會解鎖下一關，也能重玩之前的關卡。"],
     how: ["選擇一個已解鎖的動物圖形。", "把彩色板片拖向相符的輪廓。", "點按板片直到角度吻合。", "正確放好全部七片即可完成動物。"],
     strategyTips: ["先放兩片大三角形，建立主要輪廓。", "利用角落與直邊辨認正方形和平行四邊形。", "如果位置看似正確卻沒有吸附，請檢查 45 度旋轉角度。"],
     progression: ["三十個固定圖形從寬鬆輪廓開始，逐步加入更緊密的重疊、鏡像配置及緊湊動物外形；所有已解鎖圖形都能重玩。"],
     designNote: "畫面板片、目標、吸附判定、觸控、滑鼠與鍵盤都使用相同的七片幾何資料。遊戲沒有計時或隨機配置，每次都能依照可見空間資訊解題。",
     parent: "這款 Kids 益智遊戲沒有廣告，也不需要帳號。圖形進度只保存在目前瀏覽器；它是休閒空間拼圖，不是正式能力評量。",
-    faq: [["每一片都必須使用嗎？", "是，每個圖形都使用完整七片經典七巧板。"], ["為什麼板片沒有吸附？", "板片中心或旋轉角度尚未符合目標。"], ["提示有限制嗎？", "沒有，提示會放好一片尚未完成的板片。"], ["可以重玩圖形嗎？", "可以，所有已解鎖圖形都能重玩。"]]
+    faq: [["每一片都必須使用嗎？", "是，每個圖形都使用完整七片經典七巧板。"], ["為什麼板片沒有吸附？", "板片中心或旋轉角度尚未符合目標。"], ["提示有限制嗎？", "沒有。提示不計步數，每塊拼片都要自己放好。"], ["可以重玩圖形嗎？", "可以，所有已解鎖圖形都能重玩。"]]
   };
   localizedGameplayProfiles["zh-Hant"]["animal-tangram"] = { gameplay: "七片空間拼圖", genre: ["益智", "空間", "動物"] };
   localizedGames["zh-Hans"]["animal-tangram"] = {

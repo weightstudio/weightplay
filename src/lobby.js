@@ -11,7 +11,7 @@ const firstPersonTag = "First Person";
 const searchableGenreIds = [...gameGenres.genreIds, firstPersonTag];
 const officialGameTitles = window.WEIGHTPLAY_GAME_TITLES || {};
 // BEGIN GENERATED METEOR ACTIVITY ENTRY
-// Updated by scripts/build-meteor-barrage-locales.mjs?wp-media=692f6a4d4b5614de from activity-owned copy.
+// Updated by scripts/build-meteor-barrage-locales.mjs?wp-media=3f807ee22dd04c2e from activity-owned copy.
 const meteorActivityCopy = {
   "en": {
     "title": "Meteor Barrage",
@@ -323,7 +323,8 @@ const latestGamesSection = document.querySelector('#latestGamesSection') || docu
 latestGamesSection.id = "latestGamesSection";
 latestGamesSection.className = "hero-games-section hidden";
 latestGamesSection.dataset.runtimeLocalize = "off";
-latestGamesSection.innerHTML = '<div class="section-heading"><h2 id="latestGamesTitle"></h2><a class="catalog-jump" href="#catalogHeading"></a></div><div id="latestGames" class="hero-games"></div>';
+latestGamesSection.innerHTML = '<div class="section-heading"><h2 id="latestGamesTitle"></h2><a class="catalog-jump"></a></div><div id="latestGames" class="hero-games"></div>';
+const latestCatalogJump = latestGamesSection.querySelector(".catalog-jump");
 if (!isKidsLobby) heroGamesSection.before(latestGamesSection);
 const latestGames = latestGamesSection.querySelector("#latestGames");
 // Owner-selected General spotlight; keeps existing Kids portal and catalog order.
@@ -2712,7 +2713,7 @@ function renderLatestGames() {
   if (isKidsLobby) return;
   const title = i18n.getLocalized(latestGamesCopy);
   latestGamesSection.querySelector("h2").textContent = title;
-  latestGamesSection.querySelector(".catalog-jump").textContent = `${i18n.t("library.all_games")} →`;
+  latestCatalogJump.textContent = `${i18n.t("library.all_games")} →`;
   latestGamesSection.setAttribute("aria-label", title);
   latestGames.querySelectorAll("video").forEach(video => video.releaseLobbyPreview?.());
   latestGames.replaceChildren(...discoveryCards(latestPublicGames(), { visualIdentity: true }));
@@ -3159,13 +3160,14 @@ function renderCatalog(isFiltered) {
     catalogRevealedBatches = 1;
     catalogFilterSignature = signature;
   }
-  const matches = matchingCatalogGames();
-  // Preserve the existing catalog order, filtered lifetime-popularity order,
-  // and Recent order; sort the complete result BEFORE taking the first batch.
+  let matches = matchingCatalogGames();
+  // Order the complete selection before slicing so picks never repeat across batches.
   if (activeLibrary === "recent") {
     matches.sort((a, b) => recentGameIds.indexOf(a.id) - recentGameIds.indexOf(b.id));
   } else if (isFiltered && hasRealStats()) {
     matches.sort((a, b) => (statFor(b).playsTotal || 0) - (statFor(a).playsTotal || 0));
+  } else if (!isFiltered && !isKidsLobby && activeHall === "games") {
+    matches = lobby.orderGeneralDiscovery(matches);
   }
   const shown = matches.slice(0, catalogBatchSize() * catalogRevealedBatches);
   const existing = [...gameGrid.children];
@@ -3328,6 +3330,12 @@ function applyFilter({ historyMode = "replace" } = {}) {
   renderFilterCounts();
   updateAdvancedFilterState();
   syncDiscoveryFiltersToUrl(historyMode);
+  if (!isKidsLobby) {
+    // Resolve against the current document after hall/filter history updates, not <base href="/">.
+    const jump = new URL(window.location.href);
+    jump.hash = "catalogHeading";
+    latestCatalogJump.href = jump.href;
+  }
 }
 
 function applyStaticTranslations() {
@@ -3921,7 +3929,7 @@ setupLobbyScenery();
 loadGameStats();
 if (!document.querySelector('[data-wp-game-entry-loader-bootstrap="true"]')) {
   const entryLoaderScript = document.createElement("script");
-  entryLoaderScript.src = "/src/game-entry-loader.js?v=20261226-entry-3ce50d20b8a8&wp-media=797a2cbe6a70ed2e";
+  entryLoaderScript.src = "/src/game-entry-loader.js?v=20261226-entry-3ce50d20b8a8&wp-media=879711e8a71754be";
   entryLoaderScript.dataset.wpGameEntryLoaderBootstrap = "true";
   document.head.append(entryLoaderScript);
 }

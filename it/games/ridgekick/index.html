@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="it" dir="ltr" data-wp-official-name data-wp-entry-renderer="guide.mjs?wp-media=bba7a2480814a99d#renderEntry" data-wp-entry-poster="/games/ridgekick/cover.webp?wp-media=91154a5bfd60e150" data-wp-publication-locale-completion data-wp-shared-entry="9" data-wp-shared-interface="7" data-wp-entry-initial="1" data-wp-game-entry-loader-active="true" class="wp-frame-main-flow">
+<head data-wp-search-copy="2.0" data-wp-search-locale="it" data-wp-search-title="Motocross – Gioco di corse | WeightPlay" data-wp-search-name="Motocross"><meta charset="utf-8"><!-- wp-entry-initial-head:start --><style data-wp-game-entry-loader-style="true" data-wp-game-entry-loader-style-ready="true">.wp-game-entry-loader {
+  /* One loading palette, independent of lobby/game theme variables. */
+  --wp-loading-card: rgb(14 27 46 / 96%);
+  --wp-loading-text: #f6f4ed;
+  --wp-loading-muted: #bdc9d3;
+  --wp-loading-track: rgb(255 255 255 / 18%);
+  --wp-loading-fill-a: #69d6ed;
+  --wp-loading-fill-b: #9cebc7;
+  position: fixed;
+  z-index: 2147483000;
+  inset: 0;
+  display: grid;
+  box-sizing: border-box;
+  place-items: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  color: var(--wp-loading-text, #f6f4ed);
+  background: rgb(6 15 27 / 38%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+
+.wp-game-entry-loader.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wp-game-entry-loader-card {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: min(100%, 360px);
+  box-sizing: border-box;
+  padding: 24px 22px 20px;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 20px;
+  background: var(--wp-loading-card, rgb(14 27 46 / 96%));
+  color: var(--wp-loading-text, #f6f4ed);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 40%), inset 0 1px 0 rgb(255 255 255 / 10%);
+  text-align: center;
+}
+
+.wp-game-entry-loader-title {
+  font: 750 1rem/1.25 system-ui, sans-serif;
+  letter-spacing: .01em;
+}
+
+.wp-game-entry-loader-status {
+  max-width: 34ch;
+  color: var(--wp-loading-muted, #bdc9d3);
+  font: 500 .9rem/1.45 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.wp-game-entry-loader-status[hidden] {
+  display: none;
+}
+
+.wp-game-entry-loader-track {
+  position: relative;
+  display: block;
+  width: min(100%, 260px);
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--wp-loading-track, rgb(255 255 255 / 18%));
+}
+
+.wp-game-entry-loader-track::after {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 34%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--wp-loading-fill-a, #69d6ed), var(--wp-loading-fill-b, #9cebc7));
+  content: "";
+  animation: wp-entry-loader-indeterminate 1.15s ease-in-out infinite;
+}
+
+.wp-game-entry-loader-track[aria-valuenow]::after {
+  width: var(--wp-entry-progress, 0%);
+  animation: none;
+  transition: width 120ms linear;
+}
+
+.wp-game-entry-loader-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.wp-game-entry-loader-button {
+  min-width: 132px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 16px;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 12px;
+  color: var(--wp-loading-text, #f6f4ed);
+  background: rgb(255 255 255 / 8%);
+  font: 700 .9rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.wp-game-entry-loader-button.is-primary {
+  border-color: transparent;
+  color: #071522;
+  background: linear-gradient(110deg, var(--wp-loading-fill-a, #69d6ed), var(--wp-loading-fill-b, #9cebc7));
+}
+
+.wp-game-entry-loader-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+html[data-wp-game-entry-loader-active="true"] :is(#loadingPanel,.loading-panel) {
+  display: none !important;
+}
+
+@keyframes wp-entry-loader-indeterminate {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(320%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-game-entry-loader,
+  .wp-game-entry-loader-track[aria-valuenow]::after {
+    transition: none;
+  }
+
+  .wp-game-entry-loader-track:not([aria-valuenow])::after {
+    width: 100%;
+    animation: none;
+    opacity: .7;
+  }
+}
+
+html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden]){position:relative!important;inset:auto!important;display:block!important;box-sizing:border-box!important;width:min(calc(100% - 2 * var(--wp-main-gutter)),var(--wp-main-width))!important;max-width:var(--wp-main-width)!important;height:auto!important;min-height:0!important;margin:0 auto!important;padding:0!important;overflow:visible!important}html[data-wp-game-entry-loader-active="true"] [data-wp-entry-guide]{visibility:hidden!important}[data-wp-entry-static] .wp-game-entry-loader-button{text-decoration:none}[data-wp-entry-static] [hidden]{display:none!important}</style><script>/* Shared recovery for generated initial entry markup. No game IDs, progress
+   simulation, timers or gameplay state; only pages carrying that markup opt in. */
+(() => {
+  if (!document.documentElement.hasAttribute('data-wp-entry-initial')) return;
+  const gameId = location.pathname.match(/\/games\/([^/]+)/)?.[1];
+  let failed = false;
+  const showFailure = () => {
+    const root = document.querySelector('[data-wp-entry-static]');
+    if (!root?.querySelector('[data-wp-entry-retry]')) return;
+    root.dataset.state = 'error';
+    root.setAttribute('aria-busy', 'false');
+    root.querySelector('.wp-game-entry-loader-title').textContent = root.dataset.errorTitle;
+    const status = root.querySelector('.wp-game-entry-loader-status');
+    status.textContent = root.dataset.errorMessage;
+    status.hidden = false;
+    root.querySelector('.wp-game-entry-loader-track').hidden = true;
+    root.querySelector('[data-wp-entry-retry]').hidden = false;
+  };
+  window.addEventListener('error', event => {
+    if (!document.documentElement.hasAttribute('data-wp-game-entry-loader-active')) return;
+    const node = event.target;
+    if (!(node instanceof HTMLScriptElement || node instanceof HTMLLinkElement)) return;
+    const url = node.src || node.href || '';
+    // A stylesheet with an applied sheet can report an error for an optional
+    // @import (e.g. a blocked font host). Its local rules are already usable.
+    if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
+    if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
+        document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
+        [`/games/${gameId}/diamond-special.js?wp-media=26f8bcd700412968`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+    if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
+    failed = true;
+    window.__weightPlayGameEntryPendingFailure = gameId;
+    if (window.WeightPlayGameEntryLoader?.isActive) window.WeightPlayGameEntryLoader.fail();
+    else showFailure();
+  }, true);
+  const observer = new MutationObserver(() => {
+    if (failed) showFailure();
+    if (document.querySelector('[data-wp-entry-retry]')) observer.disconnect();
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script><!-- wp-entry-initial-head:end -->
+
+  <base href="/games/ridgekick/">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="weightplay-audience" content="general">
+  <!-- metadata:start -->
+<title data-runtime-localize="off">Motocross – Gioco di corse | WeightPlay</title>
+<meta name="description" content="Accelera in salita e inclina la moto in volo per atterrare in linea con il pendio.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://weightplay.com/it/games/ridgekick/">
+<link rel="alternate" hreflang="en" href="https://weightplay.com/en/games/ridgekick/">
+<link rel="alternate" hreflang="zh-Hant" href="https://weightplay.com/zh-tw/games/ridgekick/">
+<link rel="alternate" hreflang="zh-Hans" href="https://weightplay.com/zh-cn/games/ridgekick/">
+<link rel="alternate" hreflang="ja" href="https://weightplay.com/ja/games/ridgekick/">
+<link rel="alternate" hreflang="ko" href="https://weightplay.com/ko/games/ridgekick/">
+<link rel="alternate" hreflang="es" href="https://weightplay.com/es/games/ridgekick/">
+<link rel="alternate" hreflang="pt-BR" href="https://weightplay.com/pt-br/games/ridgekick/">
+<link rel="alternate" hreflang="fr" href="https://weightplay.com/fr/games/ridgekick/">
+<link rel="alternate" hreflang="de" href="https://weightplay.com/de/games/ridgekick/">
+<link rel="alternate" hreflang="it" href="https://weightplay.com/it/games/ridgekick/">
+<link rel="alternate" hreflang="ru" href="https://weightplay.com/ru/games/ridgekick/">
+<link rel="alternate" hreflang="hi" href="https://weightplay.com/hi/games/ridgekick/">
+<link rel="alternate" hreflang="ar" href="https://weightplay.com/ar/games/ridgekick/">
+<link rel="alternate" hreflang="x-default" href="https://weightplay.com/en/games/ridgekick/">
+<meta property="og:site_name" content="WeightPlay">
+<meta property="og:title" content="Motocross – Gioco di corse | WeightPlay">
+<meta property="og:description" content="Accelera in salita e inclina la moto in volo per atterrare in linea con il pendio.">
+<meta property="og:url" content="https://weightplay.com/it/games/ridgekick/">
+<meta property="og:image" content="https://weightplay.com/games/ridgekick/cover.webp?wp-media=91154a5bfd60e150">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Motocross – Gioco di corse | WeightPlay">
+<meta name="twitter:description" content="Accelera in salita e inclina la moto in volo per atterrare in linea con il pendio.">
+<meta name="twitter:image" content="https://weightplay.com/games/ridgekick/cover.webp?wp-media=91154a5bfd60e150">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Motocross","url":"https://weightplay.com/it/games/ridgekick/","description":"Accelera in salita e inclina la moto in volo per atterrare in linea con il pendio.","image":"https://weightplay.com/games/ridgekick/cover.webp?wp-media=91154a5bfd60e150","inLanguage":"it","genre":["Gioco di corse","Corse"],"gamePlatform":"Web browser","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"WeightStudio","url":"https://weightplay.com"},"audience":{"@type":"PeopleAudience","audienceType":"General players"}},{"@type":"FAQPage","inLanguage":"it","mainEntity":[{"@type":"Question","name":"Supera il traguardo","acceptedAnswer":{"@type":"Answer","text":"Accelera in salita e inclina la moto in volo per atterrare in linea con il pendio."}},{"@type":"Question","name":"Come guidare","acceptedAnswer":{"@type":"Answer","text":"Rilascia il gas per scendere a valle o accelera sulla rampa per raggiungere il ponte. Allinea la moto al pendio prima di atterrare."}},{"@type":"Question","name":"Comandi","acceptedAnswer":{"@type":"Answer","text":"Tieni premuto ↑ per accelerare e ↓ per frenare. Usa ← per alzare la ruota anteriore e → per abbassarla. Supera la bandiera del traguardo. · Giallo: abbassa → o frena prima ↓ · Blu: alza ← o frena prima ↓"}},{"@type":"Question","name":"Come miglioro il tempo?","acceptedAnswer":{"@type":"Answer","text":"Completa un giro in aria e atterra in equilibrio per togliere mezzo secondo. Se cadi, riparti dall’ultima bandiera e il tempo continua a scorrere."}},{"@type":"Question","name":"Quale moto scegliere?","acceptedAnswer":{"@type":"Answer","text":"Sospensioni — Perdi il 30% di velocità in meno negli atterraggi bruschi. Velocità massima ridotta del 5%. · Leggera — Rotazione più rapida del 25%. Serve un atterraggio più preciso."}}]}]}</script>
+<!-- metadata:end -->
+  <link rel="icon" href="/assets/weightplay-logo.png.webp?wp-media=f20dea6b0fa26c33">
+  <link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-88aea3692c0b&wp-media=6d9e5d0945123bd6" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-page-info.css?wp-media=2f8bc5fe09056fe6" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-play-ui.css?wp-media=37547031fe461095" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-ui-theme.css?wp-media=fcf833e9b1c24851" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/interface9-shared-screens.css?wp-media=911b8d90babeac8a" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-ui-icons.css?wp-media=08578acea34db389" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/tutorial.css?wp-media=29f5bae8c10b8e32" data-wp-entry-required="">
+  <link rel="stylesheet" href="./style.css?wp-build=28943a72de894b8a&wp-media=268f3b089455a125" data-wp-entry-required="">
+  <script src="/src/game-title-registry.js?wp-media=d01cdbc028a10aef" data-wp-game-title-registry></script>
+  <script src="/src/game-layout-config.js?wp-media=69c7d14719aeee9f" data-wp-entry-required=""></script>
+  <script src="/src/weightplay-audio.js?wp-media=2c3ac7b4c1ffe404" data-wp-entry-required></script>
+  <script src="/src/i18n.js?wp-media=7643626692cfe833" data-wp-entry-required></script>
+  <script src="/src/site-config.js?wp-media=879711e8a71754be" data-wp-entry-required></script>
+  <script src="/src/wallet.js?wp-media=12395c7791872b91" data-wp-entry-required></script>
+  <script src="/src/weightplay-castle.js?wp-media=fe80ef22196e3f7f" data-wp-entry-required></script>
+  <script src="/src/analytics.js?wp-media=ddb63ab4eac72695"></script>
+  <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=27eecb53e3c92a3d"></script>
+</head>
+<body class="wp-frame-main-active" data-screen="main" data-game-audience="general" data-game-id="ridgekick" data-wp-game-id="ridgekick" data-wp-game-version="v1" data-wp-interface-version="11" data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Motocross" data-state="loading" data-error-title="Impossibile caricare il gioco" data-error-message="Alcune risorse non sono state caricate. Riprova o torna alla lobby." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Caricamento di Motocross…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Caricamento di Motocross…" aria-valuetext="Caricamento di Motocross…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Riprova</button><a class="wp-game-entry-loader-button" href="/it/">Torna alla lobby</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>Alcune risorse non sono state caricate. Riprova o torna alla lobby. <a href="/it/">Torna alla lobby</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-3ce50d20b8a8&wp-media=879711e8a71754be" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+<div id="gameFrame" data-wp-frame-root data-wp-stage-tools data-wp-entry-root="" data-wp-frame="2">
+  <div id="mainGroup">
+    <section id="mainScreen" data-wp-frame-scene="main">
+      <header id="mainHeader" class="wp-frame-header" data-wp-frame-header="main">
+        <a id="mainReturn" href="/it/" data-wp-return="main" class="wp-frame-return" aria-label="WeightPlay"><span aria-hidden="true" class="wp-frame-back-icon">←</span><img class="wp-frame-lobby-logo" src="/assets/weightplay-logo.png.webp?wp-media=f20dea6b0fa26c33" alt="" aria-hidden="true" width="26" height="26"></a>
+        <h1 id="gameTitle" data-wp-frame-title="" data-wp-game-title data-runtime-localize="off" data-word="title">Motocross</h1>
+      </header>
+      <section id="mainHero" data-wp-frame-content="main">
+        <img id="cover" src="/games/ridgekick/cover.webp?wp-media=91154a5bfd60e150" width="1254" height="1254" alt="Motocross" data-wp-frame-poster="" data-wp-interface7-poster="true" fetchpriority="high">
+        <div data-wp-frame-copy="">
+          <p id="description" data-word="summary" data-wp-frame-summary="">Accelera in salita e inclina la moto in volo per atterrare in linea con il pendio.</p>
+          <p id="mainProgress" data-wp-frame-progress=""></p>
+          <button id="startBtn" data-wp-main-start data-wp-main-start-art data-wp-frame-action="primary" data-wp-icon="speed" class="wp-icon-leading" data-word="start" disabled>Parti</button>
+        </div>
+      </section>
+    </section>
+    <!-- guide:start -->
+<section id="guideContent" class="game-page-info game-page-info-static" data-wp-game-guide="ridgekick" data-wp-guide-renderer="guide.mjs?wp-media=bba7a2480814a99d#renderGuide" data-wp-entry-guide="" data-wp-preserve-static-guide aria-labelledby="guideTitle"><h2 id="guideTitle">Come guidare</h2>
+<article class="game-info-section"><h3>Supera il traguardo</h3><p data-wp-intro-faq-source>Accelera in salita e inclina la moto in volo per atterrare in linea con il pendio.</p></article>
+<article class="game-info-section"><h3>Come guidare</h3><p data-wp-intro-faq-source>Rilascia il gas per scendere a valle o accelera sulla rampa per raggiungere il ponte. Allinea la moto al pendio prima di atterrare.</p></article>
+<article class="game-info-section"><h3>Comandi</h3><p data-wp-intro-faq-source>Tieni premuto ↑ per accelerare e ↓ per frenare. Usa ← per alzare la ruota anteriore e → per abbassarla. Supera la bandiera del traguardo. · Giallo: abbassa → o frena prima ↓ · Blu: alza ← o frena prima ↓</p></article>
+<article class="game-info-section"><h3>Come miglioro il tempo?</h3><p data-wp-intro-faq-source>Completa un giro in aria e atterra in equilibrio per togliere mezzo secondo. Se cadi, riparti dall’ultima bandiera e il tempo continua a scorrere.</p></article>
+<article class="game-info-section"><h3>Quale moto scegliere?</h3><p data-wp-intro-faq-source>Sospensioni — Perdi il 30% di velocità in meno negli atterraggi bruschi. Velocità massima ridotta del 5%. · Leggera — Rotazione più rapida del 25%. Serve un atterraggio più preciso.</p></article>
+<section class="game-info-section game-info-related-section" data-wp-guide-related-interface="9"><h3>Giochi simili</h3><div class="game-info-related-cards"><a class="game-info-related-card" data-wp-related-id="snow-ramp-leap" href="/it/games/snow-ramp-leap/"><span class="game-info-related-poster"><img src="/games/snow-ramp-leap/assets/cover.webp?wp-media=6d2ff0562352530a" alt="" loading="lazy" width="96" height="96"></span><span class="game-info-related-copy"><strong>Salto con gli sci</strong></span></a><a class="game-info-related-card" data-wp-related-id="flowdeck" href="/it/games/flowdeck/"><span class="game-info-related-poster"><img src="/games/flowdeck/assets/cover.webp?wp-media=c939d351847a62d6" alt="" loading="lazy" width="96" height="96"></span><span class="game-info-related-copy"><strong>Combo di skate</strong></span></a><a class="game-info-related-card" data-wp-related-id="block-apex" href="/it/games/block-apex/"><span class="game-info-related-poster"><img src="/assets/block-apex-poster.webp?wp-media=9e0fb02e27df624e" alt="" loading="lazy" width="96" height="96"></span><span class="game-info-related-copy"><strong>Kart a blocchi</strong></span></a></div></section><article class="game-info-section" data-wp-intro-faq><h3>Domande frequenti</h3><dl><dt>Che cosa farò in questo gioco?</dt><dd>Accelera in salita e inclina la moto in volo per atterrare in linea con il pendio.</dd></dl></article><p data-wp-game-access="2.0" lang="it" data-runtime-localize="off">Gioca gratis nel browser, senza download. WeightPlay è la piattaforma di giochi di WeightStudio.</p></section>
+<!-- guide:end -->
+  </div>
+  <section id="stageScreen" data-wp-stage-art="/games/ridgekick/cover.webp?wp-media=91154a5bfd60e150" data-wp-frame-scene="stage" hidden>
+    <header id="stageHeader"><button id="stageBack" data-wp-return="stage" data-label="home" aria-label="Home">←</button><strong data-wp-frame-title hidden></strong></header>
+    <div id="stageWorkspace">
+      <div id="stagePage"><div id="stageRail"></div></div>
+      <section id="garagePage" aria-labelledby="garageTitle" hidden>
+        <header id="garageHead"><h2 id="garageTitle" data-word="garage">Garage</h2><span id="walletBalance"></span></header>
+        <p id="garageNote" role="status"></p>
+        <div id="bikes"></div>
+      </section>
+    </div>
+    <nav id="stageTabs" data-wp-frame-stage-nav>
+      <button id="mapTab" aria-selected="true" data-word="map">Piste</button>
+      <button id="garageTab" aria-selected="false" data-word="garage">Garage</button>
+    </nav>
+  </section>
+  <section id="battleScreen" class="battle-canvas" data-wp-logical-battle-canvas data-wp-battle-canvas-root data-wp-canvas-max-width="920" data-wp-battle-min-width="390" data-wp-battle-min-height="520" data-wp-battle-landscape-width="568" data-wp-battle-landscape-height="264" data-wp-frame-scene="battle" hidden>
+    <header id="battleHeader"><button id="battleBack" data-wp-return="battle" data-label="pause" aria-label="Pausa">←</button><strong data-wp-frame-title hidden></strong></header>
+    <main id="battleLive">
+      <div id="field"><canvas id="track" tabindex="0" data-label="title" aria-label="Motocross" dir="ltr"></canvas><output id="feedback" aria-live="polite"></output></div>
+      <aside id="instruments">
+        <div id="hint"><span id="rideHint" role="status"></span><div id="lesson"></div></div>
+        <div id="pedals" dir="ltr">
+          <button data-key="left" data-wp-metal-button aria-keyshortcuts="ArrowLeft"><kbd>←</kbd><span data-word="up">Alza</span></button>
+          <button data-key="right" data-wp-metal-button aria-keyshortcuts="ArrowRight"><kbd>→</kbd><span data-word="down">Abbassa</span></button>
+          <button id="help" data-wp-metal-button data-label="help" aria-label="Come guidare"></button>
+          <button data-key="brake" data-wp-metal-button aria-keyshortcuts="ArrowDown"><kbd>↓</kbd><span data-word="brake">Freno</span></button>
+          <button data-key="gas" data-wp-metal-button aria-keyshortcuts="ArrowUp"><kbd>↑</kbd><span data-word="gas">Gas</span></button>
+        </div>
+      </aside>
+    </main>
+    <section id="resultPanel" data-wp-battle-substate="result" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+      <div id="resultCard" class="wp-result-art" data-wp-result-card>
+        <h2 id="resultTitle" data-wp-result-title></h2>
+        <p id="resultText"></p><p id="resultStats"></p><p id="resultNotice"></p>
+        <div class="result-actions" data-wp-result-actions data-wp-illustrated-actions="result">
+          <button id="resultMap" data-wp-frame-action="secondary"></button>
+          <button id="resultRetry" data-wp-frame-action="secondary"></button>
+          <button id="resultNext" data-wp-frame-action="primary"></button>
+        </div>
+      </div>
+    </section>
+  </section>
+</div>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <h2 id="dialogTitle"></h2><div id="pauseDetails"><p data-word="ride">Tieni premuto ↑ per accelerare e ↓ per frenare. Usa ← per alzare la ruota anteriore e → per abbassarla. Supera la bandiera del traguardo.</p><p data-word="tip">Rilascia il gas per scendere a valle o accelera sulla rampa per raggiungere il ponte. Allinea la moto al pendio prima di atterrare.</p><p data-word="leave">Se esci, la corsa finisce.</p></div>
+  <div id="dialogActions">
+    <button id="resume" data-wp-frame-action="primary" data-word="resume" autofocus>Riprendi</button>
+    <button id="replay" data-wp-frame-action="secondary" data-word="replay">Ripeti la lezione</button>
+    <button id="retry" data-wp-frame-action="secondary" data-word="retry">Riprova</button>
+    <button id="leave" data-wp-frame-action="secondary" data-word="map">Piste</button>
+  </div>
+</dialog>
+<dialog id="purchase" aria-labelledby="purchaseTitle">
+  <h2 id="purchaseTitle" data-word="confirm">Sbloccare per sempre la scia boreale?</h2>
+  <p id="purchaseEffect"></p><p id="cost"></p><p id="purchaseNote" role="status"></p>
+  <div id="purchaseActions">
+    <button id="cancel" data-wp-frame-action="secondary" data-word="cancel" autofocus>Annulla</button>
+    <button id="buy" data-wp-frame-action="primary" data-word="buy">Acquista</button>
+  </div>
+</dialog>
+<script src="/src/edge-guard.js?wp-media=e0d626d81f6288a4" data-wp-entry-required></script>
+<script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
+<script src="/src/game-play-ui.js?wp-media=f5f773e2e7f9cda4" data-wp-entry-required=""></script>
+<script src="/src/battle-canvas-standard.js?wp-media=1c26d15110084f05" data-wp-entry-required=""></script>
+<script src="/src/game-screen-frame.js?v=i10-cee3509b2632&wp-media=879711e8a71754be" data-wp-entry-required=""></script>
+<script src="/src/tutorial.js?wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>
+<script type="module" src="./game.mjs?v=entry-initial-d1246863691f&amp;wp-build=af73f7fee895fe35&wp-media=57c19082a8ef0fe1" data-wp-entry-required></script>
+</body>
+</html>

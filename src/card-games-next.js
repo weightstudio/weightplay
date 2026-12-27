@@ -3211,10 +3211,12 @@
 
   function makeWarFixed(controller) {
     const s = { player: [], ai: [], pot: [], phase: "ready", playerCard: null, aiCard: null, swingCue: "", winner: null, warCount: 0, largestPot: 0 };
+    let series = null;
+    const seriesText = () => series ? `1P / 2P · ${series.join(" · ")}` : "";
     const finish = (playerWins) => {
       if (s.phase === "finished") return;
       s.phase = "finished";
-      controller.result(playerWins, `${t("cards")}: ${s.player.length} / ${s.ai.length} · ${warResultText(s.warCount, s.largestPot)}`);
+      controller.result(playerWins, `${t("cards")}: ${s.player.length} / ${s.ai.length} · ${warResultText(s.warCount, s.largestPot)}` + (series ? ` · \u2066${seriesText()}\u2069` : ""));
     };
     const settle = () => {
       const playerWins = s.playerCard.rank > s.aiCard.rank;
@@ -3232,6 +3234,10 @@
       s.playerCard = s.player.shift();
       s.aiCard = s.ai.shift();
       s.pot.push(s.playerCard, s.aiCard);
+      if (series) {
+        const a = s.playerCard.rank, b = s.aiCard.rank;
+        series.push(`${rankText(a)}${a === b ? "=" : a > b ? ">" : "<"}${rankText(b)}`);
+      }
       if (s.playerCard.rank === s.aiCard.rank) { s.warCount += 1; s.phase = "war"; }
       else settle();
     };
@@ -3248,10 +3254,40 @@
       reveal();
     };
     return {
-      reset() { const cards = deck(); Object.assign(s, { player: cards.slice(0, 26), ai: cards.slice(26), pot: [], phase: "ready", playerCard: null, aiCard: null, swingCue: "", winner: null, warCount: 0, largestPot: 0 }); },
+      reset() { series = null; const cards = deck(); Object.assign(s, { player: cards.slice(0, 26), ai: cards.slice(26), pot: [], phase: "ready", playerCard: null, aiCard: null, swingCue: "", winner: null, warCount: 0, largestPot: 0 }); },
       card() {},
-      action(action) { if (action !== "flip" || !["ready", "war"].includes(s.phase)) return; if (s.phase === "war") continueWar(); else reveal(); controller.lesson?.("reveal"); },
-      view() { const swingCue = s.swingCue ? `<p class="card-choice-summary card-war-swing" role="status" aria-live="polite">${s.swingCue}</p>` : ""; return { phase: s.phase === "finished" ? t("roundOver") : s.phase === "war" ? t("war") : t("flip"), status: s.phase === "finished" ? t("roundOver") : t("yourTurn"), help: s.phase === "finished" ? t("roundOver") : warGuidanceText(s.phase === "war" ? "war" : "flip"), score: s.player.length, opponents: opponentMarkup(root.WeightPlayWarText?.get("computer") || "AI", s.ai.length), center: `<div class="card-table-label">${t("war")}</div>${swingCue}<div data-war-outcome="${s.phase === "war" ? "tie" : s.winner || "ready"}" class="table-row ${s.phase === "war" ? "card-war-flash" : ""}">${s.playerCard ? cardMarkup(s.playerCard, 0) : ""}${s.aiCard ? cardMarkup(s.aiCard, 0) : ""}</div><div>${t("cards")}: ${s.pot.length}</div>`, hand: `<div class="card-help">${s.player.length} ${t("cards")}</div>`, actions: `<button class="primary-btn" data-action="flip" ${s.phase === "finished" ? "disabled" : ""}>${s.phase === "war" ? t("war") : t("flip")}</button>` }; }
+      action(action, value) {
+        if (action !== "flip" || !["ready", "war"].includes(s.phase)) return;
+        const multi = value === "five";
+        if (multi && (controller.teaching?.() || s.phase !== "ready")) return;
+        series = multi ? [] : null;
+        if (multi) {
+          // Use the identical reveal and shuffle path. A tie belongs to the player.
+          while (s.phase === "ready" && series.length < 5) reveal();
+        } else {
+          if (s.phase === "war") continueWar();
+          else reveal();
+          controller.lesson?.("reveal");
+        }
+      },
+      view() {
+        const done = s.phase === "finished", tied = s.phase === "war";
+        const flip = t("flip"), phase = done ? t("roundOver") : tied ? t("war") : flip;
+        const comparisons = seriesText().replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+        const swingCue = comparisons
+          ? `<p class="card-choice-summary card-war-swing" data-war-series data-runtime-localize="off" dir="ltr" role="status" aria-live="polite">${comparisons}</p>`
+          : s.swingCue ? `<p class="card-choice-summary card-war-swing" role="status" aria-live="polite">${s.swingCue}</p>` : "";
+        const quick = controller.teaching?.() ? "" :
+          `<button class="secondary-btn" data-action="flip" data-value="five" data-runtime-localize="off" ${done || tied ? "disabled" : ""}>${flip} <bdi>×5</bdi></button>`;
+        return {
+          phase, status: done ? t("roundOver") : t("yourTurn"),
+          help: done ? t("roundOver") : warGuidanceText(tied ? "war" : "flip"),
+          score: s.player.length, opponents: opponentMarkup(root.WeightPlayWarText?.get("computer") || "AI", s.ai.length),
+          center: `<div class="card-table-label">${t("war")}</div>${swingCue}<div data-war-outcome="${tied ? "tie" : s.winner || "ready"}" class="table-row ${tied ? "card-war-flash" : ""}">${s.playerCard ? cardMarkup(s.playerCard, 0) : ""}${s.aiCard ? cardMarkup(s.aiCard, 0) : ""}</div><div>${t("cards")}: ${s.pot.length}</div>`,
+          hand: `<div class="card-help">${s.player.length} ${t("cards")}</div>`,
+          actions: `<button class="primary-btn" data-action="flip" ${done ? "disabled" : ""}>${tied ? t("war") : flip}</button>${quick}`
+        };
+      }
     };
   }
 
@@ -3824,23 +3860,29 @@
     let timer = null;
     let paused = false;
     let pendingResult = null;
+    let firstRotation = true;
     const cancelTurn = () => { clearTimeout(timer); timer = null; };
     const scheduleTurn = () => {
       cancelTurn();
       if (paused) return;
       if (s.resolving) {
+        const brief = !firstRotation && s.turn !== 0 && !s.over && s.drawOutcome === "none";
         timer = setTimeout(() => {
           timer = null;
           if (paused || !controller.isBattleActive()) return;
           s.resolving = false;
-          if (pendingResult) { const finish = pendingResult; pendingResult = null; finish(); }
-          else next();
+          if (pendingResult) {
+            const finish = pendingResult;
+            pendingResult = null;
+            s.turn = null;
+            finish();
+          } else next();
           controller.refresh?.();
-        }, 720);
+        }, brief ? 420 : 720);
       } else if (!s.over && s.turn !== 0) {
         const target = targetFor(s.turn);
         const lastCard = target >= 0 && s.players[target].length === 1;
-        const turnDelay = lastCard ? 920 : 760;
+        const turnDelay = firstRotation ? (lastCard ? 920 : 760) : (lastCard ? 440 : 260);
         timer = setTimeout(() => { timer = null; aiTurn(); controller.refresh?.(); }, turnDelay);
       }
     };
@@ -3853,7 +3895,14 @@
     const pair = (player) => { const byRank = new Map(); s.players[player].forEach((item) => { const list = byRank.get(item.rank) || []; list.push(item); byRank.set(item.rank, list); }); byRank.forEach((items) => { const normal = items.filter((item) => !item.oldMaid); for (let pairIndex = 0; pairIndex + 1 < normal.length; pairIndex += 2) { [normal[pairIndex], normal[pairIndex + 1]].forEach((item) => { const index = s.players[player].indexOf(item); if (index >= 0) s.players[player].splice(index, 1); }); s.books[player] += 1; } }); };
     const finishIfDone = () => { const active = s.players.filter((cards) => cards.length); if (active.length <= 1) { const loser = s.players.findIndex((cards) => cards.length); const copy = OLD_MAID_RESULT[currentLocale()] || OLD_MAID_RESULT.en; const lesson = (copy[loser === 0 ? "lost" : "cleared"] || copy.cleared).replace("{holder}", names[loser]); const holderLine = loser === 0 ? t("oldMaid") : `${names[loser]} ${t("oldMaid")}`; s.over = true; pendingResult = () => controller.result(loser !== 0, `${holderLine} · ${lesson}`); } };
     const targetFor = (player) => { for (let offset = 1; offset < s.players.length; offset += 1) { const target = (player + offset) % s.players.length; if (s.players[target].length) return target; } return -1; };
-    const next = () => { s.drawCue = ""; s.turn = (s.turn + 1) % 4; while (!s.players[s.turn].length && s.players.some((cards) => cards.length)) s.turn = (s.turn + 1) % 4; scheduleTurn(); };
+    const next = () => {
+      const previous = s.turn;
+      s.drawCue = "";
+      s.turn = targetFor(previous);
+      // A rotation also ends when an empty local hand is skipped.
+      if (s.turn <= previous) firstRotation = false;
+      scheduleTurn();
+    };
     const drawFrom = (player, index) => {
       if (s.resolving || s.over) return;
       const target = targetFor(player);
@@ -3886,10 +3935,20 @@
       pause() { paused = true; cancelTurn(); },
       resume() { if (!paused) return; paused = false; scheduleTurn(); },
       stop() { paused = true; cancelTurn(); },
-      reset() { cancelTurn(); pendingResult = null; paused = false; const cards = deck(); const removed = cards.findIndex((item) => item.suit === "spades" && item.rank === 12); cards.splice(removed, 1); const odd = cards.find((item) => item.rank === 12); if (odd) odd.oldMaid = true; Object.assign(s, { players: [[], [], [], []], turn: 0, books: [0, 0, 0, 0], over: false, resolving: false, drawCue: "", drawOutcome: "" }); cards.forEach((item, index) => s.players[index % 4].push(item)); s.players.forEach((_, index) => pair(index)); },
+      reset() { cancelTurn(); firstRotation = true; pendingResult = null; paused = false; const cards = deck(); const removed = cards.findIndex((item) => item.suit === "spades" && item.rank === 12); cards.splice(removed, 1); const odd = cards.find((item) => item.rank === 12); if (odd) odd.oldMaid = true; Object.assign(s, { players: [[], [], [], []], turn: 0, books: [0, 0, 0, 0], over: false, resolving: false, drawCue: "", drawOutcome: "" }); cards.forEach((item, index) => s.players[index % 4].push(item)); s.players.forEach((_, index) => pair(index)); },
       card(index) { if (!paused && !s.resolving && s.turn === 0 && !s.over) drawFrom(0, index); },
       action() {},
-      view() { const targetIndex = targetFor(0); const target = targetIndex < 0 ? [] : s.players[targetIndex]; const turnTarget = targetFor(s.turn); const playerHasOldMaid = s.players[0].some((item) => item.oldMaid); const riskCopy = (OLD_MAID_RISK[currentLocale()] || OLD_MAID_RISK.en)[playerHasOldMaid ? "held" : "hidden"]; const drawCue = s.drawCue ? `<p class="card-choice-summary card-old-maid-draw-cue" data-old-maid-draw-cue data-outcome="${s.drawOutcome}" data-runtime-localize="off" role="status" aria-live="polite">${s.drawCue}</p>` : ""; const choices = target.map((_, index) => cardMarkup({ faceDown: true }, index, { ariaLabel: oldMaidText("hiddenCard", { position: index + 1, total: target.length }), runtimeLocalizeOff: true })).join(""); return { phase: t("oldMaid"), resolving: s.resolving, status: s.resolving ? t("draw") : s.turn === 0 ? t("yourTurn") : t("aiTurn"), help: s.resolving ? s.drawCue : s.turn === 0 ? oldMaidText("help", { name: `${targetIndex + 1}P ${names[targetIndex]}` }) : `${s.turn + 1}P ${names[s.turn]} · ${t("draw")} ← ${turnTarget + 1}P ${names[turnTarget]}`, score: s.books[0], opponents: names.slice(1).map((name, index) => oldMaidOpponentMarkup(name, s.players[index + 1].length, `${s.books[index + 1]} ${t("pairs")}`, index + 1)).join(""), center: `<div class="card-table-label">${t("oldMaid")}</div><div class="card-old-maid-risk ${playerHasOldMaid ? "is-held" : ""}${s.turn === 0 ? " is-old-maid-player-turn" : ""}" role="status">${riskCopy}</div>${drawCue}<div class="table-row">${choices}</div>`, hand: cardsMarkup(s.players[0]), actions: "" }; }
+      view() {
+        const opponents = names.slice(1).map((name, index) => oldMaidOpponentMarkup(name, s.players[index + 1].length, `${s.books[index + 1]} ${t("pairs")}`, index + 1)).join("");
+        if (s.turn === null) {
+          return {
+            phase: t("oldMaid"), status: t(s.players[0].length ? "loser" : "winner"),
+            score: s.books[0], opponents, hand: cardsMarkup(s.players[0]),
+            help: "", center: "", actions: "",
+          };
+        }
+        const targetIndex = targetFor(0); const target = targetIndex < 0 ? [] : s.players[targetIndex]; const turnTarget = targetFor(s.turn); const playerHasOldMaid = s.players[0].some((item) => item.oldMaid); const riskCopy = (OLD_MAID_RISK[currentLocale()] || OLD_MAID_RISK.en)[playerHasOldMaid ? "held" : "hidden"]; const drawCue = s.drawCue ? `<p class="card-choice-summary card-old-maid-draw-cue" data-old-maid-draw-cue data-outcome="${s.drawOutcome}" data-runtime-localize="off" role="status" aria-live="polite">${s.drawCue}</p>` : ""; const choices = target.map((_, index) => cardMarkup({ faceDown: true }, index, { ariaLabel: oldMaidText("hiddenCard", { position: index + 1, total: target.length }), runtimeLocalizeOff: true })).join(""); return { phase: t("oldMaid"), resolving: s.resolving, status: s.resolving ? t("draw") : s.turn === 0 ? t("yourTurn") : t("aiTurn"), help: s.resolving ? s.drawCue : s.turn === 0 ? oldMaidText("help", { name: `${targetIndex + 1}P ${names[targetIndex]}` }) : `${s.turn + 1}P ${names[s.turn]} · ${t("draw")} ← ${turnTarget + 1}P ${names[turnTarget]}`, score: s.books[0], opponents, center: `<div class="card-table-label">${t("oldMaid")}</div><div class="card-old-maid-risk ${playerHasOldMaid ? "is-held" : ""}${s.turn === 0 ? " is-old-maid-player-turn" : ""}" role="status">${riskCopy}</div>${drawCue}<div class="table-row">${choices}</div>`, hand: cardsMarkup(s.players[0]), actions: "" };
+      }
     };
   }
 
