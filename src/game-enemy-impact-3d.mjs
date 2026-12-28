@@ -8,7 +8,7 @@ const styles = {
   dark:  { id: 4, rim: 0x211435, body: 0x8b49d5, hot: 0xf0a3ff },
 };
 
-function burstGeometry(T) {
+function burstGeometry(T,compact) {
   const points = [], rays = [], pieces = [], indices = [];
   // Directions sample both hemispheres. No part of the geometry faces the camera.
   function piece(kind, i, count, rings, sides) {
@@ -28,11 +28,14 @@ function burstGeometry(T) {
       }
     }
   }
-  for (let i = 0; i < 12; i++) piece(0, i, 12, 8, 5);
-  for (let i = 0; i < 23; i++) piece(1, i, 23, 4, 5);
-  piece(2, 0, 1, 10, 14);
-  for (let i = 0; i < 6; i++) piece(3, i, 6, 13, 6);
-  piece(4, 0, 1, 10, 16);
+  // Keep all five silhouettes at both detail levels. The shell costs the
+  // most transparent fill, so compact scenes keep the solid core instead.
+  const count = compact ? 7 : 12, chips = compact ? 12 : 23;
+  for (let i = 0; i < count; i++) piece(0,i,count,compact?5:8,compact?4:5);
+  for (let i = 0; i < chips; i++) piece(1,i,chips,compact?3:4,compact?3:5);
+  piece(2,0,1,compact?6:10,compact?8:14);
+  for (let i=0;i<6;i++) piece(3,i,6,compact?8:13,compact?4:6);
+  if (!compact) piece(4,0,1,10,16);
   const geo = new T.BufferGeometry();
   geo.setAttribute('position', new T.Float32BufferAttribute(points, 3));
   geo.setAttribute('ray', new T.Float32BufferAttribute(rays, 3));
@@ -162,7 +165,8 @@ void main(){
   vec3 n = normalize(cross(dFdx(viewPos), dFdy(viewPos)));
   float facet = .82 + .18 * abs(dot(n, normalize(vec3(.3,.7,.6))));
   float facing = abs(dot(n,normalize(-viewPos)));
-  float edge = pow(1.-min(facing,1.0),2.0);
+  float rimFactor = 1.-min(facing,1.0);
+  float edge = rimFactor*rimFactor;
   float shading = clamp(heat - .24 + .28*facet*facing,0.0,1.0);
   vec3 c = mix(rim, body, smoothstep(.06,.69,shading));
   c = mix(c,hot,smoothstep(.57,1.0,heat));
@@ -173,7 +177,8 @@ void main(){
     opacity *= pow(facing,2.4);
   } else {
     c *= .70 + .35*facet;
-    c += hot * (.18*edge + .23*pow(facing,6.0))*heat;
+    float f2 = facing*facing;
+    c += hot * (.24*edge + .23*f2*f2*f2)*heat;
     opacity *= .53+.47*facing;
   }
   gl_FragColor = vec4(c, opacity);
@@ -185,9 +190,11 @@ export function createEnemyImpactLayer(T, scene, element, limit = 10) {
   if (!style) throw new RangeError('Unknown enemy impact element: ' + element);
   let geometry, used = 0, disposed = false;
   const slots = [];
+  const compact = limit <= 4 || globalThis.WeightPlayFX?.limited() ||
+    globalThis.matchMedia?.('(pointer:coarse), (max-width:760px)')?.matches;
 
   function makeSlot() {
-    geometry ??= burstGeometry(T);
+    geometry ??= burstGeometry(T,compact);
     const material = new T.ShaderMaterial({
       defines: { ELEMENT: style.id }, vertexShader, fragmentShader,
       uniforms: {
@@ -198,6 +205,7 @@ export function createEnemyImpactLayer(T, scene, element, limit = 10) {
       forceSinglePass: true, toneMapped: false,
     });
     const mesh = new T.Mesh(geometry, material);
+    mesh.renderOrder = 1;
     mesh.name = 'enemy-impact-' + element;
     mesh.userData.enemyImpact = true;
     scene.add(mesh);

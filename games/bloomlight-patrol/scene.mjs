@@ -1,3 +1,6 @@
+import {band as effectBand} from '../../src/effects/world.mjs?v=8047d08c859e&wp-media=becd3d29df92c3cc';
+import {lanternKeeper} from '../../src/creature-models/lantern-keeper.mjs?v=c7a498c17881&wp-media=ccaec14a458f795b';
+import {coloredBlocks} from '../../src/creature-models/colored-blocks.mjs?v=463f58466f1a&wp-media=147161af67a014ad';
 import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=f4cb00ae973c4909';
 import { WIDTH, DEPTH } from './stages.mjs?wp-media=fffc7c8e8edac948';
 import { gateState } from './model.mjs?wp-media=855b920664529333';
@@ -219,26 +222,15 @@ export function openGarden(host, stage, reduced) {
   for (const x of [-.49,.49]) mesh(lamp, charcoal,x,.17,-.28,.19,.37,.6);
   const raccoon = new T.Group();
   player.add(raccoon);
-  const fur = color(0xaf7855);
-  const lightFur = color(0xe9c69d);
-  const mask = color(0x384648);
-  mesh(raccoon, fur, 0,.56,.55,.66,.68,.55);
-  mesh(raccoon, color(0x247f77), 0,.89,.54,.74,.19,.60);
-  mesh(raccoon, color(MINT), .22,.73,.24,.15,.27,.095);
-  mesh(raccoon, fur, 0,1.11,.53,.84,.66,.68);
-  mesh(raccoon, lightFur, 0,1.03,.15,.5,.28,.28);
-  mesh(raccoon, mask, 0,1.11,.001,.18,.11,.08);
-  for (const x of [-.27,.27]) {
-    mesh(raccoon, mask,x,1.24,.182,.265,.22,.08);
-    mesh(raccoon, color(0xf8ead3), x,1.25,.136,.095,.105,.035);
-    mesh(raccoon, charcoal, x,1.55,.59,.257,.23,.27);
+  const coat=coloredBlocks(T,box,color(0xffffff));
+  for(const [c,x,y,z,w,h,d,r=0] of lanternKeeper()){
+    coat.cube(c,-x,y,-z,w,h,d,0,0,-r);
   }
+  const suit=coat.finish();
+  raccoon.add(suit);
   const paws = [-.23,.23].map(x => mesh(raccoon, charcoal, x,.19,.55,.26,.37,.26));
-  mesh(raccoon, fur, 0,.34,1.02,.34,.32,.54);
-  mesh(raccoon, mask, 0,.49,1.32,.32,.29,.22);
-  mesh(raccoon, fur, 0,.59,1.47,.27,.24,.2);
 
-  const auraGeometry = new T.RingGeometry(.96, 1, 64);
+  const auraGeometry = effectBand(T,.96, 1, 64);
   geometries.add(auraGeometry);
   const shadows = new T.CircleGeometry(1, 28);
   geometries.add(shadows);
@@ -414,6 +406,7 @@ export function openGarden(host, stage, reduced) {
   function dispose() {
     for (const geometry of geometries) geometry.dispose();
     for (const material of materials) material.dispose();
+    suit.traverse(n=>{if(n.isInstancedMesh)n.dispose()});
     hedge.dispose();
     paving.dispose();
     petals.dispose();

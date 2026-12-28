@@ -1,0 +1,120 @@
+/* One brass setting. Each game keeps its original button and interaction geometry. */
+body:is([data-wp-game-id="animal-constellation-keeper"], [data-wp-game-id="animal-firefly-folio"],
+        [data-wp-game-id="animal-sunbeam-garden"], [data-wp-game-id="animal-echo-orchard"]) {
+  --wp-light-craft: url("./light-craft.svg?v=2b88b56d23aa");
+}
+
+body[data-wp-game-id="animal-constellation-keeper"] .star-cell.is-star::before,
+body[data-wp-game-id="animal-firefly-folio"] #boardCells .map-cell[data-tile="L"]::before,
+body[data-wp-game-id="animal-sunbeam-garden"] #battle .cell.mirror::before,
+body[data-wp-game-id="animal-echo-orchard"] #battleScreen .fruit-icon::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: var(--wp-light-craft) center / contain no-repeat;
+}
+body[data-wp-game-id="animal-constellation-keeper"] .star-cell.is-star::before {
+  inset: 1% 6% 25%;
+  opacity: .58;
+}
+body[data-wp-game-id="animal-constellation-keeper"] .star-cell.is-star :is(.ck-animal,.ck-animal-name) {
+  position: relative;
+}
+
+body[data-wp-game-id="animal-firefly-folio"] #boardCells .map-cell[data-tile="L"]::before {
+  inset: 0;
+  transform: translateY(31%) scale(.98,.38);
+}
+body[data-wp-game-id="animal-firefly-folio"] .map-cell[data-tile="L"]::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 33% 19% 21%;
+  background: radial-gradient(ellipse,#fff8bdad,transparent 68%);
+}
+/* Lantern glow and neckerchief follow the existing bone transforms. */
+body[data-wp-game-id="animal-firefly-folio"] .mica-rig [data-joint="lamp"]::after {
+  content: "";
+  position: absolute;
+  inset: -20% 80% 80% -20%;
+  background: radial-gradient(circle,#ffe88d8c,transparent 68%);
+  pointer-events: none;
+}
+body[data-wp-game-id="animal-firefly-folio"] .mica-rig [data-joint="body"]::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  left: -16%;
+  top: -18%;
+  width: 35%;
+  height: 14%;
+  background: linear-gradient(150deg,#972e23 25%,#ff7341 30% 53%,#ffd574 54% 62%,#c8401e 63%);
+  clip-path: polygon(0 0,80% 11%,100% 40%,80% 38%,90% 82%,62% 54%,32% 96%,24% 50%,0 28%);
+}
+
+body[data-wp-game-id="animal-sunbeam-garden"] #battle .cell.mirror::before {
+  inset: 6%;
+  filter: drop-shadow(0 2px 1px #2d250d70);
+}
+body[data-wp-game-id="animal-sunbeam-garden"] #battle .cell.mirror[data-lit="true"]::before {
+  filter: brightness(1.08) drop-shadow(0 0 3px #ffd95c);
+}
+/* Let the blade and both end caps rotate together above the stationary axle. */
+body[data-wp-game-id="animal-sunbeam-garden"] #battle .cell.mirror::after {
+  background-image:
+    radial-gradient(circle at 18% 82%,#fffcda 2%,#d28d25 3% 6%,#644429 7%,transparent 8%),
+    radial-gradient(circle at 82% 18%,#fffcda 2%,#d28d25 3% 6%,#644429 7%,transparent 8%),
+    url("../../assets/animal-sunbeam-garden-mirror-block-v14.webp?wp-media=0ced9252e764d852");
+}
+
+body[data-wp-game-id="animal-echo-orchard"] #battleScreen .fruit-icon {
+  position: relative;
+  background-image: none;
+  overflow: visible;
+  background-color: transparent;
+  box-shadow: none;
+}
+body[data-wp-game-id="animal-echo-orchard"] #battleScreen .fruit-icon::before {
+  inset: -5%;
+  filter: drop-shadow(0 2px 1px #70431b66);
+}
+body[data-wp-game-id="animal-echo-orchard"] #battleScreen .fruit-icon::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 13% -5%;
+  background-image: url("../../games/animal-echo-orchard/assets/animal-echo-orchard-chime-atlas-v1.png.webp?wp-media=91d9106111305217");
+  background-repeat: no-repeat;
+  background-size: 200% 200%;
+  background-position: inherit;
+  filter: drop-shadow(0 2px 1px #25210c99);
+  transform-origin: 50% 8%;
+}
+body[data-wp-game-id="animal-echo-orchard"] #battleScreen .is-lit .fruit-icon::before {
+  filter: brightness(1.12) drop-shadow(0 0 6px #ffdb60);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body[data-wp-game-id="animal-echo-orchard"] #battleScreen .is-lit .fruit-icon::after {
+    animation: wp-chime-swing 380ms ease-out;
+  }
+  @keyframes wp-chime-swing {
+    25% { transform: rotate(-9deg); }
+    65% { transform: rotate(5deg); }
+  }
+}
+
+body[data-wp-game-id="animal-constellation-keeper"] .ck-preview-board .star-cell.is-star .ck-animal {
+  width: clamp(30px, 13vw, 60px);
+  height: clamp(30px, 13vw, 60px);
+}
+body[data-wp-game-id="animal-firefly-folio"] #boardCells .map-cell:is([data-tile="*"],[data-tile="1"],[data-tile="2"]):not(.collected)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 26% 23% at 68% 62%, #ffef8f85, transparent),
+              radial-gradient(circle at 84% 56%, #fff7ab 2%,transparent 4%),
+              radial-gradient(circle at 89% 72%, #fff7ab 1%,transparent 3%);
+}

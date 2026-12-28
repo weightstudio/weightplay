@@ -1,3 +1,4 @@
+import {explorerHead} from '../../src/creature-models/nori.mjs?v=5be2cc5d6053&wp-media=546ff85e4371d14b';
 import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=f4cb00ae973c4909';
 import {dropPosition} from './stages.mjs?v=6&wp-media=d5009dc2658fbb24';
 
@@ -79,27 +80,9 @@ export class RainScene {
       this.cube(this.body,'#a6e4df',[.18,.055,.05],[side*.23,-.02,.33]);
     }
     this.head=new T.Group();this.head.position.y=.91;this.body.add(this.head);
-    this.cube(this.head,'#ad764e',[.88,.72,.66],[0,0,0]);
-    this.cube(this.head,'#c58c58',[.74,.12,.64],[0,.33,0]);
-    for(let side of [-1,1]){
-      this.cube(this.head,'#83513b',[.23,.25,.22],[side*.4,.33,-.02]);
-      this.cube(this.head,'#e4b680',[.12,.14,.04],[side*.4,.34,.105]);
-      this.cube(this.head,'#ecd0a0',[.27,.28,.07],[side*.24,-.1,.35]);
-      this.cube(this.head,'#203039',[.105,.15,.055],[side*.24,.025,.39],{roughness:.12});
-      this.cube(this.head,'#aaffff',[.045,.055,.018],[side*.22,.065,.425],{emissive:'#81dbdd',emissiveIntensity:.35});
-      this.cube(this.head,'#cf986d',[.16,.06,.045],[side*.32,-.17,.4]);
-    }
-    this.cube(this.head,'#ffe0ad',[.42,.22,.27],[0,-.2,.45]);
-    this.cube(this.head,'#433439',[.17,.1,.09],[0,-.13,.61]);
-    this.cube(this.head,'#684238',[.18,.025,.02],[0,-.27,.59]);
-    // Ocean-explorer identity: square goggles and coral star clasp.
-    this.cube(this.head,'#17424f',[.96,.11,.67],[0,.22,0]);
-    for(let side of [-1,1]){
-      this.cube(this.head,'#d7ad61',[.33,.29,.16],[side*.21,.27,.38],{metalness:.65,roughness:.3});
-      this.cube(this.head,'#45e0eb',[.245,.2,.04],[side*.21,.27,.48],{metalness:.3,roughness:.1,emissive:'#1898ba',emissiveIntensity:.25});
-      this.cube(this.head,'#a7fbff',[.08,.035,.015],[side*.21-.04,.32,.508]);
-    }
-    this.cube(this.head,'#ba9150',[.12,.06,.12],[0,.28,.44]);
+    this.face=explorerHead(T,this.box,this.material('#ffffff'));
+    this.face.scale.setScalar(.88);
+    this.head.add(this.face);
     this.arms=[];for(let side of [-1,1]){
       const arm=new T.Group();arm.position.set(side*.4,.43,.03);arm.rotation.z=side*.25;this.body.add(arm);
       this.cube(arm,'#1ba3ad',[.23,.38,.27],[0,-.1,0]);
@@ -211,5 +194,5 @@ export class RainScene {
     this.renderer.render(this.scene,this.camera);
     this.canvas.dataset.renderer='three-0.180.0';this.canvas.dataset.drawCalls=String(this.renderer.info.render.calls);this.canvas.dataset.triangles=String(this.renderer.info.render.triangles);this.canvas.dataset.geometries=String(this.renderer.info.memory.geometries);
   }
-  dispose(){if(this.disposed)return;this.disposed=true;this.backdrop?.dispose();this.box.dispose();this.sphere.dispose();this.ringGeo.dispose();this.ripple.material.dispose();for(const mat of this.mats.values())mat.dispose();this.renderer.dispose();}
+  dispose(){if(this.disposed)return;this.disposed=true;this.backdrop?.dispose();this.face?.dispose();this.box.dispose();this.sphere.dispose();this.ringGeo.dispose();this.ripple.material.dispose();for(const mat of this.mats.values())mat.dispose();this.renderer.dispose();}
 }

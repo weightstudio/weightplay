@@ -1,0 +1,59 @@
+/* The frame is hollow. Only the four mounts occupy the image slices. */
+body[data-wp-game-id="animal-postcard-crop"] .pc-frame {
+  border-color:#ffd575;
+  box-shadow:0 0 0 2px #392612, inset 0 0 0 2px #fff0bc, inset 0 0 12px #481f0573;
+}
+body[data-wp-game-id="animal-postcard-crop"] .pc-frame::before,
+body[data-wp-game-id="animal-chameleon-blend"] .blend-clue::before,
+body[data-wp-game-id="animal-mosaic-clues"] #resultModal .result-art-pair::before {
+  content:""; position:absolute; inset:-4px; box-sizing:border-box;
+  border:clamp(13px,4vmin,22px) solid transparent;
+  border-image:url("forest-enamel.svg?v=6ce217137f1e") 32;
+  pointer-events:none; z-index:1;
+}
+body[data-wp-game-id="animal-chameleon-blend"] .blend-clue { position:relative; }
+body[data-wp-game-id="animal-postcard-crop"] .pc-tile {
+  border-radius:6px; box-shadow:inset 0 1px 2px #fff8,0 2px 2px #0005;
+}
+body[data-wp-game-id="animal-postcard-crop"] .pc-tile span { border-radius:5px 5px 0 0; }
+body[data-wp-game-id="animal-chameleon-blend"] .blend-clue-pair .blend-habitat-art {
+  filter:drop-shadow(0 3px 2px #001820aa);
+}
+body[data-wp-game-id="animal-chameleon-blend"] .blend-clue-pair .blend-gem-art::before {
+  content:""; position:absolute; inset:5%;
+  background:radial-gradient(ellipse at 33% 31%,#fff 0 2%,#fff8 4%,transparent 14%);
+}
+body[data-wp-game-id="animal-chameleon-blend"] #blend-board .blend-mascot {
+  width:auto; height:clamp(54px,10vh,92px); aspect-ratio:1;
+  filter:drop-shadow(0 4px 3px #032820) drop-shadow(0 0 6px #d4fd874d);
+}
+body[data-wp-game-id="animal-folded-field"] #currentPattern .field-leaf-art {
+  filter:drop-shadow(0 2px 1px #55360f47);
+}
+body[data-wp-game-id="animal-folded-field"] #currentPattern .is-lifted .field-leaf-art {
+  filter:drop-shadow(0 4px 2px #33440759);
+}
+body[data-wp-game-id="animal-folded-field"] #currentPattern .is-tucked .leaf-blade {
+  fill:color-mix(in srgb,var(--leaf-fill),#fff3bd 33%);
+}
+body[data-wp-game-id="animal-folded-field"] #currentPattern .leaf-state-mark {
+  paint-order:stroke; filter:drop-shadow(0 1px 1px #15291c);
+}
+@media (min-height:650px) and (orientation:portrait) {
+  body[data-wp-game-id="animal-folded-field"] #battleScreen #currentPattern:has(> .pattern-cell:nth-child(3):last-child) .cell-leaf {
+    width:min(78px,23vw); height:min(78px,23vw);
+  }
+}
+/* Keep the mounts local when the result overlay resets child positions. */
+body[data-wp-game-id="animal-mosaic-clues"] #resultModal .result-art-pair {
+  contain:layout;
+}
+/* The game centers from left:50%. A simultaneous right:0 wins in RTL. */
+html[dir="rtl"] body[data-wp-game-id="animal-mosaic-clues"] #battleScreen {
+  right:auto!important;
+}
+@media (orientation:landscape) and (max-height:440px) {
+  body[data-wp-game-id="animal-chameleon-blend"] .blend-clue-pair :is(.blend-gem-art,.blend-habitat-art) {
+    width:50px; height:50px;
+  }
+}

@@ -1,4 +1,4 @@
-import {createCairnScene} from './scene.mjs?v=20261027-cairn-pass1&wp-media=d211f28ae4a8249e';
+import {createCairnScene} from './scene.mjs?v=23bb630cdf92&wp-media=1704b0f528b75f87';
 import {purchaseFinish,writeConfirmed} from './finishes.mjs?v=20261101-cairn-v15&wp-media=5d23b56b07c29296';
 import {MOUNTAIN_PASS,passContract,passValidate,passNext} from './mountain-pass.mjs?v=20261027-cairn-pass2&wp-media=df0de44acc186a36';
 import {PASS_COPY} from './mountain-pass-copy.mjs?v=20261027-cairn-pass2&wp-media=900cf9251f6aa0ab';
@@ -159,6 +159,13 @@ function show(screen){
   scene?.setActive(active==='battle');
   if(screen==='main')updateMain();
 }
+function recoveryRule(rule,p=plan(),stack=state.stack){
+  if(rule?.kind==='ends'){
+    if(stack.includes('cap')&&stack.indexOf('cap')!==p.stones.length-1)return text('fixLast',{b:stoneName('cap')});
+    if(stack.length&&stack[0]!=='base')return text('fixFirst',{a:stoneName('base')});
+  }
+  return text('fixRule',{rule:ruleLabel(rule,p)});
+}
 function ruleLabel(rule,p=plan()){
   const ids=rule.ids||[],vars={a:ids[0]?stoneName(ids[0]):'',b:ids[1]?stoneName(ids[1]):'',n:rule.value};
   if(['compass','gap','tether','wind'].includes(rule.kind))return passText(rule.kind,vars);
@@ -212,8 +219,8 @@ function updateBattle(success=false){
   $('undoBtn').disabled=$('clearBtn').disabled=state.stack.length===0||state.settled;
   const broken=actionGuide.active?null:rules.find(rule=>rule.status==='bad');
   const invalidStatus=invalid?[stoneName(invalid.stone),text('undo')+' '+invalid.count,
-    broken?text('fixRule',{rule:ruleLabel(broken)}):''].filter(Boolean).join(' · '):'';
-  const status=state.status||invalidStatus||(broken?text('fixRule',{rule:ruleLabel(broken)}):'');
+    broken?recoveryRule(broken,p):''].filter(Boolean).join(' · '):'';
+  const status=state.status||invalidStatus||(broken?recoveryRule(broken,p):'');
   $('undoBtn').textContent=text('undo')+(invalid&&invalid.count>1?' '+invalid.count:'');
   $('battleStatus').textContent=status||text(state.stack.length===p.stones.length?'ready':'chooseStone');
   $('battleStatus').dataset.bad=String(Boolean(status));
@@ -257,7 +264,7 @@ function check(){
   if(!acceptsInput()||actionGuide.active||state.stack.length!==plan().stones.length)return;
   if(!validate(plan(),state.stack)){
     state.mistakes++;const broken=contract(plan(),state.stack).find(r=>r.status==='bad');
-    state.status=text('fixRule',{rule:ruleLabel(broken)});updateBattle();cue('feedback.error');flash($('ruleList'),true);return;
+    state.status=recoveryRule(broken);updateBattle();cue('feedback.error');flash($('ruleList'),true);return;
   }
   state.settled=true;
   const seals=state.mistakes?1:state.edits||state.picks!==plan().stones.length?2:3;
@@ -278,7 +285,7 @@ function check(){
   if(savedClear)queueMicrotask(flushPendingRewards);
   // Outcome ownership is synchronous; effects never grant progress or repeat rewards.
   show('result');updateBattle(true);cue('result.win');
-  $('resultTitle').textContent=text(seals===3?'perfect':seals===2?'clean':'settled');
+  $('resultTitle').textContent=text(seals===3?'perfect':seals===2?'repaired':'settled');
   $('resultSeals').textContent='★'.repeat(seals)+'☆'.repeat(3-seals);
   $('resultSeals').setAttribute('aria-label',text('seals')+' '+seals+'/3');
   $('resultText').textContent=text('picks')+': '+state.picks+' · '+text('best')+': '+(saved.best[plan().id]||'—')+'\n'+text('stagesV7',{current:solved.size,total:practice?STAGES.length:30})+(lessonReplay?'\n'+lessonText()[5]:practice?'\n'+passText('practice'):persisted?'':'\n'+text('saveError'));

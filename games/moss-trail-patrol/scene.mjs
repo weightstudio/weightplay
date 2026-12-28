@@ -1,3 +1,5 @@
+import {turtleHead} from '../../src/creature-models/taro.mjs?v=76c2e791dff4&wp-media=1a43c378362dc870';
+import {wardenMask,packArmor} from '../../src/creature-models/warden.mjs?v=efa13fdc7fbb&wp-media=cf9d269c09b1e9fd';
 import * as THREE from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=f4cb00ae973c4909';
 
 
@@ -210,12 +212,8 @@ export function mountScene(host, stage, gilded) {
   box(body, 0xa3c44d, [-0.14, 1.31, -0.21], [0.24, 0.22, 0.31]);
   box(body, 0xc19a5e, [-0.15, 1.53, -0.2], [0.06, 0.45, 0.06]);
   box(body, 0x6bad4d, [0.012, 1.62, -0.2], [0.28, 0.18, 0.07]);
-  box(head, 0x9dd941, [0, 0.67, 0.59], [0.73, 0.56, 0.55]);
-  box(head, 0xffdf87, [0, 0.54, 0.88], [0.43, 0.225, 0.17]);
-  for (const side of [-1, 1]) {
-    box(head, 0xf2edd2, [side * 0.196, 0.75, 0.864], [0.125, 0.15, 0.026]);
-    box(head, 0x262d20, [side * 0.193, 0.74, 0.883], [0.052, 0.095, 0.027]);
-    box(head, 0xc99f4e, [side * 0.18, 0.45, 0.6], [0.21, 0.16, 0.16]);
+  for(const [color,x,y,z,w,h,d,roll=0] of turtleHead()){
+    box(head,color,[x*.74,.67+y*.72,.59+z*.7],[w*.74,h*.72,d*.7]).rotation.z=roll;
   }
   box(body, 0xa56e42, [-0.53, 0.54, 0.22], [0.22, 0.24, 0.36]);
   const legs = [];
@@ -234,11 +232,8 @@ export function mountScene(host, stage, gilded) {
   box(body,0xf89a41,[-0.52,0.75,-0.18],[0.24,0.31,0.26]);
   box(body,0xffde74,[-0.53,0.91,-0.18],[0.17,0.2,0.18],true,gem);
   box(body,0x52aa70,[0.18,1.65,-0.2],[0.29,0.14,0.12]).rotation.z=0.48;
-  for (const side of [-1,1]) {
-    box(head,0x123347,[side*0.22,0.77,0.884],[0.14,0.177,0.04]);
-    box(head,0xfff8d5,[side*0.22,0.8,0.903],[0.047,0.057,0.02],true);
-    box(head,0xffac57,[side*0.26,0.66,0.872],[0.09,0.045,0.037]);
-  }
+  packArmor(THREE,head,unit,material(0xffffff));
+  packArmor(THREE,body,unit,material(0xffffff),[scarf]);
   scene.add(turtle);
 
   const enemyRoot = new THREE.Group();
@@ -256,12 +251,14 @@ export function mountScene(host, stage, gilded) {
       hands.push({ joint, side, hand });
     }
     model.userData.hands = hands;
-    box(model, color, [0, 0.43, 0], [0.69, 0.57, 0.58]);
+    const profile=({g:'guard',s:'wing',b:'chief'})[id];
+    for(const [c,x,y,z,w,h,d,roll=0] of wardenMask(color,id==='g'?0x677789:0xeeb17b,0xffef89,profile)){
+      box(model,c,[x*.69,.465+y*.73,z*.69],[w*.69,h*.73,d*.69]).rotation.z=roll;
+    }
     box(model, color, [0, 0.73, 0.03], [0.53, 0.29, 0.47]);
     box(model, id === 'b' ? 0xeea592 : 0xd7aee9, [0, 0.95, 0.01], [0.24, 0.23, 0.22]);
     for (const side of [-1, 1]) {
       box(model, 0x422a4e, [side * 0.31, 0.13, 0], [0.22, 0.26, 0.34]);
-      box(model, 0xffd58a, [side * 0.14, 0.54, 0.299], [0.115, 0.07, 0.037], true);
       box(hands[side<0?0:1].hand,color, [side * 0.39, 0.42, -0.04], [0.22, 0.28, 0.29]);
       if (id !== 's') box(model, id === 'g' ? 0x677789 : 0xd99870, [side * 0.28, 0.77, 0.13], [0.14, 0.24, 0.19]);
     }
@@ -271,7 +268,6 @@ export function mountScene(host, stage, gilded) {
       }
     } else if (id === 'm') {
       box(model,0x89edff,[0,1.2,0],[0.12,0.22,0.12],true,gem);
-      box(model,0x394880,[0,0.54,0.29],[0.58,0.18,0.035]);
     } else if (id === 'b') {
       box(model,0xdf7e2e,[0,0.94,0],[0.91,0.17,0.67]);
       box(model,0xff5062,[0,1.16,0.21],[0.16,0.32,0.15],true,gem);
@@ -291,6 +287,8 @@ export function mountScene(host, stage, gilded) {
       }
     }
     model.scale.setScalar(id === 'b' ? 1.44 : id === 's' ? 0.95 : 1.18);
+    packArmor(THREE,model,unit,material(0xffffff));
+    for(const {hand} of hands)packArmor(THREE,hand,unit,material(0xffffff));
     enemyModels.set(id, model);
     enemyRoot.add(model);
   }

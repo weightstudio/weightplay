@@ -62,6 +62,10 @@
   // Call after committing the change, on the value or icon that received it.
   function emphasizeResult(element) {
     if (!element?.getClientRects().length || !element.animate) return;
+    if (window.WeightPlayFX) {
+      window.WeightPlayFX.emit(element,'score');
+      return;
+    }
     const id = 'wp-confirmed-result';
     element.getAnimations().find(animation => animation.id === id)?.cancel();
     element.animate([{filter:'brightness(1.4) drop-shadow(0 0 3px currentColor)'},{filter:'brightness(1) drop-shadow(0 0 0 transparent)'}],

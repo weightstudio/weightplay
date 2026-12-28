@@ -168,7 +168,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=f0124926b77f6397`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=fc745e51d31a83a7`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -189,7 +189,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <meta name="description" content="Calcula cada salto para recoger los paquetes de semillas sobre las plataformas. Si necesitas más altura, salta de nuevo en el aire y busca un aterrizaje seguro.">
   <meta name="weightplay:game-id" content="leafskip">
   <meta name="weightplay:audience" content="general">
-  <meta name="weightplay-game-version" content="v8">
+  <meta name="weightplay-game-version" content="v10">
   <meta name="weightplay:interface-version" content="0">
   <title data-runtime-localize="off">Salto de hojas – Saltos y aterrizajes a tiempo | WeightPlay</title>
   <link rel="canonical" href="https://weightplay.com/es/games/leafskip/">
@@ -209,18 +209,18 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     <link rel="alternate" hreflang="x-default" href="https://weightplay.com/en/games/leafskip/" />
     <meta property="og:image" content="https://weightplay.com/games/leafskip/assets/cover.webp?wp-media=ec6f6b1d0349e4a6">
   <link rel="stylesheet" href="/games/leafskip/style.css?v=i11-dac692274981&amp;wp-build=aead1f9131eb11dd&wp-media=03868bb9091d7222" data-wp-entry-required="">
-  <link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-88aea3692c0b&wp-media=6d9e5d0945123bd6" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-screen-frame.css?v=985d2022b905&wp-media=d12dea68699036b5" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/interface9-shared-screens.css?v=i10-ade402c90273&wp-media=911b8d90babeac8a" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-ui-icons.css?v=i10-f31eced2718c&wp-media=08578acea34db389" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-play-ui.css?v=i11-6a6131065b67&wp-media=37547031fe461095" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-page-info.css?v=20261014-guide-related-i9-v1&wp-media=2f8bc5fe09056fe6" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/play-viewport.css?wp-media=7b200bfa6910e11e" data-wp-entry-required="">
   <script src="/src/game-layout-config.js?wp-media=69c7d14719aeee9f" data-wp-entry-required=""></script>
-  <script src="/src/site-config.js?wp-media=879711e8a71754be" data-wp-entry-required></script>
+  <script src="/src/site-config.js?wp-media=b9a04a45613fd453" data-wp-entry-required></script>
   <script src="/src/weightplay-audio.js?wp-media=2c3ac7b4c1ffe404" data-wp-entry-required></script>
 <script src="/src/wallet.js?wp-media=12395c7791872b91" data-wp-entry-required></script>
     <script src="/src/i18n.js?wp-media=7643626692cfe833" data-wp-entry-required></script>
-  <script src="/src/game-page-info.js?v=20260908-approved-game-names1-search20-snippets-names-guide-tags2-search20-related-geo-access-retained&wp-media=a00f297e7e87b5a9" defer></script>
+  <script src="/src/game-page-info.js?v=20260908-approved-game-names1-search20-snippets-names-guide-tags2-search20-related-geo-access-retained&wp-media=b213b72af2f317a5" defer></script>
 
 
   <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=27eecb53e3c92a3d"></script>
@@ -244,10 +244,11 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <style data-wp-name-layout>html[data-wp-official-name] body [data-wp-frame="2"] [data-wp-frame-title],html[data-wp-official-name] .wp-main-shell-header :is(.wp-shell-main-title,.wp-generated-main-title,[data-wp-game-title]),html[data-wp-official-name] .wp-shell-main-title[data-wp-game-title]{white-space:normal!important;overflow-wrap:anywhere!important;font-size:clamp(14px,3.4vw,20px)!important;line-height:1.15!important}</style>
 <script defer src="/src/game-official-name.js?v=20260908-approved-game-names1-search20&wp-media=3ef36a4903118daa"></script>
 <meta name="weightplay-interface-version" content="11">
+<script defer src="/src/effects/play.js?v=c3e479fbdaa7&wp-media=3424ed885cf71a7d" data-family="race" data-kids="0"></script>
 </head>
-<body data-game-id="leafskip" data-audience="general" data-game-version="v3" data-interface-version="0"
-  data-wp-game-id="leafskip" data-wp-game-version="v8" data-wp-interface-version="11" data-has-stage="true"
-  data-screen="main" data-runtime-localize="off" data-wp-game-owned-guide="true" data-wp-game-age-tags="9,family" class="wp-frame-main-active"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Salto de hojas" data-state="loading" data-error-title="No se pudo cargar el juego" data-error-message="No se pudieron cargar algunos recursos. Inténtalo de nuevo o vuelve al lobby." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Cargando Salto de hojas…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Cargando Salto de Hoja…" aria-valuetext="Cargando Salto de Hoja…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Reintentar</button><a class="wp-game-entry-loader-button" href="/es/">Volver al lobby</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>No se pudieron cargar algunos recursos. Inténtalo de nuevo o vuelve al lobby. <a href="/es/">Volver al lobby</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=879711e8a71754be" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+<body data-game-id="leafskip" data-audience="general" data-game-version="v10" data-interface-version="0"
+  data-wp-game-id="leafskip" data-wp-game-version="v10" data-wp-interface-version="11" data-has-stage="true"
+  data-screen="main" data-runtime-localize="off" data-wp-game-owned-guide="true" data-wp-game-age-tags="9,family" class="wp-frame-main-active"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Salto de hojas" data-state="loading" data-error-title="No se pudo cargar el juego" data-error-message="No se pudieron cargar algunos recursos. Inténtalo de nuevo o vuelve al lobby." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Cargando Salto de hojas…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Cargando Salto de Hoja…" aria-valuetext="Cargando Salto de Hoja…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Reintentar</button><a class="wp-game-entry-loader-button" href="/es/">Volver al lobby</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>No se pudieron cargar algunos recursos. Inténtalo de nuevo o vuelve al lobby. <a href="/es/">Volver al lobby</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=b9a04a45613fd453" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
   <section id="comingSoon"><h2 data-name data-wp-game-title data-runtime-localize="off">Salto de hojas</h2><p data-copy="coming">El invernadero sigue creciendo.</p><a href="/es/" data-copy="backLink">Volver a WeightPlay</a></section>
   <div id="gameFrame" data-wp-stage-tools data-wp-frame-root data-wp-play-ui="1" hidden data-wp-frame="2" data-wp-entry-root="">
     <div id="mainGroup">
@@ -281,7 +282,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
         <div class="playControls"><button id="pauseBtn" data-wp-frame-action="secondary" data-copy="pause">Pausa</button><button id="hopBtn" data-wp-frame-action="primary"><span class="kit kit-leaf" aria-hidden="true"></span><span data-copy="jump">Saltar</span></button><button id="brakeBtn" data-wp-frame-action="secondary" data-copy="brake">Vela de freno</button><button id="helpBtn" data-wp-frame-action="secondary" data-copy="help">Cómo jugar</button></div>
         <p id="notice" class="notice" role="status" aria-live="polite"></p>
       </div>
-      <div id="resultLayer" class="containedLayer wp-result-art" hidden><section id="resultPanel" class="containedCard" data-wp-result-card role="dialog" aria-modal="true" aria-labelledby="resultTitle" tabindex="-1"><img src="/assets/weightplay-character-gear-horn-rhino-block-v1.webp?wp-media=b4510738ebe6aa2e" class="resultMascot" alt="Rux"><h2 id="resultTitle"></h2><p id="resultReason"></p><p id="resultStats"></p><p id="saveNotice" role="status"></p><button id="retrySave" data-copy="savePending" hidden>Guardando…</button><div class="resultActions"><button id="resultStages" class="wp-icon-leading" data-wp-icon="map" data-copy="stages">Niveles</button><button id="resultNext" class="wp-icon-leading" data-wp-icon="next" data-copy="next" disabled>Siguiente nivel</button><button id="resultReplay" class="wp-icon-leading" data-wp-icon="retry" data-copy="retry">Repetir</button></div></section></div>
+      <div id="resultLayer" class="containedLayer wp-result-art" hidden><section id="resultPanel" class="containedCard" data-wp-result-card role="dialog" aria-modal="true" aria-labelledby="resultTitle" tabindex="-1"><img src="/assets/weightplay-character-gear-horn-rhino-block-v1.webp?v=449a6ab95478&wp-media=9cb9d2b9a223c5a2" class="resultMascot" alt="Rux"><h2 id="resultTitle"></h2><p id="resultReason"></p><p id="resultStats"></p><p id="saveNotice" role="status"></p><button id="retrySave" data-copy="savePending" hidden>Guardando…</button><div class="resultActions"><button id="resultStages" class="wp-icon-leading" data-wp-icon="map" data-copy="stages">Niveles</button><button id="resultNext" class="wp-icon-leading" data-wp-icon="next" data-copy="next" disabled>Siguiente nivel</button><button id="resultReplay" class="wp-icon-leading" data-wp-icon="retry" data-copy="retry">Repetir</button></div></section></div>
       <div id="overlay" class="containedLayer" hidden><section id="overlayCard" class="containedCard" role="dialog" aria-modal="true" aria-labelledby="overlayTitle" tabindex="-1"><h2 id="overlayTitle"></h2><p id="overlayText"></p><div id="overlayActions"></div></section></div>
     </section>
     <div id="seedStat"><span data-copy="seeds">Semillas</span><strong id="seedCount">0 / 2</strong></div>
@@ -289,8 +290,8 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     <div id="stageStat"><span id="stageStatLabel" data-copy="stage">Nivel</span><strong id="stageStatValue">1 / 60</strong></div>
   </div>
   <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
-  <script src="/src/game-play-ui.js?v=i10-acaa4652983e&wp-media=f5f773e2e7f9cda4" data-wp-entry-required=""></script>
-  <script src="/src/game-screen-frame.js?v=i10-cee3509b2632-search20-geo-access-retained&wp-media=879711e8a71754be" data-wp-entry-required=""></script>
-  <script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required></script><script type="module" src="/games/leafskip/game.mjs?v=i11-64925f4ff5d7&amp;wp-build=3c8ddde112c95479&wp-media=729eea913a6b0440" data-wp-entry-required=""></script>
+  <script src="/src/game-play-ui.js?v=16d6c50ebfb2&wp-media=db4ad8af1ca17d09" data-wp-entry-required=""></script>
+  <script src="/src/game-screen-frame.js?v=i10-cee3509b2632-search20-geo-access-retained&wp-media=b9a04a45613fd453" data-wp-entry-required=""></script>
+  <script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required></script><script type="module" src="/games/leafskip/game.mjs?v=i11-b0319eae2ddb&amp;wp-build=656059a328cfaf0b&wp-media=d408ca9dd80d7133" data-wp-entry-required=""></script>
 </body>
 </html>

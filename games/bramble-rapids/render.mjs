@@ -1,3 +1,5 @@
+import {raceHead} from '../../src/creature-models/race-heads.mjs?v=44eaf962b557&wp-media=2dbb5690a65205df';
+import {turtleHead} from '../../src/creature-models/taro.mjs?v=76c2e791dff4&wp-media=1a43c378362dc870';
 // Pinned repository Three.js r180 (MIT); this module never modifies its vendor source.
 import * as THREE from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=f4cb00ae973c4909';
 import { BOARDS, getBoard, trackCenter, trackWidth, featureX, gateIsOpen, tideLabel } from './content.mjs?wp-media=b8eeea0d52a7edf4';
@@ -141,33 +143,22 @@ function makeRacer(material,species='otter'){
     part([.38,.16,.57],[-.31,.31,.28],palette.fur),part([.38,.16,.57],[.31,.31,.08],palette.fur)
   ],material);body.add(torso);
   const head=new THREE.Group();head.position.set(0,1.42,.05);body.add(head);
-  const headParts=[
-    part([.91,.77,.69],[0,.2,0],palette.fur),part([.8,.14,.6],[0,.64,-.02],palette.fur),
-    part([.23,.28,.25],[-.5,.45,0],palette.fur),part([.23,.28,.25],[.5,.45,0],palette.fur),
-    part([.16,.17,.1],[-.51,.45,.15],0xba8560),part([.16,.17,.1],[.51,.45,.15],0xba8560),
-    part([.75,.27,.24],[0,.04,.43],palette.muzzle),part([.32,.25,.18],[-.19,-.02,.55],palette.muzzle),
-    part([.32,.25,.18],[.19,-.02,.55],palette.muzzle),part([.17,.14,.15],[0,.14,.62],0x3b2d29),
-    part([.18,.08,.08],[0,-.12,.52],0x743b2d),
-    part([.24,.27,.05],[-.24,.3,.376],0xfff8df),part([.24,.27,.05],[.24,.3,.376],0xfff8df),
-    part([.12,.2,.055],[-.21,.29,.413],0x102b32),part([.12,.2,.055],[.27,.29,.413],0x102b32),
-    part([.045,.075,.02],[-.225,.35,.45],0xeaffff),part([.045,.075,.02],[.255,.35,.45],0xeaffff)
-  ];
-  if(species==='otter'){
-    headParts.push(part([.76,.09,.52],[0,.73,-.04],0xbd8049),part([1.02,.14,.12],[0,.62,-.35],0x155764),
-      part([.15,.12,.15],[0,.62,.39],0xc48a36));
-    for(const x of [-.26,.26])headParts.push(part([.44,.34,.12],[x,.62,.38],C.gold),
-      part([.38,.08,.13],[x,.77,.39],0xffe3a0),part([.32,.23,.035],[x,.63,.46],0x32b8ca),
-      part([.11,.14,.02],[x-.07,.68,.485],0xe5ffff),part([.13,.04,.02],[x+.045,.55,.485],0x168393));
-  }
-  if(species==='fox')headParts.push(part([.25,.42,.23],[-.35,.74,0],palette.fur),part([.25,.42,.23],[.35,.74,0],palette.fur));
-  if(species==='rabbit')headParts.push(part([.22,.78,.24],[-.29,.92,0],palette.fur),part([.22,.78,.24],[.29,.98,0],palette.fur),part([.1,.52,.045],[-.29,.94,.15],0xd7a8bc),part([.1,.52,.045],[.29,1,.15],0xd7a8bc));
+  const face=species==='turtle'?turtleHead():raceHead(species);
+  const headParts=face.map(([color,x,y,z,w,h,d,roll=0])=>
+    part([w,h,d],[x,y+.23,z],color,[0,0,roll]));
   if(species==='turtle')torso.add(scultShell(material));
   head.add(sculpture(headParts,material));
   const arms=[];for(const sign of [-1,1]){
     const arm=new THREE.Group();arm.position.set(sign*.43,1.11,0);arm.rotation.z=sign*.4;
     arm.add(sculpture([part([.29,.45,.36],[0,-.16,.04],palette.coat),part([.32,.14,.39],[0,-.42,.07],0x4db2ae),part([.32,.25,.35],[0,-.56,.1],palette.fur)],material));body.add(arm);arms.push(arm);
   }
-  const tail=sculpture([part([.42,.25,.55],[0,.46,-.46],palette.fur),part([.43,.22,.58],[0,.43,-.86],palette.fur),part([.36,.19,.4],[0,.42,-1.25],palette.fur),part([.31,.11,.24],[0,.48,-1.47],0x48b2b4)],material);body.add(tail);
+  // Match the tail to the rider; the turtle carries its shell instead.
+  if(species!=='turtle'){
+    const tail=species==='rabbit'?[part([.39,.36,.35],[0,.59,-.348],0xfff7e7)]:
+      species==='fox'?[part([.35,.31,.57],[0,.57,-.46],0xff791d),part([.41,.39,.57],[0,.68,-.92],0xf35b12),part([.32,.32,.34],[0,.78,-1.32],0xffefcb)]:
+      [part([.42,.25,.55],[0,.46,-.46],palette.fur),part([.365,.22,.58],[0,.43,-.86],palette.fur),part([.25,.19,.4],[0,.42,-1.25],palette.fur),part([.26,.2,.124],[0,.42,-1.37],C.teal)];
+    body.add(sculpture(tail,material));
+  }
   body.rotation.y=-.5;
   return {group,body,head,arms,board,species,palette};
 }

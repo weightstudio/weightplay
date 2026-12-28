@@ -64,3 +64,37 @@ body.wp-premium-table[data-wp-game-id='golf-solitaire'] .tableau-area.variant-go
 @media (prefers-reduced-motion: reduce) {
   .wp-premium-table .classic-card, .wp-premium-table .board-status, .wp-premium-table .waste-pile { animation: none !important; transition: none !important; }
 }
+
+/* Opt-in relief for the existing Klondike face. The center is absolutely
+   positioned, so its container never sizes a card or its hit target. */
+.wp-premium-table[data-card-finish="inlay"][data-card-deck="klondike"] .classic-card.front {
+  background-image: linear-gradient(145deg, #fffdf580, #fffaf01a 60%, #e1bc7326),
+                    url('../assets/klondike-solitaire-cards.webp?wp-media=26446a5cc3ea8582');
+  background-size: 100% 100%;
+}
+.wp-premium-table[data-card-finish="inlay"] .classic-card.front .deck-center {
+  container-type: inline-size;
+  background: radial-gradient(circle closest-side, #fffaf0 72%, #e4c995 74%, #fffaf0 77%, #c3985359 79%, transparent 82%) !important;
+}
+.wp-premium-table[data-card-finish="inlay"] .classic-card.front .deck-pip {
+  text-shadow: 0 1px 0 #fff, 0 -1px 0 #0002;
+  font-size: clamp(22px, 82cqi, 54px) !important;
+}
+.wp-premium-table[data-card-finish="inlay"] #cardGameHand .classic-card.front .rank {
+  font-size: 12px;
+}
+.wp-premium-table[data-card-finish="inlay"] #cardGameCenter .classic-card.front .rank {
+  margin: 2px;
+}
+
+/* A covered center cannot tell a heart from a diamond. Keep the suit next to
+   the exposed rank without changing the card, focus outline or hit area. */
+.wp-premium-table[data-card-deck="klondike"]:is([data-wp-game-id="freecell-solitaire"],[data-wp-game-id="yukon-solitaire"]) .classic-card.front.stacked .rank.top::after {
+  content: attr(data-suit);
+  display: inline;
+  margin-inline-start: 1px;
+  font-size: 1em;
+}
+.wp-premium-table[data-wp-game-id="yukon-solitaire"] .classic-card.stacked .deck-center {
+  visibility: hidden;
+}

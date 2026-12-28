@@ -1,7 +1,7 @@
 import {STAGES,EQUIPMENT} from './stages.mjs?v=6&wp-media=d5009dc2658fbb24';
 import {readSave,persistSave,normalizeSave,createRun,move,tick,commitResult,buyLantern,recoverLantern,LANTERN_PRICE,SAVE_KEY} from './model.mjs?v=9&wp-media=373326a37e5ae05f';
 import {COPY,LOCALES,LOCALE_NAMES,detectLocale} from './copy.mjs?v=6-search20-mechanic-summary&wp-media=e22c0d770b27848c';
-import {RainScene} from './scene.mjs?v=enemy-hit-v17&wp-media=97df735065f7c306';
+import {RainScene} from './scene.mjs?v=19f6a0283787&wp-media=21c729a78c8d1afd';
 
 const $=id=>document.getElementById(id),GAME='animal-rain-roost';
 const lanternUncertainCopy={en:'Purchase could not be confirmed. Reload to check before trying again.', 'zh-Hant':'無法確認購買結果，請重新載入並確認後再試。', 'zh-Hans':'无法确认购买结果，请重新加载并确认后再试。',ja:'購入を確認できません。再読み込みして確認してください。',ko:'구매를 확인할 수 없어요. 새로고침하여 확인하세요.',es:'No se pudo confirmar la compra. Recarga y comprueba antes de volver a intentarlo.', 'pt-BR':'Não foi possível confirmar a compra. Recarregue e confira antes de tentar novamente.',fr:'Achat non confirmé. Rechargez et vérifiez avant de réessayer.',de:'Kauf konnte nicht bestätigt werden. Lade neu und prüfe ihn vor einem erneuten Versuch.',it:'Acquisto non confermato. Ricarica e controlla prima di riprovare.',ru:'Не удалось подтвердить покупку. Обновите страницу и проверьте её перед повтором.',hi:'खरीद की पुष्टि नहीं हुई। दोबारा प्रयास से पहले पेज पुनः खोलकर जाँचें।',ar:'تعذر تأكيد الشراء. أعد تحميل الصفحة وتحقق قبل المحاولة مجددًا.'};
@@ -315,7 +315,7 @@ window.WeightPlayGameEntryLoader?.begin(4);
 scene=new RainScene($('rainCanvas'));await scene.loadBackdrop();scene.render(null);
 window.WeightPlayGameEntryLoader?.assetProgress(1,4);
 let decoded=1;
-await Promise.all(['/assets/interface7-redrawn/animal-rain-roost.webp?wp-media=5d673dc61221e3aa','/assets/weightplay-character-bubble-fin-otter-block-v1.webp?wp-media=8b5d90f785cbb771','/assets/weightplay-diamond.svg'].map(async src=>{const image=new Image();image.src=src;await image.decode();window.WeightPlayGameEntryLoader?.assetProgress(++decoded,4)}));
+await Promise.all(['/assets/interface7-redrawn/animal-rain-roost.webp?wp-media=5d673dc61221e3aa','/assets/weightplay-character-bubble-fin-otter-block-v1.webp?v=c549a817ad8f&wp-media=52d8e0ad11f87021','/assets/weightplay-diamond.svg'].map(async src=>{const image=new Image();image.src=src;await image.decode();window.WeightPlayGameEntryLoader?.assetProgress(++decoded,4)}));
 
 listen($('startButton'),'click',()=>{selected=Math.min(29,save.unlocked-1);setTab('journey');showScreen('stage')});
 listen($('stageBack'),'click',()=>{showScreen('main');$('startButton').focus({preventScroll:true})});

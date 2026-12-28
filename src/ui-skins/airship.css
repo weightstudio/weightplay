@@ -1,0 +1,146 @@
+/* Airship instruments. Only games opting in at the root inherit these surfaces.
+   Keep the frame in charge of layout, hit areas and action availability. */
+:where([data-wp-icon="move-steps"]) {--wp-icon-image:url("/assets/game-icons/move-steps.webp?v=fd9e7b1b870b&wp-media=976615ede2a3d506")}
+:where([data-wp-icon="cargo"]) {--wp-icon-image:url("/assets/game-icons/cargo.webp?v=ea343e18131b&wp-media=df5253516d19d450")}
+:where([data-wp-icon="undo"]) {--wp-icon-image:url("/assets/game-icons/undo.webp?v=b8cfaee7cb83&wp-media=188e4e355011579d")}
+@media (forced-colors:none) {
+@layer wp-frame-contract {
+body[data-wp-skin="airship"] {
+  --wp-brass:#ecc180;
+  --wp-instrument:linear-gradient(180deg,#264d62 0%,#173649 30%,#0e263a 100%);
+  --wp-panel-edge:inset 0 0 0 1px #f7ce81,inset 0 0 0 3px #543522,inset 0 0 0 4px #b68a55,0 3px 4px #020e21a1;
+  --wp-rivets:radial-gradient(circle at 8px 8px,#fff4ae 0 1px,#a56023 1.5px 2px,transparent 2.5px),
+    radial-gradient(circle at calc(100% - 8px) 8px,#fff4ae 0 1px,#a56023 1.5px 2px,transparent 2.5px),
+    radial-gradient(circle at 8px calc(100% - 8px),#bc8649 1.5px,transparent 2px),
+    radial-gradient(circle at calc(100% - 8px) calc(100% - 8px),#bc8649 1.5px,transparent 2px);
+  --wp-key:linear-gradient(165deg,#4a6778 0%,#314d60 27%,#243c52 52%,#1b3248 53%,#142535);
+  --wp-key-edge:inset 0 0 0 1px #b69a67,inset 0 2px 0 #f9edbbab,inset 0 -4px 0 #081624,0 2px 2px #05131e;
+  --wp-inlay:linear-gradient(#071d2e,#0d2a3d);
+}
+html body[data-wp-skin="airship"] [data-wp-frame-scene] {
+  --wp-atlas-rim:#d3a85f;
+  --wp-atlas-main:linear-gradient(135deg,#23475b,#101f32 70%);
+  --wp-stage-briefing-surface:var(--wp-instrument);
+}
+html body[data-wp-skin="airship"] [data-wp-frame-scene] [data-wp-frame-header] {
+  background:var(--wp-instrument)!important;
+  box-shadow:inset 0 2px #9ecbd35c,inset 0 -1px #442a1e,inset 0 -3px #d3a667,0 3px 7px #031120a0!important;
+}
+html body[data-wp-skin="airship"] [data-wp-frame-scene="battle"] {
+  background-color:#0f2538!important;
+  background-image:radial-gradient(ellipse at 50% 30%,#2c5266c9,transparent 75%),
+    repeating-linear-gradient(120deg,#ffefc905 0 1px,transparent 1px 9px),linear-gradient(#183449,#08192b)!important;
+}
+html body[data-wp-skin="airship"] [data-wp-frame-scene] :is(.wp-frame-return,.wp-frame-settings,[data-wp-metal-button],[data-wp-battle-utility],.modal-actions button) {
+  --wp-metal-button-face:var(--wp-key);
+  --wp-metal-button-edge:var(--wp-key-edge);
+  text-shadow:0 1px 2px #041322;
+}
+body[data-wp-skin="airship"] .wp-dial {
+  background:var(--wp-inlay);
+  box-shadow:inset 0 1px 3px #030d1f9e,0 1px #9dd7da55;
+  border-radius:6px;
+  font-variant-numeric:tabular-nums;
+}
+body[data-wp-skin="airship"] .wp-dial strong {color:#ffda88!important}
+body[data-wp-skin="airship"] .wp-mission {
+  border-radius:10px;
+  background:linear-gradient(90deg,#2e5360,#17354b 70%,#13293b);
+  box-shadow:inset 0 0 0 1px #64929c97,inset 0 2px #bafffd30,0 2px #091c2c;
+}
+body[data-wp-skin="airship"] .wp-mission .objective {color:#fff4d8!important;font-weight:700!important}
+body[data-wp-skin="airship"] .wp-instrument-frame {
+  box-shadow:0 0 0 1px #fedb90,0 0 0 3px #8b5a30,0 3px 6px 2px #041326a0!important;
+}
+body[data-wp-skin="airship"] .wp-action-guide {
+  color:#ecf9ff!important;
+  background:var(--wp-rivets),linear-gradient(108deg,#155166,#10293e 68%)!important;
+  border-color:#eac483!important;
+  box-shadow:inset 0 2px 1px #c4faff38,0 2px 5px #03162599!important;
+}
+body[data-wp-skin="airship"] .wp-action-guide strong {color:#ffdb8c}
+body[data-wp-skin="airship"] .wp-action-guide-progress {color:#93ffeb}
+body[data-wp-skin="airship"] .wp-command-deck {
+  background:var(--wp-rivets),linear-gradient(145deg,#27475a,#11283d 67%,#0b1d2d);
+  box-shadow:var(--wp-panel-edge);
+  border-radius:12px;
+}
+body[data-wp-skin="airship"] .wp-command-deck [data-dir] {
+  color:#fff1c7!important;
+  text-shadow:0 2px 1px #081926;
+}
+body[data-wp-skin="airship"] .wp-command-deck.wp-action-guide-target {
+  outline:2px solid #ffd370!important;outline-offset:0!important;
+}
+body[data-wp-skin="airship"] [data-wp-frame-scene] button[data-wp-metal-button]:disabled {
+  --wp-metal-button-face:var(--wp-inlay);
+  --wp-metal-button-edge:inset 0 0 0 1px #496275,inset 0 2px 3px #041225;
+  opacity:.8!important;color:#b5cad6!important;
+}
+body[data-wp-skin="airship"] button[data-wp-metal-button]:disabled::before {opacity:.65}
+body[data-wp-skin="airship"] [data-wp-frame-scene] button[data-wp-metal-button]:is([aria-pressed="true"],.mode-active) {
+  --wp-metal-button-face:linear-gradient(#1a777d,#11415b);
+  --wp-metal-button-edge:inset 0 0 0 2px #74f5de,inset 0 4px 5px #081c30;
+}
+body[data-wp-skin="airship"] [data-wp-frame-scene] button[data-wp-metal-button]:enabled:active {
+  --wp-metal-button-edge:inset 0 0 0 2px #f4c774,inset 0 5px 5px #041722;
+}
+body[data-wp-skin="airship"] :is(.wp-action-guide-target,button):focus-visible {
+  outline:2px solid #fff8c5!important;outline-offset:1px!important;
+}
+body[data-wp-skin="airship"] [data-wp-result-layout] .result-stats > span {
+  background:var(--wp-inlay)!important;box-shadow:inset 0 1px 3px #02121e,0 1px #75a4ba80;
+}
+body[data-wp-skin="airship"] [data-wp-result-layout] .result-stats strong {color:#ffda88!important}
+body[data-wp-skin="airship"] .modal-actions button[data-wp-result-destination="next"]:enabled {
+  --wp-metal-button-face:linear-gradient(#458589,#1c5665 52%,#16475b 53%,#15314b);
+  --wp-metal-button-edge:inset 0 0 0 2px #efc473,inset 0 -4px #061a2b;
+}
+}
+}
+@media (forced-colors:none) {
+@layer wp-frame-contract {
+body[data-wp-skin="airship"] :is(.wp-mission .objective,button)[data-wp-icon]::before {
+  content:"";display:inline-block;flex:none;width:25px;height:25px;vertical-align:middle;
+  pointer-events:none;background:var(--wp-icon-image,none) center / contain no-repeat;
+}
+body[data-wp-skin="airship"] .wp-dial::before {
+  content:"";position:absolute;inset-block:0;inset-inline-start:3px;
+  width:20px;pointer-events:none;background:var(--wp-icon-image,none) center / contain no-repeat;
+}
+body[data-wp-skin="airship"] .wp-command-deck {outline-offset:1px}
+body[data-wp-skin="airship"] .wp-command-deck [data-dir="up"] {
+  --wp-metal-button-face:linear-gradient(155deg,#547b8b,#284963 50%,#1d384d 51%,#12293e);
+}
+body[data-wp-skin="airship"] .modal-actions button[data-wp-icon]::before {width:20px;height:20px}
+@media (min-width:360px) and (min-height:501px) {
+  body[data-wp-skin="airship"] .wp-action-guide {
+    position:relative;padding-inline-start:66px!important;
+  }
+  body[data-wp-skin="airship"] .wp-action-guide::before {
+    content:"";width:46px;height:46px;position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);
+    border-radius:50%;border:2px solid #ffd282;
+    background:var(--wp-guide-portrait,none) center / contain no-repeat,linear-gradient(#426e85,#152f47);
+    box-shadow:0 2px 0 #482d1b,inset 0 0 0 2px #714b34;
+  }
+}
+@media (max-width:359px) {
+  body[data-wp-skin="airship"] .wp-dial::before {display:none}
+}
+}
+}
+@media (forced-colors:none) {
+  @layer wp-frame-contract {
+    html body[data-wp-skin="airship"][data-wp-frame="2"] [data-wp-frame-scene] [data-wp-frame-header="battle"] {
+      background:var(--wp-instrument)!important;
+    }
+    html body[data-wp-skin="airship"] [data-wp-frame-scene] button[data-wp-metal-button]:disabled {
+      filter:none!important;
+      opacity:.9!important;
+    }
+    body[data-wp-skin="airship"] .wp-dial {position:relative}
+    @media (max-width:500px) {
+      html:not(:lang(zh)) body[data-wp-skin="airship"] .wp-dial::before {display:none}
+    }
+  }
+}

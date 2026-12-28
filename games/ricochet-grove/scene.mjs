@@ -1,4 +1,5 @@
-import * as T from '/src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=f4cb00ae973c4909';
+import {keeperHead,keeperShell} from '../../src/creature-models/taro-rig.mjs?v=970d5c128ed6&wp-media=f41215346373648c';
+import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=f4cb00ae973c4909';
 
 const palette = { peg: 0xe19752, dew: 0x65e6ce, wind: 0xffd366, hinge: 0x78a5ee, lock: 0x8a9da4 };
 const plant = [0xf4a569, 0xf0d57b, 0xe589bf, 0x9bd8fc, 0xe2a681];
@@ -65,27 +66,11 @@ export function mountGrove(host, stage, finish, { onLost, position, paused, moti
   }
   // Small orchard caretaker at the board's foot: cuboid muzzle, copper clasp,
   // layered moss shell and gardening cap retain Taro's silhouette.
-  const mascot = [
-    [0x355e4d,-.19,.11,-.12,.48,.34,.32],
-    [0x54965b,-.27,.25,-.17,.45,.21,.35],
-    [0x83af5d,-.26,.39,-.18,.34,.13,.26],
-    [0xaacf6c,-.24,.49,-.18,.25,.09,.18],
-    [0x64875a,-.14,.06,.12,.41,.18,.21],
-    [0x8aa05b,.04,.26,.07,.27,.24,.25],
-    [0xacbd6d,.06,.39,.1,.33,.31,.27],
-    [0xd1cc76,.13,.30,.24,.24,.11,.19],
-    [0xfbfae2,.02,.42,.25,.068,.095,.02],
-    [0xfbfae2,.18,.42,.25,.068,.095,.02],
-    [0x303734,.03,.41,.27,.033,.057,.02],
-    [0x303734,.19,.41,.27,.033,.057,.02],
-    [0x8b6040,.06,.58,.12,.40,.08,.30],
-    [0xc19456,.07,.64,.12,.28,.08,.24],
-    [0xddd4a0,.02,.18,.23,.26,.13,.025],
-    [0xc79854,.02,.24,.249,.075,.057,.025],
-    [0x8f9f55,-.28,.04,.18,.13,.13,.17],
-    [0xa4ac62,.16,.04,.15,.13,.13,.17],
-  ];
-  for (const [color,x,y,z,w,h,d] of mascot) tile(color,-2.71+x*.91,-2.92+y*.91,.2+z,w*.91,h*.91,d*.91);
+  const mascot=[...keeperShell(-.225,-.04,-.18,.53,.65,.41),
+    ...keeperHead(.065,.376,.14,.365),[0x64875a,-.14,.06,.12,.41,.18,.21],
+    [0x8aa05b,.04,.21,.07,.27,.24,.25],[0xddd4a0,.02,.18,.23,.26,.13,.025],
+    [0xc79854,.02,.20,.249,.075,.057,.025]];
+  for(const [c,x,y,z,w,h,d,r] of mascot)tile(c,-2.62+x*.91,-2.92+y*.91,.99+z,w*.91,h*.91,d*.91,r);
   // Vines stay behind the frame. All small greenhouse details share one draw.
   for(let i=-7;i<=7;i++){
     const px=i*.56, py=3.24+.46*Math.cos(i*.39);

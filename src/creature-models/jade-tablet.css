@@ -1,0 +1,51 @@
+/* Shared ivory cap and tiered jade foot. Keep the board's native targets and focus rings. */
+body:is([data-wp-game-id="cat-color-sudoku"],[data-wp-game-id="animal-number-match"],[data-wp-game-id="mahjong-solitaire"]) {
+  --wp-tablet: url("./jade-tablet.svg?v=28753687ff28");
+}
+body[data-wp-game-id="animal-number-match"] #battle :is(.tile,.match-echo) {
+  background-image: var(--wp-tablet);
+  padding-block: 0 3px;
+  border-radius: 13%;
+  font-variant-numeric: tabular-nums;
+}
+body[data-wp-game-id="animal-number-match"] #battle .tile.empty {
+  background: #10392f55;
+  box-shadow: inset 0 2px 4px #132c296b;
+  opacity: 1;
+}
+body[data-wp-game-id="animal-number-match"] #battle .tile.selected {
+  color: #153f35;
+  background-position: center;
+  transform: translateY(-3%);
+  filter: drop-shadow(0 2px 2px #46311685);
+}
+body[data-wp-game-id="mahjong-solitaire"] .mjc-board .mjc-tile:not([data-blocked="sealed"]) {
+  border-color: transparent;
+  background: var(--wp-tablet) center / 100% 100% no-repeat border-box;
+  padding: 0 0 8px;
+}
+body[data-wp-game-id="mahjong-solitaire"] .mjc-board .mjc-tile .mjc-face {
+  border-radius: 14%;
+  mix-blend-mode: multiply;
+}
+body[data-wp-game-id="cat-color-sudoku"] .cat-cell:has(img) {
+  background-image: var(--wp-tablet), var(--region-pattern);
+  background-size: 70% 27%, 18px 18px;
+  background-position: center 92%, 0 0;
+  background-repeat: no-repeat, repeat;
+}
+body[data-wp-game-id="cat-color-sudoku"] .cat-cell img {
+  inset: 3% 6% auto;
+  filter: drop-shadow(0 2px 1px #31215f77);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body[data-wp-game-id="cat-color-sudoku"] .cat-cell:not(.starter):focus img {
+    transform-origin: 50% 90%;
+    animation: wp-cat-land .24s ease-out;
+  }
+}
+@keyframes wp-cat-land {
+  0% { transform: translateY(-6%) }
+  65% { transform: scale(1.04,.94) }
+  100% { transform: none }
+}

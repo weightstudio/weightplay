@@ -1,3 +1,5 @@
+import {blockMesh} from '../../src/creature-models/block-mesh.mjs?v=5664f1b940a9&wp-media=bddb3c18f50eb6f3';
+import {helm,frostWolf} from '../../src/creature-models/hunt-pack.mjs?v=188b9aad44cd&wp-media=f0b7e3d419ebd8d8';
 import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=f4cb00ae973c4909';
 import {distance,target,forecast,armored,flight,cooldown} from './model.mjs?wp-media=66a352d5e808e7c0'
 export function createPitch(host,reduced){
@@ -13,6 +15,43 @@ export function createPitch(host,reduced){
  sun.position.set(-5,10,4);scene.add(sun)
  const box=new T.BoxGeometry(),ring=new T.RingGeometry(.925,1,52),disc=new T.CircleGeometry(1,48)
  const mats=new Map(),pool=[]
+ const painted=new T.MeshStandardMaterial({vertexColors:true})
+ const roles={m:'hunter',r:'ram',g:'bulwark',s:'gunner',h:'oracle',b:'monarch'}
+ const models=new Map()
+ function body(k,c,mint){
+   const key=k?k+':'+c:'wolf:'+mint
+   if(!models.has(key)){
+     const parts=k?[
+       [0x101026,0,.43,0,.64,.52,.48],
+       [0xffae56,0,.63,.06,.75,.14,.64],
+       ...helm(roles[k],c,k==='h'?0x69ff86:0xffc048,0xffed84,0x101026)
+         .map(([color,x,y,...rest])=>[color,x,y+.92,...rest])
+     ]:frostWolf(mint)
+     models.set(key,blockMesh(T,box,parts))
+   }
+   return models.get(key)
+ }
+ // Fixed masonry shares one submission. Keep animated flames in the pool.
+ let court,layout
+ function courtyard(night){
+   if(court && layout.sx===sx && layout.sy===sy && layout.night===night)return
+   const parts=[[0x16203a,0,-.65,0,32,.4,32]]
+   for(let i=-5;i<=5;i++)for(let j=-6;j<=6;j++){
+     const edge=Math.abs(i)===5||Math.abs(j)===6
+     const color=edge?0x222038:(night?0x392c50:0x21405a)+((i*i+j*j*7)%5)*0x020303
+     const x=i*sx,z=j*sy
+     parts.push([color,x,-.2,z,sx-.024,.39,sy-.024])
+     if(edge&&(i+j)%3===0)parts.push(
+       [0x423551,x,.21,z,.64,.45,.68],[0x806083,x,.46,z,.68,.11,.73],
+       [0x33264c,x,1.04,z,.53,.1,.53])
+   }
+   for(const side of [-1,1])for(const j of [-4,-2,0,2,4])
+     parts.push([night?0x754674:0x456789,side*4.96*sx,.1,j*sy,.25,.22,sy*.86])
+   const geometry=blockMesh(T,box,parts)
+   if(court){court.geometry.dispose();court.geometry=geometry}
+   else {court=new T.Mesh(geometry,painted);scene.add(court)}
+   layout={sx,sy,night}
+ }
  let used=0,sx=1,sy=1
  function mesh(geo,x,h,y,w,d,b,color,lit=false,opacity=1){
    const key=[color,lit,opacity].join()
@@ -54,15 +93,11 @@ export function createPitch(host,reduced){
      const o=circle(x,y,r,c,solid,h,alpha)
      o.scale.set(r*sx,r*sy,1)
    }
-   cube(0,-.65,0,32,.4,32,0x16203a)
+   courtyard(night)
    for(let i=-5;i<=5;i++)for(let j=-6;j<=6;j++){
      const edge=Math.abs(i)===5||Math.abs(j)===6
-     cube(i,-.2,j,sx-.024,.39,sy-.024,edge?0x222038:(night?0x392c50:0x21405a)+((i*i+j*j*7)%5)*0x020303)
      if(edge&&(i+j)%3===0){
-       cube(i,.21,j,.64,.45,.68,0x423551)
-       cube(i,.46,j,.68,.11,.73,0x806083)
        cube(i,.74+.06*Math.sin(t*5+j),j,.35,.48,.35,fire).rotation.y=t+i
-       cube(i,1.04,j,.53,.1,.53,0x33264c)
        const drift=(t*.63+(i+j)*.77+20)%1
        cube(i+.22*Math.sin(t+i),1.2+drift*.8,j,.082,.082,.082,fire).rotation.z=t
        circle(i,j,.58,fire,true,.03,.18)
@@ -71,7 +106,6 @@ export function createPitch(host,reduced){
    for(const r of [2.1,2.28,4.2])circle(0,0,r,night?0x584068:0x315970,false,.012)
    for(const side of [-1,1]){
      for(const j of [-4,-2,0,2,4]){
-       cube(side*4.96,.1,j,.25,.22,sy*.86,night?0x754674:0x456789)
        mesh(box,side*4.96,.22,j,.09,.035,sy*.56,fire)
      }
    }
@@ -107,14 +141,15 @@ export function createPitch(host,reduced){
      const hit=speed*(hero?Math.max(0,1-(a.t-(a.hurtAt??-1))/.22):e.blink/.15)
      const finish=hero&&a.outcome
      const lean=(finish?(finish.stars?-.21:.6):moving?.58:hero&&aim?.2:e.rush?.33:attack*.12)-hit*.28
-     function part(i,j,q,w,h,d,col,leg=false){
+     function part(i,j,q,w,h,d,col,leg=false,geometry=box){
        const lift=leg?0:-.29+lean
        const pivot=leg?0:.39
        const forward=(j-pivot)*Math.sin(lift)+q*Math.cos(lift)
        const height=(j-pivot)*Math.cos(lift)-q*Math.sin(lift)+pivot+jump+(leg?0:breathe-attack*.08)
        const recoil=hero?angle+Math.PI:e.kick||0
-       const o=cube(x+((i*cs+forward*sn)*s+hit*Math.sin(recoil)*.22)/sx,height*s,
-          y+((forward*cs-i*sn)*s+hit*Math.cos(recoil)*.22)/sy,w*s,h*s,d*s,col)
+       const o=mesh(geometry,x+((i*cs+forward*sn)*s+hit*Math.sin(recoil)*.22)/sx,height*s,
+          y+((forward*cs-i*sn)*s+hit*Math.cos(recoil)*.22)/sy,w*s,h*s,d*s,col,true)
+       if(geometry!==box)o.material=painted
        o.rotation.set(lift,angle,0,'YXZ')
        return o
      }
@@ -128,17 +163,8 @@ export function createPitch(host,reduced){
        part(.435*side,.42+reach,-.17*step+.06,.24,.39,.33,k==='g'?0xffcc62:c).rotation.x+=step*.61-attack
        if(k==='g')part(.5*side,.43,.22,.29,.59,.24,0xffb649)
      }
-       part(0,.43,0,.64,.52,.48,hero?0x205681:ink)
-     part(0,.63,.06,.75,.14,.64,hero?mint:0xffae56)
-     part(0,.92,0,.9,.57,.68,c)
-     part(0,.94,.34,.76,.26,.07,ink)
-     for(const side of [-1,1]){
-       part(.21*side,.96,.385,.145,.09,.04,hero?mint:0xffed84).rotation.z=.22*side
-       part(.37*side,1.28,-.06,.21,.4,.26,hero?c:b?0xffc048:ink).rotation.z=-side*.32
-       part(.38*side,1.48,-.06,.14,.15,.17,hero?mint:0xffdf99)
-     }
+     part(0,0,0,1,1,1,0xffffff,false,body(hero?null:k,c,mint))
      if(hero){
-       part(0,.8,.41,.33,.22,.22,c);part(0,.86,.53,.16,.1,.06,ink)
        part(-.31,.68,-.51,.23,.13,.96,mint).rotation.y+=.28+breathe
        part(-.46,.74+breathe,-1.07,.22,.12,.51,mint).rotation.x+=.24+stride*.12
        part(.12,.37,-.47,.28,.27,.58,0xb0d2ff).rotation.x+=.31
@@ -236,5 +262,10 @@ export function createPitch(host,reduced){
    for(let i=used;i<pool.length;i++)pool[i].visible=false
    renderer.render(scene,camera)
  }
- return {canvas,point,render,resize,dispose(){for(const m of mats.values())m.dispose();for(const g of [box,disc,ring])g.dispose();renderer.dispose();canvas.remove()}}
+ return {canvas,point,render,resize,dispose(){
+   court?.geometry.dispose()
+   for(const shape of models.values())shape.dispose()
+   models.clear()
+   painted.dispose()
+   for(const m of mats.values())m.dispose();for(const g of [box,disc,ring])g.dispose();renderer.dispose();canvas.remove()}}
 }

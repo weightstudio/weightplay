@@ -1,0 +1,33 @@
+/* Moon vault • model details only. Keep authored hit areas and feedback states. */
+[data-wp-game-id="animal-hollow-fit"] .cave-heading h2::before {
+  content:"";display:inline-block;vertical-align:middle;margin-inline-end:6px;
+  width:30px;height:30px;background:url("/src/creature-models/moon-vault/animal-hollow-fit-guide.webp?v=63f2e6479db0&wp-media=62bcc815dcac5e3a") center/contain no-repeat;
+}
+[data-wp-game-id="animal-hollow-fit"] .shape-cell:is(.fixed,.filled):not(.mismatch) {
+  background-image:linear-gradient(135deg,#fff9,transparent 33%,#0002 72%),
+    conic-gradient(from 45deg,#14383233,#fff2,#173a3544,#fff4,#14383233);
+  border-radius:14%;box-shadow:inset 1px 2px #fffa,inset -2px -3px #341c0b66,0 2px 2px #0005;
+}
+[data-wp-game-id="animal-moonlight-heist"] #playField .patrol {
+  background:radial-gradient(ellipse 45% 11% at 50% 89%,#090826df,transparent);
+  filter:drop-shadow(0 1px 1px #03071a) drop-shadow(0 0 2px #ffdb91);
+}
+[data-wp-game-id="animal-moonlight-heist"] #playField .fia-actor {
+  background:radial-gradient(ellipse 44% 10% at 50% 90%,#003349 48%,#7efffb 61%,transparent 76%);
+}
+[data-wp-game-id="animal-prism-breakers"] #launchBall::before {
+  content:"";display:inline-block;width:1.45em;height:1.45em;vertical-align:middle;
+  margin-inline-end:.22em;background:url("/src/creature-models/moon-vault/fia.webp?v=63f2e6479db0&wp-media=fd4c0a536c81dbce") center/contain no-repeat;
+}
+[data-wp-game-id="animal-unblock"] #board .block::before {
+  content:"";position:absolute;inset:15% 10%;pointer-events:none;
+  --pin:radial-gradient(circle at 40% 30%,#fff9bc 10%,#e6a541 34%,#5b2812 52%,transparent 63%);
+  background:var(--pin) left center/9px 9px no-repeat,var(--pin) right center/9px 9px no-repeat;
+}
+[data-wp-game-id="animal-unblock"] #board :is(.art-v2,.art-v3)::before {
+  inset:10% 15%;background-position:center top,center bottom;
+}
+[data-wp-game-id="animal-unblock"] #board .hero::before {
+  inset:21% 12%;border-inline:3px double #ffe994;border-radius:6px;
+  background:linear-gradient(#fff8,transparent 24%,transparent 78%,#113c2655);
+}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja" dir="ltr" data-wp-official-name data-wp-entry-renderer="guide.mjs?wp-media=bba7a2480814a99d#renderEntry" data-wp-entry-poster="/games/ridgekick/cover.webp?wp-media=91154a5bfd60e150" data-wp-publication-locale-completion data-wp-shared-entry="9" data-wp-shared-interface="7" data-wp-entry-initial="1" data-wp-game-entry-loader-active="true" class="wp-frame-main-flow">
+<html lang="ja" dir="ltr" data-wp-official-name data-wp-entry-renderer="guide.mjs?wp-media=78db3eb2a416bd67#renderEntry" data-wp-entry-poster="/games/ridgekick/cover.webp?wp-media=91154a5bfd60e150" data-wp-publication-locale-completion data-wp-shared-entry="9" data-wp-shared-interface="7" data-wp-entry-initial="1" data-wp-game-entry-loader-active="true" class="wp-frame-main-flow">
 <head data-wp-search-copy="2.0" data-wp-search-locale="ja" data-wp-search-title="モトクロス – レースゲーム | WeightPlay" data-wp-search-name="モトクロス"><meta charset="utf-8"><!-- wp-entry-initial-head:start --><style data-wp-game-entry-loader-style="true" data-wp-game-entry-loader-style-ready="true">.wp-game-entry-loader {
   /* One loading palette, independent of lobby/game theme variables. */
   --wp-loading-card: rgb(14 27 46 / 96%);
@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=0442825d97dc8c85`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=8cbcceb2782cc377`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -217,7 +217,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"モトクロス","url":"https://weightplay.com/ja/games/ridgekick/","description":"坂で加速し、空中で車体を傾けて斜面に合わせて着地しよう。","image":"https://weightplay.com/games/ridgekick/cover.webp?wp-media=91154a5bfd60e150","inLanguage":"ja","genre":["レースゲーム","レース"],"gamePlatform":"Web browser","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"WeightStudio","url":"https://weightplay.com"},"audience":{"@type":"PeopleAudience","audienceType":"General players"}},{"@type":"FAQPage","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"ゴールの旗を越える","acceptedAnswer":{"@type":"Answer","text":"坂で加速し、空中で車体を傾けて斜面に合わせて着地しよう。"}},{"@type":"Question","name":"乗り方","acceptedAnswer":{"@type":"Answer","text":"アクセルを緩めて谷底へ進むか、坂の下から加速して橋へ。着地前に車体を斜面と平行にします。"}},{"@type":"Question","name":"操作","acceptedAnswer":{"@type":"Answer","text":"アクセル ↑ を長押しして加速。↓ でブレーキ、← で前輪を上げ、→ で下げます。ゴールの旗を越えましょう。 · 黄色で前輪を下げる → か早めに減速 ↓ · 青で前輪を上げる ← か早めに減速 ↓"}},{"@type":"Question","name":"タイムを縮めるには？","acceptedAnswer":{"@type":"Answer","text":"空中で一回転して安定した着地を決めると0.5秒短縮。転倒すると前の旗に戻り、時計は止まりません。"}},{"@type":"Question","name":"どのバイクを選ぶ？","acceptedAnswer":{"@type":"Answer","text":"サスペンション — 強い着地での速度低下が 30% 減り、最高速度が 5% 低下 · 軽量 — 回転速度が 25% 上がり、着地に正確な角度が必要"}}]}]}</script>
 <!-- metadata:end -->
   <link rel="icon" href="/assets/weightplay-logo.png.webp?wp-media=f20dea6b0fa26c33">
-  <link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-88aea3692c0b&wp-media=6d9e5d0945123bd6" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-screen-frame.css?v=985d2022b905&wp-media=d12dea68699036b5" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-page-info.css?wp-media=2f8bc5fe09056fe6" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-play-ui.css?wp-media=37547031fe461095" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-ui-theme.css?wp-media=fcf833e9b1c24851" data-wp-entry-required="">
@@ -229,14 +229,15 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <script src="/src/game-layout-config.js?wp-media=69c7d14719aeee9f" data-wp-entry-required=""></script>
   <script src="/src/weightplay-audio.js?wp-media=2c3ac7b4c1ffe404" data-wp-entry-required></script>
   <script src="/src/i18n.js?wp-media=7643626692cfe833" data-wp-entry-required></script>
-  <script src="/src/site-config.js?wp-media=879711e8a71754be" data-wp-entry-required></script>
+  <script src="/src/site-config.js?wp-media=b9a04a45613fd453" data-wp-entry-required></script>
   <script src="/src/wallet.js?wp-media=12395c7791872b91" data-wp-entry-required></script>
-  <script src="/src/weightplay-castle.js?wp-media=fe80ef22196e3f7f" data-wp-entry-required></script>
-  <script src="/src/analytics.js?wp-media=ddb63ab4eac72695"></script>
+  <script src="/src/weightplay-castle.js?wp-media=419da1c29c255a8b" data-wp-entry-required></script>
+  <script src="/src/analytics.js?wp-media=045982e0bf330bf3"></script>
   <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=27eecb53e3c92a3d"></script>
   <script src="/src/i18n-ja.js?v=20260719-ja1&wp-media=a912aae3bcbffe60"></script>
+<script defer src="/src/effects/play.js?v=c3e479fbdaa7&wp-media=3424ed885cf71a7d" data-family="race" data-kids="0"></script><meta name="weightplay-game-version" content="v4">
 </head>
-<body class="wp-frame-main-active" data-screen="main" data-game-audience="general" data-game-id="ridgekick" data-wp-game-id="ridgekick" data-wp-game-version="v1" data-wp-interface-version="11" data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="モトクロス" data-state="loading" data-error-title="ゲームを読み込めませんでした" data-error-message="一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">モトクロスを読み込み中…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="モトクロスを読み込み中…" aria-valuetext="モトクロスを読み込み中…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">再試行</button><a class="wp-game-entry-loader-button" href="/ja/">ロビーに戻る</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。 <a href="/ja/">ロビーに戻る</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-3ce50d20b8a8&wp-media=879711e8a71754be" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+<body class="wp-frame-main-active" data-screen="main" data-game-audience="general" data-game-id="ridgekick" data-wp-game-id="ridgekick" data-wp-game-version="v4" data-wp-interface-version="11" data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="モトクロス" data-state="loading" data-error-title="ゲームを読み込めませんでした" data-error-message="一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">モトクロスを読み込み中…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="モトクロスを読み込み中…" aria-valuetext="モトクロスを読み込み中…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">再試行</button><a class="wp-game-entry-loader-button" href="/ja/">ロビーに戻る</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。 <a href="/ja/">ロビーに戻る</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-3ce50d20b8a8&wp-media=b9a04a45613fd453" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
 <div id="gameFrame" data-wp-frame-root data-wp-stage-tools data-wp-entry-root="" data-wp-frame="2">
   <div id="mainGroup">
     <section id="mainScreen" data-wp-frame-scene="main">
@@ -254,7 +255,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
       </section>
     </section>
     <!-- guide:start -->
-<section id="guideContent" class="game-page-info game-page-info-static" data-wp-game-guide="ridgekick" data-wp-guide-renderer="guide.mjs?wp-media=bba7a2480814a99d#renderGuide" data-wp-entry-guide="" data-wp-preserve-static-guide aria-labelledby="guideTitle"><h2 id="guideTitle">乗り方</h2>
+<section id="guideContent" class="game-page-info game-page-info-static" data-wp-game-guide="ridgekick" data-wp-guide-renderer="guide.mjs?wp-media=78db3eb2a416bd67#renderGuide" data-wp-entry-guide="" data-wp-preserve-static-guide aria-labelledby="guideTitle"><h2 id="guideTitle">乗り方</h2>
 <article class="game-info-section"><h3>ゴールの旗を越える</h3><p data-wp-intro-faq-source>坂で加速し、空中で車体を傾けて斜面に合わせて着地しよう。</p></article>
 <article class="game-info-section"><h3>乗り方</h3><p data-wp-intro-faq-source>アクセルを緩めて谷底へ進むか、坂の下から加速して橋へ。着地前に車体を斜面と平行にします。</p></article>
 <article class="game-info-section"><h3>操作</h3><p data-wp-intro-faq-source>アクセル ↑ を長押しして加速。↓ でブレーキ、← で前輪を上げ、→ で下げます。ゴールの旗を越えましょう。 · 黄色で前輪を下げる → か早めに減速 ↓ · 青で前輪を上げる ← か早めに減速 ↓</p></article>
@@ -325,10 +326,10 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 </dialog>
 <script src="/src/edge-guard.js?wp-media=e0d626d81f6288a4" data-wp-entry-required></script>
 <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
-<script src="/src/game-play-ui.js?wp-media=f5f773e2e7f9cda4" data-wp-entry-required=""></script>
+<script src="/src/game-play-ui.js?v=16d6c50ebfb2&wp-media=db4ad8af1ca17d09" data-wp-entry-required=""></script>
 <script src="/src/battle-canvas-standard.js?wp-media=1c26d15110084f05" data-wp-entry-required=""></script>
-<script src="/src/game-screen-frame.js?v=i10-cee3509b2632&wp-media=879711e8a71754be" data-wp-entry-required=""></script>
+<script src="/src/game-screen-frame.js?v=i10-cee3509b2632&wp-media=b9a04a45613fd453" data-wp-entry-required=""></script>
 <script src="/src/tutorial.js?wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>
-<script type="module" src="./game.mjs?v=entry-initial-d1246863691f&amp;wp-build=af73f7fee895fe35&wp-media=57c19082a8ef0fe1" data-wp-entry-required></script>
+<script type="module" src="./game.mjs?v=entry-initial-54a0702a5890&amp;wp-build=32b4a5a24c2a7b37&wp-media=6693715f4acc6ee5" data-wp-entry-required></script>
 </body>
 </html>

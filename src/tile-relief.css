@@ -1,0 +1,80 @@
+/* Inset relief stays inside each hit box. Keep outlines, badges and obstacle
+   overlays above the casting. No new stacking context on the button. */
+body:is([data-wp-game-id="garden-tiles"], [data-wp-game-id="animal-habitat-mahjong"]) .tile::before,
+body[data-wp-game-id="animal-triple-match"] :is(.piece, .tray-piece)::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    var(--inlay, linear-gradient(transparent, transparent)),
+    linear-gradient(135deg, #fff6, transparent 22%, transparent 74%, #5e2f1624),
+    linear-gradient(transparent calc(100% - 6px), #fff5 calc(100% - 5px),
+      var(--edge-light) calc(100% - 4px), var(--edge-dark) calc(100% - 2px), var(--edge-light));
+  box-shadow: inset 0 0 0 1px var(--edge-dark), inset 1px 2px 0 #fff9,
+    inset -2px -4px 1px #23160c40;
+}
+
+body[data-wp-game-id="garden-tiles"] .tile {
+  --edge-light: #b99342;
+  --edge-dark: #735027;
+}
+body[data-wp-game-id="garden-tiles"] .tile-image {
+  width: 88%;
+  height: 88%;
+  box-shadow: 0 0 0 1px #a17b34, 0 1px 0 2px #fff9da;
+}
+body[data-wp-game-id="garden-tiles"] .tile:not(:is(.revealed,.preview,.selected,.wrong,.matched))::after {
+  /* Glazed four-petal seal over the greenhouse. Same reverse for every card. */
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  width: 39%;
+  aspect-ratio: 1;
+  top: 49%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 49% 48%, #fffbba 4%, #ffc338 10%, #b66a1b 14%, transparent 15%),
+    radial-gradient(ellipse 16% 21% at 50% 29%, #fffef6 45%, #ffe9ae 88%, transparent 100%),
+    radial-gradient(ellipse 16% 21% at 50% 71%, #fffef6 45%, #ffe9ae 88%, transparent 100%),
+    radial-gradient(ellipse 21% 16% at 29% 50%, #fffef6 45%, #ffe9ae 88%, transparent 100%),
+    radial-gradient(ellipse 21% 16% at 71% 50%, #fffef6 45%, #ffe9ae 88%, transparent 100%),
+    radial-gradient(circle, transparent 59%, #ffed9e 60% 63%, #91561c 65%, #fff2ad 69%),
+    linear-gradient(145deg, #89eabd, #138f79 52%, #075347);
+  box-shadow: 0 2px 0 #84541a, 0 4px 4px #40221366;
+}
+
+body[data-wp-game-id="animal-habitat-mahjong"] .tile {
+  --edge-light: #bb9163;
+  --edge-dark: #684127;
+  --stud: radial-gradient(circle, #fff7cc 15%, var(--edge-light) 35%, var(--edge-dark) 54%, transparent 70%);
+  --inlay: var(--stud) 5% 4% / 11% 9% no-repeat,
+           var(--stud) 95% 4% / 11% 9% no-repeat,
+           radial-gradient(ellipse 20% 3% at 50% 95%, #fff3bb, #b88936 78%, transparent 92%);
+}
+body[data-wp-game-id="animal-habitat-mahjong"] .tile.free {
+  --edge-light: #47dabe;
+  --edge-dark: #165545;
+}
+body[data-wp-game-id="animal-habitat-mahjong"] .tile.selected {
+  --edge-light: #ffe46b;
+  --edge-dark: #9c531b;
+}
+
+body[data-wp-game-id="animal-triple-match"] :is(.piece, .tray-piece) {
+  --edge-light: #e8b867;
+  --edge-dark: #754522;
+  --gem: radial-gradient(circle, #fffbd3 12%, #6bf4dd 27%, #17756c 45%, #eac37b 53% 63%, transparent 69%);
+  --inlay: var(--gem) 3% 3% / 12% 12% no-repeat,
+           var(--gem) 97% 3% / 12% 12% no-repeat,
+           radial-gradient(ellipse, transparent 57%, #070c24aa 94%);
+}
+body[data-wp-game-id="animal-triple-match"] .piece.blocked {
+  --gem: radial-gradient(circle, #99714c 48%, #f9de91 59%, transparent 69%);
+}
+body[data-wp-game-id="animal-triple-match"] .tray-piece {
+  position: relative;
+}

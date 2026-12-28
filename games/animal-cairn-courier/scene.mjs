@@ -1,3 +1,4 @@
+import {trailTurtle,batchBoxes} from '/src/creature-models/trail-turtle.mjs?v=0d6e17dc6563&wp-media=7dcc95326d342c9b';
 import * as THREE from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=f4cb00ae973c4909';
 
 const COLORS = {base:0x8a9870,middle:0x84999f,cap:0xd1aa63,anchor:0x9b7f66,bridge:0x78b5b5,marker:0xb59ac4};
@@ -85,24 +86,15 @@ export function createCairnScene(host, onError) {
     for(let n=0;n<3;n++)box(tree,[0x34564d,0x476c59,0x628967][n],0,.5+n*.28,0,.65-n*.17,.28,.65-n*.17);
   }
   const courier=new THREE.Group();courier.position.set(-1.22,.08,.55);courier.rotation.y=.2;world.add(courier);
-  box(courier,0xa8a16b,0,.42,0,.5,.58,.42);
-  box(courier,0x677751,0,.45,-.2,.62,.66,.28);
-  for(let i=0;i<4;i++)box(courier,0x7f8b59,(i%2-.5)*.3,.3+Math.floor(i/2)*.3,-.36,.27,.26,.11);
-  box(courier,0xb9b17a,0,.94,.08,.59,.5,.48);
-  box(courier,0xcfc38e,0,.84,.36,.36,.18,.15);
-  for(const x of [-.16,.16]){
-    box(courier,0xf9efd3,x,.99,.327,.145,.19,.03);
-    box(courier,0x342d23,x+.01,.98,.349,.068,.105,.025);
-    box(courier,0xffffff,x-.005,1.01,.365,.024,.029,.012);
-    box(courier,0x665b3f,x,1.12,.32,.18,.055,.045);
-    box(courier,0xada36a,x,.08,.13,.2,.15,.35);
-    box(courier,0xa8a16b,x*2,.5,.08,.16,.32,.22);
+  const white=material(0xffffff);
+  const figure=trailTurtle(THREE,boxGeo,white,'courier');
+  courier.add(figure);
+  const lantern=box(courier,0xffd78a,.34,.235,.278,.15,.2,.15,true);
+  // Only the plinth and plants are rigid. Stones and lamp keep their own state.
+  const batches=[figure,batchBoxes(THREE,boxGeo,white,world)];
+  for(const tree of world.children.filter(node=>node.isGroup&&node!==courier)){
+    batches.push(batchBoxes(THREE,boxGeo,white,tree));
   }
-  box(courier,0x4c694c,-.08,1.21,-.02,.4,.055,.3);
-  box(courier,0x825839,-.34,.36,.13,.2,.3,.28);
-  box(courier,0xdeb469,-.34,.39,.28,.08,.08,.025);
-  const lantern=box(courier,0xffd78a,.34,.25,.23,.15,.2,.15,true);
-  box(courier,0x68523a,.34,.37,.23,.2,.04,.2);box(courier,0x68523a,.34,.13,.23,.2,.04,.2);
   const stones=new Map();for(const id of Object.keys(COLORS)){const mesh=stone(id);mesh.visible=false;world.add(mesh);stones.set(id,mesh);}
   const sparkGeo=new THREE.OctahedronGeometry(.035);geometries.add(sparkGeo);
   const sparks=Array.from({length:18},(_,i)=>{const m=new THREE.Mesh(sparkGeo,material(0xffd78a,true));m.visible=false;scene.add(m);return m;});
@@ -154,6 +146,6 @@ export function createCairnScene(host, onError) {
       geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,active,raf:!!raf};},
     dispose(){disposed=true;cancelAnimationFrame(raf);observer.disconnect();document.removeEventListener('visibilitychange',visibility);
       renderer.domElement.removeEventListener('webglcontextlost',lost);renderer.domElement.removeEventListener('webglcontextrestored',restored);
-      geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());renderer.dispose();renderer.domElement.remove();}
+      batches.forEach(mesh=>mesh?.dispose());geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());renderer.dispose();renderer.domElement.remove();}
   };
 }

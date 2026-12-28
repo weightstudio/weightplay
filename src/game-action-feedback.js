@@ -48,6 +48,11 @@
     node.addEventListener("animationend", finish);
     node.addEventListener("animationcancel", finish);
     source.append(node);
+    // Respect the original stagger and clearSignals cancellation.
+    node.addEventListener('animationstart',event=>{
+      if(event.target===node && node.isConnected && !node.closest('[data-wp-feedback-paused]'))
+        window.WeightPlayFX?.emit(source,linked?'chain':({attack:'slash',defense:'shield',potion:'heal',chain:'chain'})[kind]);
+    },{once:true});
     return node;
   }
 

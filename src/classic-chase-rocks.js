@@ -23,7 +23,7 @@
   const root = document.getElementById("classicArcade");
   if (!root) return;
   const gameId = document.body.dataset.gameId === "space-rocks" ? "space" : "maze";
-  if(gameId==="maze"){document.body.dataset.gameVersion="v27";document.body.dataset.wpGameVersion="v27";}
+  if(gameId==="maze"){document.body.dataset.gameVersion = document.body.dataset.wpGameVersion;}
   const localeKeys = ["en", "zh-Hant", "zh-Hans", "ja", "ko", "es", "pt-BR", "fr", "de", "it", "ru", "hi", "ar"];
 
   const UI = {
@@ -379,15 +379,26 @@
     while (maze.enemyClock >= enemyRate) { maze.enemyClock -= enemyRate; mazeEnemyStep(); if (!state.running) return; }
     updateHud(); drawMaze();
   }
+  const quietMaze = gameId === 'maze' ? window.matchMedia?.('(prefers-reduced-motion: reduce)') : null;
   function drawMaze() {
     const w = 630, h = 630; resizeCanvas(w, h); ctx.fillStyle = "#071333"; ctx.fillRect(0, 0, w, h);
     const tile = 42;
     MAZE_MAP.forEach((row, y) => [...row].forEach((cell, x) => { if (cell === "#") { ctx.fillStyle = "#152d61"; ctx.fillRect(x * tile, y * tile, tile, tile); ctx.strokeStyle = "#3f83bd"; ctx.lineWidth = 2; ctx.strokeRect(x * tile + 3, y * tile + 3, tile - 6, tile - 6); } }));
     if (!state.maze) return;
     state.maze.pellets.forEach((key) => { const [x, y] = key.split(",").map(Number); ctx.fillStyle = "#ffe59a"; ctx.beginPath(); ctx.arc(x * tile + tile / 2, y * tile + tile / 2, 4, 0, Math.PI * 2); ctx.fill(); });
-    state.maze.beacons.forEach((key) => { const [x, y] = key.split(",").map(Number); const pulse = 7 + Math.sin(performance.now() / 180) * 2; ctx.fillStyle = "#ffc962"; ctx.shadowColor = "#ffd66d"; ctx.shadowBlur = 14; ctx.beginPath(); ctx.arc(x * tile + tile / 2, y * tile + tile / 2, pulse, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0; });
-    const p = state.maze.player; ctx.save(); ctx.translate(p.x * tile + tile / 2, p.y * tile + tile / 2); ctx.fillStyle = "#d9f6ff"; ctx.beginPath(); ctx.arc(0, 2, 15, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#29306f"; ctx.beginPath(); ctx.arc(-7, -11, 11, Math.PI, 0); ctx.fill(); ctx.fillStyle = "#ffd66d"; ctx.beginPath(); ctx.arc(7, -14, 6, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#17234e"; ctx.beginPath(); ctx.arc(-5, 0, 2, 0, Math.PI * 2); ctx.arc(5, 0, 2, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-    state.maze.enemies.forEach((enemy) => { ctx.save(); ctx.translate(enemy.x * tile + tile / 2, enemy.y * tile + tile / 2); ctx.globalAlpha = state.maze.power > 0 ? 0.62 : 1; ctx.fillStyle = state.maze.power > 0 ? "#8bb7ff" : enemy.color; ctx.beginPath(); ctx.arc(0, 2, 14, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(-5, -2, 4, 0, Math.PI * 2); ctx.arc(5, -2, 4, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#1a234d"; ctx.beginPath(); ctx.arc(-5, -2, 2, 0, Math.PI * 2); ctx.arc(5, -2, 2, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = state.maze.power > 0 ? "#d9f6ff" : enemy.color; ctx.lineWidth = 2; if (enemy.type === "direct") { ctx.fillRect(-4, -16, 8, 4); } else if (enemy.type === "predict") { ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(6, -10); ctx.lineTo(-6, -10); ctx.closePath(); ctx.fill(); } else if (enemy.type === "ambush") { ctx.beginPath(); ctx.moveTo(0, -19); ctx.lineTo(6, -13); ctx.lineTo(0, -7); ctx.lineTo(-6, -13); ctx.closePath(); ctx.fill(); } else { ctx.beginPath(); ctx.arc(0, -13, 5, 0, Math.PI * 2); ctx.stroke(); } ctx.restore(); });
+    const size = quietMaze?.matches ? 30 : 30 + Math.sin(performance.now() / 180) * 2;
+    for (const key of state.maze.beacons) {
+      const [x,y] = key.split(',').map(Number);
+      ctx.drawImage(window.WeightPlayStarKit.lantern(), (x+.5)*tile-size/2, (y+.5)*tile-size/2, size, size);
+    }
+    const p = state.maze.player;
+    const powered = state.maze.power > 0;
+    const kit = window.WeightPlayStarKit;
+    ctx.drawImage(kit.owl(p.dir, powered), p.x * tile, p.y * tile, tile, tile);
+    for (const enemy of state.maze.enemies) {
+      ctx.drawImage(kit.wisp(enemy.type, enemy.color, powered),
+        enemy.x * tile + 1, enemy.y * tile + 1, tile - 2, tile - 2);
+    }
   }
 
   function randomAngle(seed) { return (seed * 1.61803398875) % (Math.PI * 2); }

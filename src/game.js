@@ -21,7 +21,7 @@
   __wpNotifyMeasurement();
 const canvas = document.querySelector("#game");
 const ctx = canvas.getContext("2d");
-const defenseModuleUrl = new URL('../games/wonder-crash/defense-3d.mjs?v=enemy-hit-3d-1&wp-media=1bf1849404b781c3', document.currentScript.src);
+const defenseModuleUrl = new URL('../games/wonder-crash/defense-3d.mjs?v=enemy-hit-3d-1&wp-media=7764a197579a68e7', document.currentScript.src);
 const defenseModule = import(defenseModuleUrl.href).catch(() => null);
 let Defense3D, defense3D = null, animationFrame = 0;
 const movementKeys = new Set();
@@ -869,7 +869,7 @@ function registerWonderCombatUpgrades() {
     id: "slow",
     name: "Lion Roar",
     desc: "Hits can slow beasts for a short time",
-    icon: "assets/weightplay-character-boom-mane-lion-block-v1.webp?wp-media=1c529a0d1aea8d38",
+    icon: "assets/weightplay-character-boom-mane-lion-block-v1.webp?v=70c35d54c2fd&wp-media=d28d14e0b485c3f7",
     effect: {
       slowChance: 0.32,
       slowDuration: 1.8,
@@ -3201,7 +3201,7 @@ function renderProfilePanel(tab = activeMenuTab) {
     profilePanel.innerHTML = `
       <div class="character-panel">
         <div class="character-card">
-          <img src="assets/weightplay-character-boom-mane-lion-block-v1.webp?wp-media=1c529a0d1aea8d38" alt="" />
+          <img src="assets/weightplay-character-boom-mane-lion-block-v1.webp?v=70c35d54c2fd&wp-media=d28d14e0b485c3f7" alt="" />
           <div><strong>${t("hero_title", { lvl: getHeroTotalLevel() })}</strong><span>${t("hero_subtitle")}</span></div>
         </div>
         ${renderUpgradeRow("heroCoin", "assets/wonder-prop-coin-block-v1.png.webp?wp-media=2d83b88044eb11d8", t("heroCoin_title", { lvl: profile.heroCoinLevel }), getUpgradePreview("heroCoin"))}

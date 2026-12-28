@@ -1,5 +1,5 @@
 import {create,gesture,hud,position,projectShot,shoot,tick} from './model.mjs?wp-media=487cca87e885165d'
-import {createScene} from './scene.mjs?wp-media=c155c288caa6b299'
+import {createScene} from './scene.mjs?v=97ae2496cfac&wp-media=93ab65786862bce1'
 
 export function start(canvas,opts){
   const s=create(opts)
@@ -8,7 +8,7 @@ export function start(canvas,opts){
   const bind=(target,type,fn)=>target.addEventListener(type,fn,{signal:controller.signal})
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
   let scene,paused=false,closed=false,frame=0,previous='',last=performance.now(),debt=0
-  let drag=null,key=null
+  let drag=null,key=null,inputMode='pointer'
   const arrows=new Set()
   const clear=()=>{drag=key=null;arrows.clear();s.aim=s.queue=null;s.move=null}
   function pause(value){
@@ -38,6 +38,7 @@ export function start(canvas,opts){
   canvas.style.touchAction='none'
   bind(canvas,'pointerdown',e=>{
     if(paused||drag||e.button!==0)return
+    inputMode='pointer'
     canvas.setPointerCapture(e.pointerId)
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp}
   })
@@ -73,9 +74,11 @@ export function start(canvas,opts){
   bind(window,'keydown',e=>{
     if(paused||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.('button,input,select,textarea'))return
     if(e.code.startsWith('Arrow')){
+      inputMode='keyboard'
       e.preventDefault();arrows.add(e.code)
       if(!key&&e.code==='ArrowUp')position(s,{x:s.player.x,z:2.8})
     }else if(['Space','KeyA','KeyS','KeyD'].includes(e.code)){
+      inputMode='keyboard'
       e.preventDefault()
       if(!key&&!e.repeat)key={code:e.code,t:performance.now()}
     }
@@ -100,10 +103,10 @@ export function start(canvas,opts){
         else sound.play(cue)
       }
       try{scene.draw(s)}catch(e){fail(e);return}
-      const info=hud(s),signature=JSON.stringify(info)
+      const info={...hud(s),inputMode},signature=JSON.stringify(info)
       if(signature!==previous){previous=signature;opts.onHud?.(info)}
       if(s.phase==='end'){
-        opts.onEnd?.({win:s.me>s.cpu,me:s.me,cpu:s.cpu,rally:s.best,reason:s.reason})
+        opts.onEnd?.({win:s.me>s.cpu,me:s.me,cpu:s.cpu,rally:s.best,reason:s.reason,inputMode})
         return
       }
     }

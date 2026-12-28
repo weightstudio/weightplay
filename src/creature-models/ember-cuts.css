@@ -1,0 +1,23 @@
+/* A common enamel stud, with no pointer surface of its own. */
+[data-wp-game-id="arrow-escape"] #board .arrow-block:not(.locked,.frozen,.key,.rotator)::before,
+[data-wp-game-id="hexa-sort"] .chip.top-chip[data-chip]:not([data-chip="bomb"],[data-chip="rainbow"])::before,
+[data-wp-game-id="hangman"] .hangman-slot.revealed::before {
+  content:"";position:absolute;pointer-events:none;inset:5% auto auto 6%;
+  width:22%;height:22%;background:url("ember-cuts.svg?v=690c8964865f") center/contain no-repeat;
+  mask:none;filter:drop-shadow(0 1px 1px #08122c8a);
+}
+[data-wp-game-id="arrow-escape"] #board .arrow-glyph {
+  color:#fffde5;text-shadow:0 2px #062242,1px 0 2px #102442,-1px 0 2px #102442;
+}
+[data-wp-game-id="hexa-sort"] .chip.top-chip[data-chip]:not([data-chip="bomb"],[data-chip="rainbow"])::before {
+  inset:22% 30% 30%;width:auto;height:auto;
+}
+[data-wp-game-id="hangman"] .hangman-slot {
+  position:relative;background-image:linear-gradient(140deg,#fff1,transparent 58%,#02141855);
+  box-shadow:inset 0 3px 5px #001a20aa,0 1px #fff4;
+}
+[data-wp-game-id="hangman"] .hangman-slot.revealed {
+  background-image:linear-gradient(135deg,#fff9,transparent 50%,#cf8e4666);
+  box-shadow:inset 2px 2px #fff8,inset -2px -3px #91512255,0 3px 3px #0004;
+}
+[data-wp-game-id="hangman"] .hangman-slot.revealed::before {width:17%;height:15%}

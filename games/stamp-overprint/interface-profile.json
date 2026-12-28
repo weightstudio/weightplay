@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "gameId": "stamp-overprint",
   "audience": "general",
-  "interfaceVersion": 7,
+  "interfaceVersion": 11,
   "flow": "MAIN_STAGE_BATTLE",
   "stage": {
     "enabled": true,

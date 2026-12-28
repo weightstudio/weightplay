@@ -1,0 +1,1 @@
+(function(){"use strict";const e=["cardGameHand","cardGameCenter"].map(a=>document.getElementById(a)).filter(Boolean);e.length!==2||!window.WPCardTablePresentation||!window.WPHandDeck||(document.body.classList.add("wp-premium-table","gin-rummy-royal-table"),document.body.dataset.cardDeck="klondike",window.WPHandDeck.mount({roots:e,arrival:"gin-rummy-card-arrival"}))})();

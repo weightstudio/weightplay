@@ -1,0 +1,188 @@
+/* Shared discovery surfaces. Only themed halls and Kids opt in.
+   The existing lobby owns poster loading, motion, inputs and layout. */
+@media (forced-colors:none) {
+  body.lobby-page.general-lobby-page[data-game-hall="tabletop"] {
+    --gallery-base:#111735; --gallery-face:#31365a; --gallery-edge:#f2ba69;
+    --gallery-light:#ffe5a3; --gallery-glow:#975725;
+    --gallery-symbol:url('../assets/lobby-hall-tabletop.svg');
+    --lobby-scene-tint:#1511329c;
+  }
+  body.lobby-page.general-lobby-page[data-game-hall="topics"] {
+    --gallery-base:#220f31; --gallery-face:#4b214e; --gallery-edge:#f98db9;
+    --gallery-light:#ffc1d4; --gallery-glow:#b12f68;
+    --gallery-symbol:url('../assets/lobby-hall-topics.svg');
+    --lobby-scene-tint:#3913319c;
+  }
+  body.lobby-page.general-lobby-page[data-game-hall="first-person"] {
+    --gallery-base:#03212d; --gallery-face:#104758; --gallery-edge:#54ded5;
+    --gallery-light:#abfff0; --gallery-glow:#087777;
+    --gallery-symbol:url('../assets/lobby-hall-first-person.svg');
+    --lobby-scene-tint:#00354c94;
+    --lobby-skin-selected:#186271; --lobby-skin-panel:#031f2eef; --lobby-skin-control:#123d4c;
+    --lobby-skin-line:#579fae; --lobby-skin-poster:#07334a;
+    --hall-text:#f3fff8; --hall-muted:#c4edec; --hall-border:#387883;
+    --hall-surface:#0b3747; --hall-surface-deep:#081f32; --hall-selected:#156071;
+    --hall-shadow:#031c2b; --hall-selected-edge:#77ebdc;
+    --hall-edge:#08778a; --hall-action:#62e5d3; --hall-accent:#a5f6e5;
+  }
+  body.kids-lobby-page {
+    --gallery-edge:#db9833; --gallery-base:#fff9df; --gallery-face:#fffef8;
+    --gallery-light:#fff; --gallery-glow:#f8cc62; --gallery-ink:#184e50;
+  }
+
+  body.lobby-page:is(.kids-lobby-page,[data-game-hall="tabletop"],[data-game-hall="topics"],[data-game-hall="first-person"]) {
+    & [data-weightplay-collection-entry] > button {
+      color:var(--gallery-ink,#fff);
+      border:1px solid color-mix(in srgb,var(--gallery-edge) 64%,var(--gallery-face));
+      border-radius:12px;
+      background:linear-gradient(112deg,transparent 65%,#fff1 65% 68%,transparent 68%),
+        linear-gradient(135deg,var(--gallery-face),var(--gallery-base));
+      box-shadow:inset 0 2px #ffffff28,0 3px 0 #02132136;
+    }
+    & [data-weightplay-collection-entry] .wpc-entry-icon {border-radius:8px; background:color-mix(in srgb,var(--gallery-edge) 22%,var(--gallery-base))}
+    & [data-weightplay-collection-entry] > button:focus-visible,
+    & .game-card.playable:focus-within, & .hero-game-card.playable:focus-visible {
+      outline:3px solid var(--gallery-edge); outline-offset:1px;
+    }
+    & .lobby-hero {
+      box-shadow:0 3px 0 color-mix(in srgb,var(--gallery-glow),#000 25%),0 6px 16px #00132733;
+    }
+  }
+
+  body.general-lobby-page:is([data-game-hall="tabletop"],[data-game-hall="topics"],[data-game-hall="first-person"]) {
+    --lobby-card-shadow:0 3px 0 #030c20,0 6px 12px #010a1566;
+    --lobby-caption:linear-gradient(0deg,var(--gallery-base),color-mix(in srgb,var(--gallery-base) 90%,transparent) 45%,transparent);
+    & .lobby-hero {border-color:var(--gallery-edge)}
+    & .lobby-hero::after {
+      background:linear-gradient(var(--lobby-forward),var(--gallery-base),color-mix(in srgb,var(--gallery-base) 76%,transparent) 25%,transparent 68%);
+      box-shadow:inset 0 2px #fff3,inset 0 -2px #060b203d;
+    }
+    & .lobby-hero .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:6px; font-size:12px; line-height:1.3;
+      padding:4px 10px; color:var(--gallery-light); letter-spacing:.07em;
+      border:1px solid var(--gallery-edge); border-radius:7px; background:var(--gallery-base);
+    }
+    & .hero-eyebrow::before {content:""; width:18px; height:18px; background:var(--gallery-symbol) center / contain no-repeat}
+    & .lobby-hero .lobby-hero-copy h2 {
+      color:#fff9ed; text-shadow:0 2px var(--gallery-glow),0 4px 8px #000b; text-wrap:balance;
+    }
+    & .lobby-hero .lobby-subtitle {color:var(--gallery-light); text-shadow:0 1px 4px #000}
+    & .game-hall-switch button.active, & .lobby-shell .library-tabs button.active,
+    & .lobby-shell .topic-filter button.active {
+      color:white; border-color:var(--gallery-edge);
+      background:linear-gradient(155deg,#ffffff19 29%,transparent 30%),linear-gradient(var(--gallery-glow),var(--gallery-face));
+      box-shadow:inset 0 2px #fff3,inset 0 -3px #01152f77,0 2px 4px #02122844;
+    }
+    & :is(#latestGamesSection,#heroGamesSection,#continuePlayingSection) .section-heading,
+    & .catalog-heading {border:0; align-items:center; padding-block:0; min-height:36px}
+    & :is(#latestGamesSection,#heroGamesSection,#continuePlayingSection) .section-heading::after {
+      content:""; height:1px; flex:1; order:-1;
+      background:linear-gradient(var(--lobby-forward),var(--gallery-edge),transparent);
+    }
+    & :is(#latestGames,#heroGames,#gameGrid) :is(.game-card,.hero-game-card) {
+      border-color:color-mix(in srgb,var(--gallery-edge) 64%,var(--gallery-base));
+      border-radius:13px;
+    }
+    & :is(#latestGames,#heroGames,#gameGrid) .playable:hover {border-color:var(--gallery-light)}
+    & :is(#heroGames,#gameGrid) :is(.hero-game-copy,.game-card-body) {
+      border-top:1px solid var(--gallery-edge);
+      background:linear-gradient(150deg,var(--gallery-face),var(--gallery-base)); color:white;
+    }
+    & #latestGames .hero-game-art-identity small {color:var(--gallery-light)}
+    & #heroGames .playable .hero-game-copy small {
+      display:block; color:var(--gallery-light); font-size:12px; line-height:1.3; overflow-wrap:anywhere;
+    }
+  }
+  body.lobby-page.general-lobby-page[data-game-hall="first-person"] .lobby-hero > .general-hero-scene {
+    object-position:50% 32%;
+  }
+  @media (min-height:501px) and (max-width:599px) {
+    body.lobby-page.general-lobby-page[data-game-hall="topics"] .lobby-hero .lobby-hero-copy h2:lang(zh) {
+      max-width:7em; font-size:clamp(17px,5vw,21px);
+    }
+  }
+  html:not([dir="rtl"]) body.lobby-page.general-lobby-page[data-game-hall="first-person"] .general-hero-scene {transform:scaleX(-1)}
+  @media (min-width:900px) {
+    body.lobby-page.general-lobby-page[data-game-hall="first-person"] #gameGrid {
+      grid-template-columns:repeat(auto-fill,minmax(min(100%,236px),1fr));
+    }
+  }
+  @media (max-width:599px) and (min-height:501px) {
+    body.general-lobby-page:is([data-game-hall="tabletop"],[data-game-hall="topics"],[data-game-hall="first-person"]) {
+      & .lobby-hero .lobby-hero-copy h2:lang(zh) {max-width:6.5em; line-height:1.26; font-size:22px}
+      & .lobby-hero .hero-eyebrow {font-size:11px; padding:3px 7px}
+      & .lobby-hero:lang(zh) {--poster-size:178px}
+      & #latestGamesSection {margin-top:0}
+    }
+  }
+
+  @media (min-width:1120px) {
+    body.lobby-page.general-lobby-page[data-game-hall="first-person"] .lobby-hero > .general-hero-scene { object-position:50% 34% }
+  }
+  /* The kids' age controls never depend on a translated string or a game count. */
+  body.kids-lobby-page {
+    background:radial-gradient(ellipse at 10% 0,#ffefbc,transparent 40%),linear-gradient(#89dbf0,#ecfbec 520px,#fffae8 1050px);
+    & .kids-lobby-hero {
+      background:linear-gradient(125deg,#11769d,#37b9c3); border-color:white;
+      box-shadow:0 4px #53a9a7,0 7px 14px #0f616429;
+    }
+    & .kids-lobby-hero .kids-hero-scene {
+      /* The Kids wordmark and back link stay on the left in all locales. */
+      width:72%; left:auto; right:0;
+      mask-image:linear-gradient(90deg,transparent,#000 28%);
+    }
+    & .kids-lobby-hero::after {
+      background:radial-gradient(ellipse 120px 100px at 8% calc(100% + 88px),transparent 91%,#75dba6 92% 98%,#ffe782 99% 105%,#ff9e79 106% 112%,transparent 113%),
+        radial-gradient(circle at 26% 21%,#fff9 0 2px,transparent 3px),
+        radial-gradient(circle at 40% 85%,#fff9 0 3px,transparent 4px),
+        linear-gradient(90deg,#085577cf,#0c749f6e 36%,transparent 57%);
+    }
+    & .kids-lobby-hero .lobby-mascot {right:7%}
+    & .kids-lobby-hero .brand-lockup {background:none; padding:0; box-shadow:none}
+    & .kids-lobby-hero h1 {color:#fffbe6; text-shadow:0 2px #07446c,0 3px 5px #06394a99}
+    & .kids-age-filter button {
+      border-radius:16px; border:2px solid white; color:#133856;
+      background-image:linear-gradient(#ffffff6b,transparent 60%);
+      box-shadow:inset 0 -3px #17355222,0 3px #4488995e;
+    }
+    & .kids-age-filter button.active, & .lobby-shell > .library-tabs button.active {
+      color:#fff; background:linear-gradient(#168476,#08625e);
+      box-shadow:inset 0 2px #83e1c9,0 3px #054d4f; text-shadow:0 1px #044847;
+    }
+    & .lobby-shell > .library-tabs {background:#f5fffd; border-color:white}
+    & .quick-pick-btn {background:linear-gradient(#ffe887,#ffbb44); box-shadow:0 4px #cd8122}
+    & #gameGrid .game-card {
+      border-radius:18px; border:3px solid white;
+      background:#fffefa; box-shadow:0 4px #84c2c1,0 7px 14px #065c691c;
+    }
+    & #gameGrid .game-card.playable:is(:hover,:focus-within) {border-color:#ffc751}
+    & #gameGrid .game-card-body {background:linear-gradient(#fffefb,#fff3cd)}
+    & #gameGrid .game-card h2 {color:#194f5a; font-weight:850}
+  }
+  @media (max-width:599px) and (min-height:501px) {
+    body.kids-lobby-page .kids-lobby-hero .lobby-hero-copy {width:46%; top:56px}
+    body.kids-lobby-page .kids-lobby-hero h1 {font-size:clamp(15px,4.4vw,19px); white-space:normal; text-align:start; line-height:1.1}
+    body.kids-lobby-page .kids-lobby-hero .brand-lockup {display:flex; flex-direction:column; align-items:flex-start; gap:5px}
+    body.kids-lobby-page .kids-lobby-hero .brand-logo {width:28px;height:28px}
+  }
+}
+
+@media (min-width:560px) and (max-width:720px) {
+  body.kids-lobby-page #gameGrid.lobby-grid {width:100%; max-width:none; padding-inline:8px}
+}
+@media (max-width:360px) and (min-height:501px) {
+  body.kids-lobby-page .kids-lobby-hero .kids-hero-scene {object-position:center 37%}
+}
+@media (max-height:500px) and (orientation:landscape) {
+  body.kids-lobby-page .kids-lobby-hero .kids-hero-scene {object-position:center 48%}
+  body.general-lobby-page[data-game-hall] .lobby-hero .hero-eyebrow {font-size:10px; margin-bottom:3px; padding:1px 6px}
+}
+
+@media (forced-colors:none) {
+  html[dir="rtl"] body.general-lobby-page[data-game-hall="topics"] .general-hero-scene {transform:scaleX(-1)}
+}
+@media (max-width:360px) {
+  body.kids-lobby-page:lang(de) .kids-age-filter button[data-age-filter="all"] {
+    font-size:12px; padding-inline:1px; hyphens:auto;
+  }
+}

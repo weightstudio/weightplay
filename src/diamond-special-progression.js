@@ -7,7 +7,7 @@
   const configs = Object.freeze({
     "deep-drill": Object.freeze({ skill: "resonance", base: 8, step: 2, band: 2 }),
     pawaxe: Object.freeze({ skill: "echo-cleave", base: 10, step: 3, band: 3,
-      icon: "/games/pawaxe/art/objects/breaker-axe.webp?wp-media=b952688dc2e22d71" }),
+      icon: "/games/pawaxe/art/objects/breaker-axe.webp?wp-media=581059b97bc87079" }),
     "animal-prism-battalion": Object.freeze({ skill: "refraction", base: 9, step: 2, band: 3 }),
     "block-apex": Object.freeze({ skill: "slipstream-guard", base: 8, step: 2, band: 2,
       icon: "/assets/animal-rune-tactics-fx-guard-shield.webp?wp-media=d7fca83c65a92944" }),

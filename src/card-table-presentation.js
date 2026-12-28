@@ -48,6 +48,12 @@
     });
   }
   window.WPCardTablePresentation = Object.freeze({
+    // Only the active deck belongs in the entry loader, never alternate art.
+    klondikeAssets: Object.freeze([
+      '/assets/card-table/emerald-table-v1.webp?wp-media=eaafe15ca21e7702',
+      '/assets/klondike-solitaire-cards.webp?wp-media=26446a5cc3ea8582',
+      '/assets/klondike-solitaire-card-back.webp?wp-media=eba016d310edf6bf',
+    ]),
     decorateCard,
     install(view) {
       if (!view || view.premiumTableInstalled) return;

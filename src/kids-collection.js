@@ -72,7 +72,7 @@
 .kids-lobby-page #gameGrid .game-card .favorite-toggle{min-width:44px;min-height:44px}
 .kids-lobby-page #gameGrid .game-card:focus-visible{outline:4px solid #216052;outline-offset:2px}
 .kids-lobby-page [data-weightplay-collection-entry=kids]{order:2}
-.kids-lobby-page .kca-emblem{background:url('/assets/animal-word-trails-clue-cards.webp?wp-media=549242c04fa851c4') 33.333% 0/400% 300%}
+.kids-lobby-page .kca-emblem{background:url('/assets/animal-word-trails-clue-cards.webp?wp-media=2eb566f37f999d5a') 33.333% 0/400% 300%}
 .kids-lobby-page .kca-emblem[data-animal=turtle]{background-position:100% 100%}
 .kids-lobby-page .kca-emblem[data-animal=whale]{background-position:66.667% 50%}
 .kids-lobby-page .kca-emblem[data-animal=penguin]{background-position:66.667% 100%}
@@ -99,7 +99,7 @@
     const animal=items.filter(i=>i.type==='sticker')[Math.max(0,count-1)];
     const image=document.createElement(animal.art==='panda'?'img':'span');
     if(animal.art==='panda'){
-      image.src='/assets/weightplay-character-drum-belly-panda-block-v1.webp?wp-media=008922ebf211f0fc';
+      image.src='/assets/weightplay-character-drum-belly-panda-block-v1.webp?wp-media=215c5d51e764d263';
       image.alt='';
     } else {
       image.className='kca-emblem';
@@ -127,7 +127,7 @@
         let current=0,selected=null,drag=null,revision=0;
         const page=()=>pages[current];
         const onPage=id=>page().stickers.find(s=>s.itemId===id);
-        const art=i=>'<span class="kca-art kca-art-'+i.art+'" aria-hidden="true">'+(i.art==='panda'?'<img draggable="false" src="/assets/weightplay-character-drum-belly-panda-block-v1.webp?wp-media=008922ebf211f0fc" alt="">':'')+'</span>';
+        const art=i=>'<span class="kca-art kca-art-'+i.art+'" aria-hidden="true">'+(i.art==='panda'?'<img draggable="false" src="/assets/weightplay-character-drum-belly-panda-block-v1.webp?wp-media=215c5d51e764d263" alt="">':'')+'</span>';
         const lock=i=>t('locked').replace('{n}',i.unlock.count);
         const progress=i=>'<bdi dir="ltr">'+Math.min(cleared.size,i.unlock.count)+'/'+i.unlock.count+'</bdi>';
         const button=(id,title,symbol)=>'<button type="button" data-action="'+id+'" title="'+esc(title)+'" aria-label="'+esc(title)+'">'+symbol+'</button>';
@@ -167,7 +167,7 @@
 .kca-sticker.is-drag{z-index:3;cursor:grabbing;filter:drop-shadow(0 10px 5px #12213a61);opacity:.91}
 .kca-sticker.is-drop .kca-art{animation:kca-stick .26s ease-out}
 @keyframes kca-stick{0%{transform:scale(1.13)}55%{transform:scale(.93)}100%{transform:scale(1)}}
-.kca-art{display:block;width:100%;height:100%;overflow:hidden;border:3px solid #fff;border-radius:18%;background:#ffedc4 url('/assets/animal-word-trails-clue-cards.webp?wp-media=549242c04fa851c4') 33.333% 0/400% 300%;box-shadow:0 3px 6px #20315945;pointer-events:none}
+.kca-art{display:block;width:100%;height:100%;overflow:hidden;border:3px solid #fff;border-radius:18%;background:#ffedc4 url('/assets/animal-word-trails-clue-cards.webp?wp-media=2eb566f37f999d5a') 33.333% 0/400% 300%;box-shadow:0 3px 6px #20315945;pointer-events:none}
 .kca-art-whale{background-position:66.667% 50%}.kca-art-penguin{background-position:66.667% 100%}.kca-art-turtle{background-position:100% 100%}
 .kca-art-panda{background:#ffdeaa;display:grid;place-items:center}.kca-art-panda img{width:100%;height:100%;object-fit:contain}
 .kca-prompt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;pointer-events:none}

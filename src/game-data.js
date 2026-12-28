@@ -2,7 +2,7 @@ window.WONDER_DATA = {
   assets: {
     images: {
       bg: "assets/wonder-crash-cover-block-v1.webp?wp-media=a79eb8319654c086",
-      hero: "assets/weightplay-character-boom-mane-lion-block-v1.webp?wp-media=1c529a0d1aea8d38",
+      hero: "assets/weightplay-character-boom-mane-lion-block-v1.webp?v=70c35d54c2fd&wp-media=d28d14e0b485c3f7",
       wall: "assets/wonder-prop-wall-block-v1.png.webp?wp-media=53df2898dd5048a8",
       eraser: "assets/wonder-prop-eraser-block-v1.png.webp?wp-media=aaa5a83464bbb969",
       pencil: "assets/wonder-prop-pencil-block-v1.png.webp?wp-media=d6de7e4a207c3269",
@@ -278,7 +278,7 @@ window.WONDER_DATA = {
       id: "fury",
       name: "獅心狂熱",
       desc: "爆擊率 +8%，獅吼冷卻 -1 秒",
-      icon: "assets/weightplay-character-boom-mane-lion-block-v1.webp?wp-media=1c529a0d1aea8d38",
+      icon: "assets/weightplay-character-boom-mane-lion-block-v1.webp?v=70c35d54c2fd&wp-media=d28d14e0b485c3f7",
       effect: {
         critChance: 0.08,
         roarCooldownReduction: 1

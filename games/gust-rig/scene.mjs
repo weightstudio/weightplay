@@ -1,3 +1,4 @@
+import { satchel as satchelParts } from '../../src/creature-models/air-kit.mjs?v=f031e7aef539&wp-media=e2d2bd812934941f';
 import * as THREE from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=f4cb00ae973c4909';
 
 const palette = {
@@ -374,14 +375,20 @@ export function mountRig(container, { onLoss, onRestore, harbor = false, routeVa
     }
     put(parent, color, 0, 0, z, 1, 1, 1, cloth.get(name));
   }
+  put(head, 'plum', 0, .203, .267, .175, .175, .037).rotation.z = Math.PI/4;
+  put(head, 'butter', 0, .203, .294, .113, .113, .03).rotation.z = Math.PI/4;
   const wings = [];
   for (const side of [-1, 1]) {
     put(head, 'ink', side * 0.207, 0.016, 0.279, 0.186, 0.236, 0.052);
     put(head, 'ivory', side * 0.207 - 0.021, 0.065, 0.312, 0.086, 0.09, 0.021);
+    put(head, 'ivory', side*.251, -.146, .268, .123, .033, .027).rotation.z = side*.21;
+    put(head, 'plum', side*.042, -.105, .273, .094, .026, .024).rotation.z = side*.32;
     const antenna = pivot(head, side * 0.183, 0.257, -0.02);
-    beam(antenna, 'bronze', 0, 0, 0, side * 0.072, 0.21, 0.073);
+    beam(antenna, 'copper', 0, 0, 0, side * 0.072, 0.21, 0.073);
     beam(antenna, 'copper', side * 0.055, 0.19, 0, side * 0.183, 0.105, 0.078);
-    put(antenna, 'saffron', side * 0.256, 0.309, 0, 0.164, 0.166, 0.145, quilted).rotation.z = side * 0.33;
+    put(antenna, 'saffron', side * 0.256, 0.309, 0, 0.164, 0.166, 0.145).rotation.z = side * 0.33;
+    put(antenna, 'butter', side*.27, .342, .074, .086, .064, .023).rotation.z = side*.33;
+    assemble(antenna, true);
     const root = pivot(moth, side * 0.19, 0.09, 0);
     root.scale.x = side;
     const upper = pivot(root, 0, 0, 0);
@@ -406,6 +413,11 @@ export function mountRig(container, { onLoss, onRestore, harbor = false, routeVa
     panel(lower, 'ivory', 'ivory', [[0.05,0.01],[0.49,-0.01],[0.32,-0.52],[0.13,-0.43]], 0.108, 0.046);
     put(lower, 'saffron', 0.65, -0.434, 0.119, 0.35, 0.32, 0.058, quilted).rotation.z = -0.21;
     put(lower, 'mint', 0.65, -0.434, 0.157, 0.154, 0.155, 0.047).rotation.z = -0.21;
+    for (let j=0;j<4;j++) {
+      put(upper, 'ivory', 1.405, .094+j*.094, .151, .041, .056, .028).rotation.z = .54;
+      put(lower, 'ivory', .4+j*.109, -.605-Math.sin(j)*.046, .113, .067, .028, .023).rotation.z = (j-1.5)*.32;
+    }
+    put(upper, 'butter', 1.395, .482, .16, .122, .122, .04).rotation.z = Math.PI/4;
     assemble(upper, true);
     assemble(lower, true);
     wings.push({ upper, lower, antenna });
@@ -450,6 +462,9 @@ export function mountRig(container, { onLoss, onRestore, harbor = false, routeVa
   put(lookout, 'bark', 0, 0.122, 0, 0.55, 0.492, 0.475, quilted);
   put(lookout, 'ivory', 0, 0.039, 0.255, 0.41, 0.197, 0.18, quilted);
   put(lookout, 'ink', 0, 0.127, 0.36, 0.134, 0.09, 0.067);
+  for (const [color,x,y,z,w,h,d] of satchelParts(['bark','copper','edge','butter','ink'])) {
+    put(torso, color, .247+z*.82, .121+y*.82, -.115-x*.82, d*.82, h*.82, w*.82);
+  }
   const arms = pivot(torso, 0, 0.303, 0.04);
   for (const s of [-1, 1]) {
     const x = s * 0.17;
@@ -459,6 +474,8 @@ export function mountRig(container, { onLoss, onRestore, harbor = false, routeVa
     put(lookout, 'ivory', x, 0.222, 0.272, 0.056, 0.062, 0.02);
     put(handler, 'bark', x, 0.142, s * 0.048, 0.179, 0.292, 0.2).rotation.z = s * 0.26;
     put(handler, 'ink', x, 0.066, 0.045 + s * 0.048, 0.192, 0.132, 0.297);
+    put(lookout, 'ivory', s*.041, -.061, .335, .07, .089, .04);
+    put(arms, 'saffron', s*.227, 0, .271, .191, .19, .067);
     put(arms, 'teal', s * 0.227, 0, 0.155, 0.177, 0.183, 0.353, quilted);
     put(arms, 'bark', s * 0.227, 0, 0.367, 0.164, 0.166, 0.162, quilted);
   }

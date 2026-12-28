@@ -11,7 +11,7 @@ const firstPersonTag = "First Person";
 const searchableGenreIds = [...gameGenres.genreIds, firstPersonTag];
 const officialGameTitles = window.WEIGHTPLAY_GAME_TITLES || {};
 // BEGIN GENERATED METEOR ACTIVITY ENTRY
-// Updated by scripts/build-meteor-barrage-locales.mjs?wp-media=3f807ee22dd04c2e from activity-owned copy.
+// Updated by scripts/build-meteor-barrage-locales.mjs?wp-media=8bf30bfdff9b513d from activity-owned copy.
 const meteorActivityCopy = {
   "en": {
     "title": "Meteor Barrage",
@@ -438,49 +438,49 @@ const weightPlayCharacters = [
   {
     nameKey: "character.spark_paw_fox.name",
     roleKey: "character.spark_paw_fox.role",
-    image: "assets/weightplay-character-spark-paw-fox-block-v1.webp?wp-media=029bb97a335d5a39",
+    image: "assets/weightplay-character-spark-paw-fox-block-v1.webp?wp-media=3ae04c7938a641d9",
     skill: "Reaction",
   },
   {
     nameKey: "character.boom_mane_lion.name",
     roleKey: "character.boom_mane_lion.role",
-    image: "assets/weightplay-character-boom-mane-lion-block-v1.webp?wp-media=1c529a0d1aea8d38",
+    image: "assets/weightplay-character-boom-mane-lion-block-v1.webp?wp-media=d28d14e0b485c3f7",
     skill: "Focus",
   },
   {
     nameKey: "character.moss_shell_turtle.name",
     roleKey: "character.moss_shell_turtle.role",
-    image: "assets/weightplay-character-moss-shell-turtle-block-v1.webp?wp-media=66f5bd7c1d937f58",
+    image: "assets/weightplay-character-moss-shell-turtle-block-v1.webp?wp-media=af2d5a2adc7af8c5",
     skill: "Logic",
   },
   {
     nameKey: "character.moon_cap_owl.name",
     roleKey: "character.moon_cap_owl.role",
-    image: "assets/weightplay-character-moon-cap-owl-block-v1.webp?wp-media=3d4e6d6bf3f3474e",
+    image: "assets/weightplay-character-moon-cap-owl-block-v1.webp?wp-media=90df425fa6fe79c1",
     skill: "Problem Solving",
   },
   {
     nameKey: "character.bubble_fin_otter.name",
     roleKey: "character.bubble_fin_otter.role",
-    image: "assets/weightplay-character-bubble-fin-otter-block-v1.webp?wp-media=8b5d90f785cbb771",
+    image: "assets/weightplay-character-bubble-fin-otter-block-v1.webp?wp-media=52d8e0ad11f87021",
     skill: "Animal Knowledge",
   },
   {
     nameKey: "character.gear_horn_rhino.name",
     roleKey: "character.gear_horn_rhino.role",
-    image: "assets/weightplay-character-gear-horn-rhino-block-v1.webp?wp-media=b4510738ebe6aa2e",
+    image: "assets/weightplay-character-gear-horn-rhino-block-v1.webp?wp-media=9cb9d2b9a223c5a2",
     skill: "Problem Solving",
   },
   {
     nameKey: "character.drum_belly_panda.name",
     roleKey: "character.drum_belly_panda.role",
-    image: "assets/weightplay-character-drum-belly-panda-block-v1.webp?wp-media=008922ebf211f0fc",
+    image: "assets/weightplay-character-drum-belly-panda-block-v1.webp?wp-media=215c5d51e764d263",
     skill: "Focus",
   },
   {
     nameKey: "character.rainbow_hop_rabbit.name",
     roleKey: "character.rainbow_hop_rabbit.role",
-    image: "assets/weightplay-character-rainbow-hop-rabbit-block-v1.webp?wp-media=cb2dfc084ccb0581",
+    image: "assets/weightplay-character-rainbow-hop-rabbit-block-v1.webp?wp-media=49f5600019809d64",
     skill: "Reaction",
   },
 ];
@@ -1132,6 +1132,21 @@ function selectedFilterValue(buttons, datasetKey, value) {
   return [...buttons].some((button) => button.dataset[datasetKey] === value) ? value : "all";
 }
 
+// Keep the current pixels through failures, timeouts and rapid retargets.
+// Reuse the crossfade preload. Direct entry and reduced motion skip that wait.
+let sceneRequest = 0;
+async function presentHallScene(scene, source, preload) {
+  const request = ++sceneRequest;
+  if (scene.getAttribute('src') === source && scene.naturalWidth > 0) {
+    revealDecodedImage(scene);
+    return;
+  }
+  const ready = await (preload ?? decodeLobbyImage(source)).catch(() => false);
+  if (!ready || request !== sceneRequest || !scene.isConnected) return;
+  scene.src = source;
+  revealDecodedImage(scene);
+}
+
 function syncHallPresentation() {
   if (isKidsLobby) return;
   // One state owns the background and world controls, including URL restores.
@@ -1165,11 +1180,7 @@ function syncHallPresentation() {
   const hallScene = document.querySelector('.general-hero-scene');
   if (hallScene) {
     const source = hallHeroImageSource(activeHall);
-    if (hallScene.getAttribute('src') !== source) {
-      hallScene.classList.remove('is-decoded');
-      hallScene.src = source;
-    }
-    revealDecodedImage(hallScene);
+    presentHallScene(hallScene, source, hallMotion?.imageLoads?.get(source));
   }
 }
 
@@ -2394,7 +2405,9 @@ function waitForHallImages(motion, targetHall) {
     wake = () => resolve('changed');
     motion.wakeImageWait = wake;
   });
-  const loaded = Promise.all(hallMotionImageSources(targetHall).map(source => decodeLobbyImage(source).catch(() => false)))
+  motion.imageLoads = new Map(hallMotionImageSources(targetHall).map(source =>
+    [source, decodeLobbyImage(source).catch(() => false)]));
+  const loaded = Promise.all(motion.imageLoads.values())
     .then(() => 'loaded');
   const deadline = new Promise(resolve => { timer = setTimeout(() => resolve('timeout'), hallImageWaitLimit); });
   return Promise.race([loaded, deadline, changed]).finally(() => {
@@ -3929,7 +3942,7 @@ setupLobbyScenery();
 loadGameStats();
 if (!document.querySelector('[data-wp-game-entry-loader-bootstrap="true"]')) {
   const entryLoaderScript = document.createElement("script");
-  entryLoaderScript.src = "/src/game-entry-loader.js?v=20261226-entry-3ce50d20b8a8&wp-media=879711e8a71754be";
+  entryLoaderScript.src = "/src/game-entry-loader.js?v=20261226-entry-3ce50d20b8a8&wp-media=b9a04a45613fd453";
   entryLoaderScript.dataset.wpGameEntryLoaderBootstrap = "true";
   document.head.append(entryLoaderScript);
 }

@@ -893,6 +893,21 @@ for(const [locale,[prerequisite,returnBall]] of Object.entries({
   hi:['{n} जीतें','पहले ही तिरछा स्वाइप करें'],
   ar:['اجتز {n}','مرّر مبكرًا بشكل قطري']
 }))Object.assign(words[locale],{prerequisite,returnBall});
+for (const [locale,keyboardReturn] of Object.entries({
+  en:'Return early · A/D + Space','zh-Hant':'提早回擊 · A/D + 空白鍵','zh-Hans':'提前回击 · A/D + 空格键',
+  ja:'早めに返球 · A/D + スペース',ko:'일찍 반환 · A/D + 스페이스',
+  es:'Devuelve pronto · A/D + Espacio','pt-BR':'Devolva cedo · A/D + Espaço',
+  fr:'Renvoyez tôt · A/D + Espace',de:'Früh zurückspielen · A/D + Leertaste',
+  it:'Rispondi presto · A/D + Spazio',ru:'Отбивайте раньше · A/D + Пробел',
+  hi:'जल्दी लौटाएँ · A/D + Space',ar:'أعد الكرة مبكرًا · A/D + Space'
+}))words[locale].keyboardReturn=keyboardReturn;
+for (const [locale,keyboardServe] of Object.entries({
+  en:'Serve · A/D + Space','zh-Hant':'發球 · A/D + 空白鍵','zh-Hans':'发球 · A/D + 空格键',
+  ja:'サーブ · A/D + スペース',ko:'서브 · A/D + 스페이스',
+  es:'Saca · A/D + Espacio','pt-BR':'Saque · A/D + Espaço',fr:'Servez · A/D + Espace',
+  de:'Aufschlag · A/D + Leertaste',it:'Servi · A/D + Spazio',ru:'Подача · A/D + Пробел',
+  hi:'सर्व · A/D + Space',ar:'إرسال · A/D + Space'
+}))words[locale].keyboardServe=keyboardServe;
 // Visible stance, then the stroke that can exploit the unguarded depth.
 for (const [locale,[netServe,deepServe]] of Object.entries({
   en:['At net · Long, slow lob','At baseline · Swipe short'],

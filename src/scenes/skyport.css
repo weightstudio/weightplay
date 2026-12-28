@@ -1,0 +1,8 @@
+/* Set data-skyport from the measured playfield once it has non-zero dimensions. */
+[data-skyport="portrait"] {--wp-skyport-image:url("/assets/scenes/skyport-portrait.webp?v=2fc6fe905154&wp-media=445b0f6fe24768bb")}
+[data-skyport="wide"] {--wp-skyport-image:url("/assets/scenes/skyport-wide.webp?v=9003dffbbe4d&wp-media=2cfb9787c4fca30a")}
+[data-skyport]::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg,transparent 15%,#15557433 55%,transparent 85%),
+             var(--wp-skyport-image) center / 100% 100% no-repeat !important;
+}

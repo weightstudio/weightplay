@@ -1,3 +1,4 @@
+import {workshop} from "../../src/creature-models/rux.mjs?v=05fd9cb252b8&wp-media=2b6e5b4a1e44b992";
 import * as THREE from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=f4cb00ae973c4909';
 import { ballRest, closedBy, flipperAngle, inReach, LANES, PHYSICS, targetPosition } from './model.mjs?v=flippers-v7&wp-media=c1416816ff2b8338';
 
@@ -461,12 +462,10 @@ export function mountTable(host, onLoss, onRestore) {
   scene.add(rux);
   const hood = material(0x87929f);
   const leather = material(0x895334);
-  const ear = material(0xd58f77);
+
   const sculptedBlock = cabinetPanel(.94,.94,.11,.90,.045);
   sculptedBlock.translate(0,-.45,0);
-  const goggleGlass = new THREE.MeshStandardMaterial({
-    color:0x27b4ad,emissive:0x137579,emissiveIntensity:.5,metalness:.35,roughness:.19,
-  });
+
   for (const sign of [-1,1]) {
     solid(rux,sculptedBlock,slate,sign*.41,.33,0,.65,.62,.61);
     solid(rux,sculptedBlock,bronze,sign*.41,.13,.21,.62,.26,.92);
@@ -485,22 +484,8 @@ export function mountTable(host, onLoss, onRestore) {
   const head = new THREE.Group();
   head.position.y = 1.87;
   rux.add(head);
-  solid(head,sculptedBlock,hood,0,.49,0,1.62,1.09,1.04);
-  solid(head,sculptedBlock,slate,0,.12,.62,1.35,.50,.63);
-  solid(head,sculptedBlock,hood,0,.17,.92,1.26,.40,.24);
-  for (const sign of [-1,1]) {
-    solid(head,box,hood,sign*.59,1.18,0,.43,.55,.38);
-    solid(head,box,ear,sign*.59,1.20,.204,.26,.33,.04);
-    solid(head,box,dark,sign*.40,.17,1.057,.17,.18,.034);
-    solid(head,box,dark,sign*.43,.53,.534,.34,.35,.052);
-    solid(head,box,ceramic,sign*.43,.514,.565,.23,.24,.049);
-    solid(head,box,dark,sign*.38,.51,.594,.14,.18,.041);
-    solid(head,box,bronze,sign*.43,.92,.45,.52,.37,.25);
-    solid(head,box,brass,sign*.43,.92,.588,.44,.31,.065);
-    solid(head,box,goggleGlass,sign*.43,.92,.63,.34,.22,.064);
-  }
-  const horn = gear(head, brass,.38,.19,0,.44,.97);
-  horn.rotation.x = Math.PI*.5;
+  const kit = workshop(THREE,box);
+  const {horn} = kit.head(head,0,.44,0,1.60,{spin:true,hide:0x87929f,glass:0x27b4ad});
   const armPivots = [];
   let rightSleeve;
   for (const sign of [-1,1]) {
@@ -797,7 +782,7 @@ export function mountTable(host, onLoss, onRestore) {
     if (keepBall) mascotMaterials.get(rails.C.armLight.material).emissiveIntensity = rails.C.armLight.material.emissiveIntensity;
     head.rotation.x = reduced ? 0 : -strikeKick*.19 + contactKick*.12;
     head.rotation.y = reduced ? 0 : (contactLane === 'L' ? -.19 : contactLane === 'R' ? .19 : 0)*contactKick;
-    horn.rotation.y = state.won && !reduced ? time*.004 : 0;
+    horn.rotation.z = state.won && !reduced ? time*.004 : 0;
     const elapsed = lastCall ? time-lastCall : 0;
     if (elapsed>0 && elapsed<250) {
       samples.push(elapsed);
@@ -821,6 +806,7 @@ export function mountTable(host, onLoss, onRestore) {
       if (node.isInstancedMesh) node.dispose();
     });
     for (const geometry of geometries) geometry.dispose();
+    for (const item of mascotMaterials.keys()) materials.add(item);
     for (const item of mascotMaterials.values()) materials.add(item);
     for (const item of materials) item.dispose();
     for (const item of [groundGlow,brass,metal,workFloor,stationShell]) {

@@ -1,3 +1,5 @@
+import {band as effectBand} from '../../src/effects/world.mjs?v=8047d08c859e&wp-media=becd3d29df92c3cc';
+import { foxHead } from '../../src/creature-models/fia.mjs?v=07371b136e42&wp-media=5d8bab186779c104';
 // Repository-pinned Three.js r180; visuals never decide simulation outcomes.
 import * as THREE from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=f4cb00ae973c4909';
 import { bridgeOpen, segmentFor, landmarksFor } from './simulation.mjs?v=34&wp-media=b6ce2d44cd777ff5';
@@ -282,17 +284,14 @@ export function createRenderer(container, onContextLost = () => {}) {
   const torso=new THREE.Group();torso.rotation.y=1.95;fia.add(torso);
   box(torso,.9,1.0,.56,0,1.33,0,0xd87427);box(torso,.56,.7,.08,0,1.31,.33,0xffe5ae);box(torso,.3,.08,.62,0,.93,0,0x9b4f20);
   const neck=new THREE.Group();neck.position.y=1.95;fia.add(neck);const head=new THREE.Group();neck.add(head);head.rotation.y=1.95;head.scale.set(1.16,1.07,1.10);head.position.y=-2.11;
-  box(head,1.15,.93,.8,0,2.15,0,0xe98224); box(head,.78,.28,.34,0,1.98,.5,0xffe7ba);
-  // Stepped forelock echoes Fia's approved cuboid silhouette without changing her face.
-  box(head,.32,.19,.35,0,2.72,.13,0xf18c29);box(head,.22,.16,.25,-.20,2.66,.20,0xdc711c);box(head,.18,.22,.22,.15,2.78,.04,0xf79e31);
-  box(head,.16,.20,.11,-.53,1.98,.38,0xffd9a1);box(head,.16,.20,.11,.53,1.98,.38,0xffd9a1);
-  box(head,.34,.08,.06,-.32,2.51,.44,0x974820);box(head,.34,.08,.06,.32,2.51,.44,0x974820);
-  box(head,.2,.13,.15,0,2.08,.7,0x38291f);
-  const arms=[],elbows=[],ears=[];
+  // The shared head includes the dark ear tips and lightning emblem.
+  for(const [color,x,y,z,w,h,d,roll=0] of foxHead()){
+    box(head,w*1.11,h*1.12,d,x*1.11,2.15+y*1.12,z,color).rotation.z=roll;
+  }
+  const arms=[],elbows=[];
   for(const x of [-.32,.32]){
-    box(head,.39,.45,.05,x,2.3,.42,0x9a4a21);box(head,.32,.39,.08,x,2.3,.47,0xfff7e4); box(head,.17,.28,.06,x,2.3,.53,0x267fa9);box(head,.06,.08,.03,x-.025,2.36,.57,0xffffff);
-    const ear=new THREE.Group();ear.position.set(x*1.45,2.55,-.05);ear.rotation.z=x<0?.55:-.55;head.add(ear);ears.push(ear);
-    box(ear,.48,.46,.36,0,.23,0,0xe77c22);box(ear,.48,.13,.37,0,.52,0,0x6e3926);box(ear,.30,.28,.08,0,.23,.20,0xffddbb);
+    box(torso,.089,.63,.057,x,1.294,.285,0x156497);
+    box(torso,.095,.103,.069,x,1.131,.298,0xffcd43);
     // Limbs are mounted in torso-local space, so the shoulder, upper arm,
     // elbow and glove remain connected while the torso turns and animates.
     const arm=new THREE.Group();arm.position.set(x*1.75,1.65,0);torso.add(arm);
@@ -302,10 +301,6 @@ export function createRenderer(container, onContextLost = () => {}) {
     box(elbow,.42,.30,.39,0,-.37,.02,0x4c3527);box(elbow,.43,.07,.40,0,-.26,.02,0xffd15d);
     box(elbow,.13,.12,.10,-.09,-.40,.23,0xffdfac);box(elbow,.13,.12,.10,.09,-.40,.23,0xffdfac);arms.push(arm);
   }
-  const boltShape=new THREE.Shape();boltShape.moveTo(.02,2.70);boltShape.lineTo(-.13,2.46);boltShape.lineTo(-.02,2.46);boltShape.lineTo(-.09,2.30);boltShape.lineTo(.15,2.53);boltShape.lineTo(.04,2.53);boltShape.closePath();
-  const boltGeometry=new THREE.ExtrudeGeometry(boltShape,{depth:.045,bevelEnabled:false}),boltMaterial=new THREE.MeshStandardMaterial({color:0xffdc4f,roughness:.65});
-  geometries.add(boltGeometry);materials.add(boltMaterial);const bolt=new THREE.Mesh(boltGeometry,boltMaterial);bolt.position.z=.43;head.add(bolt);
-  box(head,.22,.045,.04,.28,1.90,.64,0x513225);box(head,.06,.08,.04,.40,1.94,.64,0x513225);
   box(fia,1.02,.19,.7,0,1.72,0,0x1689bd); box(fia,.28,.22,.1,.29,1.72,.42,0xffd554);
   // Spark Paw's gold star and cyan centre are a real 3D scarf pin, facing
   // the fixed camera; keep the geometry owned by this scene for disposal.
@@ -370,6 +365,9 @@ export function createRenderer(container, onContextLost = () => {}) {
     const knee=new THREE.Group();knee.position.y=-.34;pivot.add(knee);
     box(knee,.34,.30,.36,0,-.13,0,0xdc7726);shoeBodies.push(box(knee,.49,.29,.61,0,-.36,.14,0x116bca));
     box(knee,.41,.07,.13,0,-.22,.17,0xffca43);box(knee,.14,.13,.14,-.09,-.36,.47,0xffe5ba);box(knee,.14,.13,.14,.09,-.36,.47,0xffe5ba);
+    box(knee,.505,.069,.625,0,-.477,.14,0x203151);
+    box(knee,.51,.052,.271,0,-.347,.123,0x7ff5f6).rotation.x=-.36;
+    box(knee,.39,.074,.391,0,-.181,0,0xffefc3);
     knees.push(knee);legs.push(pivot);}
   // Shoe colors echo the authored equipment art without affecting movement.
   const shoeColors={balanced:0x116bca,steady:0x0b8f7a,swift:0xea7020};let renderedShoe=null;
@@ -380,7 +378,7 @@ export function createRenderer(container, onContextLost = () => {}) {
     const bit=box(contact,size,.1,size,x,.13,z,0xffe884);bit.material.transparent=true;bit.material.depthWrite=false;contactBits.push(bit);
   }
   // One bounded pulse marks the actual twelve-step speed streak; it owns no gameplay state.
-  const streakPulseGeometry=new THREE.RingGeometry(.42,.55,20);
+  const streakPulseGeometry=effectBand(THREE,.42,.55,20);
   const streakPulseMaterial=new THREE.MeshBasicMaterial({color:0x9beef4,transparent:true,opacity:.7,depthWrite:false,side:THREE.DoubleSide});
   geometries.add(streakPulseGeometry);materials.add(streakPulseMaterial);
   const streakPulse=new THREE.Mesh(streakPulseGeometry,streakPulseMaterial);streakPulse.rotation.x=-Math.PI/2;streakPulse.visible=false;scene.add(streakPulse);
@@ -405,7 +403,7 @@ export function createRenderer(container, onContextLost = () => {}) {
       const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.Float32BufferAttribute(norm,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness,metalness});geometries.add(geo);materials.add(mat);const mesh=new THREE.Mesh(geo,mat);mesh.castShadow=cast;mesh.receiveShadow=receive;group.add(mesh);
     }
   }
-  for(const group of [torso,head,...ears,...elbows])batchJoint(group);for(const knee of knees)batchJoint(knee,shoeBodies);
+  for(const group of [torso,head,...elbows])batchJoint(group);for(const knee of knees)batchJoint(knee,shoeBodies);
   let stageId=null, markerMeshes=[], landmarkMeshes=[], visualLane=0;
   function configure(stage) {
     if(stageId===stage.id)return; stageId=stage.id;

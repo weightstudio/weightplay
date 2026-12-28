@@ -16,7 +16,7 @@ export function createLeoDesign() {
     boxes.push({bone,color,x,y,z,w,h,d,rx,ry,rz});
   }
   const gold = 0xffb529, honey = 0xf2921c, cream = 0xffe5a2;
-  const ink = 0x391e23, red = 0xc32732, trim = 0xffca45;
+  const red = 0xc32732, trim = 0xffca45;
   block(0,honey,0,.69,0,.80,.22,.55);
   block(10,gold,0,1.03,0,.85,.74,.56);
   block(10,cream,0,1.00,.28,.48,.49,.12);
@@ -25,59 +25,6 @@ export function createLeoDesign() {
   block(10,trim,0,1.28,.43,.27,.27,.075,0,0,.16);
   block(10,0x804121,0,1.26,.475,.112,.09,.02);
   for(const x of [-.072,0,.072]) block(10,0x804121,x,1.33-Math.abs(x)*.22,.475,.049,.053,.02);
-
-  // Staggered rows make a solid skull from above and behind. The front
-  // pieces frame an open face; the highlights sit on individual outer locks.
-  const rows = [
-    [1.37,[-.56,-.22,.17,.53]], [1.68,[-.76,-.42,-.06,.31,.69]],
-    [2.02,[-.83,-.48,-.13,.23,.58,.85]], [2.31,[-.69,-.32,.04,.40,.71]],
-    [2.56,[-.48,-.11,.26,.53]], [2.74,[-.24,.12]]
-  ];
-  const amber = [0xd74b0e,0xfc7610,0xef5810,0xff9418,0xfab127];
-  for(const [row,[y,columns]] of rows.entries()) {
-    for(const [i,x] of columns.entries()) {
-      const k=i+row*2, side=Math.abs(x)>.51, top=row>=4;
-      const size=.32+.058*((k+1)%3);
-      block(1,amber[k%5],x,y+(k%2)*.045,-.42+(i%3)*.052,size,size*.99,size*1.12,0,(k%3-1)*.13,(k%3-1)*.085);
-      if(side||top) block(1,amber[(k+2)%5],x*.98,y+.025,.01+(k%2)*.055,size*.92,size,size*1.02,.02,0,(i%3-1)*.08);
-      if((side||top)&&k%3===0) block(1,0xffce38,x*.99,y+.10,.03,size*.59,size*.69,size*.85,0,.07,.07);
-    }
-  }
-  // Small detached ember cubes punctuate the crown without hiding the ears.
-  for(const [x,y,z,s] of [[-.93,2.36,-.10,.15],[-.57,2.84,-.19,.12],[.35,2.96,-.27,.15],[.92,2.56,-.09,.13],[.96,1.85,-.37,.11]]) {
-    block(1,0xffaa1c,x,y,z,s,s,s,.14,.22,.16);
-  }
-  // Forward swept locks break the straight hairline and cast a brow shadow.
-  for(const [x,y,z,s,c,tilt] of [
-    [-.57,2.33,.22,.32,0xf56d0b,-.17],[-.35,2.48,.20,.34,0xffa20b,.12],
-    [-.075,2.43,.25,.28,0xf57809,-.15],[.22,2.49,.22,.32,0xff8f0a,.09],
-    [.64,2.12,.23,.30,0xf88610,-.11],[-.66,1.84,.20,.27,0xf99312,.18]
-  ]) block(1,c,x,y,z,s,s,s,.06,.08,tilt);
-  // Select crown tips have a warm core on both exposed faces.
-  for(const [x,y,z] of [[-.74,2.09,.29],[.47,2.64,.16],[.83,2.24,-.25],[-.34,2.70,-.52]]) {
-    block(1,0xffaf12,x,y,z,.14,.14,.13,.04,.10,.09);
-    block(1,0xffe572,x-.014,y+.013,z+.052,.079,.078,.05,.04,.10,.09);
-  }
-  block(1,gold,0,1.92,.12,1.02,.91,.69);
-  block(1,0xffca46,0,1.98,.415,.86,.59,.14);
-  for(const s of [-1,1]){
-    block(1,0xffce59,s*.54,2.26,.21,.30,.34,.25,0,0,-s*.09);
-    block(1,0x8a4022,s*.54,2.26,.35,.15,.17,.055);
-    block(1,ink,s*.237,2.02,.493,.31,.37,.065,0,0,s*.045);
-    block(1,0xfff3cf,s*.235,2.01,.526,.263,.308,.038);
-    block(1,0xad511e,s*.212,2.005,.551,.152,.235,.036);
-    block(1,ink,s*.208,2.025,.572,.096,.164,.025);
-    block(1,0xfffcdf,s*.208-.023,2.078,.589,.052,.062,.018);
-    block(1,0x60301c,s*.235,2.225,.50,.34,.09,.095,0,0,s*.27);
-    block(1,0xffe5ae,s*.149,1.77,.522,.32,.255,.23,0,0,s*.056);
-    block(1,0x784024,s*.108,1.700,.649,.18,.026,.025,0,0,s*.13);
-    block(1,0x784024,s*.201,1.726,.642,.031,.063,.023,0,0,-s*.27);
-    block(1,0xf4ad48,s*.408,1.748,.39,.145,.14,.11,0,0,s*.22);
-  }
-  block(1,cream,0,1.625,.48,.48,.11,.24);
-  block(1,0x593021,0,1.873,.625,.226,.13,.091);
-  block(1,0x904f33,-.027,1.904,.675,.10,.025,.012);
-  block(1,0x784024,0,1.766,.647,.029,.12,.026);
 
   for(const [s,upper,elbow,hand,leg,foot] of [[-1,2,13,14,4,11],[1,3,8,9,5,12]]){
     block(upper,gold,s*.59,1.12,0,.31,.32,.35);
@@ -96,10 +43,56 @@ export function createLeoDesign() {
     block(6,trim,s*.42,.55,-.749,.65,.075,.18,.28,s*.16,s*.11);
   }
   block(6,0xd83634,0,1.0,-.625,.34,.72,.18,.28);
-  block(6,trim,0,.82,-.739,.17,.17,.04,.28,0,Math.PI/4);
+  block(6,trim,0,.82,-.786,.17,.17,.04,.28,0,Math.PI/4);
   for(let i=0;i<4;i++) block(7,gold,.42+i*.14,.66-i*.052,-.45-i*.12,.17,.16,.23,0,-.28);
   block(7,0xe96512,.95,.50,-.94,.28,.32,.32,0,.20,.24);
   block(7,0xffb524,1.01,.58,-1.00,.21,.24,.22,0,.12,.25);
+
+  // Three overlapping tiers taper towards the cape. Broad top planes stay
+  // distinct at the high gameplay camera, even when the hero faces away.
+  block(1,0xb33a11,0,1.96,-.26,1.44,1.02,.65);
+  block(1,0xd94a0d,0,2.36,-.29,1.24,.58,.68);
+  block(1,0xf4730c,-.08,2.61,-.13,.95,.38,.66,0,0,.055);
+  block(1,0xff9e19,.03,2.74,-.06,.53,.36,.61,-.09,-.06,.055);
+  block(1,0xf36b0d,.04,2.43,-.57,.54,.47,.32,-.14,0,.04);
+  block(1,0xce420b,.02,1.96,-.55,.44,.51,.29,.09,0,-.05);
+  for(const s of [-1,1]){
+   block(1,0xe85a0e,s*.62,2.38,-.23,.48,.53,.67,-.05,s*.09,-s*.13);
+   block(1,0xff8810,s*.48,2.57,-.09,.42,.41,.55,0,0,-s*.12);
+   block(1,0xea580b,s*.48,2.12,-.53,.41,.44,.31,.04,s*.12,s*.14);
+   block(1,0xd2460b,s*.79,2.05,-.16,.46,.51,.73,0,s*.08,-s*.08);
+   block(1,0xf87a0f,s*.72,1.98,.17,.39,.46,.41,.05,s*.10,-s*.16);
+   block(1,0xbf360d,s*.61,1.66,-.13,.46,.45,.69,.05,0,s*.16);
+   block(1,0xe5550b,s*.59,1.64,.18,.35,.34,.36,0,s*.08,s*.12);
+  }
+  // Pitch the entire face towards the player, including the smile and
+  // catchlights. The animated head pivot remains at the original neck.
+  const pitch=-.14, co=Math.cos(pitch), si=Math.sin(pitch);
+  function face(color,x,y,z,w,h,d,roll=0){
+   block(1,color,x,1.97+(y-1.97)*co-z*si,(y-1.97)*si+z*co,w,h,d,pitch,0,roll);
+  }
+  face(0xffb323,0,1.94,.12,1.09,.94,.75);
+  face(0xffc23b,0,1.98,.471,.97,.67,.087);
+  for(const s of [-1,1]){
+   face(0xffda70,s*.59,2.405,.27,.34,.38,.29,-s*.08);
+   face(0x833519,s*.59,2.405,.426,.18,.21,.058,-s*.08);
+   face(0xff9519,s*.55,2.315,.458,.11,.105,.06);
+   face(0x321a1b,s*.235,2.00,.527,.144,.205,.057);
+   face(0xfff8dc,s*.235-.025,2.045,.561,.052,.06,.016);
+   face(0x542419,s*.252,2.15,.545,.306,.092,.098,s*.32);
+  }
+  face(0xfa7809,-.125,2.396,.413,.48,.236,.29,.085);
+  face(0xff9811,.185,2.515,.304,.34,.224,.31,-.09);
+  face(0xffedbb,0,1.756,.53,.765,.322,.269);
+  face(0x5b281e,0,1.899,.679,.25,.13,.117);
+  face(0x71321e,0,1.841,.681,.148,.062,.087);
+  face(0x482021,.092,1.717,.671,.192,.033,.029,.15);
+  face(0x482021,.201,1.758,.67,.099,.036,.03,.79);
+  // Leather baldric and gold cape chevron.
+  block(10,0x71351f,-.07,1.002,.354,.134,.91,.066,0,0,.87);
+  block(10,0xffc344,.228,.759,.399,.19,.17,.044,0,0,.75);
+  block(10,0x733316,.228,.759,.426,.098,.081,.021,0,0,.75);
+  for(const s of [-1,1])block(6,0xffbf39,s*.186,.94,-.724,.339,.071,.057,.28,0,s*.52);
   return {bones,boxes};
 }
 

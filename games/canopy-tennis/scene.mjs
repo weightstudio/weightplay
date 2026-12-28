@@ -1,3 +1,5 @@
+import {foxHead} from '../../src/creature-models/fia.mjs?v=07371b136e42&wp-media=5d8bab186779c104';
+import {raiderFace} from '../../src/creature-models/raiders.mjs?v=b85a21954abc&wp-media=b8017b9486190a58';
 import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=f4cb00ae973c4909';
 
 const {sin,cos,PI,abs,min,max,hypot} = Math;
@@ -397,29 +399,31 @@ function athlete(scene,geo,mat,fox,shadow) {
     for(const s of [-1,1]) b(ice,s*.3,.27,0,.06,.46,.49,0,0,-s*.14);
     b(gold,0,.57,.32,.17,.17,.07,0,0,.78);
     b(ice,0,.25,.25,.18,.17,.04);
+    b(scarf,0,.491,-.311,.226,.201,.102,0,0,.38);
+    b(ice,0,.23,-.249,.279,.222,.038);
+    b(shirt,0,.23,-.274,.069,.164,.021,0,0,-.09);
   });
   const head=piece(body,b=>{
-    b(fur,0,.06,0,1.04,.86,.86);
-    b(ice,0,-.238,.38,1.045,.25,.2);
-    for(const s of [-1,1]){
-      b(fur,s*.5,.39,0,.31,.48,.32,0,0,-s*.14);
-      b(tip,s*.538,.62,0,.22,fox?.24:.12,.32);
-      b(ice,s*.48,.484,.17,.16,.205,.044);
-      b(fur,s*.53,-.06,.135,.2,.25,.5);
-      b(ice,s*.522,-.123,.33,.19,.165,.33);
-      if(!fox) b(tip,s*.29,.016,.427,.49,.265,.088,0,0,-s*.16);
-      b(ink,s*.246,0,.474,.146,.175,.055);
-      b(0xffffff,s*.232,.048,.505,.06,.063,.032);
-      b(tip,s*.244,.127,.477,.23,.065,.065,0,0,s*.25);
+    const parts=fox?foxHead():raiderFace('raccoon',fur,{light:ice,iris:0x149db7,stern:true});
+    for(const [color,x,y,z,w,h,d,roll=0] of parts)
+      b(color,x,y+.06,z,w,h,d,0,0,roll);
+    for(const sign of [-1,1]){
+      if(!fox){
+        b(fur,sign*.421,.469,0,.276,.326,.301,0,0,-sign*.22);
+        b(tip,sign*.439,.486,.152,.166,.167,.055,0,0,-sign*.22);
+        b(tip,sign*.395,.121,.362,.19,.226,.082,0,0,-sign*.24);
+        b(ice,sign*.304,.271,.368,.24,.059,.042,0,0,sign*.19);
+      }
+      // The near player faces away during rallies. Keep the ear markings
+      // and the scarf knot visible from behind the baseline.
+      b(fox?0xea520c:tip,sign*.392,.407,-.194,.179,.174,.103,0,0,-sign*.22);
     }
-    b(ice,0,-.18,.49,.415,.24,.25);
-    b(ink,0,-.108,.62,.157,.113,.083);
-    b(tip,0,-.23,.623,.135,.044,.022);
-    if(fox) {
-      b(gold,-.027,.35,.445,.115,.22,.055,0,0,-.46);
-      b(gold,.034,.23,.45,.099,.19,.052,0,0,-.41);
-      b(0xff9b30,.046,.51,.09,.22,.13,.44,.12);
-    } else b(ice,0,.26,.425,.102,.4,.06);
+    if(fox){
+      b(0xf75f10,0,.135,-.425,.918,.155,.042);
+      b(0xffb531,-.045,.162,-.458,.096,.195,.03,0,0,-.49);
+      b(gold,.019,.078,-.459,.131,.061,.033);
+      b(gold,.046,.01,-.46,.066,.119,.033,0,0,-.46);
+    }
   });
   head.position.y=1.035;
   const tail=piece(body,b=>{
@@ -444,6 +448,8 @@ function athlete(scene,geo,mat,fox,shadow) {
       b(ice,0,.129,.055,.312,.201,.449);
       b(shirt,0,.059,.054,.32,.079,.46);
       b(ice,0,.029,.054,.325,.051,.469);
+      b(scarf,0,.143,-.162,.261,.082,.054);
+      for(const z of [.088,.168])b(shirt,0,.239,z,.18,.024,.029);
     })
   }));
   const arms=[-1,1].map(sign=>({
@@ -459,6 +465,7 @@ function athlete(scene,geo,mat,fox,shadow) {
     }),
     paw:piece(root,b=>{
       b(fox?0xec7214:tip,0,0,0,.256,.257,.251);
+      for(const x of [-.076,.076])b(fox?gold:ice,x,.029,-.122,.104,.154,.067);
       b(fox?0xffc920:ice,.075,.07,.08,.153,.177,.135);
     })
   }));

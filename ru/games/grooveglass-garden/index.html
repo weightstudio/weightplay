@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=0f921c4903a75e1c`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=feece65b7355fef3`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -216,7 +216,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <meta name="twitter:image" content="https://weightplay.com/games/grooveglass-garden/assets/cover.webp?wp-media=bd21c64307b31a3d">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Ритм оранжереи","url":"https://weightplay.com/ru/games/grooveglass-garden/","image":"https://weightplay.com/games/grooveglass-garden/assets/cover.webp?wp-media=bd21c64307b31a3d","description":"Ловите пыльцу в такт и передавайте резонанс между клумбами. Вырастите нужные цветы до конца мелодии.","inLanguage":"ru","genre":["Игра на реакцию","Ритмичная игра про сад"],"gamePlatform":"Web browser","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"WeightStudio","url":"https://weightplay.com"},"audience":{"@type":"PeopleAudience","audienceType":"General players"},"operatingSystem":"Web"},{"@type":"FAQPage","inLanguage":"ru","mainEntity":[{"@type":"Question","name":"Управление","acceptedAnswer":{"@type":"Answer","text":"Коснитесь клумбы или нажмите 1–3. На долю выбирайте одну клумбу. Пробел посылает резонанс от последней клумбы."}},{"@type":"Question","name":"Итог","acceptedAnswer":{"@type":"Answer","text":"Точное попадание даёт два цветка. После уровня 5 барабан защищает клумбу и питает соседнюю."}},{"@type":"Question","name":"Мастерская","acceptedAnswer":{"@type":"Answer","text":"Первый резонанс достигает ещё одной клумбы. Постоянно. Меняет только цвет барабана."}}]}]}</script>
 <!-- garden-meta:end -->
-  <link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-88aea3692c0b&wp-media=6d9e5d0945123bd6" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-screen-frame.css?v=985d2022b905&wp-media=d12dea68699036b5" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-page-info.css?wp-media=2f8bc5fe09056fe6" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-ui-theme.css?wp-media=fcf833e9b1c24851" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/interface9-shared-screens.css?wp-media=911b8d90babeac8a" data-wp-entry-required="">
@@ -229,13 +229,14 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <script src="/src/weightplay-audio.js?wp-media=2c3ac7b4c1ffe404" data-wp-entry-required></script>
   <script src="/src/game-official-name.js?v=20261111-search20&wp-media=3ef36a4903118daa"></script>
   <script src="/src/i18n.js?wp-media=7643626692cfe833" data-wp-entry-required></script>
-  <script src="/src/site-config.js?wp-media=879711e8a71754be" data-wp-entry-required></script>
+  <script src="/src/site-config.js?wp-media=b9a04a45613fd453" data-wp-entry-required></script>
   <script src="/src/wallet.js?wp-media=12395c7791872b91" data-wp-entry-required></script>
-  <script src="/src/weightplay-castle.js?wp-media=fe80ef22196e3f7f" data-wp-entry-required></script>
-  <script src="/src/analytics.js?wp-media=ddb63ab4eac72695"></script>
+  <script src="/src/weightplay-castle.js?wp-media=419da1c29c255a8b" data-wp-entry-required></script>
+  <script src="/src/analytics.js?wp-media=045982e0bf330bf3"></script>
   <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=27eecb53e3c92a3d"></script>
+<script defer src="/src/effects/play.js?v=c3e479fbdaa7&wp-media=3424ed885cf71a7d" data-family="race" data-kids="0"></script><meta name="weightplay-game-version" content="v5">
 </head>
-<body class="wp-frame-main-active" data-screen="main" data-game-id="grooveglass-garden" data-wp-game-id="grooveglass-garden" data-wp-game-version="v3" data-wp-interface-version="11" data-game-audience="general"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Ритм оранжереи" data-state="loading" data-error-title="Не удалось загрузить игру" data-error-message="Не удалось загрузить некоторые ресурсы. Повторите попытку или вернитесь в лобби." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Загрузка Ритм оранжереи…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Загрузка Ритм оранжереи…" aria-valuetext="Загрузка Ритм оранжереи…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Повторить</button><a class="wp-game-entry-loader-button" href="/ru/">В лобби</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>Не удалось загрузить некоторые ресурсы. Повторите попытку или вернитесь в лобби. <a href="/ru/">В лобби</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=879711e8a71754be" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+<body class="wp-frame-main-active" data-screen="main" data-game-id="grooveglass-garden" data-wp-game-id="grooveglass-garden" data-wp-game-version="v5" data-wp-interface-version="11" data-game-audience="general"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Ритм оранжереи" data-state="loading" data-error-title="Не удалось загрузить игру" data-error-message="Не удалось загрузить некоторые ресурсы. Повторите попытку или вернитесь в лобби." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Загрузка Ритм оранжереи…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Загрузка Ритм оранжереи…" aria-valuetext="Загрузка Ритм оранжереи…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Повторить</button><a class="wp-game-entry-loader-button" href="/ru/">В лобби</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>Не удалось загрузить некоторые ресурсы. Повторите попытку или вернитесь в лобби. <a href="/ru/">В лобби</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=b9a04a45613fd453" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
   <div id="frame" data-wp-entry-root="" data-wp-frame-root data-wp-stage-tools data-wp-frame="2">
     <div id="mainGroup">
       <section id="mainScreen" data-wp-frame-scene="main">
@@ -319,10 +320,10 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   </dialog>
   <script src="/src/edge-guard.js?wp-media=e0d626d81f6288a4" data-wp-entry-required></script>
   <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
-  <script src="/src/game-play-ui.js?wp-media=f5f773e2e7f9cda4" data-wp-entry-required=""></script>
+  <script src="/src/game-play-ui.js?v=16d6c50ebfb2&wp-media=db4ad8af1ca17d09" data-wp-entry-required=""></script>
   <script src="/src/battle-canvas-standard.js?wp-media=1c26d15110084f05" data-wp-entry-required=""></script>
-  <script src="/src/game-screen-frame.js?v=entry-initial-cee3509b2632-search20-geo-access-retained&wp-media=879711e8a71754be" data-wp-entry-required=""></script>
+  <script src="/src/game-screen-frame.js?v=entry-initial-cee3509b2632-search20-geo-access-retained&wp-media=b9a04a45613fd453" data-wp-entry-required=""></script>
   <script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>
-  <script type="module" src="/games/grooveglass-garden/app.mjs?v=15a0561b9149&amp;wp-build=078eb2379953a1d4&wp-media=584ea8993b968902" data-wp-entry-required=""></script>
+  <script type="module" src="/games/grooveglass-garden/app.mjs?v=5185cfefc20b&amp;wp-build=0404ff494227eb26&wp-media=3c4809714e095510" data-wp-entry-required=""></script>
 </body>
 </html>

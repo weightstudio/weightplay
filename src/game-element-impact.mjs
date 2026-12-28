@@ -1,4 +1,4 @@
-import { createEnemyImpactLayer } from './game-enemy-impact-3d.mjs?v=world-hit-1&wp-media=36b8c4c89ca72193';
+import { createEnemyImpactLayer } from './game-enemy-impact-3d.mjs?v=1ca37d4b2e7c&wp-media=ff69eb8b3a4cc9da';
 
 const atlasUrls = new Map([
   ["fire", new URL("./effects/fire-impact-v1.webp?wp-media=2a083ad5bcafe414", import.meta.url).href],
@@ -66,8 +66,13 @@ export function createElementImpactQueue(limit = 10) {
   const effects = [];
   return {
     add(effect) {
-      if (effects.length >= limit) effects.shift();
+      if (effects.length >= limit) {
+        const i = effects.findIndex(hit => !hit.strong);
+        if (i < 0 && !effect.strong) return false;
+        effects.splice(Math.max(0,i),1);
+      }
       effects.push({ ...effect, elapsed: 0 });
+      return true;
     },
     advance(delta, reducedMotion = false) {
       for (let index = effects.length - 1; index >= 0; index--) {
@@ -89,12 +94,11 @@ export { createEnemyImpactLayer as createThreeElementImpactLayer };
 export function createSceneElementImpacts(three, scene, elements, limit = 8) {
   const layers = new Map(elements.map(element =>
     [element, createEnemyImpactLayer(three, scene, element, limit)]));
-  const queue = createElementImpactQueue(limit);
+  const queue = createElementImpactQueue(globalThis.WeightPlayFX?.limited() ? Math.min(5,limit) : limit);
   return {
     add(element, contact) {
       if (!layers.get(element)?.ready) return false;
-      queue.add({ ...contact, element });
-      return true;
+      return queue.add({ ...contact, element });
     },
     render(camera, dt, reducedMotion) {
       for (const layer of layers.values()) layer.begin();
@@ -135,14 +139,18 @@ export function playElementImpactOnCanvas(canvas, atlas, {
   reducedMotion = false, isPaused = () => false,
 } = {}) {
   const ctx = canvas.getContext("2d");
-  let previous = performance.now(), elapsed = 0;
+  let previous = performance.now(), elapsed = 0, lastFrame = -1;
   function render(now) {
     if (!isPaused()) elapsed += Math.max(0, (now - previous) / 1000);
     previous = now;
-    if (!canvas.isConnected || !elementImpactFrame(elapsed, { strong, reducedMotion })) {
+    const frame = elementImpactFrame(elapsed, { strong, reducedMotion });
+    if (!canvas.isConnected || !frame) {
       canvas.remove();
       return;
     }
+    const key = reducedMotion ? Math.floor(elapsed * 30) : frame.sx + frame.sy * COLUMNS;
+    if (key === lastFrame) { requestAnimationFrame(render); return; }
+    lastFrame = key;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     drawElementImpact(ctx, atlas, {
       x: canvas.width / 2, y: canvas.height / 2, radius, elapsed, strong, directionX, reducedMotion,

@@ -1,0 +1,25 @@
+/* Shared optical layers. Games own the hit box, palette, marks and motion. */
+:root {
+  --wp-token-glint: radial-gradient(ellipse 25% 11% at 34% 19%, #fff9, transparent);
+  --wp-token-edge: conic-gradient(from 35deg, #fff4, #260f214d 33%, #fffa 46%, #411e3447 61%, #fff9 80%, #fff4);
+  --wp-token-groove: radial-gradient(closest-side, transparent 60%, #1d071842 63% 68%, #fff8 70%, transparent 76%);
+  --wp-token-knurl: repeating-conic-gradient(#fff5 0deg 7deg, transparent 9deg 30deg);
+  --wp-token-depth: inset 0 1px 1px #fff9, inset 0 -2px 2px #1706224d, 0 3px 4px #0008;
+  --wp-token-obsidian: var(--wp-token-glint),
+    radial-gradient(closest-side at 46% 47%, transparent 77%, #6aa7ba55 89%, #07101b 99%),
+    radial-gradient(circle at 34% 23%, #496076, #172338 39%, #050b14 72%);
+  --wp-token-ivory: var(--wp-token-glint),
+    radial-gradient(closest-side at 46% 47%, transparent 77%, #fff8dc 89%, #b49e79 99%),
+    radial-gradient(circle at 34% 23%, white, #fff6db 45%, #dccaa4 78%);
+  --wp-token-jade: var(--wp-token-glint),
+    linear-gradient(135deg, transparent 34%, #ffffff38 36%, transparent 54%),
+    linear-gradient(150deg, #83ffdb, #23d6b0 45%, #049b97 80%) center / 76% 76% no-repeat,
+    conic-gradient(from 45deg, #12a8a2 25%, #036e7a 0 50%, #56e6c0 0 75%, #c4fff1 0);
+}
+
+/* Recessed face with a machined outer rim on the jumping and falling discs. */
+:where(.checker-piece, .logic-connect-board .disc) {
+  --wp-token-die: var(--wp-token-glint), var(--wp-token-groove),
+    radial-gradient(closest-side, var(--wp-token-light), var(--wp-token-base) 72%, transparent 76%),
+    var(--wp-token-knurl), var(--wp-token-edge);
+}

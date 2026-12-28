@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=5d87ccd4fb3ee0b6`, '/src/diamond-special-progression.js?wp-media=6efe3ab60720abba', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=618a18677e7eefa7`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -249,7 +249,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <link rel="stylesheet" href="/src/game-page-info.css?v=i10-493baf5f681a&wp-media=2f8bc5fe09056fe6" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/stage-selector-standard.css?wp-media=feada70a1a9f2a59" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/battle-canvas-standard.css?wp-media=6bd8d284694a2c35" data-wp-entry-required="">
-<link rel="stylesheet" href="/src/game-screen-frame.css?v=i10-88aea3692c0b&wp-media=6d9e5d0945123bd6" data-wp-entry-required="">
+<link rel="stylesheet" href="/src/game-screen-frame.css?v=985d2022b905&wp-media=d12dea68699036b5" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/game-play-ui.css?v=i10-a9c0e10d90fb&wp-media=37547031fe461095" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/game-ui-theme.css?v=i10-7d95604542e9&wp-media=fcf833e9b1c24851" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/game-ui-icons.css?v=i10-f31eced2718c&wp-media=08578acea34db389" data-wp-entry-required="">
@@ -258,17 +258,18 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <link rel="stylesheet" href="/games/bridge-volley/style.css?v=i10-02ed10819230&amp;wp-build=094bc87f9a97e614&wp-media=08864607a6e06016" data-wp-entry-required="">
 <script src="/src/game-layout-config.js?wp-media=69c7d14719aeee9f" data-wp-entry-required=""></script>
 <script src="/src/weightplay-audio.js?wp-media=2c3ac7b4c1ffe404" data-wp-entry-required></script>
-<script src="/src/site-config.js?wp-media=879711e8a71754be" data-wp-entry-required></script>
+<script src="/src/site-config.js?wp-media=b9a04a45613fd453" data-wp-entry-required></script>
 <script src="/src/i18n.js?wp-media=7643626692cfe833"></script>
 <script src="/src/wallet.js?wp-media=12395c7791872b91"></script>
-<script src="/src/weightplay-castle.js?wp-media=fe80ef22196e3f7f" data-weightplay-castle-runtime></script>
-<script src="/src/analytics.js?wp-media=ddb63ab4eac72695"></script>
+<script src="/src/weightplay-castle.js?wp-media=419da1c29c255a8b" data-weightplay-castle-runtime></script>
+<script src="/src/analytics.js?wp-media=045982e0bf330bf3"></script>
 <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=27eecb53e3c92a3d"></script>
 <script defer src="/src/game-official-name.js?v=20260908-approved-game-names1-search20&wp-media=3ef36a4903118daa"></script>
-<meta name="weightplay-game-version" content="v4">
+<meta name="weightplay-game-version" content="v6">
 <meta name="weightplay-interface-version" content="10">
+<script defer src="/src/effects/play.js?v=c3e479fbdaa7&wp-media=3424ed885cf71a7d" data-family="action" data-kids="0"></script>
 </head>
-<body class="wp-frame-main-active" data-wp-game-version="v4" data-wp-interface-version="10" data-game-id="bridge-volley" data-wp-game-id="bridge-volley" data-wp-audience="general" data-screen="main" data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="橋頭齊射" data-state="loading" data-error-title="遊戲載入失敗" data-error-message="部分遊戲資源無法載入。請重試或返回大廳。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">正在載入橋頭齊射…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="正在載入橋頭齊射…" aria-valuetext="正在載入橋頭齊射…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">重試</button><a class="wp-game-entry-loader-button" href="/zh-tw/">返回大廳</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>部分遊戲資源無法載入。請重試或返回大廳。 <a href="/zh-tw/">返回大廳</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=879711e8a71754be" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+<body class="wp-frame-main-active" data-wp-game-version="v6" data-wp-interface-version="10" data-game-id="bridge-volley" data-wp-game-id="bridge-volley" data-wp-audience="general" data-screen="main" data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="橋頭齊射" data-state="loading" data-error-title="遊戲載入失敗" data-error-message="部分遊戲資源無法載入。請重試或返回大廳。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">正在載入橋頭齊射…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="正在載入橋頭齊射…" aria-valuetext="正在載入橋頭齊射…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">重試</button><a class="wp-game-entry-loader-button" href="/zh-tw/">返回大廳</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>部分遊戲資源無法載入。請重試或返回大廳。 <a href="/zh-tw/">返回大廳</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=b9a04a45613fd453" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
 <div id="gameFrame" data-wp-stage-tools data-wp-frame-root data-wp-entry-root="" data-wp-frame="2">
   <div id="mainGroup" class="wp-frame-main-flow">
     <section id="mainScreen" data-wp-frame-scene="main">
@@ -295,7 +296,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <details><summary>怎麼救出同伴？</summary><p>拖曳或按 ← → 移動小隊。瞄準籠鎖救出工程師，獲得貫穿光束；看到衝撞警示就換線。</p></details><details><summary>遊戲會儲存進度嗎？</summary><p>星數與配裝會保存在這個瀏覽器。</p></details><details><summary>需要花鑽石嗎？</summary><p>全關免費可通過。選購磁索能從較遠的位置招募。</p></details>
 <!-- bridge-volley-faq:end --></div>
       <!-- bridge-volley-related:start -->
-<section class="game-info-section game-info-related-section" data-wp-guide-related-interface="9"><h3>相關遊戲</h3><div class="game-info-related"><a class="game-info-related-card" data-game-id="orbit-menders" data-wp-related-id="orbit-menders" href="/zh-tw/games/orbit-menders/"><img src="/assets/orbit-menders-poster-block-v1.webp?wp-media=a9ee986ae43272e2" width="96" height="96" alt="" loading="lazy"><span data-runtime-localize="off">獅子塔防</span></a><a class="game-info-related-card" data-game-id="blade-orbit" data-wp-related-id="blade-orbit" href="/zh-tw/games/blade-orbit/"><img src="/games/blade-orbit/assets/poster.webp?wp-media=f7833646b0a46663" width="96" height="96" alt="" loading="lazy"><span data-runtime-localize="off">劍士生存</span></a></div></section>
+<section class="game-info-section game-info-related-section" data-wp-guide-related-interface="9"><h3>相關遊戲</h3><div class="game-info-related"><a class="game-info-related-card" data-game-id="orbit-menders" data-wp-related-id="orbit-menders" href="/zh-tw/games/orbit-menders/"><img src="/assets/orbit-menders-poster-block-v1.webp?wp-media=a9ee986ae43272e2" width="96" height="96" alt="" loading="lazy"><span data-runtime-localize="off">獅子塔防</span></a><a class="game-info-related-card" data-game-id="blade-orbit" data-wp-related-id="blade-orbit" href="/zh-tw/games/blade-orbit/"><img src="/games/blade-orbit/assets/poster.webp?wp-media=f97f1cba0ed124ca" width="96" height="96" alt="" loading="lazy"><span data-runtime-localize="off">劍士生存</span></a></div></section>
 <!-- bridge-volley-related:end -->
     <article class="game-info-section" data-wp-intro-faq><h3>常見問題</h3><dl><dt>這款遊戲要做什麼？</dt><dd>拖動小隊踏上增援板、射開籠鎖，避開鐵甲蟲的衝撞，奪下橋頭。</dd></dl></article><p data-wp-game-access="2.0" lang="zh-Hant" data-runtime-localize="off">可在瀏覽器免費遊玩，無需下載。WeightPlay 是 WeightStudio 的遊戲平台。</p></section>
   </div>
@@ -339,10 +340,10 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 </div>
 <script src="/src/edge-guard.js?wp-media=e0d626d81f6288a4" data-wp-entry-required></script>
 <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
-<script src="/src/game-play-ui.js?v=i10-acaa4652983e&wp-media=f5f773e2e7f9cda4" data-wp-entry-required=""></script>
+<script src="/src/game-play-ui.js?v=16d6c50ebfb2&wp-media=db4ad8af1ca17d09" data-wp-entry-required=""></script>
 <script src="/src/battle-canvas-standard.js?wp-media=1c26d15110084f05" data-wp-entry-required=""></script>
-<script src="/src/game-screen-frame.js?v=i10-cee3509b2632-search20-geo-access-retained&wp-media=879711e8a71754be" data-wp-entry-required=""></script>
+<script src="/src/game-screen-frame.js?v=i10-cee3509b2632-search20-geo-access-retained&wp-media=b9a04a45613fd453" data-wp-entry-required=""></script>
 <script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>
-<script type="module" src="/games/bridge-volley/game.mjs?v=i10-cd84281ac071&amp;wp-build=22abd37fb260809e&wp-media=2cb6534eedf36656" data-wp-entry-required=""></script>
+<script type="module" src="/games/bridge-volley/game.mjs?v=i10-c38fece24ab5&amp;wp-build=ed0d85649b21819e&wp-media=e45a7f4fe317bbad" data-wp-entry-required=""></script>
 </body>
 </html>

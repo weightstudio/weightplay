@@ -1,0 +1,16 @@
+/* Relief for board pieces. The centre stays clear for numbers and switch previews. */
+:root {
+  --wp-facet-gloss:
+    linear-gradient(145deg, #fff7 0 8%, transparent 9% 79%, #101b361f 80%),
+    linear-gradient(#fff3, transparent 29% 78%, #08162b26);
+  --wp-facet-frame:
+    linear-gradient(135deg, #ffffffe0, #ffffff26 35%, #02132930 80%, #ffffffe0) center top 8% / 78% 2% no-repeat,
+    linear-gradient(90deg, #07162d33, #ffffff59) center bottom 9% / 78% 2% no-repeat;
+  --wp-facet-cut:
+    conic-gradient(from 45deg, #28436930 0 25%, #0015374d 25% 50%, #ffffff2b 50% 75%, #ffffff63 75%);
+  --wp-facet-edge:
+    inset 0 2px 1px #fff7, inset 0 -4px 1px #07162e66,
+    inset 2px 0 #ffffff30, inset -2px 0 #00163133, 0 2px 3px #010d2080;
+  --wp-facet-band:
+    linear-gradient(90deg, transparent 9%, #ffffff57 11%, transparent 16% 82%, #3512212b 88%, transparent 92%);
+}

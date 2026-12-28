@@ -2,7 +2,7 @@ import {resolveLocale,translate,guideExtras} from './i18n.mjs?v=34&wp-media=bab8
 import {STAGES} from './stage-config.mjs?wp-media=43ff54a8a9ebd500';
 import {createRace,advance,step,segmentFor,useFeather,useOptionalDash,bridgeOpen,rhythmRange,starTimeLimit,FORK_CHOICE_GRACE_SECONDS,activeLandmark,SHOES} from './simulation.mjs?v=34&wp-media=b6ce2d44cd777ff5';
 import {createStore,highestUnlocked} from './save.mjs?v=27&wp-media=c51598a4e6107deb';
-import {createRenderer} from './render.mjs?v=34&wp-media=6d8162455212e474';
+import {createRenderer} from './render.mjs?v=2ffa613d08b9&wp-media=ee6e2817465e7aae';
 
 
 // WP-GAME-ANALYTICS-ADAPTER — only accepted controller transitions own a round.

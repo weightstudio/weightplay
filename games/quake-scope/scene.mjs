@@ -1,3 +1,5 @@
+import {band as effectBand} from '../../src/effects/world.mjs?v=8047d08c859e&wp-media=becd3d29df92c3cc';
+import {workshop} from '../../src/creature-models/rux.mjs?v=05fd9cb252b8&wp-media=2b6e5b4a1e44b992';
 import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=f4cb00ae973c4909';
 import {angleDifference, blocked, waves} from './model.mjs?wp-media=3f75b0e3b4653149';
 
@@ -124,7 +126,8 @@ export function makeStation(host, reducedMotion) {
 
   // The operator's body, goggles, gear horn and backpack are authored cuboids.
   const operator = new T.Group();
-  operator.position.set(-2.96, 0, -4.12);
+  const platform = cube(scene, 1.55, .24, 1.37, -4.57, -.13, -1.15, bronze);
+  const sideDeck = cube(scene, 1.47, .06, 1.29, -4.57, .012, -1.15, slate);
   operator.rotation.y = .42;
   scene.add(operator);
   const fur = surface(0x888d9e), leather = surface(0x77423b), apron = surface(0x164b62);
@@ -140,19 +143,8 @@ export function makeStation(host, reducedMotion) {
   const head = new T.Group();
   head.position.set(0, 1.12, .025);
   operator.add(head);
-  cube(head, .80, .53, .52, 0, .13, 0, fur);
-  cube(head, .57, .23, .32, 0, -.015, .24, fur);
-  cube(head, .12, .16, .12, 0, .16, .38, gold);
-  for (let i = 0; i < 4; i++) {
-    const tooth = cube(head, .25, .039, .075, 0, .21, .41, bronze);
-    tooth.rotation.z = i * Math.PI / 4;
-  }
-  for (const x of [-.29, .29]) {
-    cube(head, .16, .21, .13, x, .42, -.04, fur);
-    cube(head, .07, .12, .025, x, .43, .04, leather);
-    cube(head, .22, .17, .06, x * .85, .245, .275, gold);
-    cube(head, .14, .101, .07, x * .85, .251, .306, teal);
-  }
+  const bench = workshop(T, boxGeometry);
+  bench.head(head, 0, .15, 0, .787, {hide:0x888d9e});
   const arms = [-.6, .6].map(x => cube(operator, .28, .47, .34, x, .63, .08, fur));
   cube(operator, .34, .08, .16, .55, .53, .34, gold);
 
@@ -183,7 +175,7 @@ export function makeStation(host, reducedMotion) {
     return pin;
   });
   const pulseMaterial = new T.MeshBasicMaterial({transparent: true, opacity: 0, color: 0x7affd6, depthWrite: false, side: T.DoubleSide});
-  const pulseGeometry = new T.RingGeometry(.52, .62, 40);
+  const pulseGeometry = effectBand(T,.52, .62, 40);
   const pulse = new T.Mesh(pulseGeometry, pulseMaterial);
   pulse.rotation.x = -Math.PI / 2;
   scene.add(pulse);
@@ -200,7 +192,12 @@ export function makeStation(host, reducedMotion) {
   function resize() {
     const width = Math.max(1, host.clientWidth), height = Math.max(1, host.clientHeight);
     const aspect = width / height;
-    const half = Math.max(4.02 / aspect, 3.84);
+    // Reserve a side station when the tutorial occupies the rear deck.
+    const side = aspect > .69;
+    const half = Math.max((side ? 5.45 : 4.02) / aspect, 3.84);
+    platform.visible = sideDeck.visible = side;
+    operator.position.set(side ? -4.57 : -2.96, side ? .04 : 0, side ? -1.15 : -4.12);
+    operator.scale.setScalar(side ? .85 : 1);
     camera.top = half;
     camera.bottom = -half;
     camera.left = -half * aspect;

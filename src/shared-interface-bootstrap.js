@@ -12,7 +12,7 @@
   const root = document.documentElement;
   if (root.dataset.wpSharedInterfaceBootstrapped === "7") return;
 
-  // site-config.js?wp-media=879711e8a71754be is also used by lobby and utility pages. Restrict the
+  // site-config.js?wp-media=b9a04a45613fd453 is also used by lobby and utility pages. Restrict the
   // complete runtime and token delivery to canonical/localized game routes;
   // lobby presentation has a separate owner and does not consume this frame.
   const isGameRoute = /(?:^|\/)games\/[^/]+(?:\/|$)/i.test(location.pathname);
@@ -23,11 +23,11 @@
   window.__weightPlaySharedInterfaceRequested = true;
   // A few authored entries load this bootstrap directly, without site-config.
   // Reuse the canonical config/collector rather than defining a second GA4 tag.
-  if (/^https?:$/.test(location.protocol) && !window.WONDER_SITE && !document.querySelector('script[src*="site-config.js?wp-media=879711e8a71754be"]')
+  if (/^https?:$/.test(location.protocol) && !window.WONDER_SITE && !document.querySelector('script[src*="site-config.js?wp-media=b9a04a45613fd453"]')
     && !window.__weightPlaySiteConfigRequested) {
     window.__weightPlaySiteConfigRequested = true;
     const configScript = document.createElement("script");
-    configScript.src = new URL("/src/site-config.js?wp-media=879711e8a71754be", location.origin).href;
+    configScript.src = new URL("/src/site-config.js?wp-media=b9a04a45613fd453", location.origin).href;
     configScript.async = true;
     document.head.append(configScript);
   }
@@ -51,7 +51,7 @@
   // duplicate-free check makes this safe for the four explicit adopters.
   addStylesheet("game-ui-theme.css?wp-media=fcf833e9b1c24851");
   addStylesheet("game-page-info.css?wp-media=2f8bc5fe09056fe6");
-  addStylesheet("game-screen-frame.css?wp-media=6d9e5d0945123bd6");
+  addStylesheet("game-screen-frame.css?wp-media=d12dea68699036b5");
 
   const addInterfaceMeta = () => {
     const meta = document.querySelector('meta[name="weightplay-interface-version"]');
@@ -163,10 +163,10 @@
   };
 
   const ensureFrameRuntime = () => {
-    if (!document.querySelector('script[src*="game-screen-frame.js?wp-media=879711e8a71754be"]') && !window.__weightPlayScreenFrameRequested) {
+    if (!document.querySelector('script[src*="game-screen-frame.js?wp-media=b9a04a45613fd453"]') && !window.__weightPlayScreenFrameRequested) {
       window.__weightPlayScreenFrameRequested = true;
       const script = document.createElement("script");
-      script.src = assetUrl('game-screen-frame.js?v=20261103-initial-entry-dom-ready1&wp-media=879711e8a71754be');
+      script.src = assetUrl('game-screen-frame.js?v=20261103-initial-entry-dom-ready1&wp-media=b9a04a45613fd453');
       script.dataset.wpSharedInterface = "7";
       document.body.append(script);
       return;

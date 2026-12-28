@@ -1,3 +1,7 @@
+import {rabbitFace, rabbitEar} from '/src/creature-models/mimi.mjs?v=971fd5462560&wp-media=1e9415f018ba5ca1';
+import {noriHead} from '/src/creature-models/nori.mjs?v=5be2cc5d6053&wp-media=546ff85e4371d14b';
+import {coloredBlocks} from '/src/creature-models/colored-blocks.mjs?v=463f58466f1a&wp-media=147161af67a014ad';
+import {football} from '/src/creature-models/football.mjs?v=f1d4a5e8e39c&wp-media=b6985e0db40f7ba3';
 import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=f4cb00ae973c4909';
 import {closedWing, current, landing, location, TRACK_Z} from './model.mjs?wp-media=3e5777e5991f8b5e';
 
@@ -109,6 +113,27 @@ export function createPitch(host, reduced) {
     box(goal,frame,side*3.7,1.6,.53,.075,.08,1.04);
     box(goal,frame,side*3.7,.74,1.045,.067,1.48,.07);
   }
+  // The turf, seats and goal frame are rigid. Batch by original surface
+  // before adding gameplay indicators that swap materials during play.
+  for(const parent of [scene,goal]){
+    const rigid=new Map();
+    for(const m of parent.children){
+      if(!m.isMesh||m.isInstancedMesh||m.geometry!==cube)continue;
+      if(!rigid.has(m.material))rigid.set(m.material,[]);
+      rigid.get(m.material).push(m);
+    }
+    for(const [surface,parts] of rigid){
+      if(parts.length<2)continue;
+      const batch=new T.InstancedMesh(cube,surface,parts.length);
+      parts.forEach((part,index)=>{
+        part.updateMatrix();
+        batch.setMatrixAt(index,part.matrix);
+        parent.remove(part);
+      });
+      parent.add(batch);
+      batches.push(batch);
+    }
+  }
   const grid = [];
   for (let x=-3.69;x<=3.7;x+=.37) {
     grid.push(x,.04,1.05,x,1.57,1.05,x,1.57,1.05,x,1.60,0);
@@ -137,12 +162,19 @@ export function createPitch(host, reduced) {
   }
 
   const dark = material('#142433');
-  const honey = material('#88472e',.82);
   const warm = material('#bb7347',.82);
-  const cream = material('#f8cb97');
   const kit = material('#13677f',.66);
   const gloves = material('#53c5c2',.64);
-  const lens = material('#3eb8ed',.27,.23);
+  const uniform = material(0xffffff,.68);
+  function kitParts(parent,parts,scale=1){
+    const group=coloredBlocks(T,cube,uniform);
+    for(const [color,x,y,z,w,h,d,roll=0] of parts) group.cube(color,x,y,z,w,h,d,0,0,roll);
+    const joint=group.finish();
+    batches.push(...joint.children);
+    joint.scale.setScalar(scale);
+    parent.add(joint);
+    return joint;
+  }
   const coral = material('#f77b63');
   const copper = material('#ce8a53',.52,.33);
   const violet = material('#6953a3',.74);
@@ -156,52 +188,58 @@ export function createPitch(host, reduced) {
   const badge = box(keeper,coral,0,.82,.277,.153,.055,.028);
   box(keeper,coral,0,.82,.277,.055,.155,.028);
   const trim = box(keeper,gold,0,.47,.04,.68,.064,.43);
-  const head = node(keeper,0,1.23,0);
-  box(head,honey,0,0,0,.67,.52,.48);
-  box(head,warm,0,.29,-.012,.36,.14,.41);
-  box(head,cream,0,-.115,.253,.40,.23,.16);
-  box(head,dark,0,-.08,.341,.113,.073,.054);
+  const head = node(keeper,0,1.31,.015);
+  // Tilt toward the overhead camera without rotating the keeper's contact plane.
+  const face=kitParts(head,noriHead(),.75);
+  face.rotation.x=-.66;
+  const shirt=[];
   const arms = [], feet = [];
   for (const side of [-1,1]) {
-    box(head,warm,side*.35,.16,0,.14,.26,.31);
-    box(head,cream,side*.23,.053,.249,.14,.185,.052);
-    box(head,dark,side*.228,.07,.282,.069,.112,.027);
-    box(head,frame,side*.221,.102,.299,.025,.033,.006);
-    box(head,gold,side*.15,.224,.261,.28,.15,.08);
-    box(head,lens,side*.15,.224,.305,.21,.10,.024);
+    shirt.push([0x22dac7,side*.263,.75,.245,.075,.46,.044],
+      [0xff7045,side*.26,.94,.27,.126,.091,.044]);
     const arm = node(keeper,side*.32,.9,.013);
-    box(arm,kit,side*.142,-.11,0,.29,.226,.25);
-    box(arm,gloves,side*.288,-.144,.036,.20,.24,.28);
-    box(arm,cream,side*.335,-.14,.17,.092,.168,.027);
+    const sleeve=[
+      [0x13677f,side*.142,-.11,0,.29,.226,.25],
+      [0xff7956,side*.274,-.113,0,.086,.26,.277],
+      [0x0b4852,side*.39,-.109,.023,.214,.314,.324],
+      [0x44ddcd,side*.41,-.093,.044,.208,.291,.33],
+      [0xffefb2,side*.352,-.15,.195,.162,.133,.11]
+    ];
+    for(const z of [-.085,.018,.121])sleeve.push([0xfdf5cb,side*.481,.038,z,.145,.106,.078]);
+    kitParts(arm,sleeve);
     arms.push(arm);
     const leg = node(keeper,side*.19,.46,0);
-    box(leg,honey,0,-.16,0,.23,.29,.27);
-    box(leg,dark,0,-.38,.047,.26,.118,.38);
+    kitParts(leg,[
+      [0x89482a,0,-.16,0,.23,.29,.27],
+      [0x11acac,0,-.263,.006,.238,.131,.278],
+      [0x132136,0,-.38,.047,.26,.118,.38],
+      [0xff8243,0,-.39,.211,.248,.092,.087]
+    ]);
     feet.push(leg);
   }
+  kitParts(keeper,shirt);
   const tail = node(keeper,.12,.33,-.21);
   box(tail,warm,.17,-.02,-.155,.40,.23,.32);
   box(tail,gloves,.40,.048,-.23,.23,.17,.26);
 
   const rival = node(scene,0,0,-.75);
-  box(rival,violet,0,.58,0,.49,.47,.35);
-  box(rival,cream,0,1.04,0,.49,.48,.41);
-  for (const side of [-1,1]) {
-    box(rival,warm,side*.18,1.31,-.06,.13,.25,.19);
-    box(rival,warm,side*.09,.995,.217,.073,.077,.052);
+  const blocker=rabbitFace();
+  for(const side of [-1,1]){
+    for(const [t,x,y,z,w,h,d] of rabbitEar(side,.54)){
+      blocker.push([t,x+side*.24,y+.37,z-.04,w,h,d]);
+    }
     box(rival,dark,side*.14,.21,0,.17,.32,.21);
   }
+  const rivalHead=kitParts(rival,blocker,.54);
+  rivalHead.position.y=1.05;
+  rivalHead.rotation.x=-.54;
+  box(rival,violet,0,.58,0,.55,.47,.35);
+  box(rival,gold,0,.55,.186,.51,.072,.046);
   const soccer = node(scene);
-  const ballShape = ownGeometry(new T.SphereGeometry(.254,22,14));
-  mesh(soccer,ballShape,frame,0,0,0);
-  const patch = ownGeometry(new T.CircleGeometry(.105,5));
-  const headings = [[0,1,0],[0,-1,0],[0,0,1],[0,0,-1],[1,0,0],[-1,0,0],[1,1,1],[-1,1,-1],[1,-1,-1],[-1,-1,1]];
-  for (const heading of headings) {
-    const point = new T.Vector3(...heading).normalize();
-    const disc = mesh(soccer,patch,dark,0,0,0);
-    disc.position.copy(point.multiplyScalar(.239));
-    disc.lookAt(point.multiplyScalar(2));
-  }
+  const leather=material(0xffffff,.78);
+  leather.vertexColors=true;
+  const ball=mesh(soccer,ownGeometry(football(T,.254)),leather,0,0,0);
+  const ballShape=ownGeometry(new T.IcosahedronGeometry(.254,0));
   const trail = Array.from({length:9},(_,i) =>
     mesh(scene,ballShape,i<4 ? white : open,0,0,0,.48-i*.036,.48-i*.036,.48-i*.036));
   const trailPoints = [];
@@ -226,7 +264,7 @@ export function createPitch(host, reduced) {
     scene.scale.x = 1 + Math.min(1.04,Math.max(0,(aspect-1.3)*.49));
     scene.scale.z = 1 + Math.min(.63,Math.max(0,(1.12-aspect)*1.3));
     keeper.scale.x = rival.scale.x = 1 / Math.sqrt(scene.scale.x);
-    soccer.scale.x = 1 / scene.scale.x;
+    soccer.scale.set(1/scene.scale.x,1,1/scene.scale.z);
     camera.left = -span/2;
     camera.right = span/2;
     camera.top = span/2/aspect;
@@ -268,7 +306,7 @@ export function createPitch(host, reduced) {
     soccer.visible = ballShadow.visible = Boolean(point);
     if (point) {
       soccer.position.set(point.x,point.y,point.z);
-      soccer.rotation.set(run.elapsed*4.7,run.elapsed*2.7,run.elapsed*3.1);
+      ball.rotation.set(run.elapsed*4.7,run.elapsed*2.7,run.elapsed*3.1);
       ballShadow.position.x = point.x;
       ballShadow.position.z = point.z;
       if (run.elapsed-trailTime > .025 || trailTime > run.elapsed) {

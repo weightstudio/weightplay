@@ -1872,7 +1872,7 @@ html[data-wp-shared-interface="7"] body [data-wp-result-get-icon] {
   display:block!important;box-sizing:border-box!important;width:30px!important;height:34px!important;min-width:30px!important;min-height:34px!important;
   object-fit:contain!important;pointer-events:none!important;user-select:none!important;filter:none!important;transition:none!important;
 }
-@keyframes wp-result-get-enter {from{opacity:.25;transform:translateY(5px) scale(.86)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes wp-result-get-enter {from{opacity:.3;transform:translateY(4px) scale(.91)}65%{opacity:1;transform:scale(1.04)}to{transform:none}}
 html[data-wp-shared-interface="7"] body [data-wp-result-get-icon] {animation:wp-result-get-enter 220ms ease-out both}
 @media (prefers-reduced-motion:reduce) {
   html[data-wp-shared-interface="7"] body :is([data-wp-get-icon],[data-wp-result-get-icon]) {transition:none!important}
@@ -1914,9 +1914,8 @@ html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) dialog:modal {
 /* Result owners reveal the card after their final action settles. Animating the
    card keeps the Battle canvas, modal backdrop and reward lifecycle separate. */
 @keyframes wp-result-card-enter {
-  from { opacity: .85; scale: .68; translate: 0 28px; }
-  28% { opacity: 1; scale: .84; translate: 0 13px; }
-  74% { opacity: 1; scale: 1.025; translate: 0 -2px; }
+  from { opacity: .52; scale: .91; translate: 0 12px; }
+  64% { opacity: 1; scale: 1.012; translate: 0 -1px; }
   to { opacity: 1; scale: 1; translate: 0 0; }
 }
 @keyframes wp-result-card-fade {
@@ -1929,7 +1928,7 @@ html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) dialog:modal {
          .result-overlay, .result-panel, .result-screen, [data-wp-result-screen],
          [data-wp-battle-substate="result"]) > :is(.result-card, .resultCard, .arcade-panel, .result-layout, .logic-result-card),
   dialog.wp-result-art[open]:not(:has([data-wp-result-card], [data-wp-frame-result-card], .result-card)) {
-    animation: var(--wp-result-card-entry, wp-result-card-enter 440ms 90ms ease-out backwards) !important;
+    animation: var(--wp-result-card-entry, wp-result-card-enter 320ms 60ms ease-out backwards) !important;
   }
   @media (prefers-reduced-motion: reduce) {
     :root { --wp-result-card-entry: wp-result-card-fade 100ms linear; }

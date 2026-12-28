@@ -1,18 +1,1 @@
-export const PROGRESS_KEY='weightplay-grove-campaign-progress-1';
-export function normalizeProgress(raw,total=30){
-  let value;try{value=typeof raw==='string'?JSON.parse(raw):raw;}catch{value=null;}
-  const best={};
-  for(const [key,score] of Object.entries(value?.best||{})){
-    const id=Number(key);
-    if(Number.isInteger(id)&&id>=1&&id<=total&&Number.isSafeInteger(score)&&score>0)best[id]=score;
-  }
-  // Unlocks are derived from contiguous completion, never from an untrusted
-  // saved selected/unlocked index. Historical prototype scores remain intact.
-  let unlocked=1;while(unlocked<total&&best[unlocked])unlocked++;
-  return {schema:1,unlocked,best};
-}
-export function completeStage(progress,id,picks,total=30){
-  const current=normalizeProgress(progress,total);
-  if(!Number.isInteger(id)||id<1||id>current.unlocked||id>total||!Number.isSafeInteger(picks)||picks<1)throw new Error('Invalid stage completion');
-  return normalizeProgress({...current,best:{...current.best,[id]:Math.min(current.best[id]??Infinity,picks)}},total);
-}
+var g=Object.defineProperty;var u=(t,e)=>g(t,"name",{value:e,configurable:!0});export const PROGRESS_KEY="weightplay-grove-campaign-progress-1";export function normalizeProgress(t,e=30){let n;try{n=typeof t=="string"?JSON.parse(t):t}catch{n=null}const o={};for(const[i,c]of Object.entries(n?.best||{})){const s=Number(i);Number.isInteger(s)&&s>=1&&s<=e&&Number.isSafeInteger(c)&&c>0&&(o[s]=c)}let r=1;for(;r<e&&o[r];)r++;return{schema:1,unlocked:r,best:o}}u(normalizeProgress,"normalizeProgress");export function completeStage(t,e,n,o=30){const r=normalizeProgress(t,o);if(!Number.isInteger(e)||e<1||e>r.unlocked||e>o||!Number.isSafeInteger(n)||n<1)throw new Error("Invalid stage completion");return normalizeProgress({...r,best:{...r.best,[e]:Math.min(r.best[e]??1/0,n)}},o)}u(completeStage,"completeStage");

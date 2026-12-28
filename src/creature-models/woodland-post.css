@@ -1,0 +1,88 @@
+/* Shared illustrated tiles. The names and keyboard controls remain in the DOM. */
+[data-wp-game-id="animal-parade-builder"] .gate::before,
+[data-wp-game-id="animal-field-dossier"] :is(.plan-card,.evidence-card)::before,
+[data-wp-game-id="animal-story-stitch"] .story-card .emoji {
+  content:"";display:block;aspect-ratio:1;width:clamp(36px,7vh,72px);margin:0 auto 4px;
+  background:url("woodland-post.svg?v=fc2917725d13") var(--scene,0%) center/1200% 100% no-repeat;
+  pointer-events:none;filter:drop-shadow(0 2px 1px #17385b44);
+}
+.gate[data-gate="1"],[data-plan="meadow"] {--scene:9.09091%}
+.gate[data-gate="2"],[data-plan="ridge"] {--scene:18.18182%}
+.gate[data-gate="3"] {--scene:27.27273%}
+[data-wp-game-id="animal-field-dossier"] :is(.plan-card,.evidence-card)::before {
+  width:27px;float:inline-start;margin:0;margin-inline-end:8px;
+}
+[data-evidence="wet"],[data-evidence="rain"] {--scene:72.72727%}
+[data-evidence="reed"] {--scene:45.45455%}
+[data-evidence="frost"] {--scene:18.18182%}
+[data-evidence="berry"] {--scene:27.27273%}
+[data-evidence="open"] {--scene:9.09091%}
+[data-evidence="dry"],[data-evidence="stone"] {--scene:18.18182%}
+[data-plan="grove"],[data-evidence="shelter"] {--scene:54.54545%}
+[data-wp-game-id="animal-field-dossier"] :is(#caseTitle,#battleScreen h3),
+[data-wp-game-id="animal-story-stitch"] #prompt,
+[data-wp-game-id="dino-color-lab"] #labTitle {color:#193b44;text-shadow:none}
+[data-wp-game-id="animal-story-stitch"] .story-card .emoji {font-size:0;width:min(90%,68px)}
+[data-wp-game-id="animal-story-stitch"] .story-card {box-shadow:inset 0 -4px #7f4c251e,0 3px 5px #173c4322}
+[data-wp-game-id="animal-bloom-mixer"] .petal-atlas {
+  object-fit:contain;background:radial-gradient(ellipse,#235a5a,#0d2239);border-radius:18px;
+}
+[data-wp-game-id="animal-bloom-mixer"] .petal-mark,
+[data-wp-game-id="animal-pocket-post"] .mailbox,
+[data-wp-game-id="dino-color-lab"] .reagent-art {
+  filter:drop-shadow(0 3px 2px #1f264058) saturate(1.1);
+}
+[data-wp-game-id="animal-bloom-mixer"] .petal-button[aria-pressed="true"] .petal-mark,
+[data-wp-game-id="animal-pocket-post"] .mail-card[aria-selected="true"] .mailbox,
+[data-wp-game-id="dino-color-lab"] .reagent[aria-pressed="true"] .reagent-art {
+  filter:drop-shadow(0 1px 1px #1b3957) drop-shadow(0 0 4px #f3bf41);
+  transform:translateY(-3px);
+}
+[data-wp-game-id="animal-pocket-post"] #stageScreen .stage-canvas {
+  display:grid;grid-template-rows:auto minmax(205px,1fr) auto;overflow:auto;
+}
+[data-wp-game-id="animal-pocket-post"] #stageScreen #stageList.stage-rail {
+  touch-action:pan-x;justify-content:flex-start;scroll-snap-type:x proximity;
+}
+[data-wp-game-id="animal-pocket-post"] #stageList .stage-card {
+  background:linear-gradient(#fff8dc,#f6e4b8);color:#173746;box-shadow:inset 0 -5px #bd875d77;
+}
+[data-wp-game-id="animal-pocket-post"] #stageList .stage-card::before {
+  content:"";flex:none;width:54px;height:64px;
+  background:url("woodland-post/animal-pocket-post-mailboxes.webp?v=4417324b9be8&wp-media=977308508dca5dd5") left center/300% 100% no-repeat;
+}
+[data-wp-game-id="animal-pocket-post"] #stageList .stage-card:nth-child(2)::before {background-position:center}
+[data-wp-game-id="animal-pocket-post"] #stageList .stage-card:nth-child(3)::before {background-position:right}
+[data-wp-game-id="animal-rhythm-relay"] .station::after {
+  filter:drop-shadow(0 4px 3px #051f36a8);transform-origin:50% 75%;
+}
+[data-wp-game-id="animal-rhythm-relay"] .station.is-target::after {
+  filter:drop-shadow(0 3px 1px #16354e) drop-shadow(0 0 5px #fff4a4);
+  transform:scale(1.08) rotate(-6deg);
+}
+[data-wp-game-id="animal-rhythm-relay"] .station:active::after {transform:scale(.94)}
+.logic-naval-board .logic-cell.ship:not(.hit) {
+  background:
+    radial-gradient(circle,#ffdc77 0 10%,#1a4456 12% 22%,transparent 24%),
+    linear-gradient(135deg,transparent 23%,#c1f6f2 24% 34%,#3d7486 35% 65%,#143355 66% 76%,transparent 77%),
+    #52b8af;
+  box-shadow:inset 1px 2px #aeebe9,inset -2px -3px #1e626e;
+}
+.logic-naval-board .logic-cell.hit {background-image:radial-gradient(#fff3a4,#e8572d 55%,#882239);color:#30162d}
+.logic-naval-board .logic-cell.miss {background-image:radial-gradient(transparent 31%,#b5f4ff 36%,transparent 44%)}
+
+[data-wp-game-id="animal-bloom-mixer"] #battle-panel .battle-info-row {
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:10px 12px 4px;min-height:42px;box-sizing:border-box;
+}
+[data-wp-game-id="animal-story-stitch"] #battleScreen .panel-head :is(#battleTitle,.eyebrow) {
+  color:#fff6cd;text-shadow:0 1px 3px #081839;
+}
+[data-wp-game-id="animal-pocket-post"] #battleScreen :is(#prompt,#selection,#status) {
+  color:#f8fbff;text-shadow:0 1px 3px #0b263b;
+}
+[data-wp-game-id="animal-pocket-post"] #progressPill,
+[data-wp-game-id="animal-story-stitch"] #progressPill {color:#10334d;background:#ffdf9e}
+[data-wp-game-id="animal-rhythm-relay"] .station:not([data-station="3"])::after {
+  inset:5% 0 auto;height:62%;width:auto;aspect-ratio:1;max-width:96%;margin-inline:auto;
+}

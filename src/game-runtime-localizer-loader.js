@@ -2,7 +2,7 @@
   const base = new URL(".", document.currentScript?.src || document.baseURI).href;
   const gameId = location.pathname.match(/\/games\/([^/]+)/)?.[1] || "";
   if (gameId === "animal-cratebound" && document.body?.dataset.wpInterfaceVersion !== "9" && !document.querySelector('script[data-wp-cratebound-interface7-preload]')) {
-    const preload = new URL("../games/animal-cratebound/interface-7-preload.js?v=20260923-cratebound-interface7-preload1&wp-media=86e62bfb74741105", base).href;
+    const preload = new URL("../games/animal-cratebound/interface-7-preload.js?v=20260923-cratebound-interface7-preload1&wp-media=5c03c9a39c77e08f", base).href;
     document.write(`<script src="${preload}" data-wp-cratebound-interface7-preload><\/script>`);
   }
 

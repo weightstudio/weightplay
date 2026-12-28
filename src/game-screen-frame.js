@@ -10,7 +10,7 @@
       if (!(failed instanceof HTMLScriptElement) || !(failed.src || '').includes('/games/' + gameId + '/')) return;
       if (failed.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
           document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-          new URL(failed.src, location.origin).pathname === `/games/${gameId}/diamond-special.js?wp-media=a734b967ea3c47ae`) return;
+          new URL(failed.src, location.origin).pathname === `/games/${gameId}/diamond-special.js?wp-media=1da62658ab305eb2`) return;
       const loader = window.WeightPlayGameEntryLoader;
       if (loader?.isActive && typeof loader.fail === 'function') loader.fail();
       else window.__weightPlayGameEntryPendingFailure = gameId;
@@ -62,7 +62,7 @@
   function ensureEntryLoader() {
     if (!/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?games\/[a-z0-9-]+(?:\/|\/index\.html)?$/i.test(location.pathname)
       || window.WeightPlayGameEntryLoader?.isActive
-      || document.querySelector('script[src*="/game-entry-loader.js?wp-media=a734b967ea3c47ae"]')) return;
+      || document.querySelector('script[src*="/game-entry-loader.js?wp-media=1da62658ab305eb2"]')) return;
     // If the parser is still loading, wait only until a body exists. Deferring
     // to DOMContentLoaded lets a slow parser-blocking game script hide the
     // shared loader behind the legacy game panel.
@@ -71,7 +71,7 @@
       return;
     }
     const script = document.createElement('script');
-    script.src = '/src/game-entry-loader.js?v=20261026-audience-back-v1&wp-media=879711e8a71754be';
+    script.src = '/src/game-entry-loader.js?v=20261026-audience-back-v1&wp-media=b9a04a45613fd453';
     script.dataset.wpGameEntryLoaderBootstrap = 'true';
     // This bootstrap has no dependency on the game modules. Let it execute
     // independently of their ordered dynamic-script queue so a slow or failed
@@ -216,7 +216,7 @@
     window.WeightPlayScreenFrame.autoMountDocument?.();
     return;
   }
-  const frameScriptUrl = document.currentScript?.src || new URL('/src/game-screen-frame.js?wp-media=879711e8a71754be', location.origin).href;
+  const frameScriptUrl = document.currentScript?.src || new URL('/src/game-screen-frame.js?wp-media=b9a04a45613fd453', location.origin).href;
   const sharedAssetBase = new URL('.', frameScriptUrl);
 
   // A single Result layout for authored, generated and multi-purpose dialogs.
@@ -629,11 +629,21 @@
     };
     listen(button,'click',()=>{refresh();const open=panel.hidden;if(open)onOpen();else cancelSettingsLocale(select);panel.inert=!open;panel.hidden=!open;button.setAttribute('aria-expanded',String(open));notifyInteraction();});
     listen(select,'change',()=>{
-      if (!hasLocaleChoices(localeSelect) || !Array.from(localeSelect.options).some(option => option.value === select.value)) {
+      // Routed games must load the selected locale's complete page, including
+      // static guide copy outside the legacy game's runtime translator.
+      const useLocaleRoute = /^https?:$/.test(location.protocol)
+        && window.WonderI18n?.localizedPath && window.WONDER_SITE?.localization?.useLocaleRoutes !== false;
+      if (useLocaleRoute || !hasLocaleChoices(localeSelect) || !Array.from(localeSelect.options).some(option => option.value === select.value)) {
         void changeSettingsLocale(select,refresh,()=>showLanguage&&!panel.hidden&&Boolean(utility.getClientRects().length));
         return;
       }
-      localeSelect.value=select.value;
+      // Keep the shared locale and legacy game state in sync for in-place
+      // changes. The native change event still updates game-owned copy.
+      const requested=select.value;
+      if (window.WonderI18n?.supportedLocales?.includes(requested)) {
+        window.WonderI18n.setLocale(requested,{navigate:false});
+      }
+      localeSelect.value=requested;
       localeSelect.dispatchEvent(new Event('change',{bubbles:true}));
       refresh();
     });
@@ -1321,7 +1331,7 @@
       link.href = new URL("game-page-info.css?wp-media=2f8bc5fe09056fe6", sharedAssetBase).href;
       document.head.append(link);
     }
-    if (!document.querySelector('script[src*="game-page-info.js?wp-media=a00f297e7e87b5a9"]')) {
+    if (!document.querySelector('script[src*="game-page-info.js?wp-media=b213b72af2f317a5"]')) {
       const script = document.createElement("script");
       const gameId = document.body?.dataset.wpGameId || location.pathname.match(/\/games\/([^/]+)/)?.[1] || "";
       const gameInfoCacheTag = gameId === "snake" ? "20261004-snake-text-growth-140-v1" : gameId === "maze-chase"
@@ -1338,7 +1348,7 @@
           : gameId === "sliding-15" ? "20261010-sliding15-static-guide-r1"
           : "20260817-bus-jam-guide-v12";
       const gameAccessVersion = document.querySelector('[data-wp-game-access="2.0"]') ? "-geo-access" : "";
-      script.src = `${new URL("game-page-info.js?wp-media=a00f297e7e87b5a9", sharedAssetBase).href}?v=${gameInfoCacheTag}${gameAccessVersion}`;
+      script.src = `${new URL("game-page-info.js?wp-media=b213b72af2f317a5", sharedAssetBase).href}?v=${gameInfoCacheTag}${gameAccessVersion}`;
       document.body.append(script);
     }
   }

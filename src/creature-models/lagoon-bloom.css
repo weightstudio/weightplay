@@ -1,0 +1,58 @@
+/* Pearl highlights stay inside the artwork, below all measurement and count cues. */
+body:is([data-wp-game-id="animal-tideglass"],[data-wp-game-id="animal-tide-tally"]) {
+  --lagoon-light: radial-gradient(ellipse at 24% 28%,#fffefaeb 0 2%,#b6fff86b 3%,transparent 10%),
+    linear-gradient(112deg,transparent 19%,#c4ffff4f 26%,transparent 33% 66%,#00aab735 74%,transparent 82%);
+}
+.tg-cavity .tg-liquid {
+  background: var(--lagoon-light),linear-gradient(180deg,#55eeefcd,#068bbbc9 48%,#045387da);
+  box-shadow: inset 0 -6px 12px #04275499;
+}
+.tg-liquid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 77% 66%,#edfffe 0 1px,#76eaffaa 2px,transparent 3px),
+    radial-gradient(ellipse at 32% 42%,#ecffff 0 1px,#65def380 2px,transparent 4px),
+    radial-gradient(ellipse at 35% 60%,#eaffff 0 1px,transparent 2px);
+}
+.tg-glass-art .tg-surface { box-shadow: 0 2px 5px #5dfff9ae; }
+#tidePlay .tide-shell-target {
+  background: var(--lagoon-light),radial-gradient(circle at 44% 32%,#308aa1,#034758 64%,#002a3e 75%);
+  border-color: #79e4da;
+  box-shadow: inset 0 -3px 1px #03233a, inset 0 2px #b1f6ef80,0 2px 2px #031c3299;
+}
+#tidePlay .tide-shell { width: 96%; filter: drop-shadow(0 2px 1px #06152499); }
+#tidePlay .tide-shell-target[aria-pressed="true"] {
+  background: var(--lagoon-light),radial-gradient(#2fac8d,#075453);
+  box-shadow: inset 0 2px 4px #062337,0 0 0 2px #ffe696;
+}
+#tidePlay .tide-shell-target[aria-pressed="true"] .tide-shell { scale: .84; }
+#battleScreen .garden-board .empty-bed .lagoon-bed {
+  display: block;
+  width: 70%;
+  height: 70%;
+  margin: auto;
+  color: #ffeac0;
+  pointer-events: none;
+}
+#battleScreen .garden-board .grid-cell.asset::before {
+  filter: drop-shadow(0 3px 2px #0b271795);
+}
+#battleScreen .garden-board .grid-cell.seed.locked {
+  box-shadow: inset 0 0 14px #a7ee7185;
+}
+.dewline-garden .flower-crown { color: #fd89bc; filter: drop-shadow(0 2px 1px #45203a66); }
+.dewline-garden #flower1 .flower-crown { color: #ffbf45; }
+.dewline-garden #flower2 .flower-crown { color: #bc99ff; }
+.dewline-garden .garden-flower[data-condition="dry"] .flower-art { filter: saturate(.54) brightness(.89); }
+.dewline-garden .garden-dial {
+  border-color: #d0a156 #926028 #774319 #b17c36;
+  background: radial-gradient(circle at 38% 32%,#ffffcb,#ffc266);
+  box-shadow: 0 3px 1px #674312, inset 0 1px 2px #8e4417;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .dewline-garden .flower-crown { transition: transform .23s ease-out; }
+  #tidePlay .tide-shell { transition: scale .16s ease; }
+}

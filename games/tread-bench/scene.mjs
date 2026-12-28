@@ -1,3 +1,4 @@
+import { enamelBoss, packJoint } from '../../src/creature-models/workshop-trim.mjs?v=98b7033acd6e&wp-media=c3c574aa5cc5a669';
 import * as T from '../../src/vendor/three/r180-b59af7c93a55a6eb/three.module.min.js?wp-media=f4cb00ae973c4909';
 import {band} from './model.mjs?wp-media=c6348df026a5ee7c';
 
@@ -92,24 +93,7 @@ export function createBench(host, reducedMotion) {
   // that move or change material keep their own pivots and draw calls.
   const batches = [];
   function batch(parts) {
-    const sets = new Map();
-    for (const part of parts.children) {
-      if (!part.isMesh || part.isInstancedMesh || part.material.transparent) continue;
-      const id = part.geometry.id + '/' + part.material.id;
-      if (!sets.has(id)) sets.set(id, []);
-      sets.get(id).push(part);
-    }
-    for (const set of sets.values()) {
-      if (set.length < 2) continue;
-      const meshes = new T.InstancedMesh(set[0].geometry, set[0].material, set.length);
-      set.forEach((part, i) => {
-        part.updateMatrix();
-        meshes.setMatrixAt(i, part.matrix);
-        parts.remove(part);
-      });
-      batches.push(meshes);
-      parts.add(meshes);
-    }
+    batches.push(...packJoint(T, parts));
   }
 
   const bay = group(scene, 0, 0, 0);
@@ -279,6 +263,12 @@ export function createBench(host, reducedMotion) {
     spoke.rotation.x = angle;
     shaft(tyre, .64, .43 * Math.cos(angle), .43 * Math.sin(angle), .071, .086, amber);
   }
+  // Lock plates rotate with the wheel, between the existing spokes.
+  for (let i=0; i<6; i++) {
+    const angle=(i+.5)*Math.PI/3;
+    box(tyre,.568,.634*Math.cos(angle),.634*Math.sin(angle),.078,.097,.171,steel).rotation.x=angle;
+    box(tyre,.63,.26*Math.cos(angle),.26*Math.sin(angle),.073,.108,.083,brass).rotation.x=angle;
+  }
   const tread = new T.InstancedMesh(cube, rubber, 44);
   const transform = new T.Object3D();
   for (let i = 0; i < tread.count; i++) {
@@ -321,24 +311,24 @@ export function createBench(host, reducedMotion) {
   const spark = new T.InstancedMesh(cube, danger, 10);
   scene.add(spark);
 
+  const dial = group(scene, 0, 2.62, -4.22);
   const dialNeedles = [];
   const dialFace = geometry(new T.CylinderGeometry(1, 1, 1, 32));
   for (const x of [-1.38, 0, 1.38]) {
-    const dial = group(scene, x, 2.62, -4.22);
-    const rim = mesh(dial, dialFace, brass, 0, 0, 0);
+    const rim = mesh(dial, dialFace, brass, x, 0, 0);
     rim.rotation.x = Math.PI / 2; rim.scale.set(.36, .11, .36);
-    const faceplate = mesh(dial, dialFace, ink, 0, 0, .068);
+    const faceplate = mesh(dial, dialFace, ink, x, 0, .068);
     faceplate.rotation.x = Math.PI / 2; faceplate.scale.set(.29, .045, .29);
     for (let tick = 0; tick < 7; tick++) {
       const angle = -.9 + tick * .3;
-      const mark = box(dial, Math.sin(angle) * .23, Math.cos(angle) * .23, .102, .028, .064, .018, workLight);
+      const mark = box(dial, x + Math.sin(angle) * .23, Math.cos(angle) * .23, .102, .028, .064, .018, workLight);
       mark.rotation.z = -angle;
     }
-    const needle = group(dial, 0, 0, .119);
+    const needle = group(dial, x, 0, .119);
     box(needle, 0, .095, 0, .035, .22, .026, danger);
     dialNeedles.push(needle);
-    batch(dial);
   }
+  batch(dial);
   const wetSurface = box(scene, -.46, .667, 0, 3.92, .017, 2.84, cyan);
   const roughSurface = group(scene, -.46, .675, 0);
   for (let i = 0; i < 9; i++) box(roughSurface, 0, 0, (i - 4) * .34, 3.92, .041, .08, brass);
@@ -380,17 +370,30 @@ export function createBench(host, reducedMotion) {
   box(uniform, 0, 1.032, .016, .65, .127, .535, enamel);
   box(uniform, .02, .756, -.321, .487, .488, .18, teal);
   box(uniform, .2, .474, -.35, .29, .249, .274, face);
+  enamelBoss((surface,x,y,z,w,h,d,a) => {
+    box(uniform, .223+x, .881+y, .293+z*.17, w*.17,h*.17,d*.17,surface).rotation.z=a;
+  }, amber, ink, face);
+  for (const side of [-1,1]) {
+    box(uniform, side*.29, .941, .284, .071,.158,.049,ink).rotation.z=side*.22;
+    box(uniform, side*.275, .139, .316-side*.079, .345,.082,.056,steel);
+  }
   const freeArm = group(tech, .489, .957, -.025);
   box(freeArm, 0, -.146, 0, .27, .427, .353, sleeve);
   box(freeArm, 0, -.294, 0, .29, .102, .364, enamel);
   box(freeArm, 0, -.456, .032, .268, .227, .304, face);
   box(freeArm, 0, -.031, .178, .224, .077, .021, amber);
+  for (const x of [-.052,.052]) box(freeArm,x,-.477,.191,.019,.129,.017,sleeve);
+  batch(freeArm);
   const head = group(tech, 0, 1.432, .025);
   box(head, 0, 0, 0, .966, .733, .718, skin);
   box(head, 0, -.158, .369, .611, .321, .224, face);
   box(head, 0, -.201, .488, .224, .114, .032, ink);
   box(head, 0, -.087, .509, .156, .099, .052, rose);
   for (const side of [-1,1]) {
+    box(head, side*.389, -.151, .383, .159,.152,.088,face);
+    box(head, side*.394, -.121, .431, .116,.054,.027,rose);
+    box(head, side*.312, .258, .443, .164,.044,.034,face);
+    box(head, side*.456, .115, .39, .054,.182,.117,ink);
     const x = side * .22;
     box(head, side * .045, -.181, .511, .072, .059, .034, face);
     box(head, side * .49, .088, -.028, .068, .18, .657, ink);
@@ -407,6 +410,9 @@ export function createBench(host, reducedMotion) {
     box(ear, 0, .323, 0, .278, .733, .231, enamel);
     box(ear, 0, .321, .109, .163, .538, .052, face);
     box(ear, 0, .71, 0, .281, .144, .236, amber);
+    box(ear, 0, .343, .14, .089,.412,.031,rose);
+    box(ear, 0, .807, 0, .205,.063,.188,enamel);
+    batch(ear);
     ears.push(ear);
   }
   batch(head);
@@ -418,6 +424,8 @@ export function createBench(host, reducedMotion) {
   box(lever, 0, .478, 0, .483, .161, .174, brass);
   box(lever, 0, .485, .018, .272, .224, .261, face);
   box(lever, .126, .47, .084, .099, .151, .125, skin);
+  for (const side of [-1,1]) box(lever, side*.226,.478,0,.062,.184,.193,amber);
+  batch(lever);
   const shoulder = new T.Vector3(-.437, .917, .073);
   const grip = new T.Vector3();
   const elbow = new T.Vector3();

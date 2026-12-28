@@ -1,0 +1,14 @@
+{"sheetWidth":384,"sheetHeight":288,"cols":4,"rows":3,"cellSize":96,"safeMargin":6,"idSpace":"upgrade key (model.mjs?wp-media=3e16a1c3934463a9 UPGRADES) + prism; portraitKey = world.mjs?wp-media=3e16a1c3934463a9 portraits() key currently used by game.mjs?wp-media=3e16a1c3934463a9 image()","icons":{
+"blade":{"col":0,"row":0,"x":0,"y":0,"w":96,"h":96,"uv":[0,0,0.25,0.333333],"category":"blade","portraitKey":"sword","nameZh":"飛劍 +2","accentHex":"#c6e8ec","glowRgba":"rgba(198,232,236,0.55)"},
+"speed":{"col":1,"row":0,"x":96,"y":0,"w":96,"h":96,"uv":[0.25,0,0.5,0.333333],"category":"blade","portraitKey":"speed","nameZh":"御劍加速","accentHex":"#72d9ff","glowRgba":"rgba(114,217,255,0.55)"},
+"power":{"col":2,"row":0,"x":192,"y":0,"w":96,"h":96,"uv":[0.5,0,0.75,0.333333],"category":"blade","portraitKey":"power","nameZh":"淬鍊劍鋒","accentHex":"#ffd16a","glowRgba":"rgba(255,209,106,0.55)"},
+"reach":{"col":3,"row":0,"x":288,"y":0,"w":96,"h":96,"uv":[0.75,0,1,0.333333],"category":"blade","portraitKey":"reach","nameZh":"擴張劍陣","accentHex":"#bca5ff","glowRgba":"rgba(188,165,255,0.55)"},
+"magnet":{"col":0,"row":1,"x":0,"y":96,"w":96,"h":96,"uv":[0,0.333333,0.25,0.666667],"category":"utility","portraitKey":"gem","nameZh":"靈晶牽引","accentHex":"#67f8d7","glowRgba":"rgba(103,248,215,0.55)"},
+"haste":{"col":1,"row":1,"x":96,"y":96,"w":96,"h":96,"uv":[0.25,0.333333,0.5,0.666667],"category":"utility","portraitKey":"speed","nameZh":"疾風步","accentHex":"#8ff0be","glowRgba":"rgba(143,240,190,0.55)","note":"code shares icon 'speed' with speed; look up by upgrade key 'haste' to use this distinct icon"},
+"heal":{"col":2,"row":1,"x":192,"y":96,"w":96,"h":96,"uv":[0.5,0.333333,0.75,0.666667],"category":"utility","portraitKey":"heal","nameZh":"回春靈泉","accentHex":"#ff8ca7","glowRgba":"rgba(255,140,167,0.55)"},
+"evolve":{"col":3,"row":1,"x":288,"y":96,"w":96,"h":96,"uv":[0.75,0.333333,1,0.666667],"category":"evolve","portraitKey":"evolve","nameZh":"神劍覺醒","accentHex":"#ffd16a","glowRgba":"rgba(255,209,106,0.65)"},
+"ember":{"col":0,"row":2,"x":0,"y":192,"w":96,"h":96,"uv":[0,0.666667,0.25,1],"category":"element","portraitKey":"ember","nameZh":"赤焰劍","accentHex":"#ff8a4c","glowRgba":"rgba(255,138,76,0.6)"},
+"frost":{"col":1,"row":2,"x":96,"y":192,"w":96,"h":96,"uv":[0.25,0.666667,0.5,1],"category":"element","portraitKey":"frost","nameZh":"霜華劍","accentHex":"#8be7ff","glowRgba":"rgba(139,231,255,0.6)"},
+"storm":{"col":2,"row":2,"x":192,"y":192,"w":96,"h":96,"uv":[0.5,0.666667,0.75,1],"category":"element","portraitKey":"storm","nameZh":"驚雷劍","accentHex":"#c7b2ff","glowRgba":"rgba(199,178,255,0.6)"},
+"prism":{"col":3,"row":2,"x":288,"y":192,"w":96,"h":96,"uv":[0.75,0.666667,1,1],"category":"cosmetic","portraitKey":"prism","nameZh":"稜鏡鑲嵌","accentHex":"#72e8ff","glowRgba":"rgba(114,232,255,0.6)"}
+}}
