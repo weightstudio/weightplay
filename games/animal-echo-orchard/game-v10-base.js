@@ -509,6 +509,7 @@
     attempts += 1; sessionAttempts += 1;
     const position = entered.length; soundFruit(fruit);
     if (fruit !== pattern[position]) {
+      window.WeightPlayAudio.play("feedback.error");
       feedback = "wrong"; phase = "pause"; announce("wrong", {fruit}); renderBattle();
       $("replayBtn").focus({preventScroll: true});
       return;
@@ -527,6 +528,7 @@
         flushSavedStageRewards();
       }
       __wpMeasurement.saveSucceeded = lastSaveSucceeded;
+      window.WeightPlayAudio.play("feedback.success");
       feedback = "correct"; phase = "complete"; announce("complete"); renderBattle();
       timer = setTimeout(() => { show("result"); renderResult(); }, 750);
     } else if (groves[groveIndex].arc === 6 && entered.length % recallGroupSize === 0) {

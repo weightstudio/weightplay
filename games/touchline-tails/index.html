@@ -168,7 +168,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=75f25356d7534616`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=94041a40eb290028`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -199,7 +199,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <link rel="stylesheet" href="/games/touchline-tails/game.css?v=i10-501e01e72f76&amp;wp-build=1cddcdb0ab46eac0&wp-media=8134cb0c433697ec" data-wp-entry-required="">
 <script src="/src/game-layout-config.js?wp-media=69c7d14719aeee9f" data-wp-entry-required=""></script>
 <script src="/src/site-config.js?wp-media=b9a04a45613fd453" data-wp-entry-required></script>
-<script src="/src/weightplay-audio.js?wp-media=2c3ac7b4c1ffe404" data-wp-entry-required></script>
+<script src="/src/weightplay-audio.js?wp-media=35605bb976c223f4" data-wp-entry-required></script>
 <script src="/src/wallet.js?wp-media=12395c7791872b91" data-wp-entry-required></script>
 <script src="/src/analytics.js?wp-media=045982e0bf330bf3"></script>
   <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=27eecb53e3c92a3d"></script>

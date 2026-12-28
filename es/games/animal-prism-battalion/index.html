@@ -168,7 +168,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=7effe8feb3447845`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=f07cfc06ea6878d2`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -186,7 +186,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 
     <base href="/games/animal-prism-battalion/" />
   <script src="/src/game-page-info.js?v=20260908-approved-game-names1-search20-snippets-names-guide-tags2-search20-related-search20-faq-cleanup-geo-access-retained&wp-media=b213b72af2f317a5" defer></script>
-    <script src="../../src/weightplay-audio.js?v=1.0.0&wp-media=2c3ac7b4c1ffe404"></script>
+    <script src="../../src/weightplay-audio.js?v=1.0.0&wp-media=35605bb976c223f4"></script>
   <script src="../../src/game-layout-config.js?v=20260919-banner1&wp-media=69c7d14719aeee9f" data-wp-entry-required=""></script>
   <link rel="canonical" href="https://weightplay.com/es/games/animal-prism-battalion/" />
     <link rel="alternate" hreflang="en" href="https://weightplay.com/en/games/animal-prism-battalion/" />

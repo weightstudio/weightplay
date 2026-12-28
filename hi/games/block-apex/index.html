@@ -168,7 +168,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=2f761d15fa1a57da`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=cb5bfb7305d8b3a8`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -209,7 +209,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <meta name="description" content="3D कार्ट रेस में मोड़ों पर ड्रिफ्ट करें और सही समय पर बूस्ट लगाएँ। प्रतिद्वंद्वी के पीछे चलकर रफ़्तार पाएँ और बाधाओं से बचें।" />
   <meta name="theme-color" content="#17243a">
   <title data-runtime-localize="off">ब्लॉक कार्ट रेसिंग – 3D कार्ट रेसिंग | WeightPlay</title>
-  <script src="../../src/weightplay-audio.js?v=1.0.0&wp-media=2c3ac7b4c1ffe404"></script>
+  <script src="../../src/weightplay-audio.js?v=1.0.0&wp-media=35605bb976c223f4"></script>
   <script src="../../src/game-layout-config.js?wp-media=69c7d14719aeee9f" data-wp-entry-required=""></script>
   <script src="/src/site-config.js?v=20261017-shared-dark-loader1&wp-media=b9a04a45613fd453"></script>
   <link rel="stylesheet" href="../../src/game-ui-theme.css?v=i10-7d95604542e9&wp-media=fcf833e9b1c24851" data-wp-entry-required="">
