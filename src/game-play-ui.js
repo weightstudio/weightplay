@@ -81,6 +81,10 @@
     const frameRoot = scene.closest('[data-wp-frame]');
     if (frameRoot.dataset.wpPlayUi !== '1') throw new Error('PLAY_UI_SHARED_FRAME_REQUIRED');
     const illustratedTools = frameRoot.hasAttribute('data-wp-stage-tools');
+    const compactCardGames = new Set(['animal-carnival-claw','animal-chameleon-blend',
+      'animal-cloudhook-courier','animal-constellation-keeper','animal-cratebound']);
+    const compactCardScope = compactCardGames.has(document.body.dataset.wpGameId);
+    if (compactCardScope) scene.dataset.wpCompactCardScope = 'true';
     const assetUrl = path => {
       const url=new URL(path,location.origin);
       if (!['http:','https:'].includes(url.protocol) || url.origin!==location.origin) throw new Error('PLAY_UI_LOCAL_POSTER_REQUIRED');
@@ -258,7 +262,11 @@
       const fit=Math.max(.15,Math.min(1,(box.width-64)/292,(box.height-116)/372));
       // Card scale is a unitless ratio; lengths use the inverse Canvas unit.
       scene.style.setProperty('--wp-play-card-scale',String(fit));
-      const cardWidth=Math.max(292*fit,Math.min(130,Math.max(0,box.width-64)));
+      const shortLandscape=compactCardScope && window.innerWidth>window.innerHeight && window.innerHeight<=400;
+      if(shortLandscape)scene.dataset.wpCompactCards='true';
+      else delete scene.dataset.wpCompactCards;
+      const cardWidth=shortLandscape ? Math.min(250,Math.max(130,box.width-64)) :
+        Math.max(292*fit,Math.min(130,Math.max(0,box.width-64)));
       const cardHeight=Math.max(372*fit,Math.min(108,Math.max(0,box.height-100)));
       const values={'card-width':cardWidth,'card-height':cardHeight,'gap':18,'briefing-height':68};
       for(const [name,value] of Object.entries(values))scene.style.setProperty(`--wp-play-${name}`,`${value*inverse}px`);
@@ -309,7 +317,7 @@
         else{drag.cancel();resize.disconnect();if(resizeFrame)cancelAnimationFrame(resizeFrame);resizeFrame=0;}
       },cancel:drag.cancel,
       get selected(){return current;},get pool(){return cards;},
-      destroy(){if(closed)return;closed=true;drag.dispose();resize.disconnect();abort.abort();cancelAnimationFrame(resizeFrame);rail.style.removeProperty('--wp-virtual-before');rail.style.removeProperty('--wp-virtual-after');mounted.delete(rail);},
+      destroy(){if(closed)return;closed=true;drag.dispose();resize.disconnect();abort.abort();cancelAnimationFrame(resizeFrame);delete scene.dataset.wpCompactCards;delete scene.dataset.wpCompactCardScope;rail.style.removeProperty('--wp-virtual-before');rail.style.removeProperty('--wp-virtual-after');mounted.delete(rail);},
     });
     listen(window,'pagehide',event=>{if(!event.persisted)api.destroy();});
     mounted.set(rail,api);sync();

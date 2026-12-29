@@ -1,10 +1,10 @@
-// BEGIN generated from src/lobby-data.js?wp-media=525a6f0fc5e57cba audiences.tabletopGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=3ffcc643edc17728
+// BEGIN generated from src/lobby-data.js?wp-media=525a6f0fc5e57cba audiences.tabletopGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=61fc68f58fc87c84
 if (!window.__weightPlayTabletopGameIds) window.__weightPlayTabletopGameIds = new Set(["klondike-solitaire","spider-solitaire","freecell-solitaire","pyramid-solitaire","tripeaks-solitaire","golf-solitaire","yukon-solitaire","hearts","spades","gin-rummy","crazy-eights","cribbage","go-fish","war","speed","old-maid","casino","checkers","tic-tac-toe","peg-solitaire","reversi","four-in-a-row","chess","mahjong-solitaire","hearthloop","perchweave","harbor-stacks"]);
 // END generated tabletop classification
-// BEGIN generated from src/lobby-data.js?wp-media=525a6f0fc5e57cba audiences.castleBlockRewardExcludedGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=3ffcc643edc17728
+// BEGIN generated from src/lobby-data.js?wp-media=525a6f0fc5e57cba audiences.castleBlockRewardExcludedGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=61fc68f58fc87c84
 if (!window.__weightPlayCastleBlockRewardExcludedGameIds) window.__weightPlayCastleBlockRewardExcludedGameIds = new Set(["animal-crownfall"]);
 // END generated Castle Block reward exclusions
-// BEGIN generated from src/lobby-data.js?wp-media=525a6f0fc5e57cba audiences.topicGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=3ffcc643edc17728
+// BEGIN generated from src/lobby-data.js?wp-media=525a6f0fc5e57cba audiences.topicGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=61fc68f58fc87c84
 if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(["stamp-overprint","rally-darts","ember-rounds","folio-relay","rotation-crown","lightday-dispatch","glowtide-parade","last-quarter-relay","parcel-pact","sunshift-commons","traffic-jam-diner","robot-dog-showtime","flying-tram","smallwood-lives","gilded-gathering","tomorrow-share","rainline-chase","tidegate-relay","silicon-shift"]);
 // END generated topic classification
 (function () {
@@ -856,7 +856,7 @@ function castleJournal(){
     if (!/(?:^|\/)games\/[^/]+\/?$/i.test(location.pathname) || window.WeightPlayCastle || document.querySelector("[data-weightplay-castle-runtime]")) return;
     try {
       const script = document.createElement("script");
-      script.src = "/src/weightplay-castle.js?v=20261117-folded-legacy-reward-v1&wp-media=419da1c29c255a8b";
+      script.src = "/src/weightplay-castle.js?v=20261229-reward-notice-placement-v1&wp-media=e674db5afc48bf04";
       script.async = true;
       script.dataset.weightplayCastleRuntime = "true";
       document.head.append(script);

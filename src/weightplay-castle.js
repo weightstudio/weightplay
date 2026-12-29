@@ -578,7 +578,7 @@ const css=`
 .wpb-btn{min-height:42px;padding:8px 12px;border:2px solid #ffe4a0;border-radius:8px;color:#352510;background:linear-gradient(#ffdd7e,#e6a23d);box-shadow:0 3px 0 #80521c;font:inherit;font-weight:900;cursor:pointer}.wpb-btn:disabled{opacity:1;cursor:not-allowed;background:#ddc78b;color:#655438;border-color:#bda66b;box-shadow:none;filter:none}.wpb-btn.alt{border-color:#72949b;color:#eaf4f1;background:#173c46;box-shadow:0 3px 0 #071f29}.wpb-btn.sel{outline:3px solid #ffd36c}
 .wpb-builder{display:grid;gap:8px}.wpb-mats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.wpb-mats button{padding:7px 4px}.wpb-status{min-height:20px;color:#ffd988;font-weight:700}.wpb-badges{margin-top:12px;padding-top:10px;border-top:1px solid #456f79;color:#bad0d4}
 .wpb-character-row{margin-bottom:3px}.wpb-character-placed{position:absolute;right:3px;bottom:1px;color:#ffe09a;font-size:12px;pointer-events:none}.wpb-character-action{min-width:44px;min-height:44px;padding:3px!important;font-size:24px!important}.wpb-character-action.sel{background:#355b60}
-.wpb-toast{position:fixed;z-index:10020;left:50%;bottom:max(4px,calc(env(safe-area-inset-bottom) + 4px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:min(520px,calc(100% - 28px));padding:12px;border:2px solid #e2bd63;border-radius:10px;background:#fff2c9;color:#352b1b;box-shadow:0 10px 35px #0005;font-weight:900}.wpb-toast img{width:38px}.wpb-toast a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;margin-inline-start:auto;color:#315b50}.wpb-toast a:focus-visible{outline:3px solid #315b50;outline-offset:2px;border-radius:2px}
+.wpb-toast{position:fixed;z-index:10020;left:50%;bottom:max(4px,calc(env(safe-area-inset-bottom) + 4px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:min(520px,calc(100% - 28px));padding:12px;border:2px solid #e2bd63;border-radius:10px;background:#fff2c9;color:#352b1b;box-shadow:0 10px 35px #0005;font-weight:900;pointer-events:none}.wpb-toast img{width:38px}.wpb-toast a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;margin-inline-start:auto;color:#315b50;pointer-events:auto}.wpb-toast a:focus-visible{outline:3px solid #315b50;outline-offset:2px;border-radius:2px}
 @media(max-width:760px){#weightplayCastle.wpb{padding:11px}.wpb-main{grid-template-columns:1fr}.wpb-scene,.wpb-scene canvas{min-height:330px}.wpb-head{align-items:flex-start}.wpb-title h2{font-size:27px}.wpb-mats{grid-template-columns:repeat(2,1fr)}}@media(max-width:390px){.wpb-scene,.wpb-scene canvas{min-height:280px}.wpb-btn{padding:7px 9px;font-size:13px}}
 /* Compact preview; editing controls occupy only the explicitly opened dialog. */
 #weightplayCastle.wpb{border-radius:4px}.wpb-btn{min-height:44px;border-radius:4px;appearance:none;-webkit-appearance:none;-webkit-text-fill-color:currentColor}.wpb-btn.alt:disabled{background:#1a3740;color:#a7bbb9;border-color:#546e72;box-shadow:none}.wpb-wallet-row .wpb-btn.is-claimed:disabled{background:#254d4c;color:#c8e6d8;border-color:#638c7e;box-shadow:none}.wpb-btn:focus-visible{outline:3px solid #a8f0fa;outline-offset:3px}
@@ -876,7 +876,40 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 window.addEventListener("weightplay:castle-updated",()=>{if(document.querySelector("#weightplayCastle"))render()});
 window.addEventListener("weightplay:hall-change",syncWorldHall);
 window.addEventListener("weightplay:game-completed",e=>{const d=e.detail||{},o=String(d.outcome||"").toLowerCase();if(d.cleared===false||d.success===false||d.won===false||["fail","failed","loss","lose","defeat"].includes(o))return;const g=d.gameId||location.pathname.match(/\/games\/([^/]+)/)?.[1];if(!g)return;const raw=d.stageId??d.stage_id??d.levelId??d.level_id??d.stage??d.level,txt=(typeof raw==="string"||typeof raw==="number")?String(raw).trim():"",id=d.completionId??(txt?(txt.toLowerCase().startsWith("stage-")?txt:`stage-${txt.toLowerCase().replace(/[^a-z0-9._-]+/g,"-").slice(0,54)}`):"first-completion");void api.creditFirstClear(g,id)});
-window.addEventListener("weightplay:castle-reward",e=>{if(e.detail?.silent||document.querySelector("#weightplayCastle"))return;document.querySelectorAll(".wpb-toast").forEach(x=>x.remove());const n=document.createElement("div");n.className="wpb-toast";n.dataset.wpbRewardGame=String(e.detail?.gameId||"");n.setAttribute("role","status");n.innerHTML=`${icon()}<span>${t("clear",{n:e.detail?.amount||1})}</span><a href="/${seg[loc()]}/#castle">${t("visit")}</a>`;document.body.append(n);setTimeout(()=>n.remove(),6500)});
+function placeRewardNotice(n){
+ const link=n.querySelector("a"),controls=[...document.querySelectorAll("button,a[href],input,select,textarea,[role=button]")].filter(el=>!n.contains(el)&&!el.disabled&&el.getClientRects().length);
+ const overlaps=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+ link.style.pointerEvents="none";
+ const hits=rect=>controls.reduce((area,el)=>{
+  const r=el.getBoundingClientRect();if(!overlaps(rect,r))return area;
+  const x=(Math.max(rect.left,r.left)+Math.min(rect.right,r.right))/2,y=(Math.max(rect.top,r.top)+Math.min(rect.bottom,r.bottom))/2;
+  return area+(el.contains(document.elementFromPoint(x,y))?(Math.min(rect.right,r.right)-Math.max(rect.left,r.left))*(Math.min(rect.bottom,r.bottom)-Math.max(rect.top,r.top)):0);
+ },0);
+ let best=null;
+ for(const edge of ["bottom","top"])for(const side of ["center","left","right"]){
+  n.style.top=edge==="top"?"max(4px, env(safe-area-inset-top))":"auto";
+  n.style.bottom=edge==="bottom"?"max(4px, calc(env(safe-area-inset-bottom) + 4px))":"auto";
+  n.style.left=side==="left"?"14px":side==="right"?"calc(100% - 14px)":"50%";
+  n.style.transform=side==="left"?"none":side==="right"?"translateX(-100%)":"translateX(-50%)";
+  const score=hits(link.getBoundingClientRect())*1000+hits(n.getBoundingClientRect());
+  if(!best||score<best.score)best={edge,side,score};
+ }
+ n.style.top=best.edge==="top"?"max(4px, env(safe-area-inset-top))":"auto";
+ n.style.bottom=best.edge==="bottom"?"max(4px, calc(env(safe-area-inset-bottom) + 4px))":"auto";
+ n.style.left=best.side==="left"?"14px":best.side==="right"?"calc(100% - 14px)":"50%";
+ n.style.transform=best.side==="left"?"none":best.side==="right"?"translateX(-100%)":"translateX(-50%)";
+ // The least-overlapping position keeps the castle link available to pointer and keyboard users.
+ link.style.pointerEvents="auto";
+}
+window.addEventListener("weightplay:castle-reward",e=>{
+ if(e.detail?.silent||document.querySelector("#weightplayCastle"))return;
+ document.querySelectorAll(".wpb-toast").forEach(x=>x.remove());
+ const n=document.createElement("div");n.className="wpb-toast";n.dataset.wpbRewardGame=String(e.detail?.gameId||"");n.setAttribute("role","status");
+ n.innerHTML=`${icon()}<span>${t("clear",{n:e.detail?.amount||1})}</span><a href="/${seg[loc()]}/#castle">${t("visit")}</a>`;
+ document.body.append(n);const place=()=>{if(n.isConnected)placeRewardNotice(n)};place();
+ window.addEventListener("resize",place);
+ setTimeout(()=>{window.removeEventListener("resize",place);n.remove()},6500);
+});
 window.addEventListener("wonder:locale-change",()=>render());window.addEventListener("storage",e=>{if([STORE,BUILD,PREVIOUSBUILD,OLDERBUILD,LEGACYBUILD,DAILY,"weightplayWallet"].includes(e.key)||e.key?.startsWith("weightplayCastleReceiptV1:")||e.key?.startsWith("weightplayCastleObservationV1:")||e.key==null)render()});window.addEventListener("pagehide",()=>{scene?.dispose();scene=null;editorScroll(false);clearTimeout(midnight)});window.addEventListener("pageshow",()=>{render();schedule()});
 window.dispatchEvent(new Event("weightplay:castle-ready"));
 })();

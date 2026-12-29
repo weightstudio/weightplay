@@ -1,0 +1,83 @@
+{
+  "game": "stamp-overprint",
+  "version": "v29",
+  "interfaceVersion": 11,
+  "runTime": "2026-12-29T12:28:24.090Z",
+  "ownerRequest": "caad0903-540b-58d9-a16e-7cca6c887f3d",
+  "batch": "17f41f60-6a6f-5eaf-be3f-c0b0c3a5c21c",
+  "sourceFingerprint": "5aa16aa864d55e885db2a77180a6f73b9e890d5289b10d7e007beac1de9c3af7",
+  "sources": {
+    "games/stamp-overprint/game.mjs?wp-media=f8158520930a2dbb": "d0bc571d29a9e400216d714fbee1c21edc6c6fb9d0017d54da75ff2be5fefd0e",
+    "games/stamp-overprint/model.mjs?wp-media=f8158520930a2dbb": "000677531ca2846435a8d5c83c146088191fda69ca833514b639c4595cba92bf",
+    "games/stamp-overprint/stages.mjs?wp-media=f8158520930a2dbb": "5e7157004085ee16b464716156b295fe1027cb906829ce3ef670ed4d38685013",
+    "games/stamp-overprint/scene.mjs?wp-media=f8158520930a2dbb": "6e6a2959e3ee6ef9f23e1b81711da4f165c64cd5e84748bc6daeca963e48013b",
+    "games/stamp-overprint/locales.mjs?wp-media=f8158520930a2dbb": "0bc800254e93139a7385468ad76a34fb49b17f5c91ca5032f93130de6064f175",
+    "games/stamp-overprint/localize.mjs?wp-media=f8158520930a2dbb": "dc9fd66667225e7f16d98e13164607469feccbced3472c896b0643917fe3446e",
+    "games/stamp-overprint/style.css?wp-media=f8158520930a2dbb": "ebc8133d993d6289f9269dc4c320ffeef596569cde0f178a4c7828e879b4f504",
+    "games/stamp-overprint/index.html": "7b058dfdb1d86f0121a97b21e895f40f7bc6cbbb8f0b3876ab1c380873035f8d",
+    "games/stamp-overprint/interface-profile.json": "63f535fd2c875606f2acf7b60465addd408f65967b6a8e1f0eed084cd924a70f",
+    "games/stamp-overprint/art/foil.webp": "50bc775baf16446e6b313289e6bc976ad735233d70dce364dd783e570ade5d34",
+    "games/stamp-overprint/art/poster.webp": "5f687385071564e226933267339a5e5c7cac67e24c8de852229693296ef41e27",
+    "games/stamp-overprint/art/rack.webp": "2095a65cbc399428364ad8ec2747b75c7de35fe6c01b62a74b7c90b7a044c149",
+    "games/stamp-overprint/art/rail.webp": "1905d4dd25d90ec42fca8825cffa85aa999086fd493dbe0c09efad81535d7fed"
+  },
+  "entries": {
+    "en/games/stamp-overprint/index.html": "13a893af55db8b1cf9c9c3a36f8181afbd256c6452f4913a33db54ce7d88ee0e",
+    "zh-tw/games/stamp-overprint/index.html": "420fa25acea809b1dbac5f036cf4527c978e4ef7d88e4a8d80458b874ba3f8bb",
+    "zh-cn/games/stamp-overprint/index.html": "4b1ef639913c5f93045c0acde8922af54919fb87cfc391dcd852c54938cc7c9b",
+    "ja/games/stamp-overprint/index.html": "032c36ed260ff6e1c05f7237a871d703bfdd826017ebd0e00d81477cd01c8d1b",
+    "ko/games/stamp-overprint/index.html": "a1cf845f01f0ca7c34c8413a2a26dea6f783fa257c73b19dcd56f71bc01479b7",
+    "es/games/stamp-overprint/index.html": "2beaf69106a2653c7530e4e373ba861c789e2ccf55747f1f672bffab53bece9b",
+    "pt-br/games/stamp-overprint/index.html": "be86ec9fa99e507a0a010f4a4def1fc9bd3288ef7ebee9f2042ef9810c8bd8ad",
+    "fr/games/stamp-overprint/index.html": "b339c3bd9d9227eeada2f2d51056e5159462c87ffcc9a7971b82ec5ccdd1f7f8",
+    "de/games/stamp-overprint/index.html": "f5381f32d2e0fe28d4463e55a8463438c3409a266c389a2eb1695dac8a219a6f",
+    "it/games/stamp-overprint/index.html": "006b2814ff92d9c14c641cda9407abc71f346e12acc28a9bd6430d7ca99df845",
+    "ru/games/stamp-overprint/index.html": "dae02828d73fcdcfeae80717c49bf78b1d1bf4cb34b344b432c16de6e8c06836",
+    "hi/games/stamp-overprint/index.html": "5a44556ed39db1a16dbe1c0796eb2948692ff948bf29540078f026484349a8fa",
+    "ar/games/stamp-overprint/index.html": "441be7f280f344f99e81c9edba7b199f50ae8740abbc11597a5f0245bf4ccd5a"
+  },
+  "interfaceRegisterReadback": "| `stamp-overprint` | 11 | M:1 S:1 B:1 R:1 A:1 | 0 | 2026-12-28 v7 → v8 I10 → I11 UI-BUTTON-001. docs/maintenance/evidence/stamp-overprint-wp5-01a2ba14-i11/interface.json (sha256:ace33bd82f0ab5815b4d131458fcaeb58120ba218b09a82b0dfa3de41aee8522). Tester QA pending. |",
+  "tests": {
+    "model": "60 shifts, both queue paths, 162 swaps, 74 wet carries; PASS",
+    "existingModel": "60 playable and 60 three-star; PASS",
+    "browser": [
+      {
+        "route": "en",
+        "viewport": [
+          1080,
+          780
+        ],
+        "touch": false,
+        "reduced": false,
+        "swapChangedPreview": true,
+        "contact": "firstInk",
+        "metrics": {
+          "calls": 57,
+          "triangles": 6518,
+          "geometries": 9,
+          "textures": 4
+        },
+        "errors": []
+      },
+      {
+        "route": "zh-tw",
+        "viewport": [
+          390,
+          844
+        ],
+        "touch": true,
+        "reduced": true,
+        "swapChangedPreview": true,
+        "contact": "firstInk",
+        "metrics": {
+          "calls": 57,
+          "triangles": 6518,
+          "geometries": 9,
+          "textures": 4
+        },
+        "errors": []
+      }
+    ]
+  },
+  "status": "Implementation self-test only. Independent playthrough and acceptance pending."
+}

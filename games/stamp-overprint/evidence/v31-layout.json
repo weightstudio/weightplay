@@ -1,0 +1,272 @@
+[
+  {
+    "viewport": [
+      320,
+      568
+    ],
+    "locale": "zh-Hant",
+    "button": [
+      58.525634765625,
+      44.5
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      340,
+      700
+    ],
+    "locale": "zh-Hant",
+    "button": [
+      62.183502197265625,
+      44.488800048828125
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      360,
+      780
+    ],
+    "locale": "zh-Hant",
+    "button": [
+      65.84133911132812,
+      44.495208740234375
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      568,
+      320
+    ],
+    "locale": "zh-Hant",
+    "button": [
+      53.308380126953125,
+      44.49177551269531
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      667,
+      320
+    ],
+    "locale": "zh-Hant",
+    "button": [
+      58.525634765625,
+      44.5
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "locale": "en",
+    "button": [
+      94.328125,
+      44.5
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "locale": "zh-Hant",
+    "button": [
+      71.328125,
+      44.5
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "locale": "zh-Hans",
+    "button": [
+      71.328125,
+      44.5
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "locale": "ja",
+    "button": [
+      71.328125,
+      44.5
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "locale": "ko",
+    "button": [
+      67.828125,
+      44.5
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "locale": "es",
+    "button": [
+      127.65625,
+      44.5
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "locale": "pt-BR",
+    "button": [
+      95.296875,
+      44.5
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "locale": "fr",
+    "button": [
+      141.015625,
+      44.5
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "locale": "de",
+    "button": [
+      114.34375,
+      44.5
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "locale": "it",
+    "button": [
+      98.03125,
+      44.5
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "locale": "ru",
+    "button": [
+      120.484375,
+      44.5
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "locale": "hi",
+    "button": [
+      65.65625,
+      44.5
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "locale": "ar",
+    "button": [
+      77.609375,
+      44.5
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  }
+]

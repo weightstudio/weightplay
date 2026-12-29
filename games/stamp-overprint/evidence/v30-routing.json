@@ -1,0 +1,117 @@
+{
+  "game": "stamp-overprint",
+  "version": "v30",
+  "interfaceVersion": 11,
+  "runTime": "2026-12-29T13:12:16.918Z",
+  "ownerRequest": "caad0903-540b-58d9-a16e-7cca6c887f3d",
+  "batch": "17f41f60-6a6f-5eaf-be3f-c0b0c3a5c21c",
+  "sourceFingerprint": "858069369c0d8f2d9be3670fb1d026bc63d2794a25e10c50ab54aeadf9d73cf8",
+  "sources": {
+    "games/stamp-overprint/game.mjs?wp-media=f8158520930a2dbb": "d0bc571d29a9e400216d714fbee1c21edc6c6fb9d0017d54da75ff2be5fefd0e",
+    "games/stamp-overprint/model.mjs?wp-media=f8158520930a2dbb": "000677531ca2846435a8d5c83c146088191fda69ca833514b639c4595cba92bf",
+    "games/stamp-overprint/stages.mjs?wp-media=f8158520930a2dbb": "5e7157004085ee16b464716156b295fe1027cb906829ce3ef670ed4d38685013",
+    "games/stamp-overprint/scene.mjs?wp-media=f8158520930a2dbb": "6e6a2959e3ee6ef9f23e1b81711da4f165c64cd5e84748bc6daeca963e48013b",
+    "games/stamp-overprint/locales.mjs?wp-media=f8158520930a2dbb": "0bc800254e93139a7385468ad76a34fb49b17f5c91ca5032f93130de6064f175",
+    "games/stamp-overprint/localize.mjs?wp-media=f8158520930a2dbb": "2165afa5fea2be9be45b35a14c8269b7c164231a8583d99bd5d754bd1f324d7a",
+    "games/stamp-overprint/style.css?wp-media=f8158520930a2dbb": "46d269d2b728173338f65724681b3916e4c652c55c68dea24f32d598aef3d4a0",
+    "games/stamp-overprint/index.html": "d94f3258e5a35b80960b64b32390d8a6ae979a4a8bbb027f3726a92cd3bde25f",
+    "games/stamp-overprint/interface-profile.json": "63f535fd2c875606f2acf7b60465addd408f65967b6a8e1f0eed084cd924a70f",
+    "games/stamp-overprint/art/foil.webp": "50bc775baf16446e6b313289e6bc976ad735233d70dce364dd783e570ade5d34",
+    "games/stamp-overprint/art/poster.webp": "5f687385071564e226933267339a5e5c7cac67e24c8de852229693296ef41e27",
+    "games/stamp-overprint/art/rack.webp": "2095a65cbc399428364ad8ec2747b75c7de35fe6c01b62a74b7c90b7a044c149",
+    "games/stamp-overprint/art/rail.webp": "1905d4dd25d90ec42fca8825cffa85aa999086fd493dbe0c09efad81535d7fed"
+  },
+  "entries": {
+    "en/games/stamp-overprint/index.html": "138a8d4a0f9f37255c747448a253c7abc42735f5fe58be47d0432d153dc716f2",
+    "zh-tw/games/stamp-overprint/index.html": "98d5ba6716aed8859b55eba0e5d08af86a0031418050076690aa35881cbca7e6",
+    "zh-cn/games/stamp-overprint/index.html": "72a010fbb70a1f24bc5ef6d9808d7e1ee4a93e7dcda8aa0eb0581e5322a8dd0b",
+    "ja/games/stamp-overprint/index.html": "d0343221cb89545b5edd22e2971ac81bde837261d759fe3702e812649019ec8b",
+    "ko/games/stamp-overprint/index.html": "da95f83b1788489acecb609b0c950e0b7fec6fbe4e0c53447b6ccfc773065630",
+    "es/games/stamp-overprint/index.html": "93796c76d57b03c8ebe1d8d2307593e55efbadf1e8c704baba03afb730e9a88c",
+    "pt-br/games/stamp-overprint/index.html": "448de772b27742ebac8c3167ac6c847f2ad632e15d8673b4c7ba9b7b0d4b8407",
+    "fr/games/stamp-overprint/index.html": "aa58eb3076642583a76d427ba39d4774a3d1da63e3ef23aa0b7875a2bfd817f8",
+    "de/games/stamp-overprint/index.html": "836d430922ef76908dc190ca766612cfb1c7b8eae71ce481aa3ba904bc840b6f",
+    "it/games/stamp-overprint/index.html": "c3f4039bebd57ccacd4d5b755e70cf3f25cca520c92f80c047fb0aef98cf0133",
+    "ru/games/stamp-overprint/index.html": "189a1e48ba79947e27447d7b9634bb728a8be2214bff784fe8868a3dc0402a05",
+    "hi/games/stamp-overprint/index.html": "c00d791c93075402e29f1d59b6458b64ea22881e039789a24a10e224563b128a",
+    "ar/games/stamp-overprint/index.html": "c2055d1763e8b97efe6033c828eb42d01296a9b227d54febce80c0c305bb5689"
+  },
+  "interfaceRegisterReadback": "| `stamp-overprint` | 11 | M:1 S:1 B:1 R:1 A:1 | 0 | 2026-12-28 v7 → v8 I10 → I11 UI-BUTTON-001. docs/maintenance/evidence/stamp-overprint-wp5-01a2ba14-i11/interface.json (sha256:ace33bd82f0ab5815b4d131458fcaeb58120ba218b09a82b0dfa3de41aee8522). Tester QA pending. |",
+  "tests": {
+    "model": "60 shifts, both queue paths, 162 swaps, 74 wet carries; PASS",
+    "existingModel": "60 playable and 60 three-star; PASS",
+    "layoutBrowser": [
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "button": [
+          58.525634765625,
+          44.5
+        ],
+        "hitSamples": 9,
+        "overlap": [],
+        "manualClock": true,
+        "errors": []
+      },
+      {
+        "viewport": [
+          340,
+          700
+        ],
+        "button": [
+          62.183502197265625,
+          44.488800048828125
+        ],
+        "hitSamples": 9,
+        "overlap": [],
+        "manualClock": true,
+        "errors": []
+      },
+      {
+        "viewport": [
+          360,
+          780
+        ],
+        "button": [
+          65.84133911132812,
+          44.495208740234375
+        ],
+        "hitSamples": 9,
+        "overlap": [],
+        "manualClock": true,
+        "errors": []
+      },
+      {
+        "viewport": [
+          568,
+          320
+        ],
+        "button": [
+          53.308380126953125,
+          44.49177551269531
+        ],
+        "hitSamples": 9,
+        "overlap": [],
+        "manualClock": true,
+        "errors": []
+      },
+      {
+        "viewport": [
+          667,
+          320
+        ],
+        "button": [
+          58.525634765625,
+          44.5
+        ],
+        "hitSamples": 9,
+        "overlap": [],
+        "manualClock": true,
+        "errors": []
+      }
+    ]
+  },
+  "status": "Implementation self-test only. Independent playthrough and acceptance pending."
+}

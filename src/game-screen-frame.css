@@ -2036,9 +2036,9 @@ html :is(body[data-wp-frame="2"], body [data-wp-frame="2"]) dialog:modal {
       --wp-result-ink: #fff2bd;
       --wp-result-sky: #0c285e;
       --wp-result-wash: #214882;
-      --wp-result-artwork: url("/assets/game-results/victory.webp?wp-media=6094b5c8472e30f0");
+      --wp-result-artwork: url("/Assets/game-results/victory.webp?wp-media=aeeebe2508fc0dd4");
     }
-    &[data-wp-result-layout="loss"] { --wp-result-artwork: url("/assets/game-results/defeat.webp?wp-media=181db801b3e354cd"); }
+    &[data-wp-result-layout="loss"] { --wp-result-artwork: url("/Assets/game-results/defeat.webp?wp-media=aeeebe2508fc0dd4"); }
     &:is([data-wp-result-layout="draw"], [data-wp-result-layout="report"]) {
       --wp-result-height: 58px;
       --wp-result-wash: #214882;

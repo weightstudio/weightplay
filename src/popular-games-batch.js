@@ -892,6 +892,7 @@
     try { return localStorage.getItem("weightPlayLocale") || "en"; } catch { return "en"; }
   };
   const key = (gameId) => `weightplay_popular_${gameId}_best`;
+  const readBestScore = (gameId) => { try { return Number(localStorage.getItem(key(gameId)) || 0); } catch { return 0; } };
   const copy = (locale, k) => { const localized = COPY[locale] || COPY.en; if (k === "ready" && document.body?.dataset.gameId === "breakout") return breakoutMainCopy(locale).summary; if (k === "eatFood" && document.body?.dataset.gameId === "snake") return SNAKE_OBJECTIVE[locale] || SNAKE_OBJECTIVE.en; return localized[k]; };
   const breakoutAimCopy = (locale, column) => (BREAKOUT_AIM_COPY[locale] || BREAKOUT_AIM_COPY.en)(column);
   const breakoutEmptyCopy = (locale, column) => (BREAKOUT_EMPTY_COPY[locale] || BREAKOUT_EMPTY_COPY.en)(column);
@@ -1856,7 +1857,7 @@
       const ui = breakoutMainCopy(locale);
       const stage = state.stage || 1;
       const progress = readBreakoutProgress();
-      const best = Number(localStorage.getItem(key(gameId)) || 0);
+      const best = readBestScore(gameId);
       els.resultTitle.textContent = `${ui.stageLabel(stage)} · ${state.success ? flow.resultWin : flow.resultLoss}`;
       els.resultCopy.textContent = copy(locale, state.success ? "successCopy" : "failureCopy");
       els.result.dataset.outcome = state.success ? "win" : "loss";
@@ -1970,7 +1971,21 @@
     let ticResultTimer = null;
     let ticReplyTimer = null;
     const stopCheckersAiTimer = () => { if (checkersAiTimer) { window.clearTimeout(checkersAiTimer); checkersAiTimer = null; } };
-    const stopTicResultTimer = () => { if (ticResultTimer) { (ticUiClock || window).clearTimeout(ticResultTimer); ticResultTimer = null; } };
+    const stopTicResultTimer = () => {
+      if (ticResultTimer !== null) { (ticUiClock || window).clearTimeout(ticResultTimer); ticResultTimer = null; }
+    };
+    const awaitTicWinningPresentation = () => {
+      const completed = state, clock = ticUiClock || window;
+      const complete = () => {
+        stopTicResultTimer();
+        if (state !== completed || !completed.done || document.body.dataset.screen !== "battle") return;
+        renderResult(); show("result");
+      };
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce), (forced-colors: active)").matches;
+      // CSS animationend can be delivered immediately after a hidden tab resumes.
+      // Only the pausable presentation clock may advance the result.
+      ticResultTimer = clock.setTimeout(complete, reduced ? 0 : 1200);
+    };
     const stopTicReplyTimer = () => { if (state) state.ticThinking = false; if (ticReplyTimer) { (ticUiClock || window).clearTimeout(ticReplyTimer); ticReplyTimer = null; } };
     let checkersLeaveDialog = null;
     let checkersLeaveReturnFocus = null;
@@ -2092,12 +2107,12 @@
     __wpMeasurement.roundKey = {}; __wpMeasurement.restart = false; __wpMeasurement.started = true; __wpMeasurement.ended = false; __wpMeasurement.outcome = "complete"; __wpMeasurement.screen = "battle"; __wpNotifyMeasurement();
     beginActionLesson();
 };
-    const renderGenericResult = () => { if (game.type === "tetris") { renderTetrisResult(); return; } const best = Number(localStorage.getItem(key(gameId)) || 0); const ticOutcome = TIC_OUTCOME_COPY[locale] || TIC_OUTCOME_COPY.en; const masteryCopy = MAHJONG_MASTERY_COPY[locale] || MAHJONG_MASTERY_COPY.en; const checkersOutcome = game.type === "checkers" ? state.outcome || (state.success ? "win" : "loss") : ""; els.resultTitle.textContent = game.type === "checkers" ? checkersCopy(locale, `${checkersOutcome}Title`) : game.type === "tic" && state.outcome ? ticOutcome[`${state.outcome}Title`] : state.success ? copy(locale, "success") : copy(locale, "failure"); const baseCopy = game.type === "checkers" ? checkersCopy(locale, `${checkersOutcome}Copy`) : game.type === "tic" && state.outcome ? ticOutcome[`${state.outcome}Copy`] : state.success ? copy(locale, "successCopy") : copy(locale, "failureCopy"); els.resultCopy.textContent = game.type === "wordle" ? `${baseCopy} ${(WORDLE_RESULT_COPY[locale] || WORDLE_RESULT_COPY.en)(state.target)}` : game.type === "hangman" ? `${baseCopy} ${(HANGMAN_RESULT_COPY[locale] || HANGMAN_RESULT_COPY.en)(state.target)}` : game.type === "mahjong" ? `${baseCopy} ${state.depth === "mastery" ? masteryCopy.result : `${MAHJONG_RESULT_COPY[locale] || MAHJONG_RESULT_COPY.en} ${masteryCopy.button}.`}` : baseCopy; els.result.dataset.outcome = game.type === "checkers" ? checkersOutcome : game.type === "tic" ? state.outcome : state.success ? "win" : "loss"; els.resultStats.innerHTML = `<span class="stat">${copy(locale, "score")}<strong>${state.score}</strong></span><span class="stat">${copy(locale, "moves")}<strong>${state.moves}</strong></span><span class="stat">${copy(locale, "best")}<strong>${Math.max(best, state.score)}</strong></span>`; if (els.resultGoal) { (__wpNotifyMeasurement(), els.resultGoal.hidden = !["breakout", "tetris"].includes(game.type)); if (game.type === "breakout") els.resultGoal.textContent = breakoutResultGoalCopy(locale, state.shots, state.stage || 1); if (game.type === "tetris") els.resultGoal.textContent = tetrisResultTargetCopy(locale, state.moves); } if (els.mastery) { els.mastery.hidden = game.type !== "mahjong" || !state.success || state.depth === "mastery"; els.mastery.textContent = masteryCopy.button; } };
+    const renderGenericResult = () => { if (game.type === "tetris") { renderTetrisResult(); return; } const best = readBestScore(gameId); const ticOutcome = TIC_OUTCOME_COPY[locale] || TIC_OUTCOME_COPY.en; const masteryCopy = MAHJONG_MASTERY_COPY[locale] || MAHJONG_MASTERY_COPY.en; const checkersOutcome = game.type === "checkers" ? state.outcome || (state.success ? "win" : "loss") : ""; els.resultTitle.textContent = game.type === "checkers" ? checkersCopy(locale, `${checkersOutcome}Title`) : game.type === "tic" && state.outcome ? ticOutcome[`${state.outcome}Title`] : state.success ? copy(locale, "success") : copy(locale, "failure"); const baseCopy = game.type === "checkers" ? checkersCopy(locale, `${checkersOutcome}Copy`) : game.type === "tic" && state.outcome ? ticOutcome[`${state.outcome}Copy`] : state.success ? copy(locale, "successCopy") : copy(locale, "failureCopy"); els.resultCopy.textContent = game.type === "wordle" ? `${baseCopy} ${(WORDLE_RESULT_COPY[locale] || WORDLE_RESULT_COPY.en)(state.target)}` : game.type === "hangman" ? `${baseCopy} ${(HANGMAN_RESULT_COPY[locale] || HANGMAN_RESULT_COPY.en)(state.target)}` : game.type === "mahjong" ? `${baseCopy} ${state.depth === "mastery" ? masteryCopy.result : `${MAHJONG_RESULT_COPY[locale] || MAHJONG_RESULT_COPY.en} ${masteryCopy.button}.`}` : baseCopy; els.result.dataset.outcome = game.type === "checkers" ? checkersOutcome : game.type === "tic" ? state.outcome : state.success ? "win" : "loss"; els.resultStats.innerHTML = `<span class="stat">${copy(locale, "score")}<strong>${state.score}</strong></span><span class="stat">${copy(locale, "moves")}<strong>${state.moves}</strong></span><span class="stat">${copy(locale, "best")}<strong>${Math.max(best, state.score)}</strong></span>`; if (els.resultGoal) { (__wpNotifyMeasurement(), els.resultGoal.hidden = !["breakout", "tetris"].includes(game.type)); if (game.type === "breakout") els.resultGoal.textContent = breakoutResultGoalCopy(locale, state.shots, state.stage || 1); if (game.type === "tetris") els.resultGoal.textContent = tetrisResultTargetCopy(locale, state.moves); } if (els.mastery) { els.mastery.hidden = game.type !== "mahjong" || !state.success || state.depth === "mastery"; els.mastery.textContent = masteryCopy.button; } };
     const renderResult = () => {
       renderGenericResult();
       if (game.type === "snake") window.WPSnakeFeedback?.render(els, state.snakeCollision, locale);
     };
-    const finish = (success) => { if (state.done) return; stopTetrisTimer(); stopSnakeTimer(); stopTicResultTimer(); stopTicReplyTimer(); stopCheckersAiTimer(); state.done = true; state.success = success; state.score = success ? Math.max(state.score, state.moves * 10 + 100) : state.score; const best = Number(localStorage.getItem(key(gameId)) || 0); if ((game.type === "snake" || success) && state.score > best) { try { localStorage.setItem(key(gameId), String(state.score)); } catch {} } if (game.type === "breakout" && success) { const completedState = state; render(); window.setTimeout(() => { if (state !== completedState || !completedState.done || document.body.dataset.screen !== "battle") return; renderResult(); show("result"); }, 230); __wpMeasurement.ended = true; __wpMeasurement.outcome = "win"; if (__wpMeasurement.screen === "battle") __wpMeasurement.screen = null; __wpNotifyMeasurement(); return; } if (game.type === "checkers") trackCheckers("match_result", { outcome: state.outcome, score: state.score }); if (game.type === "tic" && state.winningCells?.length === 3) { show("battle"); ticResultTimer = (ticUiClock || window).setTimeout(() => { ticResultTimer = null; if (!state.done) return; renderResult(); show("result"); }, 520); return; } renderResult(); show("result");
+    const finish = (success) => { if (state.done) return; stopTetrisTimer(); stopSnakeTimer(); stopTicResultTimer(); stopTicReplyTimer(); stopCheckersAiTimer(); state.done = true; state.success = success; state.score = success ? Math.max(state.score, state.moves * 10 + 100) : state.score; const best = readBestScore(gameId); if ((game.type === "snake" || success) && state.score > best) { try { localStorage.setItem(key(gameId), String(state.score)); } catch {} } if (game.type === "breakout" && success) { const completedState = state; render(); window.setTimeout(() => { if (state !== completedState || !completedState.done || document.body.dataset.screen !== "battle") return; renderResult(); show("result"); }, 230); __wpMeasurement.ended = true; __wpMeasurement.outcome = "win"; if (__wpMeasurement.screen === "battle") __wpMeasurement.screen = null; __wpNotifyMeasurement(); return; } if (game.type === "checkers") trackCheckers("match_result", { outcome: state.outcome, score: state.score }); if (game.type === "tic" && state.winningCells?.length === 3) { show("battle"); awaitTicWinningPresentation(); return; } renderResult(); show("result");
     __wpMeasurement.ended = true; __wpMeasurement.outcome = (success ? "win" : "lose"); if (__wpMeasurement.screen === "battle") __wpMeasurement.screen = null; __wpNotifyMeasurement();
 };
     const snakeSharedSettingsOpen = () => sharedFrame && Boolean(document.querySelector("#battleScreen .wp-frame-popover:not([hidden])"));
@@ -2747,7 +2762,7 @@
       els.message.classList.add('arcade-action-lesson');
       if (game.type === 'tic') {
         lessonMove = actionLesson.stepId === 'place' ? 4 : [2,6,8,0,1,3,5,7].find(i => !state.cells[i]);
-        els.board.querySelectorAll('[data-action="cell"]').forEach(b => { if (!state.cells[Number(b.dataset.value)]) b.disabled = Number(b.dataset.value) !== lessonMove; });
+        els.board.querySelectorAll('[data-action="cell"]').forEach(b => { if (!state.cells[Number(b.dataset.value)]) b.disabled = state.ticThinking || state.done || Number(b.dataset.value) !== lessonMove; });
       } else if (game.type === 'checkers') {
         if (state.turn === window.WPCheckersEngine.HUMAN) lessonMove ||= checkersLegalMoves(state)[0];
         else lessonMove = null;

@@ -1,0 +1,72 @@
+[
+  {
+    "viewport": [
+      320,
+      568
+    ],
+    "button": [
+      58.525634765625,
+      44.5
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      340,
+      700
+    ],
+    "button": [
+      62.183502197265625,
+      44.488800048828125
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      360,
+      780
+    ],
+    "button": [
+      65.84133911132812,
+      44.495208740234375
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      568,
+      320
+    ],
+    "button": [
+      53.308380126953125,
+      44.49177551269531
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      667,
+      320
+    ],
+    "button": [
+      58.525634765625,
+      44.5
+    ],
+    "hitSamples": 9,
+    "overlap": [],
+    "manualClock": true,
+    "errors": []
+  }
+]

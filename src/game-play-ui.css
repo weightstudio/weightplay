@@ -8,6 +8,7 @@
     radial-gradient(ellipse at 46% 42%, #294958, #142a38 78%);
 }
 
+
 /* I11 action surfaces. Older pages can adopt the skin without claiming I11. */
 body:is([data-wp-interface-version="11"], [data-wp-interface-version^="11."], [data-wp-button-skin="metal"]) {
   --wp-metal-button-face: linear-gradient(145deg, #3b515e, #243643 32%, #14242f 70%, #101b26);
@@ -422,3 +423,31 @@ html :is(body[data-wp-frame="2"], body [data-wp-frame="2"])[data-wp-play-ui="1"]
     }
   }
 }
+
+/* Keep the poster visible beside its labels on the five compact batch routes. */
+@media (orientation:landscape) and (max-height:400px) {
+ @layer wp-frame-contract {
+  html body[data-wp-game-id][data-wp-play-ui="1"]
+    [data-wp-frame-scene="stage"][data-wp-compact-cards="true"] [data-wp-stage-rail] .stage-card {
+    grid-template-columns:minmax(0,40%) minmax(0,60%) !important;
+    grid-template-rows:minmax(0,1fr) !important;
+  }
+  html body[data-wp-game-id][data-wp-play-ui="1"]
+    [data-wp-frame-scene="stage"][data-wp-compact-cards="true"] [data-wp-stage-rail] .wp-stage-i9-card-art {
+    position:absolute !important;
+    inset:calc(6 * var(--wp-play-unit,1px)) auto calc(6 * var(--wp-play-unit,1px)) calc(6 * var(--wp-play-unit,1px)) !important;
+    width:calc(40% - 12 * var(--wp-play-unit,1px)) !important;
+    height:auto !important;
+    margin:0 !important;
+  }
+  html body[data-wp-game-id][data-wp-play-ui="1"]
+    [data-wp-frame-scene="stage"][data-wp-compact-cards="true"] [data-wp-stage-rail] [data-wp-item-content] {
+    position:absolute !important;
+    inset:0 0 0 40% !important;
+    width:auto !important;
+    justify-content:center !important;
+    padding:calc(6 * var(--wp-play-unit,1px)) !important;
+  }
+ }
+}
+

@@ -32,6 +32,10 @@
   window.addEventListener("weightplay:analytics-ready", __wpNotifyMeasurement);
   __wpNotifyMeasurement();
 
+  // Decode the fruit atlas before the first sequence can be shown.
+  const fruitAtlas = new Image();
+  fruitAtlas.src = new URL("assets/animal-echo-orchard-chime-atlas-v1.png.webp?wp-media=91d9106111305217", document.baseURI).href;
+  const fruitAtlasReady = fruitAtlas.decode().catch(() => {});
   const $ = (id) => document.getElementById(id);
   const locales = window.ECHO_ORCHARD_LOCALES || {};
   const stageCopy = {
@@ -102,6 +106,7 @@
   window.addEventListener("weightplay:audio-volume-change", () => { sound = !window.WeightPlayAudio.isMuted(); });
   let runSolved = new Set();
   let playbackGeneration = 0; let noteHandle = null; let watchStep = 0;
+  const orchardAudio = window.WeightPlayAudio.createScope();
   let groveIndex = 0; let phase = "main"; let entered = []; let attempts = 0; let sessionAttempts = 0; let litFruit = ""; let timer = null; let feedback = "";
   let unlockedThrough = Math.max(1, Math.min(groves.length, Number(localStorage.getItem("weightplay-echo-orchard-unlocked-v2") || 1) || 1));
   let solved = new Set();
@@ -250,14 +255,29 @@
   const campaign = () => stageCopy[locale] || stageCopy.en;
   const stageTitle = (index) => `${campaign().arcs[groves[index].arc - 1]} · ${campaign().stage} ${groves[index].id}`;
   const recallPattern = grove => grove.arc === 6 ? [...grove.pattern].reverse() : grove.pattern;
-  // Reverse the order of groups and the order within each group.
-  const recallGroupSize = 3;
-  const recallGroupStart = count => Math.floor(count / recallGroupSize) * recallGroupSize;
+  // Each middle arc uses a different audible grouping: pairs, alternating
+  // groups of two and three, then a short closing echo. Boundaries are visible
+  // on the score and are also the only places a replay may rewind to.
+  const groupBounds = grove => {
+    const n = grove.pattern.length;
+    if (grove.arc === 6) return Array.from({length: Math.ceil(n / 3)}, (_, i) => i * 3).concat(n);
+    if (grove.arc < 3) return [0, n];
+    const sizes = grove.arc === 3 ? [2, 2, 2] : grove.arc === 4 ? [2, 3, 2] : [3, 2, 3];
+    const bounds = [0];
+    for (const size of sizes) {
+      if (bounds.at(-1) + size >= n) break;
+      bounds.push(bounds.at(-1) + size);
+    }
+    return bounds.concat(n);
+  };
+  const recallGroupStart = (grove, count) => groupBounds(grove).filter(n => n <= count && n < grove.pattern.length).at(-1) || 0;
+  const recallGroupEnd = (grove, count) => groupBounds(grove).find(n => n > count) || grove.pattern.length;
+  const grouped = grove => grove.arc >= 3;
   const recallGroup = (grove, count) => {
     const answer = recallPattern(grove);
-    if (grove.arc !== 6) return grove.pattern;
-    const start = recallGroupStart(count);
-    return answer.slice(start, start + recallGroupSize).reverse();
+    const start = recallGroupStart(grove, count);
+    const group = answer.slice(start, recallGroupEnd(grove, count));
+    return grove.arc === 6 ? group.reverse() : group;
   };
   const reverseHint = () => copy("groupHelp");
   const pairHint = grove => (pairCues[locale] || pairCues.en).replace("{fruit}", fruitName(grove.pattern[0]));
@@ -384,11 +404,11 @@
     playbackGeneration += 1;
     if (timer) clearTimeout(timer);
     timer = null;
-    if (stopNote) { noteHandle?.stop(); noteHandle = null; } litFruit = "";
+    if (stopNote) { orchardAudio.stop(); noteHandle?.stop(); noteHandle = null; } litFruit = "";
   }
   function soundFruit(fruit) {
     noteHandle?.stop();
-    noteHandle = window.WeightPlayAudio.note([261.63, 329.63, 392, 523.25][fruits.indexOf(fruit)]);
+    noteHandle = orchardAudio.play("instrument.pluck", {noteHz:[261.63, 329.63, 392, 523.25][fruits.indexOf(fruit)]});
   }
   async function startGrove(index, fromStage = false,{teachingReplay=false}={}) {
     if(isolated&&(!practiceActive||!await practiceAPI.validate()||!practiceActive))return;
@@ -402,13 +422,13 @@
     __wpMeasurement.roundKey = {}; __wpMeasurement.restart = false; __wpMeasurement.started = true;
     __wpMeasurement.ended = false; __wpMeasurement.outcome = "complete"; __wpMeasurement.screen = "battle"; __wpNotifyMeasurement();
   }
-  function playPattern() {
+  async function playPattern() {
     if (!["ready", "repeat", "pause", "segment"].includes(phase)) return;
     clearTimer(); window.WeightPlayAudio.unlock();
     const generation = playbackGeneration;
     const grove = groves[groveIndex];
-    const segmented = grove.arc === 6;
-    if (segmented) entered = entered.slice(0, recallGroupStart(entered.length));
+    const segmented = grouped(grove);
+    if (segmented) entered = entered.slice(0, recallGroupStart(grove, entered.length));
     else entered = [];
     phase = "watch"; feedback = "watch"; watchStep = 0; renderBattle();
     const pattern = segmented ? recallGroup(grove, entered.length) : grove.pattern;
@@ -428,6 +448,8 @@
         timer = setTimeout(glow, repeated ? 360 : betweenPairs ? 460 : 210);
       }, segmented ? 600 : groveIndex < 5 ? 620 : 440);
     };
+    await fruitAtlasReady;
+    if (generation !== playbackGeneration || document.hidden || phase !== "watch") return;
     timer = setTimeout(glow, 450);
   }
   function ensureBattleUI() {
@@ -464,10 +486,13 @@
     $("echoPhaseTitle").textContent = title;
     $("echoPhaseHelp").textContent = phase === "segment" ? copy("groupReady") :
       phase === "ready" ? copy(feedback === "resumed" ? "pauseHelp" : "readyHelp") :
-      phase === "watch" ? `${copy("watchCount", {count: watchStep, total: grove.pattern.length})}` :
+      phase === "watch" ? `${copy("watchCount", {count: watchStep, total: grouped(grove) ? recallGroup(grove, entered.length).length : grove.pattern.length})}` :
       phase === "repeat" ? copy("repeatHelp") : phase === "complete" ? copy("selection", {count: entered.length, total: grove.pattern.length}) : copy("retryHelp");
     if (grove.arc === 6 && (phase === "ready" || phase === "repeat")) { $("echoPhaseHelp").textContent = reverseHint(); }
     if (grove.arc === 6 && phase === "pause") $("echoPhaseHelp").textContent = copy("groupRetry");
+    if (grove.arc >= 3 && grove.arc <= 5 && ["ready", "repeat", "segment", "pause"].includes(phase)) {
+      $("echoPhaseHelp").textContent = copy(phase === "pause" ? "forwardRetry" : phase === "segment" ? "forwardReady" : "forwardHelp");
+    }
     if (grove.arc === 2 && (phase === "ready" || phase === "repeat")) {
       $("echoPhaseHelp").textContent = pairHint(grove);
     }
@@ -481,7 +506,10 @@
       const missed = phase === "pause" && feedback === "wrong" && index === entered.length;
       const position = grove.arc === 6 && phase !== "watch" && phase !== "ready"
         ? grove.pattern.length - index : index + 1;
-      const watchIndex = grove.arc === 6 ? entered.length + recallGroup(grove, entered.length).length - watchStep : watchStep - 1;
+      const groupStart = recallGroupStart(grove, entered.length);
+      const watchIndex = grove.arc === 6 ? groupStart + recallGroup(grove, entered.length).length - watchStep : grouped(grove) ? groupStart + watchStep - 1 : watchStep - 1;
+      slot.dataset.groupStart = String(groupBounds(grove).includes(index));
+      slot.dataset.groupCurrent = String(grouped(grove) && index >= groupStart && index < recallGroupEnd(grove, entered.length));
       slot.className = `pattern-slot ${matched ? "matched" : ""} ${phase === "watch" && index === watchIndex && litFruit ? "is-current" : ""}${missed ? " is-missed" : ""}`;
       slot.textContent = matched ? String(fruits.indexOf(entered[index]) + 1) : missed ? `${position} ×` : String(position);
       slot.dataset.fruit = matched ? entered[index] : "";
@@ -496,7 +524,7 @@
       button.querySelector("strong").textContent = fruitName(fruit);
     });
     $("replayBtn").disabled = !["ready", "repeat", "pause", "segment"].includes(phase);
-    $("replayBtn").textContent = phase === "segment" ? copy("nextGroup") : phase === "watch" ? copy("watch") : phase === "ready" ? copy("watchAction") : copy("replay");
+    $("replayBtn").textContent = phase === "segment" ? copy(grove.arc === 6 ? "nextGroup" : "forwardNext") : phase === "watch" ? copy("watch") : phase === "ready" ? copy("watchAction") : copy("replay");
     $("status").textContent = phase === "repeat" ? copy("selection", {count: entered.length, total: grove.pattern.length}) :
       phase === "complete" ? copy("correct") : copy("keyboardHelp");
     $("status").className = phase === "complete" ? "status good" : "status";
@@ -509,7 +537,7 @@
     attempts += 1; sessionAttempts += 1;
     const position = entered.length; soundFruit(fruit);
     if (fruit !== pattern[position]) {
-      window.WeightPlayAudio.play("feedback.error");
+      orchardAudio.play("feedback.error");
       feedback = "wrong"; phase = "pause"; announce("wrong", {fruit}); renderBattle();
       $("replayBtn").focus({preventScroll: true});
       return;
@@ -525,13 +553,13 @@
         runSolved.add(groveIndex);
         lastRecoverySaved = rememberSolvedStage(groveIndex + 1);
         recordRecoveryResult(groveIndex, stageEntryUnlocked, lastRecoverySaved);
-        flushSavedStageRewards();
+        // Show the notice once the result controls are on screen.
       }
       __wpMeasurement.saveSucceeded = lastSaveSucceeded;
-      window.WeightPlayAudio.play("feedback.success");
+      orchardAudio.play("feedback.success");
       feedback = "correct"; phase = "complete"; announce("complete"); renderBattle();
-      timer = setTimeout(() => { show("result"); renderResult(); }, 750);
-    } else if (groves[groveIndex].arc === 6 && entered.length % recallGroupSize === 0) {
+      timer = setTimeout(() => { show("result"); renderResult(); if (lastSaveSucceeded) flushSavedStageRewards(); }, 750);
+    } else if (grouped(groves[groveIndex]) && groupBounds(groves[groveIndex]).includes(entered.length)) {
       phase = "segment"; feedback = "yourTurn"; renderBattle();
       $("replayBtn").focus({preventScroll: true});
     } else renderBattle();
@@ -579,6 +607,7 @@
   function nextGrove() { if(lessonReplay)return;const next = groveIndex + 1; if (next < groves.length && canAccess(next)) startGrove(next); else { show("stage"); renderStages(); } }
   function goBack() { clearTimer(); if (["ready", "battle", "watch", "repeat", "pause", "segment", "complete", "result"].includes(phase)) { show("stage"); renderStages(); } else if (phase === "stage") { show("main"); renderStatic(); } }
   function openStage() {
+    clearTimer();
     show("stage");
     renderStages();
     window.__ECHO_ORCHARD_I9__?.refreshStage?.();
@@ -592,8 +621,14 @@
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && ["watch", "repeat", "pause"].includes(phase)) {
       clearTimer();
-      entered = groves[groveIndex].arc === 6 ? entered.slice(0, recallGroupStart(entered.length)) : [];
-      phase = "ready"; feedback = "resumed"; renderBattle();
+      entered = grouped(groves[groveIndex]) ? entered.slice(0, recallGroupStart(groves[groveIndex], entered.length)) : [];
+      phase = "ready"; feedback = "resumed";
+      // A background reset also resets the active first-play lesson.
+      if (actionGuide.active) {
+        actionGuide.stop();
+        actionGuide.start({replay:lessonReplay});
+      }
+      renderBattle();
     }
   });
   window.addEventListener("pagehide", clearTimer);

@@ -3896,7 +3896,7 @@
     "animal-habitat-mahjong": "animal-habitat-mahjong-cover.webp",
     "animal-hidden-safari": "animal-hidden-safari-cover.webp",
     "animal-crystal-survivor": "animal-crystal-survivor-otter-cover-v26.webp",
-    "animal-guard-yard": "interface7-redrawn/animal-guard-yard.webp?wp-media=bffbddd6d67def86",
+    "animal-guard-yard": "interface7-redrawn/animal-guard-yard.webp?wp-media=b26a9b55eb9b75c5",
     "animal-quiz": "quiz-cover.webp",
     "zoo-helper-day": "zoo-helper-day-cover.webp",
     "shape-train": "shape-train-cover.webp",
@@ -3907,9 +3907,9 @@
     "animal-orb-fortress": "animal-orb-fortress-cover-block-v1.webp",
     "animal-auto-squad": "animal-auto-squad-cover-block-v2.webp",
     "beast-tactician": "beast-tactician-cover.webp",
-    "animal-prism-battalion": "animal-prism-battalion/cover.webp?wp-media=bffbddd6d67def86",
-    "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=bffbddd6d67def86",
-    "animal-cratebound": "animal-cratebound/cover.webp?wp-media=bffbddd6d67def86",
+    "animal-prism-battalion": "animal-prism-battalion/cover.webp?wp-media=b26a9b55eb9b75c5",
+    "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=b26a9b55eb9b75c5",
+    "animal-cratebound": "animal-cratebound/cover.webp?wp-media=b26a9b55eb9b75c5",
     "animal-bamboo-pipes": "animal-bamboo-pipes-cover.webp",
     "shadow-wolf": "shadow-wolf-cover.webp",
   };
@@ -6873,8 +6873,8 @@
     genre: ["Strategy", "Spatial Inventory", "Roguelite", "Animal"],
     relatedIds: ["animal-rift-salvage", "animal-cratebound", "animal-bamboo-pipes"],
     relatedCoverMap: {
-      "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=bffbddd6d67def86",
-      "animal-cratebound": "animal-cratebound/cover.webp?wp-media=bffbddd6d67def86",
+      "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=b26a9b55eb9b75c5",
+      "animal-cratebound": "animal-cratebound/cover.webp?wp-media=b26a9b55eb9b75c5",
       "animal-bamboo-pipes": "animal-bamboo-pipes-cover.webp",
     },
     skills: ["Planning", "Spatial Reasoning", "Adaptation"],
@@ -13730,7 +13730,7 @@
     localizedGames[locale]["shadow-wolf"] = { ...games["shadow-wolf"], ...copy };
   }
 
-  // Checkers owns its interactive shell in popular-games-batch.js?wp-media=a4fde542e8f36990 and its
+  // Checkers owns its interactive shell in popular-games-batch.js?wp-media=fcbf74dd4abb8cba and its
   // static, locale-owned SEO Guide here. Each published route must carry the
   // same verified rules without falling back to English paragraphs.
   const checkersLocaleFacts = {

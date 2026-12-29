@@ -1,0 +1,38 @@
+[
+  {
+    "route": "en",
+    "viewport": [
+      1080,
+      780
+    ],
+    "touch": false,
+    "reduced": false,
+    "swapChangedPreview": true,
+    "contact": "firstInk",
+    "metrics": {
+      "calls": 57,
+      "triangles": 6518,
+      "geometries": 9,
+      "textures": 4
+    },
+    "errors": []
+  },
+  {
+    "route": "zh-tw",
+    "viewport": [
+      390,
+      844
+    ],
+    "touch": true,
+    "reduced": true,
+    "swapChangedPreview": true,
+    "contact": "firstInk",
+    "metrics": {
+      "calls": 57,
+      "triangles": 6518,
+      "geometries": 9,
+      "textures": 4
+    },
+    "errors": []
+  }
+]

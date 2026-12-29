@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=4880415a9eac827a`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=a994951b9a6dc3bd`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -217,28 +217,29 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <meta name="twitter:image" content="https://weightplay.com/games/boughwright/assets/cover.webp?wp-media=d32f2cf5457a6bf6">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"탄성 공방","url":"https://weightplay.com/ko/games/boughwright/","description":"발사 팔을 끼우고, 수정을 깨면서 수정 딱정벌레를 막으세요.","image":"https://weightplay.com/games/boughwright/assets/cover.webp?wp-media=d32f2cf5457a6bf6","inLanguage":"ko","genre":["액션 게임","물리 액션"],"gamePlatform":"Web browser","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"WeightStudio","url":"https://weightplay.com"},"audience":{"@type":"PeopleAudience","audienceType":"General players"}},{"@type":"FAQPage","inLanguage":"ko","mainEntity":[{"@type":"Question","name":"조준하고 놓기","acceptedAnswer":{"@type":"Answer","text":"경기장을 누르거나 드래그한 뒤 놓으세요. 평사 팔은 딱정벌레를 막고 곡사 팔은 낮은 판을 넘습니다."}},{"@type":"Question","name":"부품 장착","acceptedAnswer":{"@type":"Answer","text":"버튼이나 Q와 E로 팔과 받침을 바꾸세요. 방향키로 조준하고 스페이스바로 발사합니다. 고정 받침은 돌진을 막습니다."}},{"@type":"Question","name":"성공과 성장","acceptedAnswer":{"@type":"Answer","text":"스테이지를 깨면 별 1개를 받아요. 발사대 내구도가 2 이상 남으면 별 1개를 더 받아요. 목표 시간 안에 깨거나 3단계부터 필요한 수만큼 딱정벌레를 막으면 별 1개가 추가돼요. 잠금 해제한 부품은 공방에서 장착하세요."}}]}]}</script>
 <!-- workshop-meta:end -->
-  <link rel="stylesheet" href="/src/game-screen-frame.css?v=985d2022b905&wp-media=d12dea68699036b5" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-screen-frame.css?v=985d2022b905&wp-media=38d2b11890c74c91" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-page-info.css?wp-media=2f8bc5fe09056fe6" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-ui-theme.css?wp-media=fcf833e9b1c24851" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/interface9-shared-screens.css?wp-media=911b8d90babeac8a" data-wp-entry-required="">
-  <link rel="stylesheet" href="/src/game-play-ui.css?wp-media=37547031fe461095" data-wp-entry-required="">
-  <link rel="stylesheet" href="/src/game-ui-icons.css?wp-media=08578acea34db389" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-play-ui.css?wp-media=4d3afc05c9f6fca4" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-ui-icons.css?wp-media=d908a0b1fdeaa810" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/tutorial.css?wp-media=29f5bae8c10b8e32" data-wp-entry-required="">
   <link rel="stylesheet" href="/games/boughwright/style.css?v=051f2d9f4868&amp;wp-build=b2bf01172de9ffe1&wp-media=460bf055f7406e8e" data-wp-entry-required="">
   <script src="/src/game-title-registry.js?wp-media=d01cdbc028a10aef" data-wp-game-title-registry></script>
   <script src="/src/game-layout-config.js?wp-media=69c7d14719aeee9f" data-wp-entry-required=""></script>
-  <script src="/src/weightplay-audio.js?wp-media=35605bb976c223f4" data-wp-entry-required></script>
+  <script src="/src/weightplay-audio.js?wp-media=dfde53336de7e23f" data-wp-entry-required></script>
   <script src="/src/game-official-name.js?v=20261111-search20&wp-media=3ef36a4903118daa"></script>
   <script src="/src/i18n.js?wp-media=7643626692cfe833" data-wp-entry-required></script>
-  <script src="/src/site-config.js?wp-media=b9a04a45613fd453" data-wp-entry-required></script>
+  <script src="/src/site-config.js?wp-media=af9652603d2ea9d3" data-wp-entry-required></script>
   <script src="/src/wallet.js?wp-media=12395c7791872b91" data-wp-entry-required></script>
-  <script src="/src/weightplay-castle.js?wp-media=419da1c29c255a8b" data-wp-entry-required></script>
-  <script src="/src/analytics.js?wp-media=045982e0bf330bf3"></script>
+  <script src="/src/weightplay-castle.js?wp-media=e674db5afc48bf04" data-wp-entry-required></script>
+  <script src="/src/analytics.js?wp-media=63aceeb96baaef22"></script>
   <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=27eecb53e3c92a3d"></script>
   <link rel="icon" type="image/webp" sizes="32x32" href="/assets/favicon-32.png.webp?v=20260702-logo1&wp-media=74773e502a884543">
 <script defer src="/src/effects/play.js?v=c3e479fbdaa7&wp-media=3424ed885cf71a7d" data-family="action" data-kids="0"></script><meta name="weightplay-game-version" content="v6">
+<meta name="weightplay-interface-version" content="0">
 </head>
-<body class="wp-frame-main-active" data-screen="main" data-game-id="boughwright" data-wp-game-id="boughwright" data-wp-game-version="v6" data-wp-interface-version="11" data-game-audience="general"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="탄성 공방" data-state="loading" data-error-title="게임을 불러오지 못했습니다" data-error-message="일부 게임 리소스를 불러오지 못했습니다. 다시 시도하거나 로비로 돌아가세요." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">불러오는 중: 탄성 공방</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="불러오는 중: 탄성 공방" aria-valuetext="불러오는 중: 탄성 공방"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">다시 시도</button><a class="wp-game-entry-loader-button" href="/ko/">로비로 돌아가기</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>일부 게임 리소스를 불러오지 못했습니다. 다시 시도하거나 로비로 돌아가세요. <a href="/ko/">로비로 돌아가기</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=b9a04a45613fd453" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+<body data-wp-button-skin="metal" class="wp-frame-main-active" data-screen="main" data-game-id="boughwright" data-wp-game-id="boughwright" data-wp-game-version="v6" data-wp-interface-version="0" data-game-audience="general"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="탄성 공방" data-state="loading" data-error-title="게임을 불러오지 못했습니다" data-error-message="일부 게임 리소스를 불러오지 못했습니다. 다시 시도하거나 로비로 돌아가세요." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">불러오는 중: 탄성 공방</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="불러오는 중: 탄성 공방" aria-valuetext="불러오는 중: 탄성 공방"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">다시 시도</button><a class="wp-game-entry-loader-button" href="/ko/">로비로 돌아가기</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>일부 게임 리소스를 불러오지 못했습니다. 다시 시도하거나 로비로 돌아가세요. <a href="/ko/">로비로 돌아가기</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=af9652603d2ea9d3" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
   <div id="gameFrame" data-wp-entry-root="" data-wp-frame-root data-wp-stage-tools data-wp-test-rendered="boughwright" data-wp-frame="2">
     <div id="mainGroup">
       <section id="mainScreen" data-wp-frame-scene="main">
@@ -317,9 +318,9 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   </div>
   <script src="/src/edge-guard.js?wp-media=e0d626d81f6288a4" data-wp-entry-required></script>
   <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
-  <script src="/src/game-play-ui.js?v=16d6c50ebfb2&wp-media=db4ad8af1ca17d09" data-wp-entry-required=""></script>
+  <script src="/src/game-play-ui.js?v=16d6c50ebfb2&wp-media=854a2f1c081b69ab" data-wp-entry-required=""></script>
   <script src="/src/battle-canvas-standard.js?wp-media=1c26d15110084f05" data-wp-entry-required=""></script>
-  <script src="/src/game-screen-frame.js?v=entry-initial-cee3509b2632-search20-geo-access-retained&wp-media=b9a04a45613fd453" data-wp-entry-required=""></script>
+  <script src="/src/game-screen-frame.js?v=entry-initial-cee3509b2632-search20-geo-access-retained&wp-media=af9652603d2ea9d3" data-wp-entry-required=""></script>
   <script src="/src/tutorial.js?wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>
   <script type="module" src="/games/boughwright/game.mjs?v=92af1b8307ba&amp;wp-build=b96dfb43b02d9b5d&wp-media=2f0624f44120546c" data-wp-entry-required=""></script>
 </body>

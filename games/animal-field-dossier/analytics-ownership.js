@@ -1,1 +1,1 @@
-(()=>{"use strict";const GAME_ID="animal-field-dossier",queue=window.wpAnalyticsQueue=window.wpAnalyticsQueue||[];window.wpTrack=(eventName,details={})=>{queue.push({gameId:GAME_ID,gameVersion:"v1",eventName,details,at:Date.now()})}})();
+(()=>{"use strict";const GAME_ID="animal-field-dossier",queue=window.wpAnalyticsQueue=window.wpAnalyticsQueue||[];window.wpTrack=(eventName,details={})=>{queue.push({gameId:GAME_ID,gameVersion:"v8",eventName,details,at:Date.now()})}})();

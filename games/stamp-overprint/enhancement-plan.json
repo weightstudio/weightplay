@@ -1,0 +1,32 @@
+{
+  "ownerRequest": "caad0903-540b-58d9-a16e-7cca6c887f3d",
+  "batch": "17f41f60-6a6f-5eaf-be3f-c0b0c3a5c21c",
+  "baseline": "v28",
+  "followup": {
+    "baseline": "v29",
+    "target": "v30",
+    "nextFollowup": {
+      "target": "v31",
+      "finding": "At 844x390 the manual-clock console clips the Press hit area after rotation.",
+      "plan": [
+        "Fit the landscape console to the visible canvas and keep all action targets inside its clipping bounds.",
+        "Test real hit points across every action, including the reported bottom edge, after rotating shift 60 in manual mode.",
+        "Regenerate 13 entries and verify source hashes and I11."
+      ]
+    },
+    "finding": "Swap sheets hit area is below 44 CSS pixels on narrow and landscape devices.",
+    "plan": [
+      "Give the actual swap button a minimum 44 CSS pixel hit rectangle without overlapping adjacent controls.",
+      "Measure actual hit testing and neighboring controls at 320x568, 340x700, 360x780, 568x320 and 667x320.",
+      "Resolve overlap between registration, sheet options, pressure and clock in short landscape at shift 60 with manual clock.",
+      "Regenerate 13 localized entries, verify hashes and retain interface version 11."
+    ]
+  },
+  "findings": ["Late shifts repeat a single sliding mark", "Tool choice rarely changes the next decision"],
+  "plan": [
+    "From shift 46, let the player exchange the next two unstarted sheets and preview their requirements.",
+    "Carry residual wet ink into the next sheet after heavy printing; light pressure, waiting and limited fan use become competing choices.",
+    "Keep order fixed on retry, protect started sheets, retain a legal standard-tool route and test all shifts.",
+    "Localize new controls and guidance in all 13 languages and check touch layout."
+  ]
+}
