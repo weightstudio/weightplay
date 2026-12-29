@@ -85,6 +85,22 @@
       'animal-cloudhook-courier','animal-constellation-keeper','animal-cratebound']);
     const compactCardScope = compactCardGames.has(document.body.dataset.wpGameId);
     if (compactCardScope) scene.dataset.wpCompactCardScope = 'true';
+    const compactStyles = new Map();
+    function compactStyle(node, properties) {
+      if (!node) return;
+      if (!properties) {
+        const previous=compactStyles.get(node);
+        if (previous) for (const [name,value,priority] of previous) {
+          if (value) node.style.setProperty(name,value,priority);
+          else node.style.removeProperty(name);
+        }
+        compactStyles.delete(node);
+        return;
+      }
+      if (!compactStyles.has(node)) compactStyles.set(node,Object.keys(properties).map(name=>
+        [name,node.style.getPropertyValue(name),node.style.getPropertyPriority(name)]));
+      for (const [name,value] of Object.entries(properties)) node.style.setProperty(name,value,'important');
+    }
     const assetUrl = path => {
       const url=new URL(path,location.origin);
       if (!['http:','https:'].includes(url.protocol) || url.origin!==location.origin) throw new Error('PLAY_UI_LOCAL_POSTER_REQUIRED');
@@ -265,6 +281,14 @@
       const shortLandscape=compactCardScope && window.innerWidth>window.innerHeight && window.innerHeight<=400;
       if(shortLandscape)scene.dataset.wpCompactCards='true';
       else delete scene.dataset.wpCompactCards;
+      if (compactCardScope) for (const card of cards) {
+        const art=card.querySelector('.wp-stage-i9-card-art'),copy=card.querySelector('[data-wp-item-content]');
+        const unit='var(--wp-play-unit,1px)';
+        compactStyle(art,shortLandscape?{'grid-area':'auto',position:'absolute',top:`calc(6 * ${unit})`,bottom:`calc(6 * ${unit})`,left:`calc(6 * ${unit})`,right:'auto',width:`calc(40% - 12 * ${unit})`,height:'auto',margin:'0'}:null);
+        compactStyle(copy,shortLandscape?{'grid-area':'auto',position:'absolute',top:'0',right:'0',bottom:'0',left:'40%',width:'auto',height:'auto','justify-content':'center',padding:`calc(4 * ${unit})`,gap:`calc(1 * ${unit})`}:null);
+        for (const label of copy?.children||[]) compactStyle(label,shortLandscape?
+          {display:label.hidden?'none':'block','line-height':'1.15','font-size':`calc(${label.tagName==='STRONG'?14:label.tagName==='EM'?11:12} * ${unit})`}:null);
+      }
       const cardWidth=shortLandscape ? Math.min(250,Math.max(130,box.width-64)) :
         Math.max(292*fit,Math.min(130,Math.max(0,box.width-64)));
       const cardHeight=Math.max(372*fit,Math.min(108,Math.max(0,box.height-100)));
@@ -317,7 +341,7 @@
         else{drag.cancel();resize.disconnect();if(resizeFrame)cancelAnimationFrame(resizeFrame);resizeFrame=0;}
       },cancel:drag.cancel,
       get selected(){return current;},get pool(){return cards;},
-      destroy(){if(closed)return;closed=true;drag.dispose();resize.disconnect();abort.abort();cancelAnimationFrame(resizeFrame);delete scene.dataset.wpCompactCards;delete scene.dataset.wpCompactCardScope;rail.style.removeProperty('--wp-virtual-before');rail.style.removeProperty('--wp-virtual-after');mounted.delete(rail);},
+      destroy(){if(closed)return;closed=true;drag.dispose();resize.disconnect();abort.abort();cancelAnimationFrame(resizeFrame);for(const node of [...compactStyles.keys()])compactStyle(node,null);delete scene.dataset.wpCompactCards;delete scene.dataset.wpCompactCardScope;rail.style.removeProperty('--wp-virtual-before');rail.style.removeProperty('--wp-virtual-after');mounted.delete(rail);},
     });
     listen(window,'pagehide',event=>{if(!event.persisted)api.destroy();});
     mounted.set(rail,api);sync();

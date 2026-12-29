@@ -169,7 +169,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=4b02e61da73195b4`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=b0d8c6acb85aaf0c`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -223,7 +223,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <link rel="stylesheet" href="/src/stage-selector-standard.css?wp-media=feada70a1a9f2a59" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/battle-canvas-standard.css?wp-media=6bd8d284694a2c35" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-screen-frame.css?v=985d2022b905&wp-media=38d2b11890c74c91" data-wp-entry-required="">
-  <link rel="stylesheet" href="/src/game-play-ui.css?wp-media=4d3afc05c9f6fca4" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-play-ui.css?wp-media=37547031fe461095" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-ui-icons.css?v=i10-f31eced2718c&wp-media=d908a0b1fdeaa810" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-ui-theme.css?wp-media=fcf833e9b1c24851" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/interface9-shared-screens.css?wp-media=911b8d90babeac8a" data-wp-entry-required="">
@@ -341,7 +341,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 </div>
 <script src="/src/edge-guard.js?wp-media=e0d626d81f6288a4" data-wp-entry-required></script>
 <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
-<script src="/src/game-play-ui.js?v=16d6c50ebfb2&wp-media=854a2f1c081b69ab" data-wp-entry-required=""></script>
+<script src="/src/game-play-ui.js?v=16d6c50ebfb2&wp-media=c3b3b74d095962b2" data-wp-entry-required=""></script>
 <script src="/src/battle-canvas-standard.js?wp-media=1c26d15110084f05" data-wp-entry-required=""></script>
 <script src="/src/game-screen-frame.js?v=entry-initial-cee3509b2632-search20-geo-access-retained&wp-media=af9652603d2ea9d3" data-wp-entry-required=""></script>
 <script src="/src/tutorial.js?wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>

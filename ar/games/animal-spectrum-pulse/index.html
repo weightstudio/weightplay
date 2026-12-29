@@ -168,7 +168,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=30ddd8c1907b9a70`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=70af89e366cb57d1`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -226,7 +226,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <script src="/src/interface7-poster-registry.js?v=20261013-spectrum-v22&wp-media=0d37e954e634110a"></script>
 <link rel="stylesheet" href="/src/virtual-joystick.css?v=1.0.0&wp-media=8c5aa1cddd566468" data-wp-entry-required="">
 <link rel="stylesheet" href="/games/animal-spectrum-pulse/combat.css?v=3e345ba6e33a&amp;wp-build=28265f7b4b5b260b&wp-media=9f00586778fc20fd" data-wp-entry-required="">
-<link rel="stylesheet" href="/src/game-play-ui.css?v=6a6131065b67&wp-media=4d3afc05c9f6fca4" data-wp-entry-required="">
+<link rel="stylesheet" href="/src/game-play-ui.css?v=6a6131065b67&wp-media=37547031fe461095" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/stage-rail-i9.css?v=20261021-stage-rail-i9&wp-media=156e68153e7432b3" data-wp-entry-required="">
   
 <link rel="stylesheet" href="/src/game-ui-theme.css?v=i10-7d95604542e9&wp-media=fcf833e9b1c24851" data-wp-entry-required=""><link rel="stylesheet" href="/src/game-screen-frame.css?v=985d2022b905&wp-media=38d2b11890c74c91" data-wp-entry-required=""><link rel="stylesheet" href="/src/interface9-shared-screens.css?v=i10-ade402c90273&wp-media=911b8d90babeac8a" data-wp-entry-required=""><link rel="stylesheet" href="/src/game-ui-icons.css?v=30793032380e&wp-media=d908a0b1fdeaa810" data-wp-entry-required=""><link rel="stylesheet" href="/src/tutorial.css?v=20261107-action-guide-v1&wp-media=29f5bae8c10b8e32" data-wp-entry-required="">  <meta name="twitter:image" content="https://weightplay.com/assets/interface7-redrawn/animal-spectrum-pulse.webp?v=20261013-spectrum-v21&wp-media=a7d00916b1490d3a" /><style data-wp-name-layout>html[data-wp-official-name] body [data-wp-frame="2"] [data-wp-frame-title],html[data-wp-official-name] .wp-main-shell-header :is(.wp-shell-main-title,.wp-generated-main-title,[data-wp-game-title]),html[data-wp-official-name] .wp-shell-main-title[data-wp-game-title]{white-space:normal!important;overflow-wrap:anywhere!important;font-size:clamp(14px,3.4vw,20px)!important;line-height:1.15!important}</style>
@@ -329,7 +329,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <script src="/games/animal-spectrum-pulse/combat-view.js?v=60904067af10&amp;wp-build=95ecb09ba00c3e77&wp-media=457e0e48fc506773" data-wp-entry-required=""></script>
 <script src="/games/animal-spectrum-pulse/combat-locales.js?v=b4c331708e40&amp;wp-build=eb2029d7afde09a6&wp-media=9880bc838c30fb8b" data-wp-entry-required=""></script>
 <script src="../../src/stage-rail-i9.js?v=i10-a1032a85ebac&wp-media=e99a07b236d031d2"></script>
-<script src="../../src/game-play-ui.js?v=16d6c50ebfb2&wp-media=854a2f1c081b69ab" data-wp-entry-required=""></script>
+<script src="../../src/game-play-ui.js?v=16d6c50ebfb2&wp-media=c3b3b74d095962b2" data-wp-entry-required=""></script>
 <script src="../../src/battle-canvas-standard.js?v=20261016-battle-canvas-i9&wp-media=1c26d15110084f05" data-wp-entry-required=""></script>
 <script src="../../src/game-screen-frame.js?v=i10-cee3509b2632-search20-geo-access-retained&wp-media=af9652603d2ea9d3" data-wp-entry-required=""></script>
 <script src="stage-config.js?v=d26fb8aee666&amp;wp-build=0801932d57a9c8e1&wp-media=8e92cb1c39cb9c67"></script>

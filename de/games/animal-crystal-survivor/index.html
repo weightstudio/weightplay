@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] :is(#loadingPanel,.loading-panel) 
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=3c2190dd21ad4676`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=9b008542fa0a4ebb`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -219,7 +219,7 @@ html[data-wp-game-entry-loader-active="true"] :is(#loadingPanel,.loading-panel) 
     <link rel="alternate" hreflang="x-default" href="https://weightplay.com/en/games/animal-crystal-survivor/" />
     <link rel="stylesheet" href="/src/virtual-joystick.css?v=1.0.0&wp-media=8c5aa1cddd566468" data-wp-entry-required="" />
     <link rel="stylesheet" href="/src/game-ui-icons.css?v=i10-f31eced2718c&wp-media=d908a0b1fdeaa810" data-wp-entry-required>
-    <link rel="stylesheet" href="/games/animal-crystal-survivor/style.css?v=crystal-v108-ec3a4305efb0&amp;wp-build=1196a6b1d647152a&wp-media=e431d67e81b8733e" data-wp-entry-required="" />
+    <link rel="stylesheet" href="/games/animal-crystal-survivor/style.css?v=crystal-v109-5728e641a0de&amp;wp-build=c940ce68f664dc05&wp-media=7ce196851298e14a" data-wp-entry-required="" />
     <link rel="stylesheet" href="../../src/loading-screen.css?v=20261017-shared-dark-loader1&wp-media=9845816ae68b0b2f" data-wp-entry-required="" />
     <link rel="stylesheet" href="../../src/play-viewport.css?v=20260710-mobile-play-shell2&wp-media=7b200bfa6910e11e" data-wp-entry-required="" />
     <link rel="stylesheet" href="../../src/tutorial.css?v=20260701-style1&wp-media=29f5bae8c10b8e32" data-wp-entry-required="" />
@@ -227,8 +227,8 @@ html[data-wp-game-entry-loader-active="true"] :is(#loadingPanel,.loading-panel) 
     <link rel="stylesheet" href="/src/battle-canvas-standard.css?v=20261026-crystal-i9-9bb5a6a8c48a&wp-media=6bd8d284694a2c35" data-wp-battle-standard data-wp-entry-required="" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Verliesabenteuer","alternateName":"Dungeon Venture","url":"https://weightplay.com/de/games/animal-crystal-survivor/","image":"https://weightplay.com/assets/animal-crystal-survivor-otter-cover-v26.png.webp?wp-media=0253ae5a389da699","description":"Weiche Gefahren aus, während Magie automatisch angreift. Sammle EP-Kristalle, wähle Zauber und entwickle dauerhafte Talente.","genre":["Actionspiel","Action","Überleben","Kampagne","Bosskampf","Browser Game"],"gamePlatform":"Web browser","operatingSystem":"Any","playMode":"SinglePlayer","keywords":"action survival game, 60-stage campaign, wave survival, boss battles, browser game","audience":{"@type":"Audience","audienceType":"General action and survival players"},"publisher":{"@type":"Organization","name":"WeightStudio","url":"https://weightplay.com/"},"inLanguage":"de","isAccessibleForFree":true,"applicationCategory":"Game"}</script><link rel="stylesheet" href="/src/game-screen-frame.css?v=985d2022b905&wp-media=38d2b11890c74c91" data-wp-entry-required>
 <link rel="stylesheet" href="/src/interface9-shared-screens.css?v=20261026-crystal-i9-c87294835a1d&wp-media=911b8d90babeac8a" data-wp-entry-required="">
-  <link rel="stylesheet" href="/src/game-play-ui.css?v=2dcd4664d0af&wp-media=4d3afc05c9f6fca4" data-wp-entry-required="" />
-<meta name="weightplay-game-version" content="v108">
+  <link rel="stylesheet" href="/src/game-play-ui.css?v=2dcd4664d0af&wp-media=37547031fe461095" data-wp-entry-required="" />
+<meta name="weightplay-game-version" content="v109">
 <meta name="weightplay-interface-version" content="11">
   <meta name="twitter:title" content="Verliesabenteuer – Dungeon-Überleben | WeightPlay" />
   <meta name="twitter:description" content="Weiche Gefahren aus, während Magie automatisch angreift. Sammle EP-Kristalle, wähle Zauber und entwickle dauerhafte Talente." />
@@ -237,7 +237,7 @@ html[data-wp-game-entry-loader-active="true"] :is(#loadingPanel,.loading-panel) 
 <script defer src="/src/game-official-name.js?v=20260908-approved-game-names1-search20&wp-media=3ef36a4903118daa"></script>
 <script defer src="/src/effects/play.js?v=c3e479fbdaa7&wp-media=3424ed885cf71a7d" data-family="action" data-kids="0"></script>
 </head>
-  <body data-wp-game-owned-guide="true" data-wp-play-ui="1" data-runtime-localize="off" data-tutorial-auto-show="false" data-sound-toggle="off" data-wp-game-id="animal-crystal-survivor" data-wp-game-version="v108" data-wp-interface-version="11" class="wp-frame-main-active"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Verliesabenteuer" data-state="loading" data-error-title="Spiel konnte nicht geladen werden" data-error-message="Einige Spielressourcen konnten nicht geladen werden. Erneut versuchen oder zur Lobby zurückkehren." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Verliesabenteuer wird geladen…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Verliesabenteuer wird geladen…" aria-valuetext="Verliesabenteuer wird geladen…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Erneut versuchen</button><a class="wp-game-entry-loader-button" href="/de/">Zurück zur Lobby</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}</style><p>Einige Spielressourcen konnten nicht geladen werden. Erneut versuchen oder zur Lobby zurückkehren. <a href="/de/">Zurück zur Lobby</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=af9652603d2ea9d3" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+  <body data-wp-game-owned-guide="true" data-wp-play-ui="1" data-runtime-localize="off" data-tutorial-auto-show="false" data-sound-toggle="off" data-wp-game-id="animal-crystal-survivor" data-wp-game-version="v109" data-wp-interface-version="11" class="wp-frame-main-active"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Verliesabenteuer" data-state="loading" data-error-title="Spiel konnte nicht geladen werden" data-error-message="Einige Spielressourcen konnten nicht geladen werden. Erneut versuchen oder zur Lobby zurückkehren." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Verliesabenteuer wird geladen…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Verliesabenteuer wird geladen…" aria-valuetext="Verliesabenteuer wird geladen…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Erneut versuchen</button><a class="wp-game-entry-loader-button" href="/de/">Zurück zur Lobby</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}</style><p>Einige Spielressourcen konnten nicht geladen werden. Erneut versuchen oder zur Lobby zurückkehren. <a href="/de/">Zurück zur Lobby</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=af9652603d2ea9d3" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
 <main data-wp-stage-tools data-wp-frame-root data-wp-frame="2" class="crystal-app" data-play-viewport data-no-mobile-immersive="true" data-wp-frame-active="main" data-wp-play-ui="1">
 
 
@@ -404,11 +404,11 @@ html[data-wp-game-entry-loader-active="true"] :is(#loadingPanel,.loading-panel) 
     <script src="/src/game-screen-frame.js?v=entry-initial-cee3509b2632-search20-geo-access-retained&wp-media=af9652603d2ea9d3" data-wp-entry-required=""></script>
 <script src="/src/virtual-joystick.js?v=1.1.0&wp-media=a0e51d6ddb948807"></script>
 <script src="/src/stage-rail-i9.js?v=20261026-crystal-i9-a1032a85ebac&wp-media=e99a07b236d031d2"></script>
-  <script src="/src/game-play-ui.js?v=16d6c50ebfb2&wp-media=854a2f1c081b69ab" data-wp-entry-required=""></script>
+  <script src="/src/game-play-ui.js?v=16d6c50ebfb2&wp-media=c3b3b74d095962b2" data-wp-entry-required=""></script>
   <script src="/games/animal-crystal-survivor/stage-config.js?v=34eaaa6ffc37&amp;wp-build=1243f1191e36b16a&wp-media=a4a7d573008c94e3" data-wp-entry-required=""></script>
 
 <script src="/src/battle-canvas-standard.js?v=20261026-crystal-i9-08d4a1fc0de4&wp-media=1c26d15110084f05" data-wp-battle-standard data-wp-entry-required=""></script>
-<script src="/games/animal-crystal-survivor/game.js?v=crystal-experience-v108-3bdda8d2ce11&amp;wp-build=ae037dcf6c2de055&wp-media=985dc367c4b72be7" data-wp-entry-required=""></script>
+<script src="/games/animal-crystal-survivor/game.js?v=crystal-experience-v109-ba0bf613d2eb&amp;wp-build=9175c90c131d8a1f&wp-media=8f18fb7366c05eaf" data-wp-entry-required=""></script>
 
 
   </body>
