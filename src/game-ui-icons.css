@@ -1,9 +1,9 @@
 /* Semantic game artwork. Opt in with a decorative span or a labeled control. */
 :where(.wp-result-art[data-outcome="win"]) {
-  --wp-result-image: url("/Assets/game-results/victory.webp?wp-media=7b9b5302cf39660a");
+  --wp-result-image: url("/assets/game-results/victory.webp?wp-media=6094b5c8472e30f0");
 }
 :where(.wp-result-art[data-outcome="loss"]) {
-  --wp-result-image: url("/Assets/game-results/defeat.webp?wp-media=7b9b5302cf39660a");
+  --wp-result-image: url("/assets/game-results/defeat.webp?wp-media=181db801b3e354cd");
 }
 .wp-game-icon, .wp-icon-leading::before {
   display: inline-block;

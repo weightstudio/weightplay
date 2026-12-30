@@ -2485,7 +2485,7 @@ window.WEIGHTPLAY_GAME_TITLES = {
   "animal-crystal-survivor": {
     "__localizedExact": true,
     "en": "Dungeon Venture",
-    "zh-Hant": "勇闖地監",
+    "zh-Hant": "勇闖地牢",
     "zh-Hans": "勇闯地牢",
     "ja": "ダンジョンアドベンチャー",
     "ko": "던전 모험",
