@@ -1,0 +1,13 @@
+(function(){"use strict";const current=document.currentScript;if(!current)return;const narrowText=document.createElement("style");narrowText.textContent=`
+    @media (max-width: 520px) {
+      body[data-wp-game-id="animal-echo-orchard"] #battleScreen #echoPhaseHelp,
+      body[data-wp-game-id="animal-echo-orchard"] #battleScreen #echoPhaseTitle {
+        overflow-wrap: anywhere;
+        white-space: normal;
+        line-height: 1.2;
+        min-width: 0;
+      }
+      body[data-wp-game-id="animal-echo-orchard"] #battleScreen .echo-phase {
+        min-height: min-content;
+      }
+    }`,document.head.append(narrowText);const base=new URL("game-v10-base.js?v=v57-9cc22b201eb7&wp-media=870b3f8fa8919ef2",current.src).href,adapter=new URL("interface-9-adapter.js?v=i10-03a5fc41ad95&wp-media=bcad3cf08822726a",current.src).href;if(document.readyState==="loading"){document.write(`<script src="${base}"><\/script><script src="${adapter}"><\/script>`);return}const load=src=>new Promise((resolve,reject)=>{const script=document.createElement("script");script.src=src,script.async=!1,script.onload=resolve,script.onerror=reject,document.body.append(script)});load(base).then(()=>load(adapter)).catch(error=>console.error("Orchard I9 interface failed to load.",error))})();

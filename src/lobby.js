@@ -11,7 +11,7 @@ const firstPersonTag = "First Person";
 const searchableGenreIds = [...gameGenres.genreIds, firstPersonTag];
 const officialGameTitles = window.WEIGHTPLAY_GAME_TITLES || {};
 // BEGIN GENERATED METEOR ACTIVITY ENTRY
-// Updated by scripts/build-meteor-barrage-locales.mjs?wp-media=a4004c71faef1ea2 from activity-owned copy.
+// Updated by scripts/build-meteor-barrage-locales.mjs?wp-media=a0bb2f308de692c7 from activity-owned copy.
 const meteorActivityCopy = {
   "en": {
     "title": "Meteor Barrage",
@@ -356,12 +356,10 @@ function syncSpotlightArtwork() {
   const image = spotlightSection.querySelector(".spotlight-game > img");
   const game = lobby.games.find(item => item.id === lobby.featuredGameId);
   if (!image || !game) return;
-  // A scene is optional artwork for any spotlight; square catalog posters stay intact.
-  const scene = game.art?.lobbyScene;
-  const source = scene ? new URL(scene, document.baseURI).href : new URL(lobbyThumbnail(primaryArt(game)), document.baseURI).href;
+  const source = new URL(lobbyThumbnail(primaryArt(game)), document.baseURI).href;
   const spotlight = image.closest(".spotlight-game");
-  spotlight.classList.toggle("spotlight-game--scene", Boolean(scene));
-  spotlight.classList.toggle("spotlight-game--poster", !scene);
+  spotlight.classList.remove("spotlight-game--scene");
+  spotlight.classList.add("spotlight-game--poster");
   if (image.src !== source) {
     image.classList.remove("is-decoded");
     image.src = source;
@@ -1033,7 +1031,7 @@ function hallHeroImageSource(hall) {
   if (hall === "tabletop") return "/assets/tabletop-hall-scene-v1.webp?wp-media=d94f0a8e4d4615ee";
   if (hall === "first-person") {
     const game = lobby.games.find((item) => gameMatchesHall(item, hall));
-    if (game) return new URL(game.art?.lobbyScene || primaryArt(game), document.baseURI).href;
+    if (game) return new URL(primaryArt(game), document.baseURI).href;
   }
   return hall === "topics"
     ? "/assets/topic-hall-hero-v2.webp?v=20261002-topics-art-v2&wp-media=1f515ea0049660c4"
@@ -2292,7 +2290,7 @@ function hallMotionImageSources(targetHall) {
   const featured = lobby.games.find(game => game.id === lobby.featuredGameId);
   // Decode only the visible hero. The world fallback is hidden by the spotlight.
   if (featured && gameMatchesHall(featured, targetHall)) {
-    sources.add(featured.art?.lobbyScene || lobbyThumbnail(primaryArt(featured), 480));
+    sources.add(lobbyThumbnail(primaryArt(featured), 480));
   } else {
     sources.add(hallHeroImageSource(targetHall));
   }
@@ -2603,7 +2601,7 @@ function renderLobbyContent({ historyMode = "replace", preserveCatalog = false }
     }
   } else {
     featuredGame.href = i18n.localizedPath(i18n.locale(), "/kids/");
-    setLobbyImage(featuredGame.querySelector("img"), "assets/animal-zoo-idle-cover.webp?wp-media=ccae6ae5cc449b8e", { priority: true });
+    setLobbyImage(featuredGame.querySelector("img"), "/assets/interface7-redrawn/animal-zoo-idle.webp?wp-media=7f54bae502240810", { priority: true });
     featuredGame.querySelector("strong").textContent = i18n.t("kids.portal.title");
     featuredGame.setAttribute("aria-label", i18n.t("kids.portal.action"));
   }
@@ -3942,7 +3940,7 @@ setupLobbyScenery();
 loadGameStats();
 if (!document.querySelector('[data-wp-game-entry-loader-bootstrap="true"]')) {
   const entryLoaderScript = document.createElement("script");
-  entryLoaderScript.src = "/src/game-entry-loader.js?v=20261226-entry-3ce50d20b8a8&wp-media=ce74cdfd50236150";
+  entryLoaderScript.src = "/src/game-entry-loader.js?v=20261226-entry-3ce50d20b8a8&wp-media=f4948607b02bb44f";
   entryLoaderScript.dataset.wpGameEntryLoaderBootstrap = "true";
   document.head.append(entryLoaderScript);
 }

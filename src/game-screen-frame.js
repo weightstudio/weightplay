@@ -10,7 +10,7 @@
       if (!(failed instanceof HTMLScriptElement) || !(failed.src || '').includes('/games/' + gameId + '/')) return;
       if (failed.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
           document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-          new URL(failed.src, location.origin).pathname === `/games/${gameId}/diamond-special.js?wp-media=5d7623e5d5dabb53`) return;
+          new URL(failed.src, location.origin).pathname === `/games/${gameId}/diamond-special.js?wp-media=1552cc33b715e10f`) return;
       const loader = window.WeightPlayGameEntryLoader;
       if (loader?.isActive && typeof loader.fail === 'function') loader.fail();
       else window.__weightPlayGameEntryPendingFailure = gameId;
@@ -62,7 +62,7 @@
   function ensureEntryLoader() {
     if (!/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?games\/[a-z0-9-]+(?:\/|\/index\.html)?$/i.test(location.pathname)
       || window.WeightPlayGameEntryLoader?.isActive
-      || document.querySelector('script[src*="/game-entry-loader.js?wp-media=5d7623e5d5dabb53"]')) return;
+      || document.querySelector('script[src*="/game-entry-loader.js?wp-media=1552cc33b715e10f"]')) return;
     // If the parser is still loading, wait only until a body exists. Deferring
     // to DOMContentLoaded lets a slow parser-blocking game script hide the
     // shared loader behind the legacy game panel.
@@ -71,7 +71,7 @@
       return;
     }
     const script = document.createElement('script');
-    script.src = '/src/game-entry-loader.js?v=20261026-audience-back-v1&wp-media=ce74cdfd50236150';
+    script.src = '/src/game-entry-loader.js?v=20261026-audience-back-v1&wp-media=f4948607b02bb44f';
     script.dataset.wpGameEntryLoaderBootstrap = 'true';
     // This bootstrap has no dependency on the game modules. Let it execute
     // independently of their ordered dynamic-script queue so a slow or failed
@@ -216,7 +216,7 @@
     window.WeightPlayScreenFrame.autoMountDocument?.();
     return;
   }
-  const frameScriptUrl = document.currentScript?.src || new URL('/src/game-screen-frame.js?wp-media=ce74cdfd50236150', location.origin).href;
+  const frameScriptUrl = document.currentScript?.src || new URL('/src/game-screen-frame.js?wp-media=f4948607b02bb44f', location.origin).href;
   const sharedAssetBase = new URL('.', frameScriptUrl);
 
   // A single Result layout for authored, generated and multi-purpose dialogs.
@@ -1262,10 +1262,10 @@
   function ensureStageSelectorRuntime() {
     if (document.querySelector('[data-wp-play-ui="1"]')) return;
     if (!STAGE_RAIL_SELECTORS.some((selector) => document.querySelector(selector))) return;
-    if (!document.querySelector('link[href*="stage-selector-standard.css?wp-media=feada70a1a9f2a59"]')) {
+    if (!document.querySelector('link[href*="stage-selector-standard.css?wp-media=eac71f8bdcaf09e0"]')) {
       const link = document.createElement("link");
       link.rel = "stylesheet";
-      link.href = new URL("stage-selector-standard.css?wp-media=feada70a1a9f2a59", sharedAssetBase).href;
+      link.href = new URL("stage-selector-standard.css?wp-media=eac71f8bdcaf09e0", sharedAssetBase).href;
       link.dataset.wpStageStandard = "true";
       document.head.append(link);
     }
@@ -1331,7 +1331,7 @@
       link.href = new URL("game-page-info.css?wp-media=2f8bc5fe09056fe6", sharedAssetBase).href;
       document.head.append(link);
     }
-    if (!document.querySelector('script[src*="game-page-info.js?wp-media=e02bf8e282a590b0"]')) {
+    if (!document.querySelector('script[src*="game-page-info.js?wp-media=161d42f10809ff3f"]')) {
       const script = document.createElement("script");
       const gameId = document.body?.dataset.wpGameId || location.pathname.match(/\/games\/([^/]+)/)?.[1] || "";
       const gameInfoCacheTag = gameId === "snake" ? "20261004-snake-text-growth-140-v1" : gameId === "maze-chase"
@@ -1348,7 +1348,7 @@
           : gameId === "sliding-15" ? "20261010-sliding15-static-guide-r1"
           : "20260817-bus-jam-guide-v12";
       const gameAccessVersion = document.querySelector('[data-wp-game-access="2.0"]') ? "-geo-access" : "";
-      script.src = `${new URL("game-page-info.js?wp-media=e02bf8e282a590b0", sharedAssetBase).href}?v=${gameInfoCacheTag}${gameAccessVersion}`;
+      script.src = `${new URL("game-page-info.js?wp-media=161d42f10809ff3f", sharedAssetBase).href}?v=${gameInfoCacheTag}${gameAccessVersion}`;
       document.body.append(script);
     }
   }

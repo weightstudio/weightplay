@@ -263,7 +263,7 @@ window.WONDER_LOBBY = {
     {"id":"kelp-surge","audience":"general","status":"playable","href":"games/kelp-surge/","title":{"__localizedExact":true,"en":"Kelp Surge","zh-Hant":"藻潮突擊","zh-Hans":"藻潮突击","ja":"藻のサージ","ko":"해조 돌격","es":"Oleada de Algas","pt-BR":"Onda de Algas","fr":"Vague d’algues","de":"Algenwelle","it":"Ondata d’Alghe","ru":"Волна водорослей","hi":"शैवाल की लहर","ar":"موجة الطحالب"},"type":{"__localizedExact":true,"en":"Tidepool Action","zh-Hant":"潮池動作","zh-Hans":"潮池动作","ja":"潮だまりアクション","ko":"조수 웅덩이 액션","es":"Acción en pozas","pt-BR":"Ação nas poças","fr":"Action dans les bassins","de":"Gezeitentümpel-Action","it":"Azione nelle pozze","ru":"Экшен на отмели","hi":"ज्वारीय एक्शन","ar":"حركة في المدّ"},"description":{"__localizedExact":true,"en":"Coat the tidepool, slide to recharge, and bring its pumps back online.","zh-Hant":"鋪出藻路補能，擊退礁怪，恢復潮池水泵。","zh-Hans":"铺出藻路补能，击退礁怪，恢复潮池水泵。","ja":"藻の道を作って補給し、岩礁の敵を退けてポンプを直そう。","ko":"해조 길에서 충전하고 암초 괴물을 물리쳐 펌프를 가동하세요.","es":"Cubre la poza, recarga al deslizarte y vuelve a encender las bombas.","pt-BR":"Cubra a poça, recarregue deslizando e reative as bombas.","fr":"Recouvrez le bassin, rechargez en glissant et relancez les pompes.","de":"Beschichte das Becken, lade beim Gleiten nach und starte die Pumpen.","it":"Rivesti la pozza, ricaricati scivolando e riattiva le pompe.","ru":"Покройте отмель, заряжайтесь на ходу и запустите насосы.","hi":"ज्वारीय कुंड में शैवाल की राह बनाएँ, ऊर्जा भरें और पंप चालू करें।","ar":"افرش ممراً من الطحالب وانزلق لاستعادة الطاقة وتشغيل المضخات."},"categories":["Action","Shooting"],"age":"10+","skills":["Spatial Awareness","Reaction","Planning"],"art":{"kind":"image","background":"games/kelp-surge/assets/cover.webp?wp-media=66778a49c7292832","hideHero":true},"previewVideo":"assets/previews/kelp-surge-battle.webm"},
     {"id":"tread-bench","audience":"general","status":"playable","href":"games/tread-bench/","previewVideo":"assets/previews/tread-bench-battle.webm","title":{"__localizedExact":true,"en":"Tread Bench","zh-Hant":"胎限試場","zh-Hans":"胎限试场","ja":"タイヤ試験台","ko":"타이어 시험대","es":"Banco de Neumáticos","pt-BR":"Banco de Pneus","fr":"Banc d’essai","de":"Reifenprüfstand","it":"Banco Gomme","ru":"Стенд Шин","hi":"टायर परीक्षक","ar":"منصة الإطارات"},"type":{"__localizedExact":true,"en":"Tyre testing simulator","zh-Hant":"輪胎測試模擬遊戲","zh-Hans":"轮胎测试模拟游戏","ja":"タイヤ試験シミュレーター","ko":"타이어 시험 시뮬레이터","es":"Simulador de neumáticos","pt-BR":"Simulador de pneus","fr":"Simulation d’essais de pneus","de":"Reifentest-Simulator","it":"Simulatore di collaudo gomme","ru":"Симулятор испытания шин","hi":"टायर परीक्षण सिम्युलेटर","ar":"محاكاة اختبار الإطارات"},"description":{"__localizedExact":true,"en":"Move the load into the sampling band. Cool the tyre before heat and slip wear down the tread.","zh-Hant":"把負荷移進採樣帶，及時冷卻輪胎，避免過熱與打滑磨光胎紋。","zh-Hans":"把负荷移进采样带，及时冷却轮胎，避免过热与打滑磨光胎纹。","ja":"負荷を採取帯に合わせ、タイヤを冷やして過熱と空転による摩耗を防ごう。","ko":"하중을 측정 구간에 맞추고 타이어를 식혀 과열과 미끄럼으로 인한 마모를 막으세요.","es":"Ajusta la carga a la banda de muestreo. Enfría el neumático antes de desgastarlo por calor y deslizamiento.","pt-BR":"Ajuste a carga à faixa de medição. Resfrie o pneu antes que calor e derrapagem desgastem o piso.","fr":"Ajuste la charge à la zone de mesure. Refroidis le pneu avant que chaleur et patinage ne l’usent.","de":"Halte die Last im Messbereich. Kühle den Reifen, bevor Hitze und Schlupf das Profil abnutzen.","it":"Porta il carico nella fascia di misura. Raffredda la gomma prima che calore e slittamento la usurino.","ru":"Удерживайте нагрузку в зоне замера. Охлаждайте шину, пока нагрев и пробуксовка не стёрли протектор.","hi":"भार को मापने की पट्टी में रखें। गर्मी और फिसलन से घिसने से पहले टायर ठंडा करें।","ar":"اضبط الحمل داخل نطاق القياس. برّد الإطار قبل أن تؤدي الحرارة والانزلاق إلى تآكله."},"categories":["Animal Games","Simulation","Family"],"skills":["Timing","Focus","Hand-Eye Coordination"],"ages":["10","family"],"ageLabel":{"en":"10+","zh-Hant":"10+"},"art":{"kind":"image","background":"games/tread-bench/assets/cover.webp?wp-media=03a989b61245de58","hideHero":true}},
     {"id":"arcstep-vanguard","audience":"general","status":"playable","href":"games/arcstep-vanguard/","title":{"__localizedExact":true,"en":"Arcstep Vanguard","zh-Hant":"弧躍先鋒","zh-Hans":"弧跃先锋","ja":"アークステップ","ko":"아크 스텝","es":"Vanguardia Eléctrica","pt-BR":"Vanguarda Elétrica","fr":"Avant-garde électrique","de":"Lichtbogen-Vorhut","it":"Avanguardia elettrica","ru":"Дуговой авангард","hi":"विद्युत अग्रदल","ar":"طليعة القوس"},"type":{"__localizedExact":true,"en":"Dash action game","zh-Hant":"躍步動作遊戲","zh-Hans":"跃步动作游戏","ja":"ダッシュアクション","ko":"돌진 액션 게임","es":"Juego de acción y embestidas","pt-BR":"Jogo de ação e investidas","fr":"Jeu d’action et de ruées","de":"Actionspiel mit Spurts","it":"Gioco d’azione e scatti","ru":"Экшен с рывками","hi":"छलाँग और एक्शन खेल","ar":"لعبة حركة واندفاع"},"description":{"__localizedExact":true,"en":"Dash through charge gates to power up. Break enemy attacks and protect the relay.","zh-Hant":"躍過充能拱門收集電力，打斷巡衛的攻勢並守住中繼站。","zh-Hans":"跃过充能拱门收集电力，打断巡卫的攻势并守住中继站。","ja":"ゲートを駆け抜けて充電し、敵の攻撃を止めて中継器を守ろう。","ko":"충전 관문을 통과해 에너지를 모으고 적의 공격을 끊어 중계기를 지키세요.","es":"Cruza los arcos para cargar energía, interrumpe a los enemigos y protege el repetidor.","pt-BR":"Atravesse os arcos para carregar energia, interrompa ataques inimigos e proteja o terminal.","fr":"Traverse les portiques pour te charger, interrompt les attaques et protège le relais.","de":"Stürme durch Ladetore, unterbrich feindliche Angriffe und schütze die Relaisstation.","it":"Attraversa i varchi per caricarti, interrompi gli attacchi e proteggi il ripetitore.","ru":"Заряжайтесь через ворота, прерывайте атаки противников и защищайте ретранслятор.","hi":"ऊर्जा द्वारों से छलाँग लगाकर चार्ज करें, दुश्मनों के हमले रोकें और रिले बचाएँ।","ar":"اندفع عبر بوابات الشحن واستخدم الطاقة لصد هجمات الحراس وحماية المرحّل."},"art":{"kind":"image","background":"games/arcstep-vanguard/assets/cover.webp?wp-media=51db20f8b64965c1","hideHero":true},"age":"13+","categories":["Action","Animal Games"],"skills":["Timing","Hand-Eye Coordination","Spatial Awareness"],"previewVideo":"assets/previews/arcstep-vanguard-battle.webm"},
-    {"id":"sundrift-hunt","audience":"general","status":"playable","href":"games/sundrift-hunt/","title":{"__localizedExact":true,"en":"Sundrift Hunt","zh-Hant":"日影獵行","zh-Hans":"日影猎行","ja":"陽影の狩人","ko":"해그늘 사냥","es":"Caza al Sol","pt-BR":"Caçada na Sombra","fr":"Chasse à l’ombre","de":"Schattenjagd","it":"Caccia all’ombra","ru":"Охота в тени","hi":"धूप-छाँव का शिकार","ar":"صائد الظلال"},"type":{"__localizedExact":true,"en":"Action RPG","zh-Hant":"即時動作角色扮演","zh-Hans":"即时动作角色扮演","ja":"アクションRPG","ko":"액션 RPG","es":"RPG de acción","pt-BR":"RPG de ação","fr":"RPG d’action","de":"Action-Rollenspiel","it":"GDR d’azione","ru":"Ролевая игра в реальном времени","hi":"ऐक्शन आरपीजी","ar":"لعبة تقمص أدوار حركية"},"description":{"__localizedExact":true,"en":"Aim and dodge while sunlight sweeps across the arena. Cool down in moving shade and earn gear by defeating guardians.","zh-Hant":"日照掃過戰場時瞄準、閃避。進入移動的陰影散熱，擊敗守衛取得裝備。","zh-Hans":"日照扫过战场时瞄准、闪避。进入移动的阴影散热，击败守卫获得装备。","ja":"日差しが横切る闘技場で狙いを定めて回避。動く影で熱を冷まし、守護者を倒して装備を得よう。","ko":"햇빛이 전장을 훑을 때 조준하고 피하세요. 움직이는 그늘에서 열을 식히고 수호자를 물리쳐 장비를 얻으세요.","es":"Apunta y esquiva mientras el sol cruza la arena. Refréscate en la sombra móvil y derrota guardianes para ganar equipo.","pt-BR":"Mire e desvie enquanto o sol cruza a arena. Refresque-se na sombra móvel e derrote guardiões para ganhar equipamentos.","fr":"Vise et esquive quand le soleil traverse l’arène. Rafraîchis-toi à l’ombre mouvante et bats les gardiens pour gagner de l’équipement.","de":"Ziele und weiche aus, während das Sonnenlicht durch die Arena wandert. Kühle dich im Schatten ab und besiege Wächter für neue Ausrüstung.","it":"Mira e schiva mentre il sole attraversa l’arena. Rinfrescati all’ombra in movimento e sconfiggi i guardiani per ottenere equipaggiamento.","ru":"Целься и уклоняйся, пока солнце движется по арене. Остывай в бегущей тени и побеждай стражей ради снаряжения.","hi":"मैदान में धूप बढ़े तो निशाना लगाएँ और बचें। सरकती छाँव में ठंडक पाएँ और रक्षकों को हराकर उपकरण कमाएँ।","ar":"صوّب وتفادَ الهجمات حين تعبر أشعة الشمس الساحة. اخفض حرارتك في الظل المتحرك واهزم الحراس لتحصل على العتاد."},"art":{"kind":"image","background":"/games/sundrift-hunt/assets/cover.webp?wp-media=a077f95118c6f07e","hideHero":true,"thumb":"games/sundrift-hunt/assets/cover-thumb.webp?wp-media=e5faa9fc6fea2f11"},"age":"13+","categories":["Action","Animal Games"],"skills":["Timing","Hand-Eye Coordination","Spatial Awareness"],"previewVideo":"assets/previews/sundrift-hunt-battle.webm"},
+    {"id":"sundrift-hunt","audience":"general","status":"playable","href":"games/sundrift-hunt/","title":{"__localizedExact":true,"en":"Sundrift Hunt","zh-Hant":"日影獵行","zh-Hans":"日影猎行","ja":"陽影の狩人","ko":"해그늘 사냥","es":"Caza al Sol","pt-BR":"Caçada na Sombra","fr":"Chasse à l’ombre","de":"Schattenjagd","it":"Caccia all’ombra","ru":"Охота в тени","hi":"धूप-छाँव का शिकार","ar":"صائد الظلال"},"type":{"__localizedExact":true,"en":"Action RPG","zh-Hant":"即時動作角色扮演","zh-Hans":"即时动作角色扮演","ja":"アクションRPG","ko":"액션 RPG","es":"RPG de acción","pt-BR":"RPG de ação","fr":"RPG d’action","de":"Action-Rollenspiel","it":"GDR d’azione","ru":"Ролевая игра в реальном времени","hi":"ऐक्शन आरपीजी","ar":"لعبة تقمص أدوار حركية"},"description":{"__localizedExact":true,"en":"Aim and dodge while sunlight sweeps across the arena. Cool down in moving shade and earn gear by defeating guardians.","zh-Hant":"日照掃過戰場時瞄準、閃避。進入移動的陰影散熱，擊敗守衛取得裝備。","zh-Hans":"日照扫过战场时瞄准、闪避。进入移动的阴影散热，击败守卫获得装备。","ja":"日差しが横切る闘技場で狙いを定めて回避。動く影で熱を冷まし、守護者を倒して装備を得よう。","ko":"햇빛이 전장을 훑을 때 조준하고 피하세요. 움직이는 그늘에서 열을 식히고 수호자를 물리쳐 장비를 얻으세요.","es":"Apunta y esquiva mientras el sol cruza la arena. Refréscate en la sombra móvil y derrota guardianes para ganar equipo.","pt-BR":"Mire e desvie enquanto o sol cruza a arena. Refresque-se na sombra móvel e derrote guardiões para ganhar equipamentos.","fr":"Vise et esquive quand le soleil traverse l’arène. Rafraîchis-toi à l’ombre mouvante et bats les gardiens pour gagner de l’équipement.","de":"Ziele und weiche aus, während das Sonnenlicht durch die Arena wandert. Kühle dich im Schatten ab und besiege Wächter für neue Ausrüstung.","it":"Mira e schiva mentre il sole attraversa l’arena. Rinfrescati all’ombra in movimento e sconfiggi i guardiani per ottenere equipaggiamento.","ru":"Целься и уклоняйся, пока солнце движется по арене. Остывай в бегущей тени и побеждай стражей ради снаряжения.","hi":"मैदान में धूप बढ़े तो निशाना लगाएँ और बचें। सरकती छाँव में ठंडक पाएँ और रक्षकों को हराकर उपकरण कमाएँ।","ar":"صوّب وتفادَ الهجمات حين تعبر أشعة الشمس الساحة. اخفض حرارتك في الظل المتحرك واهزم الحراس لتحصل على العتاد."},"art":{"kind":"image","background":"/games/sundrift-hunt/assets/cover.webp?wp-media=a077f95118c6f07e","hideHero":true,"thumb":"/games/sundrift-hunt/assets/cover.webp?wp-media=a077f95118c6f07e"},"age":"13+","categories":["Action","Animal Games"],"skills":["Timing","Hand-Eye Coordination","Spatial Awareness"],"previewVideo":"assets/previews/sundrift-hunt-battle.webm"},
     {"id":"bloomlight-patrol","audience":"general","status":"playable","href":"games/bloomlight-patrol/","previewVideo":"assets/previews/bloomlight-patrol-battle.webm","title":{"__localizedExact":true,"en":"Bloomlight Patrol","zh-Hant":"花燈巡展","zh-Hans":"花灯巡展","ja":"花灯りの巡回","ko":"꽃등 순찰","es":"Ronda de Faroles","pt-BR":"Ronda dos Lampiões","fr":"Ronde des lanternes","de":"Laternenrunde","it":"Giro delle Lanterne","ru":"Дозор фонарей","hi":"फूलों की रोशनी","ar":"دورية الفوانيس"},"type":{"__localizedExact":true,"en":"Lantern guiding game","zh-Hant":"提燈引導動作遊戲","zh-Hans":"提灯引导动作游戏","ja":"灯り誘導アクション","ko":"등불 유도 액션 게임","es":"Juego de guiar luces","pt-BR":"Jogo de guiar luzes","fr":"Jeu d'action et de guidage","de":"Laternen-Geschicklichkeitsspiel","it":"Gioco d'azione e guida","ru":"Игра на ловкость с фонарём","hi":"लालटेन मार्गदर्शन खेल","ar":"لعبة توجيه الأضواء"},"description":{"__localizedExact":true,"en":"Lead a flock of little lights into the flower stands. Gather stragglers before crossing the wind gates.","zh-Hant":"拖動花燈，引導燈靈進入花臺。穿過風門之前，先讓掉隊的燈靈跟上。","zh-Hans":"拖动花灯，引导灯灵进入花台。穿过风门之前，先让掉队的灯灵跟上。","ja":"花灯りを動かして光の群れを花台へ。風の門を渡る前にはぐれた光を集めよう。","ko":"꽃등을 움직여 작은 불빛을 꽃 받침대로 이끄세요. 바람 문을 지나기 전에 뒤처진 불빛을 모으세요.","es":"Guía las luces hasta los pedestales florales. Reúne las rezagadas antes de cruzar las puertas de viento.","pt-BR":"Guie as luzes aos pedestais de flores. Reúna as atrasadas antes de atravessar os portões de vento.","fr":"Mène les petites lumières vers les socles fleuris. Rassemble les retardataires avant de franchir les portes du vent.","de":"Führe die Lichter zu den Blumenständern. Sammle Nachzügler ein, bevor du durch die Windtore ziehst.","it":"Guida le luci ai piedistalli fioriti. Raduna le ritardatarie prima delle porte del vento.","ru":"Веди огоньки к цветочным стойкам. Собери отставших перед воротами ветра.","hi":"नन्ही रोशनियों को फूलों के मंच तक ले जाएँ। हवा के फाटक से पहले पीछे छूटी रोशनियाँ जुटाएँ।","ar":"قُد الأضواء الصغيرة إلى حوامل الزهور. اجمع المتأخر منها قبل عبور بوابات الريح."},"categories":["Animal Games","Action","Family"],"skills":["Timing","Focus","Hand-Eye Coordination"],"ages":["9","family"],"ageLabel":{"en":"9+","zh-Hant":"9+"},"art":{"kind":"image","background":"games/bloomlight-patrol/assets/cover.webp?wp-media=6c5055cfda6f9f6f","hideHero":true}},
     {"id":"axle-circuit","audience":"general","status":"playable","href":"games/axle-circuit/","title":{"__localizedExact":true,"en":"Axle Circuit","zh-Hant":"鉚輪交鋒","zh-Hans":"铆轮交锋","ja":"リベット車闘技","ko":"리벳 카 배틀","es":"Circuito de Remaches","pt-BR":"Circuito de Rebites","fr":"Circuit des rivets","de":"Nietenarena","it":"Circuito dei Rivetti","ru":"Арена на заклёпках","hi":"रिवेट रेस अखाड़ा","ar":"حلبة المسامير"},"type":{"__localizedExact":true,"en":"Vehicle combat","zh-Hant":"載具對戰","zh-Hans":"载具对战","ja":"車両アクション","ko":"차량 전투","es":"Combate de vehículos","pt-BR":"Combate de veículos","fr":"Combat de véhicules","de":"Fahrzeugkampf","it":"Combattimento tra veicoli","ru":"Бой машин","hi":"वाहन मुकाबला","ar":"قتال المركبات"},"description":{"__localizedExact":true,"en":"Drive into the arena, knock parts off rival cars and bring the scraps back to repair yours.","zh-Hant":"開車進場，繞到敵車側面拆輪，撿回鉚釘修好自己的車。","zh-Hans":"开车进场，绕到敌车侧面拆轮，捡回铆钉修好自己的车。","ja":"車でアリーナを走り、相手のパーツを外して、拾ったリベットで自分の車を修理しよう。","ko":"경기장을 달리며 상대 차량의 부품을 떼어 내고 리벳을 주워 내 차를 수리하세요.","es":"Conduce por la arena, desprende piezas rivales y reúne remaches para reparar tu auto.","pt-BR":"Dirija pela arena, desmonte peças rivais e recolha rebites para consertar seu carro.","fr":"Pilotez dans l’arène, détachez les pièces adverses et ramassez les rivets pour réparer votre voiture.","de":"Fahre durch die Arena, trenne gegnerische Teile ab und repariere dein Auto mit gesammelten Nieten.","it":"Guida nell’arena, stacca i pezzi dei rivali e raccogli rivetti per riparare la tua auto.","ru":"Веди машину по арене, сбивай детали соперников и собирай заклёпки для ремонта.","hi":"अखाड़े में गाड़ी चलाएँ, विरोधी के पुर्ज़े गिराएँ और रिवेट उठाकर अपनी गाड़ी ठीक करें।","ar":"قد سيارتك في الحلبة، وأسقط قطع المنافسين واجمع المسامير لإصلاح سيارتك."},"art":{"kind":"image","background":"/games/axle-circuit/assets/cover.webp?wp-media=235080de9c046c54","hideHero":true},"age":"13+","categories":["action"],"tags":["timing"],"previewVideo":"assets/previews/axle-circuit-battle.webm"},
     {"id":"cloudbreak-patrol","audience":"general","status":"playable","href":"games/cloudbreak-patrol/","title":{"__localizedExact":true,"en":"Cloudbreak Patrol","zh-Hant":"雲隙空戰","zh-Hans":"云隙空战","ja":"雲間の空戦","ko":"구름틈 공중전","es":"Patrulla entre nubes","pt-BR":"Patrulha nas Nuvens","fr":"Patrouille dans les nuages","de":"Wolkenpatrouille","it":"Pattuglia tra le nubi","ru":"Дозор в облаках","hi":"बादलों की गश्त","ar":"دورية بين السحب"},"categories":["Action"],"skills":["Reaction","Spatial Reasoning","Planning"],"ages":["general"],"art":{"kind":"image","background":"games/cloudbreak-patrol/assets/cover.webp?wp-media=d2701233d55301e8","hideHero":true},"type":{"__localizedExact":true,"en":"Aerial Action","zh-Hant":"飛行射擊","zh-Hans":"飞行射击","ja":"飛行シューティング","ko":"비행 슈팅","es":"Acción aérea","pt-BR":"Ação aérea","fr":"Action aérienne","de":"Flugaction","it":"Azione aerea","ru":"Воздушный экшен","hi":"हवाई एक्शन","ar":"أكشن جوي"},"description":{"__localizedExact":true,"en":"Steer through cloud gaps, hit stormwings with light pulses, and escort the courier craft.","zh-Hant":"操舵穿過雲隙，以光脈衝打退風翼，護送貨艇抵達。","zh-Hans":"操舵穿过云隙，用光脉冲打退风翼，护送货艇抵达。","ja":"雲の切れ間を飛び、光のパルスで嵐の翼を退け、輸送艇を護衛しよう。","ko":"구름 사이를 비행하고, 빛으로 폭풍날개를 물리치며 수송선을 호위하세요.","es":"Pilota entre las nubes, repele a las alas de tormenta con pulsos y escolta a los cargueros.","pt-BR":"Pilote entre as nuvens, afaste as asas da tempestade com pulsos e escolte os cargueiros.","fr":"Pilotez entre les nuages, repoussez les ailes d’orage et escortez les cargos.","de":"Steuere durch Wolkenlücken, vertreibe Sturmflügel mit Lichtpulsen und begleite die Frachter.","it":"Vola tra le nubi, respingi le ali della tempesta con impulsi di luce e scorta i cargo.","ru":"Летите между облаками, отбивайте грозокрылов световыми импульсами и охраняйте грузовые суда.","hi":"बादलों के बीच उड़ें, प्रकाश तरंगों से तूफ़ानी पंखों को रोकें और मालवाहक यानों की रक्षा करें।","ar":"طر بين السحب وصد أجنحة العاصفة بنبضات الضوء ورافق مركبات الشحن."},"previewVideo":"assets/previews/cloudbreak-patrol-battle.webm"},
@@ -302,9 +302,9 @@ window.WONDER_LOBBY = {
     {"id":"harbor-crane","audience":"general","status":"playable","href":"games/harbor-crane/","previewVideo":"assets/previews/harbor-crane-battle.webm","title":{"__localizedExact":true,"en":"Harbor Crane","zh-Hant":"潮港吊運","zh-Hans":"潮港吊运","ja":"潮の港のクレーン","ko":"항구 크레인","es":"Grúa del puerto","pt-BR":"Guindaste do Porto","fr":"Grue du port","de":"Hafenkran","it":"Gru del porto","ru":"Портовый кран","hi":"बंदरगाह की क्रेन","ar":"رافعة الميناء"},"description":{"__localizedExact":true,"en":"Lower cargo onto a moving barge and balance the load before it sails.","zh-Hant":"把貨箱吊放到移動的駁船上，讓船配平後出港。","zh-Hans":"把货箱吊放到移动的驳船上，让船配平后出港。","ja":"動くはしけに荷物を降ろし、出航までに船の傾きを直そう。","ko":"움직이는 바지선에 화물을 내려놓고 출항 전에 균형을 잡으세요.","es":"Baja la carga a una barcaza en movimiento y equilíbrala antes de zarpar.","pt-BR":"Baixe a carga na barcaça em movimento e equilibre o peso antes da partida.","fr":"Déposez le fret sur une barge en mouvement et équilibrez-la avant le départ.","de":"Setze Fracht auf dem beweglichen Lastkahn ab und balanciere sie vor der Abfahrt aus.","it":"Cala il carico sulla chiatta in movimento e bilancialo prima della partenza.","ru":"Опускайте груз на движущуюся баржу и выравнивайте её перед отплытием.","hi":"चलते बजरे पर माल उतारें और रवाना होने से पहले उसे संतुलित करें।","ar":"أنزل الحمولة على الصندل المتحرك ووازنها قبل الإبحار."},"ageLabel":"13+","ages":["13","family"],"categories":["Action","Simulation"],"skills":["Coordination","Planning"],"relatedGameRules":{"requirePublic":true,"gameIds":["surge-tow","crossbank-rovers","frostvalve-works"]},"art":{"kind":"image","background":"games/harbor-crane/art/poster.webp?wp-media=0af852b2db6d3ae0","hideHero":true},"type":{"__localizedExact":true,"en":"Crane game","zh-Hant":"吊車遊戲","zh-Hans":"吊车游戏","ja":"クレーンゲーム","ko":"크레인 게임","es":"Juego de grúa","pt-BR":"Jogo de guindaste","fr":"Jeu de grue","de":"Kranspiel","it":"Gioco di gru","ru":"Игра с краном","hi":"क्रेन का खेल","ar":"لعبة الرافعة"}},
     {"id":"bridge-volley","audience":"general","status":"playable","href":"games/bridge-volley/","title":{"__localizedExact":true,"en":"Bridge Volley","zh-Hant":"橋頭齊射","zh-Hans":"桥头齐射","ja":"橋上の一斉射撃","ko":"다리 위 일제 사격","es":"Salva en el puente","pt-BR":"Rajada na ponte","fr":"Salve sur le pont","de":"Brückensalve","it":"Raffica sul ponte","ru":"Залп на мосту","hi":"पुल पर बौछार","ar":"وابل الجسر"},"description":{"__localizedExact":true,"en":"Drag your squad across the bridge to recruit allies, shoot open cages and dodge the iron beetles.","zh-Hant":"拖動小隊踏上增援板、射開籠鎖，避開鐵甲蟲的衝撞，奪下橋頭。","zh-Hans":"拖动小队踏上增援板、射开笼锁，避开铁甲虫的冲撞，夺下桥头。","ja":"部隊を動かして仲間を増やし、檻を撃ち開け、鉄甲虫をかわして橋を渡ろう。","ko":"부대를 움직여 동료를 모으고 우리를 열며 철갑벌레를 피해 다리를 건너세요.","es":"Mueve la patrulla para sumar aliados, abrir jaulas y esquivar escarabajos de hierro.","pt-BR":"Mova a tropa para recrutar aliados, abrir jaulas e desviar dos besouros de ferro.","fr":"Déplacez votre escouade pour recruter des alliés, ouvrir les cages et éviter les scarabées de fer.","de":"Bewege deinen Trupp über die Brücke, befreie Verbündete aus Käfigen und weiche Eisenkäfern aus.","it":"Muovi la squadra sul ponte, libera gli alleati dalle gabbie ed evita i coleotteri di ferro.","ru":"Веди отряд через мост, освобождай союзников из клеток и уклоняйся от железных жуков.","hi":"दल को पुल पर खिसकाएँ, पिंजरे खोलकर साथी बचाएँ और लोहे के भृंगों से बचें।","ar":"حرّك فرقتك فوق الجسر واجمع الحلفاء وافتح الأقفاص وتفادَ الخنافس الحديدية."},"type":{"__localizedExact":true,"en":"Squad shooter","zh-Hant":"小隊射擊","zh-Hans":"小队射击","ja":"部隊シューティング","ko":"분대 슈팅","es":"Tiro en escuadrón","pt-BR":"Tiro em equipe","fr":"Tir en escouade","de":"Trupp-Shooter","it":"Sparatutto a squadre","ru":"Стрельба отрядом","hi":"दल निशानेबाज़ी","ar":"رماية الفرق"},"categories":["Animal Games","Action"],"skills":["Timing","Hand-Eye Coordination"],"ages":["9"],"ageLabel":{"en":"9+","zh-Hant":"9+"},"art":{"kind":"image","background":"games/bridge-volley/art/cover.webp?wp-media=6500835c21345c3a","hideHero":true},"relatedGameRules":{"requirePublic":true,"gameIds":["orbit-menders","blade-orbit"],"useInGuide":true},"previewVideo":"assets/previews/bridge-volley-battle.webm"},
     {"id":"bankshot-rink","audience":"general","status":"playable","href":"games/bankshot-rink/","title":{"__localizedExact":true,"en":"Bankshot Rink","zh-Hant":"折角冰球","zh-Hans":"折角冰球","ja":"バンクショット・ホッケー","ko":"뱅크샷 하키","es":"Hockey de Rebote","pt-BR":"Hóquei de Tabela","fr":"Hockey à Rebond","de":"Bandenhockey","it":"Hockey di Sponda","ru":"Хоккей от борта","hi":"बैंकशॉट हॉकी","ar":"هوكي الارتداد"},"description":{"__localizedExact":true,"en":"Skate for the puck, bank it off the boards, and open timed goals before the defender closes in.","zh-Hant":"滑向冰球、借邊板折射，在守門員逼近前打開限時球門。","zh-Hans":"滑向冰球、借边板折射，在守门员逼近前打开限时球门。","ja":"パックに滑り寄り、フェンスの反射で、守備が迫る前に時間制のゴールを開こう。","ko":"퍽을 향해 스케이트를 타고, 벽에 튕겨 수비가 다가오기 전에 시간제 골문을 여세요.","es":"Patina hacia el disco y hazlo rebotar en la valla para abrir la meta antes de que llegue la defensa.","pt-BR":"Patine até o disco e use a tabela para abrir o gol antes que o defensor chegue.","fr":"Patinez vers le palet et utilisez la bande pour ouvrir le but avant que le défenseur arrive.","de":"Lauf zum Puck und nutze die Bande, um das Tor vor dem herannahenden Verteidiger zu öffnen.","it":"Pattina verso il disco e usa la sponda per aprire la porta prima che arrivi il difensore.","ru":"Подбери шайбу и отрази её от борта, чтобы открыть ворота раньше защитника.","hi":"पक तक स्केट करें और उसे बोर्ड से टकराकर रक्षक के आने से पहले गोल खोलें।","ar":"تزلج نحو القرص واعكسه عن الحاجز لفتح المرمى قبل وصول المدافع."},"type":{"__localizedExact":true,"en":"Ice hockey","zh-Hant":"冰球","zh-Hans":"冰球","ja":"アイスホッケー","ko":"아이스하키","es":"Hockey sobre hielo","pt-BR":"Hóquei no gelo","fr":"Hockey sur glace","de":"Eishockey","it":"Hockey su ghiaccio","ru":"Хоккей на льду","hi":"आइस हॉकी","ar":"هوكي الجليد"},"ageLabel":"9+","ages":["9+","Family"],"skills":["Timing","Aim","Problem Solving"],"categories":["Sports"],"tags":["Ice Hockey","Physics","Bank Shot"],"meta":{"__localizedExact":true,"en":["Ice hockey","Diamond gear"],"zh-Hant":["冰球","鑽石外觀"],"zh-Hans":["冰球","钻石外观"],"ja":["アイスホッケー","ダイヤで外観"],"ko":["아이스하키","다이아 외형"],"es":["Hockey sobre hielo","Aspecto con diamantes"],"pt-BR":["Hóquei no gelo","Visual com diamantes"],"fr":["Hockey sur glace","Apparence en diamants"],"de":["Eishockey","Diamant-Design"],"it":["Hockey su ghiaccio","Aspetto con diamanti"],"ru":["Хоккей на льду","Облик за алмазы"],"hi":["आइस हॉकी","हीरे का रूप"],"ar":["هوكي الجليد","مظهر بالألماس"]},"art":{"kind":"image","background":"games/bankshot-rink/assets/cover.webp?wp-media=2b921fab0acc62ca","hideHero":true},"relatedGameRules":{"gameIds":["fluxrail-pinball","flowdeck","last-quarter-relay"]},"previewVideo":"assets/previews/bankshot-rink-battle.webm"},
-    {"id":"winglight-survey","audience":"general","status":"playable","href":"games/winglight-survey/","title":{"__localizedExact":true,"en":"Winglight Survey","zh-Hant":"追翼攝影","zh-Hans":"追翼摄影","ja":"翼を追う撮影隊","ko":"날갯짓 포착","es":"Fotos al Vuelo","pt-BR":"Fotos em Voo","fr":"Photos en plein vol","de":"Flugfotografie","it":"Scatti in volo","ru":"Съёмка в полёте","hi":"उड़ान की तस्वीरें","ar":"تصوير الطيور في الجو"},"type":{"__localizedExact":true,"en":"Wildlife photography action","zh-Hant":"飛行攝影動作","zh-Hans":"飞行摄影动作","ja":"飛行撮影アクション","ko":"비행 촬영 액션","es":"Acción de fotografía aérea","pt-BR":"Ação de fotografia em voo","fr":"Action de photographie aérienne","de":"Action mit Flugfotografie","it":"Azione di fotografia in volo","ru":"Экшен с аэросъёмкой","hi":"उड़ान में फ़ोटोग्राफ़ी","ar":"لعبة تصوير أثناء الطيران"},"description":{"__localizedExact":true,"en":"Fly alongside birds and snap them as their wings spread. Read the wind and save film for a clear shot.","zh-Hant":"跟著飛鳥換航線，等牠展翼再拍照。觀察風向，留底片給清楚的取景。","zh-Hans":"跟着飞鸟换航线，等它展翼再拍照。观察风向，留底片给清楚的取景。","ja":"鳥に並んで飛び、翼を広げた瞬間を撮ろう。風を読み、見通しのよい場面にフィルムを残そう。","ko":"새와 나란히 날며 날개를 펼친 순간을 찍으세요. 바람을 읽고 선명한 장면을 위해 필름을 아끼세요.","es":"Vuela junto a las aves y fotografíalas al desplegar las alas. Lee el viento y guarda película para una toma clara.","pt-BR":"Voe ao lado das aves e fotografe quando abrirem as asas. Observe o vento e guarde filme para uma foto nítida.","fr":"Volez aux côtés des oiseaux et photographiez-les ailes déployées. Observez le vent et gardez de la pellicule pour la bonne prise.","de":"Fliege neben den Vögeln und fotografiere sie mit ausgebreiteten Flügeln. Achte auf den Wind und spare Film für eine freie Sicht.","it":"Vola accanto agli uccelli e fotografali ad ali spiegate. Osserva il vento e conserva la pellicola per uno scatto nitido.","ru":"Лети рядом с птицами и снимай их с раскрытыми крыльями. Следи за ветром и береги плёнку для чёткого кадра.","hi":"पक्षियों के साथ उड़ें और पंख फैलाते ही तस्वीर लें। हवा पर ध्यान दें और साफ़ तस्वीर के लिए फ़िल्म बचाएँ।","ar":"حَلِّق بجانب الطيور وصوّرها عندما تفرد أجنحتها. راقب الريح واحتفظ بالفيلم للقطة واضحة."},"categories":["Animal Games","Action","Family"],"skills":["Timing","Focus","Hand-Eye Coordination"],"ages":["9","family"],"ageLabel":{"en":"9+","zh-Hant":"9+"},"art":{"kind":"image","background":"games/winglight-survey/art/cover.webp?wp-media=105037b59fd38b44","hideHero":true},"relatedGameRules":{"requirePublic":true,"gameIds":["animal-postcard-crop","animal-silhouette-scout","breach-rescue"],"useInGuide":true},"previewVideo":"assets/previews/winglight-survey-battle.webm"},
+    {"id":"winglight-survey","audience":"general","status":"playable","href":"games/winglight-survey/","title":{"__localizedExact":true,"en":"Winglight Survey","zh-Hant":"追翼攝影","zh-Hans":"追翼摄影","ja":"翼を追う撮影隊","ko":"날갯짓 포착","es":"Fotos al Vuelo","pt-BR":"Fotos em Voo","fr":"Photos en plein vol","de":"Flugfotografie","it":"Scatti in volo","ru":"Съёмка в полёте","hi":"उड़ान की तस्वीरें","ar":"تصوير الطيور في الجو"},"type":{"__localizedExact":true,"en":"Wildlife photography action","zh-Hant":"飛行攝影動作","zh-Hans":"飞行摄影动作","ja":"飛行撮影アクション","ko":"비행 촬영 액션","es":"Acción de fotografía aérea","pt-BR":"Ação de fotografia em voo","fr":"Action de photographie aérienne","de":"Action mit Flugfotografie","it":"Azione di fotografia in volo","ru":"Экшен с аэросъёмкой","hi":"उड़ान में फ़ोटोग्राफ़ी","ar":"لعبة تصوير أثناء الطيران"},"description":{"__localizedExact":true,"en":"Fly alongside birds and snap them as their wings spread. Read the wind and save film for a clear shot.","zh-Hant":"跟著飛鳥換航線，等牠展翼再拍照。觀察風向，留底片給清楚的取景。","zh-Hans":"跟着飞鸟换航线，等它展翼再拍照。观察风向，留底片给清楚的取景。","ja":"鳥に並んで飛び、翼を広げた瞬間を撮ろう。風を読み、見通しのよい場面にフィルムを残そう。","ko":"새와 나란히 날며 날개를 펼친 순간을 찍으세요. 바람을 읽고 선명한 장면을 위해 필름을 아끼세요.","es":"Vuela junto a las aves y fotografíalas al desplegar las alas. Lee el viento y guarda película para una toma clara.","pt-BR":"Voe ao lado das aves e fotografe quando abrirem as asas. Observe o vento e guarde filme para uma foto nítida.","fr":"Volez aux côtés des oiseaux et photographiez-les ailes déployées. Observez le vent et gardez de la pellicule pour la bonne prise.","de":"Fliege neben den Vögeln und fotografiere sie mit ausgebreiteten Flügeln. Achte auf den Wind und spare Film für eine freie Sicht.","it":"Vola accanto agli uccelli e fotografali ad ali spiegate. Osserva il vento e conserva la pellicola per uno scatto nitido.","ru":"Лети рядом с птицами и снимай их с раскрытыми крыльями. Следи за ветром и береги плёнку для чёткого кадра.","hi":"पक्षियों के साथ उड़ें और पंख फैलाते ही तस्वीर लें। हवा पर ध्यान दें और साफ़ तस्वीर के लिए फ़िल्म बचाएँ।","ar":"حَلِّق بجانب الطيور وصوّرها عندما تفرد أجنحتها. راقب الريح واحتفظ بالفيلم للقطة واضحة."},"categories":["Animal Games","Action","Family"],"skills":["Timing","Focus","Hand-Eye Coordination"],"ages":["9","family"],"ageLabel":{"en":"9+","zh-Hant":"9+"},"art":{"kind":"image","background":"games/winglight-survey/art/cover-thumb.webp?wp-media=5c94438216ffefdc","hideHero":true},"relatedGameRules":{"requirePublic":true,"gameIds":["animal-postcard-crop","animal-silhouette-scout","breach-rescue"],"useInGuide":true},"previewVideo":"assets/previews/winglight-survey-battle.webm"},
     {"id":"ember-rounds","audience":"general","status":"playable","href":"games/ember-rounds/","title":{"__localizedExact":true,"en":"Ember Rounds","zh-Hant":"暖點巡守","zh-Hans":"暖点巡守","ja":"ぬくもり巡回","ko":"온기 순찰","es":"Ronda de Brasas","pt-BR":"Ronda das Brasas","fr":"Ronde des braises","de":"Glutrunde","it":"Ronda delle Braci","ru":"Дозор тепла","hi":"अलाव की गश्त","ar":"دورية الدفء"},"type":{"__localizedExact":true,"en":"3D action game","zh-Hant":"3D 動作遊戲","zh-Hans":"3D 动作游戏","ja":"3Dアクションゲーム","ko":"3D 액션 게임","es":"Juego de acción 3D","pt-BR":"Jogo de ação 3D","fr":"Jeu d’action 3D","de":"3D-Actionspiel","it":"Gioco d’azione 3D","ru":"Трёхмерный экшен","hi":"3D ऐक्शन गेम","ar":"لعبة حركة ثلاثية الأبعاد"},"description":{"__localizedExact":true,"en":"Dodge frozen gusts and relight every warming station with heat pulses.","zh-Hant":"避開寒風，以熱脈衝點亮所有暖站。","zh-Hans":"避开寒风，用热脉冲点亮所有暖站。","ja":"冷たい突風をかわし、熱のパルスですべての暖房台を灯そう。","ko":"한파를 피하고 열파로 모든 난방 기지를 밝히세요.","es":"Esquiva las ráfagas heladas y reenciende todas las estaciones con pulsos de calor.","pt-BR":"Desvie das rajadas geladas e reacenda todas as estações com pulsos de calor.","fr":"Évitez les rafales glacées et rallumez chaque borne avec des pulsations de chaleur.","de":"Weiche Eiswind aus und entzünde jede Wärmestation mit Hitzeimpulsen.","it":"Evita le raffiche gelide e riaccendi ogni stazione con impulsi di calore.","ru":"Уклоняйтесь от ледяных порывов и зажигайте станции тепловыми импульсами.","hi":"बर्फ़ीले झोंकों से बचें और गर्मी की तरंगों से हर स्टेशन जलाएँ।","ar":"تفادَ الهبات الجليدية وأعد تشغيل كل محطات التدفئة بنبضات الحرارة."},"ages":["9","family"],"categories":["Action"],"skills":["Reaction","Spatial Awareness"],"tags":["Survival","Timing"],"difficulty":"Medium","estimatedPlayTime":"1 minute","art":{"kind":"image","background":"games/ember-rounds/art/cover.webp?wp-media=982f32021285bc44","hideHero":true},"relatedGameRules":{"requirePublic":true,"gameIds":["breach-rescue","surge-tow","windstep-circuit"],"useInGuide":true},"previewVideo":"assets/previews/ember-rounds-battle.webm"},
-    {"id":"breach-rescue","audience":"general","status":"playable","href":"games/breach-rescue/","title":{"__localizedExact":true,"en":"Breach Rescue","zh-Hant":"破壁救援","zh-Hans":"破壁救援","ja":"壁破り救助","ko":"벽 돌파 구조","es":"Rescate entre muros","pt-BR":"Resgate entre Muros","fr":"Secours par la brèche","de":"Rettung durch die Wand","it":"Soccorso tra i muri","ru":"Спасение через пролом","hi":"दीवार तोड़ बचाव","ar":"إنقاذ عبر الجدار"},"type":{"en":"Rescue action","zh-Hant":"救援動作","zh-Hans":"救援动作","ja":"救助アクション","ko":"구조 액션","es":"Acción de rescate","pt-BR":"Ação de resgate","fr":"Action de secours","de":"Rettungsaction","it":"Azione di soccorso","ru":"Экшен о спасении","hi":"बचाव एक्शन","ar":"لعبة إنقاذ حركية"},"description":{"__localizedExact":true,"en":"Open a way through cracked walls and guide stranded birds to shelter before the wind sweeps in.","zh-Hant":"敲開裂牆，在風暴捲來前帶受困鳥兒進入避風棚。","zh-Hans":"敲开裂墙，在风暴卷来前带受困鸟儿进入避风棚。","ja":"ひび割れた壁を壊し、強風が来る前に鳥たちを避難所へ導こう。","ko":"금이 간 벽을 부수고 강풍이 오기 전에 갇힌 새를 대피소로 이끄세요.","es":"Abre paso por los muros agrietados y guía a las aves al refugio antes de que llegue el viento.","pt-BR":"Abra caminho pelas paredes rachadas e leve as aves ao abrigo antes que o vento chegue.","fr":"Ouvre une brèche dans les murs fissurés et guide les oiseaux à l’abri avant la rafale.","de":"Brich rissige Wände auf und führe die Vögel vor dem Sturm zum Schutzraum.","it":"Apri un varco nei muri crepati e guida gli uccelli al riparo prima della raffica.","ru":"Пробей треснувшие стены и отведи птиц в укрытие, пока не налетел ветер.","hi":"दरकी दीवार खोलें और झोंका आने से पहले फँसे पक्षियों को आश्रय तक ले जाएँ।","ar":"افتح ممرًا في الجدران المتشققة وقد الطيور العالقة إلى المأوى قبل هبوب الرياح."},"categories":["Action","Animal Games"],"skills":["Reaction","Route Planning"],"ages":["8+","Family"],"art":{"kind":"image","background":"games/breach-rescue/art/cover.webp?wp-media=dac4e65e167a4ab8","hideHero":true},"relatedGameRules":{"gameIds":["surge-tow","prismkin-rescue","lumenwell-paths"]},"previewVideo":"assets/previews/breach-rescue-battle.webm"},
+    {"id":"breach-rescue","audience":"general","status":"playable","href":"games/breach-rescue/","title":{"__localizedExact":true,"en":"Breach Rescue","zh-Hant":"破壁救援","zh-Hans":"破壁救援","ja":"壁破り救助","ko":"벽 돌파 구조","es":"Rescate entre muros","pt-BR":"Resgate entre Muros","fr":"Secours par la brèche","de":"Rettung durch die Wand","it":"Soccorso tra i muri","ru":"Спасение через пролом","hi":"दीवार तोड़ बचाव","ar":"إنقاذ عبر الجدار"},"type":{"en":"Rescue action","zh-Hant":"救援動作","zh-Hans":"救援动作","ja":"救助アクション","ko":"구조 액션","es":"Acción de rescate","pt-BR":"Ação de resgate","fr":"Action de secours","de":"Rettungsaction","it":"Azione di soccorso","ru":"Экшен о спасении","hi":"बचाव एक्शन","ar":"لعبة إنقاذ حركية"},"description":{"__localizedExact":true,"en":"Open a way through cracked walls and guide stranded birds to shelter before the wind sweeps in.","zh-Hant":"敲開裂牆，在風暴捲來前帶受困鳥兒進入避風棚。","zh-Hans":"敲开裂墙，在风暴卷来前带受困鸟儿进入避风棚。","ja":"ひび割れた壁を壊し、強風が来る前に鳥たちを避難所へ導こう。","ko":"금이 간 벽을 부수고 강풍이 오기 전에 갇힌 새를 대피소로 이끄세요.","es":"Abre paso por los muros agrietados y guía a las aves al refugio antes de que llegue el viento.","pt-BR":"Abra caminho pelas paredes rachadas e leve as aves ao abrigo antes que o vento chegue.","fr":"Ouvre une brèche dans les murs fissurés et guide les oiseaux à l’abri avant la rafale.","de":"Brich rissige Wände auf und führe die Vögel vor dem Sturm zum Schutzraum.","it":"Apri un varco nei muri crepati e guida gli uccelli al riparo prima della raffica.","ru":"Пробей треснувшие стены и отведи птиц в укрытие, пока не налетел ветер.","hi":"दरकी दीवार खोलें और झोंका आने से पहले फँसे पक्षियों को आश्रय तक ले जाएँ।","ar":"افتح ممرًا في الجدران المتشققة وقد الطيور العالقة إلى المأوى قبل هبوب الرياح."},"categories":["Action","Animal Games"],"skills":["Reaction","Route Planning"],"ages":["8+","Family"],"art":{"kind":"image","background":"/games/breach-rescue/art/poster.webp?wp-media=575550496afb768a","hideHero":true},"relatedGameRules":{"gameIds":["surge-tow","prismkin-rescue","lumenwell-paths"]},"previewVideo":"assets/previews/breach-rescue-battle.webm"},
     {"id":"flowdeck","audience":"general","status":"playable","href":"games/flowdeck/","title":{"__localizedExact":true,"en":"Skate Combos","zh-Hant":"滑板連招","zh-Hans":"滑板连招","ja":"スケートコンボ","ko":"스케이트 콤보","es":"Combos de skate","pt-BR":"Combos de skate","fr":"Combos de skate","de":"Skate-Kombos","it":"Combo di skate","ru":"Скейт-комбо","hi":"स्केट कॉम्बो","ar":"حركات التزلج المتتالية"},"type":{"__localizedExact":true,"en":"Skateboarding","zh-Hant":"滑板","zh-Hans":"滑板","ja":"スケートボード","ko":"스케이트보드","es":"Monopatín","pt-BR":"Skate","fr":"Skateboard","de":"Skateboard","it":"Skateboard","ru":"Скейтборд","hi":"स्केटबोर्ड","ar":"لوح التزلج"},"description":{"__localizedExact":true,"en":"Hop onto rails, link tricks, and bank your points at light gates.","zh-Hant":"跳上磨桿接招，穿過燈門把連段分數存起來。","zh-Hans":"跳上磨杆接招，穿过灯门把连招分数存起来。","ja":"レールに飛び乗り、技をつなげて光のゲートで得点を確定しよう。","ko":"레일로 뛰어올라 기술을 잇고 빛의 문에서 점수를 확정하세요.","es":"Salta a las barandillas, enlaza trucos y guarda los puntos en las puertas de luz.","pt-BR":"Salte nos corrimãos, emende manobras e guarde os pontos nos portais de luz.","fr":"Saute sur les rails, enchaîne les figures et valide tes points aux portiques lumineux.","de":"Spring auf Geländer, verbinde Tricks und sichere die Punkte an Lichttoren.","it":"Salta sulle rotaie, concatena le mosse e salva i punti ai portali luminosi.","ru":"Запрыгивайте на перила, связывайте трюки и закрепляйте очки у световых ворот.","hi":"रेल पर कूदें, करतब जोड़ें और रोशनी वाले द्वार पर अंक पक्के करें।","ar":"اقفز نحو القضبان واربط الحركات وثبّت النقاط عبر بوابات الضوء."},"ages":["13","family"],"categories":["Sports"],"tags":["Action","Timing"],"difficulty":"Medium","estimatedPlayTime":"30 seconds","art":{"kind":"image","background":"games/flowdeck/assets/cover.webp?wp-media=c939d351847a62d6","hideHero":true},"relatedGameRules":{"requirePublic":true,"gameIds":["bramble-rapids","animal-flip-foundry","windstep-circuit"],"useInGuide":true},"skills":["Reaction","Hand-Eye Coordination","Focus"],"recommendedAge":"13+","previewVideo":"assets/previews/flowdeck-battle.webm"},
     {"id":"frostvalve-works","audience":"general","status":"playable","href":"games/frostvalve-works/","title":{"__localizedExact":true,"en":"Frostvalve Works","zh-Hant":"霜閥機房","zh-Hans":"霜阀机房","ja":"霜バルブ水力所","ko":"서리밸브 수력소","es":"Estación Válvula de Escarcha","pt-BR":"Usina Válvula de Geada","fr":"Station des Vannes Givrées","de":"Frostventil-Werk","it":"Officina delle Valvole Gelate","ru":"Станция Морозный Затвор","hi":"हिमवाल्व जलकेंद्र","ar":"محطة صمامات الصقيع"},"type":{"__localizedExact":true,"en":"Waterworks simulation","zh-Hant":"水路調度模擬","zh-Hans":"水路调度模拟","ja":"水路操作シミュレーション","ko":"수로 운영 시뮬레이션","es":"Simulador hidráulico","pt-BR":"Simulador hidráulico","fr":"Simulation hydraulique","de":"Pumpwerk-Simulation","it":"Simulazione idraulica","ru":"Симулятор водной станции","hi":"जल संचालन सिमुलेशन","ar":"محاكاة محطة المياه"},"description":{"__localizedExact":true,"en":"Read the next surge, switch pumps and valves, and keep the winter waterworks flowing.","zh-Hant":"看準下一股冷潮，切換泵浦和閥門，讓霜河機房維持供水。","zh-Hans":"看准下一股冷潮，切换水泵和阀门，让霜河机房维持供水。","ja":"次の増水を見てポンプと弁を切り替え、冬の水力所を動かそう。","ko":"다음 물결을 살피고 펌프와 밸브를 바꿔 겨울 물길을 지키세요.","es":"Anticipa la crecida, cambia bombas y válvulas y mantén el suministro de invierno.","pt-BR":"Preveja a cheia, alterne bombas e válvulas e mantenha o fluxo no inverno.","fr":"Prévoyez la crue, actionnez pompes et vannes et maintenez l’eau en circulation.","de":"Erwarte die Flut, schalte Pumpen und Ventile um und halte das Wasser in Bewegung.","it":"Prevedi l’ondata, cambia pompe e valvole e mantieni attivo il flusso invernale.","ru":"Следите за приливом, переключайте насосы и затворы, сохраняйте подачу воды зимой.","hi":"अगली लहर देखकर पंप और वाल्व बदलें और सर्दियों में पानी की आपूर्ति बनाए रखें।","ar":"راقب الموجة المقبلة وبدّل المضخات والصمامات لتستمر إمدادات المياه شتاءً."},"ages":["9","family"],"ageLabel":{"en":"9+","zh-Hant":"9+","zh-Hans":"9+","ja":"9+","ko":"9+","es":"9+","pt-BR":"9+","fr":"9+","de":"9+","it":"9+","ru":"9+","hi":"9+","ar":"9+"},"categories":["Simulation"],"skills":["Timing","Planning","Focus"],"tags":["Simulation","Timing","Strategy"],"difficulty":"Medium","estimatedPlayTime":"1 minute","art":{"kind":"image","background":"games/frostvalve-works/art/cover.webp?wp-media=131123fc0627b27c","hideHero":true},"relatedGameRules":{"requirePublic":true,"gameIds":["brookwash-works","animal-bamboo-pipes","tideweave"],"useInGuide":true},"previewVideo":"assets/previews/frostvalve-works-battle.webm"},
     {
@@ -735,7 +735,7 @@ window.WONDER_LOBBY = {
       description: { en: "Slash through a long forest expedition, collect four allies and build around special equipment abilities.", "zh-Hant": "一路揮斧探索森林，收集四種能力夥伴與特殊裝備，挑戰首領並持續刷寶。", "zh-Hans": "一路挥斧探索森林，收集四种能力伙伴与特殊装备，挑战首领并持续刷宝。", ja: "斧で森を進み、4種類の仲間と特殊装備を集めてボスに挑もう。", ko: "도끼로 숲을 탐험하고 네 종류의 동료와 특수 장비를 모아 보스에 도전하세요.", es: "Recorre el bosque a hachazos, reúne cuatro aliados y equipo especial y desafía a los jefes.", "pt-BR": "Explore a floresta com seu machado, reúna quatro aliados e equipamentos especiais e enfrente chefes.", fr: "Traversez la forêt à la hache, collectionnez quatre alliés et des équipements spéciaux et défiez les boss.", de: "Erkunde den Wald mit deiner Axt, sammle vier Begleiter und Spezialausrüstung und fordere Bosse heraus.", it: "Esplora la foresta con l’ascia, raccogli quattro alleati ed equipaggiamento speciale e sfida i boss.", ru: "Прокладывайте путь топором, собирайте четырёх спутников и особое снаряжение и побеждайте боссов.", hi: "कुल्हाड़ी से वन में आगे बढ़ें, चार साथी और विशेष उपकरण जुटाएँ और बॉस को चुनौती दें।", ar: "شق طريقك بالفأس في الغابة واجمع أربعة رفاق ومعدات خاصة وتحدَّ الزعماء." },
       categories: ["Action", "Adventure", "Animal Games"], skills: ["Focus", "Reaction"], ages: ["general"],
       href: "games/pawaxe/", meta: { en: ["30 Stages", "4 Allies"], "zh-Hant": ["30 關", "4 種夥伴"], "zh-Hans": ["30 关", "4 种伙伴"], ja: ["30 ステージ", "4 種の仲間"], ko: ["30 스테이지", "동료 4종"], es: ["30 etapas", "4 aliados"], "pt-BR": ["30 fases", "4 aliados"], fr: ["30 étapes", "4 alliés"], de: ["30 Etappen", "4 Begleiter"], it: ["30 tappe", "4 alleati"], ru: ["30 этапов", "4 спутника"], hi: ["30 चरण", "4 साथी"], ar: ["30 مرحلة", "4 رفاق"] },
-      art: { kind: "image", background: "assets/interface7-redrawn/pawaxe.png.webp?wp-media=0368bbc9082d78af", hideHero: true },
+      art: { kind: "image", background: "assets/interface7-redrawn/pawaxe.webp?wp-media=289f36e53b7b4535", hideHero: true },
     },
     {
       id: "animal-crownfall", audience: "general", status: crownfallLobbyReleaseStatus,
@@ -794,7 +794,7 @@ window.WONDER_LOBBY = {
         ru: ["30 миссий", "Честный навык", "Витрина"], hi: ["30 मिशन", "दिखने वाला कौशल", "संग्रह"],
         ar: ["30 مهمة", "مهارة واضحة", "خزانة التعويذات"],
       },
-      art: { kind: "image", background: "assets/animal-carnival-claw-cover.webp?wp-media=76ae7f3d427ef503", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-carnival-claw.webp?wp-media=45161d36bf98c77f", hideHero: true },
     },
     {
       id: "animal-honey-shield",
@@ -847,7 +847,7 @@ window.WONDER_LOBBY = {
         ru: ["30 этапов", "Ремонт в реальном времени", "Звёзды за короткие линии"], hi: ["30 चरण", "लाइव सुधार", "छोटी रेखा के सितारे"],
         ar: ["30 مرحلة", "إصلاح مباشر", "نجوم للخطوط القصيرة"],
       },
-      art: { kind: "image", background: "assets/animal-honey-shield-cover.webp?wp-media=ee1dcb186813a21a", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-honey-shield.webp?wp-media=5f1d747ca5574e37", hideHero: true },
     },
     {
       id: "animal-dice-bastion",
@@ -905,7 +905,7 @@ window.WONDER_LOBBY = {
         hi: ["30 चरण", "निष्पक्ष यादृच्छिक बुलावा", "लाइव मर्ज रणनीति"],
         ar: ["30 مرحلة", "استدعاء عشوائي عادل", "تكتيكات دمج مباشرة"],
       },
-      art: { kind: "image", background: "assets/animal-dice-bastion/cover-block-v1.png.webp?wp-media=5892ca2d48e0edbe", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-dice-bastion.webp?wp-media=2538e20b4dfb1d82", hideHero: true },
     },
     {
       id: "signal-veil",
@@ -927,7 +927,7 @@ window.WONDER_LOBBY = {
       ages: ["13", "teen", "adult", "family"],
       href: "games/signal-veil/",
       previewVideo: "assets/previews/signal-veil-battle.webm",
-      art: { kind: "image", background: "assets/signal-veil-cover.webp?wp-media=28acbb4ea424cee7", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/signal-veil.webp?wp-media=c2bd1956567932a9", hideHero: true },
       description: {
         en: "Cross one connected 2042 town, forest, and neural lab. Reveal disguised Lizard People, grow stronger, and defeat their first commander.",
         "zh-Hant": "穿越 2042 年相連的城鎮、森林與神經實驗室，揭露偽裝的蜥蜴人、強化菲雅並擊敗第一位指揮官。",
@@ -960,7 +960,7 @@ window.WONDER_LOBBY = {
       type: { en: "Sliding Block Puzzle", "zh-Hant": "滑塊益智", "zh-Hans": "滑块益智", ja: "スライドパズル", ko: "슬라이딩 퍼즐", es: "Puzle de bloques", "pt-BR": "Puzzle de blocos", fr: "Puzzle de blocs", de: "Schiebepuzzle", it: "Puzzle a scorrimento", ru: "Головоломка с выходом и скользящими блоками", hi: "स्लाइडिंग पहेली", ar: "لغز الكتل المنزلقة" },
       categories: ["Animal Games", "Puzzle", "Strategy", "Block"], skills: ["Planning", "Spatial Reasoning"], ages: ["9", "family"], href: "games/animal-unblock/",
       previewVideo: "assets/previews/animal-unblock-battle.webm",
-      art: { kind: "image", background: "assets/animal-unblock-cover-v2.webp?wp-media=a328a5a71e2ac771", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-unblock.webp?wp-media=ed1cb5159681a1cd", hideHero: true },
       description: { en: "Free the green bamboo block with the gold arrow through the gate in 30 authored sliding puzzles across three chapters.", "zh-Hant": "在三個章節的 30 個固定滑塊謎題中，移開障礙，讓帶金色箭頭的綠色竹塊通過出口。", "zh-Hans": "在三个章节的 30 个固定滑块谜题中，移开障碍，让带金色箭头的绿色竹块通过出口。", ja: "3章・全30問のスライドパズル。障害物を動かし、金色の矢印が付いた緑の竹ブロックを出口へ導きます。", ko: "3개 챕터의 고정 퍼즐 30개에서 장애물을 밀고 금색 화살표가 있는 초록 대나무 블록을 출구로 보내세요.", es: "Resuelve 30 puzles fijos en tres capítulos y despeja la salida para el bloque de bambú verde con flecha dorada.", "pt-BR": "Resolva 30 quebra-cabeças fixos em três capítulos e abra a saída para o bloco de bambu verde com seta dourada.", fr: "Résolvez 30 puzzles fixes en trois chapitres et libérez la sortie pour le bloc de bambou vert marqué d’une flèche dorée.", de: "Löse 30 feste Rätsel in drei Kapiteln und mache den Weg für den grünen Bambusblock mit goldenem Pfeil frei.", it: "Risolvi 30 rompicapi fissi in tre capitoli e libera l’uscita per il blocco di bambù verde con la freccia dorata.", ru: "Решите 30 заданных головоломок в трёх главах и откройте выход зелёному бамбуковому блоку с золотой стрелкой.", hi: "तीन अध्यायों की 30 निश्चित पहेलियाँ सुलझाएँ और सुनहरे तीर वाले हरे बाँस के ब्लॉक के लिए निकास खोलें।", ar: "حل 30 لغزًا ثابتًا في ثلاثة فصول وافتح المخرج لكتلة الخيزران الخضراء ذات السهم الذهبي." },
       meta: { en: ["30 authored puzzles", "3 chapters of 10", "6×6 board"], "zh-Hant": ["30 個固定謎題", "3 章，每章 10 關", "6×6 棋盤"], "zh-Hans": ["30 个固定谜题", "3 章，每章 10 关", "6×6 棋盘"], ja: ["全30問", "3章×10問", "6×6盤面"], ko: ["고정 퍼즐 30개", "3개 챕터, 각 10개", "6×6 보드"], es: ["30 puzles fijos", "3 capítulos de 10", "Tablero 6×6"], "pt-BR": ["30 puzzles fixos", "3 capítulos de 10", "Tabuleiro 6×6"], fr: ["30 puzzles fixes", "3 chapitres de 10", "Plateau 6×6"], de: ["30 feste Rätsel", "3 Kapitel mit je 10", "6×6-Brett"], it: ["30 rompicapi fissi", "3 capitoli da 10", "Griglia 6×6"], ru: ["30 заданных головоломок", "3 главы по 10", "Поле 6×6"], hi: ["30 निश्चित पहेलियाँ", "3 अध्याय, हर एक में 10", "6×6 बोर्ड"], ar: ["30 لغزًا ثابتًا", "3 فصول من 10", "لوحة 6×6"] }
     },
@@ -1085,7 +1085,7 @@ window.WONDER_LOBBY = {
       type: { en: "Queue Strategy", "zh-Hant": "排隊策略", "zh-Hans": "排队策略", ja: "行列ストラテジー", ko: "대기열 전략", es: "Estrategia de colas", "pt-BR": "Estratégia de filas", fr: "Stratégie de files", de: "Warteschlangen-Strategie", it: "Strategia delle file", ru: "Стратегия очередей", hi: "कतार रणनीति", ar: "استراتيجية الطوابير" },
       categories: ["Animal Games", "Puzzle", "Strategy"], skills: ["Planning", "Logic"], ages: ["9", "family"],
       href: "games/animal-bus-jam/",
-      art: { kind: "image", background: "assets/animal-bus-jam-cover-general-v4.webp?wp-media=95629890dc0aa0c9", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-bus-jam.webp?wp-media=655aef6e2cd18b4e", hideHero: true },
       previewVideo: "assets/previews/animal-bus-jam-battle.webm",
       description: { en: "Route passengers to matching buses, manage the FIFO holding lane, and clear 30 stops. Earn three stars by minimizing holds without assistance.", "zh-Hant": "依序派出隊列前方的乘客，送上同色巴士並管理先進先出的候車通道，完成 30 個站點。三星挑戰獎勵最少候車且不使用輔助的通關。", "zh-Hans": "依次派出队列前方的乘客，送上同色公交车并管理先进先出的候车通道，完成 30 个站点。三星挑战奖励最少候车且不使用辅助的通关。", ja: "列の先頭から同じ色のバスへ乗客を送り、先入れ先出しの待機レーンを管理して30か所をクリア。待機を最小限にし、補助なしで三つ星を目指します。", ko: "대기열 맨 앞 승객을 같은 색 버스로 보내고 선입선출 대기 통로를 관리해 30개 정류장을 완료하세요. 대기를 줄이고 도움 없이 세 별을 노릴 수 있습니다.", es: "Envía pasajeros al bus de su color y gestiona la espera FIFO en 30 paradas. Busca tres estrellas: pocas esperas y sin ayuda.", "pt-BR": "Envie cada passageiro ao ônibus da mesma cor e gerencie a espera FIFO em 30 paradas. Busque três estrelas com poucas esperas e sem ajuda.", fr: "Envoyez chaque passager vers le bus de sa couleur et gérez la file FIFO sur 30 arrêts. Trois étoiles : peu d’attentes, sans aide.", de: "Schicke Fahrgäste in den passenden Bus und verwalte die FIFO-Wartezone an 30 Haltestellen. Drei Sterne gibt es für wenige Wartegänge ohne Hilfe.", it: "Invia i passeggeri in testa al bus del loro colore, gestisci la corsia FIFO e completa 30 fermate. Le tre stelle premiano poche attese senza aiuti.", ru: "Отправляйте пассажиров в автобусы нужного цвета, управляйте очередью FIFO и пройдите 30 остановок. Три звезды — за минимум ожиданий без подсказок.", hi: "कतार के आगे के यात्री को उसी रंग की बस में भेजें, सीमित प्रतीक्षा लेन सँभालें और 30 पड़ाव पूरे करें। तीन सितारे कम प्रतीक्षा और बिना सहायता के लिए हैं।", ar: "أرسل أول راكب ظاهر إلى الحافلة المطابقة للونه، وأدر مسار الانتظار بترتيب الوصول لإكمال 30 محطة. تمنحك النجوم الثلاث تقديرًا للانتظار الأقل دون مساعدة." },
       meta: { en: ["Passenger queues", "Limited holding lane", "Strategy puzzle"], "zh-Hant": ["乘客排隊", "有限候車通道", "策略益智"], "zh-Hans": ["乘客排队", "有限候车通道", "策略益智"], ja: ["乗客の列", "待機レーン", "戦略パズル"], ko: ["승객 대기열", "제한된 대기 통로", "전략 퍼즐"], es: ["Colas de pasajeros", "Zona de espera limitada", "Puzzle de estrategia"], "pt-BR": ["Filas de passageiros", "Área de espera limitada", "Quebra-cabeça estratégico"], fr: ["Files de passagers", "Zone d’attente limitée", "Puzzle de stratégie"], de: ["Fahrgastschlangen", "Begrenzte Wartezone", "Strategierätsel"], it: ["Code di passeggeri", "Corsia d’attesa limitata", "Puzzle strategico"], ru: ["Очереди пассажиров", "Ограниченная зона ожидания", "Стратегическая головоломка"], hi: ["यात्रियों की कतारें", "सीमित प्रतीक्षा लेन", "रणनीति पहेली"], ar: ["طوابير الركاب", "مسار انتظار محدود", "لغز استراتيجي"] }
@@ -1098,7 +1098,7 @@ window.WONDER_LOBBY = {
       categories: ["Puzzle", "Strategy", "Family"], skills: ["Planning", "Spatial Reasoning"], ages: ["9", "family"], href: "games/arrow-escape/", internalTrial: "internal-test.html?preview=1",
       description: { en: "Clear arrow blocks in the right order across 30 escape puzzles.", "zh-Hant": "依正確順序移除箭頭方塊，完成 30 個逃亡謎題。", "zh-Hans": "按正确顺序移除箭头方块，完成 30 个逃亡谜题。" },
       meta: { en: ["30 Stages", "Order Logic", "No Timer"], "zh-Hant": ["30 關", "順序邏輯", "無計時"] },
-      art: { kind: "image", background: "assets/arrow-escape/cover.webp?wp-media=17c9100f3d46a7a7", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/arrow-escape.webp?wp-media=f9fb724889a5218b", hideHero: true },
     },
     {
       id: "block-blast",
@@ -1108,7 +1108,7 @@ window.WONDER_LOBBY = {
       categories: ["Puzzle", "Strategy", "Family", "Block"], skills: ["Planning", "Spatial Reasoning"], ages: ["9", "family"], href: "games/block-blast/", previewVideo: "assets/previews/block-blast-battle.webm",
       description: { en: "Place three shapes on an 8x8 board and blast complete lines.", "zh-Hant": "在 8×8 棋盤放入三個形狀，爆破完整橫排與直列。", "zh-Hans": "在 8×8 棋盘放入三个形状，爆破完整横排与直列。" },
       meta: { en: ["8x8 Board", "Three Shapes", "Line Clears"], "zh-Hant": ["8×8 棋盤", "三個方塊", "行列消除"] },
-      art: { kind: "image", background: "assets/block-blast/cover.webp?wp-media=32da9072ecb212c0", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/block-blast.webp?wp-media=4746906ebf2abcb9", hideHero: true },
     },
     {
       id: "hexa-sort",
@@ -1119,7 +1119,7 @@ window.WONDER_LOBBY = {
       categories: ["Puzzle", "Strategy", "Family"], skills: ["Planning", "Color Matching"], ages: ["9", "family"], href: "games/hexa-sort/", internalTrial: "internal-test.html?preview=1",
       description: { en: "Stack colored hex chips, merge matching tops, and clear chains.", "zh-Hant": "堆疊彩色六角片，合併相同頂層並觸發連鎖消除。", "zh-Hans": "堆叠彩色六角片，合并相同顶层并触发连锁消除。" },
       meta: { en: ["30 Stages", "10-chip Clears", "Chain Merges"], "zh-Hant": ["30 關", "10 片消除", "連鎖合併"] },
-      art: { kind: "image", background: "assets/hexa-sort/cover.webp?wp-media=0077be638b35b876", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/hexa-sort.webp?wp-media=708af3cede795e9c", hideHero: true },
     },
     {
       id: "klondike-solitaire",
@@ -1134,7 +1134,7 @@ window.WONDER_LOBBY = {
       internalTrial: "index.html?preview=1",
       description: { en: "Classic solitaire with a full deck drag-and-drop flow, draw 1/3 modes, auto-finish, and undo support.", "zh-Hant": "經典單人紙牌接龍，提供 1 或 3 張抽牌、拖拉放置、底部自動收尾與還原支援。", "zh-Hans": "经典单人纸牌接龙，提供 1 或 3 张抽牌、拖拉放置、底部自动收尾与撤销支持。", ja: "1枚または3枚取りソリティア。ドラッグ&ドロップ、オートフィニッシュ、元に戻す機能付きのクラシック・ソリティア。", ko: "1장 또는 3장 드로우를 지원하는 클래식 솔리테어. 드래그 앤 드롭, 오토 피니시, 되돌리기 기능을 제공합니다.", es: "Solitario clásico con flujo completo de arrastrar y soltar, modos de 1 o 3 cartas, auto-finish y soporte de deshacer.", "pt-BR": "Solitário clássico com fluxo de arrastar e soltar, modos de compra 1/3, auto-finalização e suporte a desfazer.", fr: "Solitaire classique avec glisser-déposer complet, modes 1 ou 3 cartes, auto-fini et support d'annulation.", de: "Klassisches Klondike-Solitär mit Drag-and-Drop, Ziehmodi 1/3, Auto-Finish und Undo.", it: "Solitario classico con drag-and-drop completo, modalità pesca 1/3, auto-finish e supporto annulla.", ru: "Классический пасьянс с перетаскиванием карт, режимами взятия 1/3, автозавершением и отменой хода.", hi: "क्लासिक सोलिटेयर, जिसमें ड्रैग-एंड-ड्रॉप, 1/3 ड्रॉ मोड, ऑटो-फिनिश और अंडू सपोर्ट मौजूद हैं।", ar: "لعبة سوليتير كلاسيكية بنمط السحب 1 أو 3 وبالتحكم بالسحب والإفلات، مع إنهاء تلقائي وإمكانية التراجع." },
       meta: { en: ["One Deck", "Draw 1 or 3", "Undo"], "zh-Hant": ["一副牌", "抽1/3", "還原"], "zh-Hans": ["一副牌", "抽1/3", "撤销"], ja: ["1デッキ", "1枚/3枚", "元に戻す"], ko: ["한 덱", "1장/3장", "되돌리기"], es: ["Un mazo", "Robar 1 o 3", "Deshacer"], "pt-BR": ["Um Baralho", "Compra 1 ou 3", "Desfazer"], fr: ["Un Jeu", "Piocher 1 ou 3", "Annuler"], de: ["Ein Deck", "1 oder 3 ziehen", "Rückgängig"], it: ["Un Mazzo", "Pesca 1 o 3", "Annulla"], ru: ["Колода", "Взять 1 или 3", "Отменить"], hi: ["एक डेक", "1 या 3 खींचें", "पूर्ववत"], ar: ["مجموعة واحدة", "اسحب 1 أو 3", "تراجع"] },
-      art: { kind: "image", background: "assets/lobby-posters/klondike-solitaire-square-v1.webp?wp-media=d50c2a1b84c379bc", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/klondike-solitaire.webp?wp-media=2b4fc05c2dba842a", hideHero: true },
     },
     {
       id: "spider-solitaire",
@@ -1149,7 +1149,7 @@ window.WONDER_LOBBY = {
       internalTrial: "index.html?preview=1",
       description: { en: "Classic Spider Solitaire with 1 Suit, 2 Suits, 4 Suits, smooth drag-and-drop, Hint, and unlimited Undo.", "zh-Hant": "經典蜘蛛接龍，提供 1、2、4 花色、順暢拖曳、提示與不限次數回退。", "zh-Hans": "经典蜘蛛接龙，提供 1、2、4 花色，流畅拖拽、提示与不限次数撤销。", ja: "1・2・4スート、スムーズなドラッグ、ヒント、無制限Undoに対応したクラシック・スパイダーソリティア。", ko: "1·2·4무늬, 부드러운 드래그, 힌트와 무제한 실행 취소를 지원하는 클래식 스파이더 솔리테어.", es: "Solitario Spider clásico con 1, 2 y 4 palos, arrastre fluido, pistas y deshacer ilimitado.", "pt-BR": "Spider Solitaire clássico com 1, 2 e 4 naipes, arraste fluido, dicas e desfazer ilimitado.", fr: "Solitaire Spider classique avec 1, 2 et 4 couleurs, glisser-déposer fluide, indices et annulation illimitée.", de: "Klassisches Spider-Solitär mit 1, 2 und 4 Farben, flüssigem Drag-and-Drop, Hinweisen und unbegrenztem Rückgängigmachen.", it: "Spider Solitaire classico con 1, 2 e 4 semi, trascinamento fluido, suggerimenti e annullamenti illimitati.", ru: "Классический Пасьянс Паук на 1, 2 или 4 масти с плавным перетаскиванием, подсказками и отменой ходов.", hi: "1, 2 और 4 सूट, सहज ड्रैग, संकेत और असीमित वापस लेने के साथ क्लासिक स्पाइडर सॉलिटेयर।", ar: "سوليتير العنكبوت الكلاسيكي بنوع واحد أو نوعين أو أربعة أنواع مع سحب سلس وتلميحات وتراجع غير محدود." },
       meta: { en: ["1 / 2 / 4 Suits", "8 Completed Sets", "Undo + Hint"], "zh-Hant": ["1 / 2 / 4 花色", "8 組完成", "回退 + 提示"] },
-      art: { kind: "image", background: "assets/spider-solitaire-cover.webp?wp-media=487dea18925c3085", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/spider-solitaire.webp?wp-media=b15095b6d29ae868", hideHero: true },
     },
     {
       id: "freecell-solitaire",
@@ -1161,7 +1161,7 @@ window.WONDER_LOBBY = {
       href: "games/freecell-solitaire/", internalTrial: "index.html?preview=1",
       description: { en: "Classic FreeCell with eight open columns, four temporary cells, four foundations, Hint, Undo, and touch-friendly play.", "zh-Hant": "經典 FreeCell 接龍：八個公開牌列、四個暫存格、四個牌基，支援提示、還原與觸控操作。", "zh-Hans": "经典 FreeCell 接龙：八个公开牌列、四个暂存格、四个牌基，支持提示、撤销与触控操作。", ja: "8列、4つのフリーセル、4つの組札で遊ぶクラシックなフリーセル。ヒント、元に戻す、タッチ操作に対応。", ko: "8개 열, 4개의 프리셀, 4개의 홈셀로 즐기는 클래식 프리셀입니다. 힌트와 실행 취소, 터치 조작을 지원합니다.", es: "FreeCell clásico con ocho columnas abiertas, cuatro celdas libres, cuatro fundaciones, pistas y deshacer.", "pt-BR": "FreeCell clássico com oito colunas abertas, quatro células livres, quatro fundações, dica e desfazer.", fr: "FreeCell classique avec huit colonnes ouvertes, quatre cellules libres, quatre fondations, indice et annulation.", de: "Klassisches FreeCell mit acht offenen Spalten, vier freien Zellen, vier Fundamenten, Tipp und Rückgängig.", it: "FreeCell classico con otto colonne aperte, quattro celle libere, quattro fondazioni, suggerimenti e annulla.", ru: "Классический FreeCell с восемью открытыми колонками, четырьмя ячейками, четырьмя основаниями, подсказкой и отменой.", hi: "आठ खुली कॉलम, चार फ्री सेल, चार फाउंडेशन, संकेत और अनडू वाला क्लासिक फ्रीसेल।", ar: "فري سيل كلاسيكية بثمانية أعمدة مكشوفة وأربع خلايا مؤقتة وأربع أساسات مع التلميح والتراجع." },
       meta: { en: ["8 Columns", "4 Free Cells", "Undo + Hint"], "zh-Hant": ["8 個牌列", "4 個暫存格", "還原＋提示"], "zh-Hans": ["8 个牌列", "4 个暂存格", "撤销＋提示"], ja: ["8列", "4フリーセル", "元に戻す＋ヒント"], ko: ["8개 열", "4 프리셀", "실행 취소 + 힌트"], es: ["8 columnas", "4 celdas libres", "Deshacer + Pista"], "pt-BR": ["8 colunas", "4 células livres", "Desfazer + Dica"], fr: ["8 colonnes", "4 cellules libres", "Annuler + Indice"], de: ["8 Spalten", "4 freie Zellen", "Rückgängig + Tipp"], it: ["8 colonne", "4 celle libere", "Annulla + Suggerimento"], ru: ["8 колонок", "4 ячейки", "Отмена + подсказка"], hi: ["8 कॉलम", "4 फ्री सेल", "अनडू + संकेत"], ar: ["8 أعمدة", "4 خلايا", "تراجع + تلميح"] },
-      art: { kind: "image", background: "assets/lobby-posters/freecell-library-v1.webp?wp-media=767dcc65cc5a206f", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/freecell-solitaire.webp?wp-media=2c6043e87082a6d3", hideHero: true },
     },
     {
       id: "pyramid-solitaire",
@@ -1173,7 +1173,7 @@ window.WONDER_LOBBY = {
       href: "games/pyramid-solitaire/", previewVideo: "assets/previews/pyramid-solitaire-battle.webm",
       description: { en: "Pair exposed cards to make 13 and clear the classic pyramid, with Stock, Hint, Undo, and Restart.", "zh-Hant": "配對總和為 13 的可用牌，清空經典金字塔，提供牌堆、提示、還原與重新開始。", "zh-Hans": "配对总和为 13 的可用牌，清空经典金字塔，提供牌堆、提示、撤销与重新开始。", ja: "公開カードを合計13になるように組み合わせ、ピラミッドを消します。山札、ヒント、元に戻す、リスタートに対応。", ko: "공개된 카드의 합을 13으로 맞춰 피라미드를 지웁니다. 덱, 힌트, 실행 취소, 재시작을 지원합니다.", es: "Combina cartas expuestas que sumen 13 y despeja la pirámide clásica con pista, deshacer y reinicio.", "pt-BR": "Combine cartas expostas que somem 13 e limpe a pirâmide clássica com dica, desfazer e reinício.", fr: "Associez des cartes visibles totalisant 13 et videz la pyramide classique avec indice, annulation et redémarrage.", de: "Paaren Sie offene Karten zur Summe 13 und räumen Sie die klassische Pyramide mit Tipp, Rückgängig und Neustart.", it: "Abbina carte scoperte che sommano 13 e libera la piramide classica con suggerimento, annulla e riavvio.", ru: "Соединяйте открытые карты в сумму 13 и очищайте классическую пирамиду с подсказкой, отменой и перезапуском.", hi: "खुली हुई पत्तियों को 13 का योग बनाने वाली जोड़ियों में हटाएँ और क्लासिक पिरामिड साफ करें।", ar: "طابق البطاقات المكشوفة ليكون مجموعها 13 ونظّف الهرم الكلاسيكي مع التلميح والتراجع وإعادة البدء." },
       meta: { en: ["Pairs to 13", "28 Pyramid Cards", "Stock + Undo"], "zh-Hant": ["配對至 13", "28 張金字塔牌", "牌堆＋還原"], "zh-Hans": ["配对至 13", "28 张金字塔牌", "牌堆＋撤销"], ja: ["13のペア", "28枚のピラミッド", "山札＋元に戻す"], ko: ["13 만들기", "28장 피라미드", "덱 + 실행 취소"], es: ["Parejas a 13", "28 cartas", "Mazo + Deshacer"], "pt-BR": ["Pares até 13", "28 cartas", "Baralho + Desfazer"], fr: ["Paires à 13", "28 cartes", "Pioche + Annuler"], de: ["Paare bis 13", "28 Karten", "Stapel + Rückgängig"], it: ["Coppie a 13", "28 carte", "Mazzo + Annulla"], ru: ["Пары до 13", "28 карт", "Колода + отмена"], hi: ["13 की जोड़ियाँ", "28 पत्ते", "डेक + अनडू"], ar: ["أزواج إلى 13", "28 بطاقة", "رزمة + تراجع"] },
-      art: { kind: "image", background: "assets/pyramid-solitaire-cover-v2.webp?wp-media=3865ba3fa49bf143", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/pyramid-solitaire.webp?wp-media=eef5eb1c5997bbec", hideHero: true },
     },
     {
       id: "tripeaks-solitaire",
@@ -1185,7 +1185,7 @@ window.WONDER_LOBBY = {
       href: "games/tripeaks-solitaire/", previewVideo: "assets/previews/tripeaks-solitaire-battle.webm",
       description: { en: "Clear three peaks by chaining exposed cards one rank above or below the waste card, with Stock, Hint, and Undo.", "zh-Hant": "以高一或低一的順序連續移牌，清除三座牌峰，支援牌堆、提示與還原。", "zh-Hans": "以高一或低一的顺序连续移牌，清除三座牌峰，支持牌堆、提示与撤销。", ja: "捨て札の1つ上または下のランクをつなぎ、3つの山を消します。山札、ヒント、元に戻すに対応。", ko: "버린 카드보다 한 단계 높거나 낮은 카드를 이어 세 개의 봉우리를 지웁니다. 덱, 힌트, 실행 취소를 지원합니다.", es: "Despeja tres picos encadenando cartas expuestas un rango arriba o abajo del descarte.", "pt-BR": "Limpe três picos encadeando cartas expostas um valor acima ou abaixo do descarte.", fr: "Videz trois pics en enchaînant les cartes visibles d'un rang au-dessus ou au-dessous de la défausse.", de: "Räumen Sie drei Gipfel ab, indem Sie offene Karten eine Rangstufe über oder unter dem Ablagestapel spielen.", it: "Libera tre picchi concatenando carte scoperte di un valore sopra o sotto lo scarto.", ru: "Очищайте три вершины, выкладывая открытые карты на ранг выше или ниже сброса.", hi: "खुले कार्ड को डिस्कार्ड से एक रैंक ऊपर या नीचे जोड़कर तीनों शिखर साफ करें।", ar: "نظّف القمم الثلاث بربط بطاقات مكشوفة أعلى أو أسفل بطاقة الرمي برتبة واحدة." },
       meta: { en: ["3 Peaks", "28 Tableau Cards", "Combo Chains"], "zh-Hant": ["3 座牌峰", "28 張桌面牌", "連鎖 Combo"], "zh-Hans": ["3 座牌峰", "28 张桌面牌", "连锁 Combo"], ja: ["3つの山", "28枚", "コンボ連鎖"], ko: ["3개 봉우리", "28장", "콤보 체인"], es: ["3 picos", "28 cartas", "Cadenas combo"], "pt-BR": ["3 picos", "28 cartas", "Combos"], fr: ["3 pics", "28 cartes", "Chaînes combo"], de: ["3 Gipfel", "28 Karten", "Combo-Ketten"], it: ["3 picchi", "28 carte", "Catene combo"], ru: ["3 вершины", "28 карт", "Цепочки комбо"], hi: ["3 शिखर", "28 पत्ते", "कॉम्बो चेन"], ar: ["3 قمم", "28 بطاقة", "سلاسل كومبو"] },
-      art: { kind: "image", background: "assets/tripeaks-solitaire-cover-v2.webp?wp-media=18a559ceff958929", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/tripeaks-solitaire.webp?wp-media=920f6c33a143c830", hideHero: true },
     },
     {
       id: "golf-solitaire",
@@ -1197,7 +1197,7 @@ window.WONDER_LOBBY = {
       href: "games/golf-solitaire/", internalTrial: "index.html?preview=1",
       description: { en: "Clear seven Golf columns by building a one-rank-up or one-rank-down waste chain, with Stock, Hint, and Undo.", "zh-Hant": "以高一或低一的牌連成棄牌堆，清除七列高爾夫牌面，支援牌堆、提示與還原。", "zh-Hans": "以高一或低一的牌连成弃牌堆，清除七列高尔夫牌面，支持牌堆、提示与撤销。", ja: "捨て札の1つ上または下をつなぎ、7列のゴルフを消します。山札、ヒント、元に戻すに対応。", ko: "버린 카드보다 한 단계 높거나 낮은 카드를 이어 7개 골프 열을 지웁니다. 덱, 힌트, 실행 취소를 지원합니다.", es: "Despeja siete columnas Golf construyendo una cadena de descarte un rango arriba o abajo.", "pt-BR": "Limpe sete colunas Golf formando uma sequência de descarte um valor acima ou abaixo.", fr: "Videz sept colonnes Golf en construisant une chaîne de défausse d'un rang au-dessus ou au-dessous.", de: "Räumen Sie sieben Golf-Spalten mit einer Ablagekette eine Rangstufe höher oder tiefer ab.", it: "Libera sette colonne Golf creando una catena di scarti di un valore sopra o sotto.", ru: "Очищайте семь колонок Гольфа, выкладывая карты на ранг выше или ниже сброса.", hi: "डिस्कार्ड से एक रैंक ऊपर या नीचे चलकर सात गोल्फ कॉलम साफ करें।", ar: "نظّف أعمدة الغولف السبعة ببناء سلسلة رمي أعلى أو أسفل بطاقة الرمي برتبة واحدة." },
       meta: { en: ["7 Columns", "35 Tableau Cards", "Long Runs"], "zh-Hant": ["7 個牌列", "35 張桌面牌", "長連鎖"], "zh-Hans": ["7 个牌列", "35 张桌面牌", "长连锁"], ja: ["7列", "35枚", "ロングラン"], ko: ["7개 열", "35장", "긴 연쇄"], es: ["7 columnas", "35 cartas", "Rachas largas"], "pt-BR": ["7 colunas", "35 cartas", "Sequências longas"], fr: ["7 colonnes", "35 cartes", "Longues séries"], de: ["7 Spalten", "35 Karten", "Lange Läufe"], it: ["7 colonne", "35 carte", "Serie lunghe"], ru: ["7 колонок", "35 карт", "Длинные серии"], hi: ["7 कॉलम", "35 पत्ते", "लंबी चेन"], ar: ["7 أعمدة", "35 بطاقة", "سلاسل طويلة"] },
-      art: { kind: "image", background: "assets/lobby-posters/golf-solitaire-royal-v2.webp?wp-media=4bb6730ad594eb4c", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/golf-solitaire.webp?wp-media=0d8d7de1787f365f", hideHero: true },
     },
     {
       id: "yukon-solitaire",
@@ -1209,7 +1209,7 @@ window.WONDER_LOBBY = {
       href: "games/yukon-solitaire/", previewVideo: "assets/previews/yukon-solitaire-battle.webm",
       description: { en: "Classic Yukon with a full tableau, red-black descending moves, flexible exposed groups, four foundations, and no Stock.", "zh-Hant": "經典育空接龍：完整桌面、紅黑交錯下行、可自由移動的公開牌組、四個牌基，沒有牌堆。", "zh-Hans": "经典育空接龙：完整桌面、红黑交错下行、可自由移动的公开牌组、四个牌基，没有牌堆。", ja: "全カードを場に並べ、赤黒の降順と自由な表向きグループ移動で4つの組札を完成させます。山札はありません。", ko: "전체 tableau에서 빨강-검정 내림차순으로 움직이고 공개 그룹을 유연하게 옮겨 4개 홈셀을 완성합니다. 덱은 없습니다.", es: "Yukon clásico con tablero completo, movimientos descendentes rojo-negro, grupos expuestos flexibles y sin mazo.", "pt-BR": "Yukon clássico com tableau completo, movimentos decrescentes vermelho-preto, grupos expostos flexíveis e sem estoque.", fr: "Yukon classique avec tableau complet, descentes rouge-noir, groupes visibles flexibles et sans pioche.", de: "Klassisches Yukon mit vollständigem Tableau, rot-schwarzen Abfolgen, flexiblen offenen Gruppen und ohne Stapel.", it: "Yukon classico con tableau completo, mosse discendenti rosso-nero, gruppi scoperti flessibili e senza mazzo.", ru: "Классический Юкон с полным столом, чередованием красного и чёрного, свободными открытыми группами и без колоды.", hi: "पूरे tableau, लाल-काली घटती चालों, खुले समूहों की लचीली चाल और बिना डेक वाला क्लासिक युकोन।", ar: "يوكون كلاسيكية بطاولة كاملة وحركات تنازلية حمراء وسوداء ومجموعات مكشوفة مرنة ومن دون رزمة." },
       meta: { en: ["Full Tableau", "Flexible Groups", "No Stock"], "zh-Hant": ["完整桌面", "自由牌組", "沒有牌堆"], "zh-Hans": ["完整桌面", "自由牌组", "没有牌堆"], ja: ["全カード場", "自由なグループ", "山札なし"], ko: ["전체 tableau", "유연한 그룹", "덱 없음"], es: ["Tablero completo", "Grupos flexibles", "Sin mazo"], "pt-BR": ["Tableau completo", "Grupos flexíveis", "Sem estoque"], fr: ["Tableau complet", "Groupes flexibles", "Sans pioche"], de: ["Vollständiges Tableau", "Flexible Gruppen", "Ohne Stapel"], it: ["Tableau completo", "Gruppi flessibili", "Senza mazzo"], ru: ["Полный стол", "Свободные группы", "Без колоды"], hi: ["पूरा tableau", "लचीले समूह", "डेक नहीं"], ar: ["طاولة كاملة", "مجموعات مرنة", "من دون رزمة"] },
-      art: { kind: "image", background: "assets/lobby-posters/yukon-solitaire-lodge-v1.webp?wp-media=5f554fdce698b9b9", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/yukon-solitaire.webp?wp-media=d0818a2845af57d7", hideHero: true },
     },
     {
       id: "animal-sunbeam-garden",
@@ -1258,7 +1258,7 @@ window.WONDER_LOBBY = {
         ru: ["30 садов", "Настоящий луч", "Поворот зеркал"], hi: ["30 बगीचे", "असली किरण", "दर्पण घुमाएँ"],
         ar: ["30 حديقة", "شعاع حقيقي", "تدوير المرايا"],
       },
-      art: { kind: "image", background: "assets/animal-sunbeam-garden-cover-general-v3.webp?wp-media=e77be2eb697ada08", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-sunbeam-garden.webp?wp-media=91f4438c7f3d7053", hideHero: true },
     },
     {
       id: "animal-number-match",
@@ -1322,7 +1322,7 @@ window.WONDER_LOBBY = {
         "संख्या मिलान", "संख्या जोड़ियां", "योग दस", "दस का योग", "नंबर पहेली", "नंबर ग्रोव",
         "مطابقة الأرقام", "أزواج الأرقام", "مجموع عشرة", "اجعل المجموع عشرة", "لغز الأرقام", "بستان الأرقام",
       ],
-      art: { kind: "image", background: "assets/animal-number-match-cover-general-v3.webp?wp-media=29944af052cc6c09", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-number-match.webp?wp-media=755d60f33a0a3995", hideHero: true },
     },
     {
       id: "animal-tangram",
@@ -1362,7 +1362,7 @@ window.WONDER_LOBBY = {
         ru: ["Семь деталей", "Двигайте и вращайте", "Силуэты животных"], hi: ["सात टुकड़े", "खींचें और घुमाएँ", "जानवरों की आकृतियाँ"],
         ar: ["سبع قطع", "سحب وتدوير", "هيئات حيوانات"],
       },
-      art: { kind: "image", background: "assets/animal-tangram-cover-kids-v2.webp?wp-media=236462f9b66de324", hideHero: true },
+      art: { kind: "image", background: "/assets/animal-tangram/cover-block-v1.png.webp?wp-media=f733cfbd2ab4333c", hideHero: true },
     },
     {
       id: "animal-color-link",
@@ -1412,7 +1412,7 @@ window.WONDER_LOBBY = {
         ru: ["Цветные линии", "Без пересечений", "Полное поле"], hi: ["रंगीन रास्ते", "कोई कटाव नहीं", "पूरा बोर्ड"],
         ar: ["مسارات ملونة", "دون تقاطع", "لوحة كاملة"],
       },
-      art: { kind: "image", background: "assets/animal-color-link-cover-kids-v2.webp?wp-media=8462ca42f8c6b3f3", hideHero: true },
+      art: { kind: "image", background: "/assets/animal-color-link/cover-block-v1.png.webp?wp-media=a516736fe3f65c4f", hideHero: true },
     },
     {
       id: "animal-prism-garden",
@@ -1458,7 +1458,7 @@ window.WONDER_LOBBY = {
         ru: ["30 больших полей", "От 7×7 до 10×10", "Цветные ворота"], hi: ["30 बड़े बोर्ड", "7×7 से 10×10", "रंग वाले द्वार"],
         ar: ["30 لوحة كبيرة", "من 7×7 إلى 10×10", "بوابات ألوان"],
       },
-      art: { kind: "image", background: "assets/animal-prism-garden/cover.webp?wp-media=81c87fe394f63d19", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-prism-garden.webp?wp-media=dec60c796521b4ba", hideHero: true },
       previewVideo: "assets/previews/animal-prism-garden-battle.webm",
     },
     {
@@ -1511,7 +1511,7 @@ window.WONDER_LOBBY = {
         ru: ["30 каналов", "Поворот труб", "Без таймера"], hi: ["30 नहरें", "पाइप घुमाएँ", "समय सीमा नहीं"],
         ar: ["30 مجرى", "تدوير الأنابيب", "دون مؤقت"],
       },
-      art: { kind: "image", background: "assets/animal-bamboo-pipes-cover.webp?wp-media=7f16a5055831720d", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-bamboo-pipes.webp?wp-media=5549c4be3f984225", hideHero: true },
       previewVideo: "assets/previews/animal-bamboo-pipes-battle.webm",
     },
     {
@@ -1561,7 +1561,7 @@ window.WONDER_LOBBY = {
         de: ["30 Stufen", "Sieben Plätze", "Sechs Kapitel"], it: ["30 livelli", "Sette spazi", "Sei capitoli"], ru: ["30 уровней", "Семь ячеек", "Шесть глав"],
         hi: ["30 चरण", "सात खाने", "छह अध्याय"], ar: ["30 مرحلة", "سبع خانات", "ستة فصول"],
       },
-      art: { kind: "image", background: "assets/animal-triple-match-cover.webp?wp-media=c66b14989fd06d17", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-triple-match.webp?wp-media=bfa128a6d7b30c9c", hideHero: true },
     },
     {
       id: "wonder-crash",
@@ -1599,7 +1599,7 @@ window.WONDER_LOBBY = {
       },
       meta: { en: ["Picture Match", "30 Levels", "Six Guardians"], "zh-Hant": ["圖片配對", "30 關", "六位守護員"] },
       previewVideo: "assets/previews/color-lunchbox-battle.webm",
-      art: { kind: "image", background: "assets/lunchbox-cover.webp?wp-media=6292b882ec9c83bb", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/color-lunchbox.webp?wp-media=95639027acf053c0", hideHero: true },
     },
     {
       id: "bubble-bakery",
@@ -1618,7 +1618,7 @@ window.WONDER_LOBBY = {
       },
       meta: { en: ["30 Stages", "Recipe Rules", "Multi-Tray Orders"], "zh-Hant": ["30 關", "食譜規則", "多托盤訂單"] },
       previewVideo: "assets/previews/bubble-bakery-battle.webm",
-      art: { kind: "image", background: "assets/bubble-bakery-cover.webp?wp-media=549ceebef1e984a7", hideHero: true },
+      art: { kind: "image", background: "/assets/bubble-bakery/cover-block-v1.png.webp?wp-media=7dedaead5a14d34f", hideHero: true },
     },
     {
       id: "animal-rope-rescue",
@@ -1637,7 +1637,7 @@ window.WONDER_LOBBY = {
       },
       meta: { en: ["30 Stages", "Physics Routes", "Moving Baskets"], "zh-Hant": ["30 關", "物理路線", "移動籃"] },
       previewVideo: "assets/previews/animal-rope-rescue-battle.webm",
-      art: { kind: "image", background: "assets/animal-vine-rescue-cover.webp?wp-media=6eadaa37c5ca2e66", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-rope-rescue.webp?wp-media=14b4941e340546e8", hideHero: true },
     },
     {
       id: "animal-zoo-idle",
@@ -1664,7 +1664,7 @@ window.WONDER_LOBBY = {
         ar: ["30 هدفًا", "إدارة حديقة الحيوان"],
       },
       previewVideo: "assets/previews/animal-zoo-idle-battle.webm",
-      art: { kind: "image", background: "assets/animal-zoo-idle-cover.webp?wp-media=ccae6ae5cc449b8e", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-zoo-idle.webp?wp-media=7f54bae502240810", hideHero: true },
     },
     {
       id: "star-memory",
@@ -1683,7 +1683,7 @@ window.WONDER_LOBBY = {
       },
       meta: { en: ["30 Stages", "Memory Rules", "Ordered Pairs"], "zh-Hant": ["30 關", "記憶挑戰", "順序配對"] },
       previewVideo: "assets/previews/star-memory-battle.webm",
-      art: { kind: "image", background: "assets/memory-cover.webp?wp-media=b58aa9af9096dce9", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/star-memory.webp?wp-media=f957846699451b29", hideHero: true },
     },
     {
       id: "campus-dash",
@@ -1706,7 +1706,7 @@ window.WONDER_LOBBY = {
         gameIds: ["animal-color-link", "animal-word-trails"],
       },
       previewVideo: "assets/previews/campus-dash-battle.webm",
-      art: { kind: "image", background: "assets/campus-dash-cover.webp?wp-media=011ddef54315645f", hideHero: true },
+      art: { kind: "image", background: "/assets/campus-dash/cover-block-v1.png.webp?wp-media=7f85c7828a44a45c", hideHero: true },
     },
     {
       id: "snack-blocks",
@@ -1725,7 +1725,7 @@ window.WONDER_LOBBY = {
       },
       meta: { en: ["30 Routes", "Five Goal Types", "Two-Lane Obstacles"], "zh-Hant": ["30 條路線", "五種目標", "雙路障礙"] },
       previewVideo: "assets/previews/snack-blocks-battle.webm",
-      art: { kind: "image", background: "assets/snack-blocks-cover.webp?wp-media=14c330b51d5638c4", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/snack-blocks.webp?wp-media=183c7f54e77d7fc1", hideHero: true },
     },
     {
       id: "fruit-merge",
@@ -1744,7 +1744,7 @@ window.WONDER_LOBBY = {
       },
       meta: { en: ["30 Challenges", "Five Physics Rules", "Festival Goals"], "zh-Hant": ["30 個挑戰", "五種物理規則", "祭典目標"] },
       previewVideo: "assets/previews/fruit-merge-battle.webm",
-      art: { kind: "image", background: "assets/fruit-merge-cover.webp?wp-media=cff990ca3c4733b5", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/fruit-merge.webp?wp-media=bf6797321c54daed", hideHero: true },
     },
     {
       id: "animal-2048",
@@ -1761,7 +1761,7 @@ window.WONDER_LOBBY = {
         "zh-Hant": "滑動 4×4 森林棋盤、合併相同動物，挑戰石塊、分數與步數限制組成的 30 個進化任務。",
       },
       meta: { en: ["30 Missions", "Grid Strategy", "Forest Evolution"], "zh-Hant": ["30 個任務", "格子策略", "森林進化"] },
-      art: { kind: "image", background: "assets/animal-2048/cover-block-v1.webp?wp-media=29857512d3aaf970", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-2048.webp?wp-media=9ae09e894dd822d6", hideHero: true },
     },
     {
       id: "garden-tiles",
@@ -1780,7 +1780,7 @@ window.WONDER_LOBBY = {
       },
       meta: { en: ["30 Challenges", "Four Memory Rules", "No Timer"], "zh-Hant": ["30 個挑戰", "4 種記憶規則", "無倒數"] },
       previewVideo: "assets/previews/garden-tiles-battle.webm",
-      art: { kind: "image", background: "assets/garden-tiles-cover.webp?wp-media=6bae6f336740aee2", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/garden-tiles.webp?wp-media=208242a9da21ac18", hideHero: true },
     },
     {
       id: "animal-rescue",
@@ -1799,7 +1799,7 @@ window.WONDER_LOBBY = {
       },
       meta: { en: ["30 Trails", "Four Route Rules", "No Timer"], "zh-Hant": ["30 條路線", "4 種路線規則", "無倒數"] },
       previewVideo: "assets/previews/animal-rescue-battle.webm",
-      art: { kind: "image", background: "assets/animal-rescue-cover.webp?wp-media=31dde37caf859963", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-rescue.webp?wp-media=f111af95c6fb590d", hideHero: true },
     },
     {
       id: "animal-hidden-safari",
@@ -1818,7 +1818,7 @@ window.WONDER_LOBBY = {
       },
       meta: { en: ["30 Habitats", "Six Search Rules", "No Timer Failure"], "zh-Hant": ["30 個棲地", "6 種搜尋規則", "無倒數失敗"] },
       previewVideo: "assets/previews/animal-hidden-safari-battle.webm",
-      art: { kind: "image", background: "assets/animal-hidden-safari-cover.webp?wp-media=99fdd840539be836", hideHero: true },
+      art: { kind: "image", background: "/assets/animal-hidden-safari/cover-block-v1.png.webp?wp-media=53bc542bc0cc6bd9", hideHero: true },
     },
     {
       id: "animal-guard-yard",
@@ -1837,7 +1837,7 @@ window.WONDER_LOBBY = {
       },
       meta: { en: ["Hero Defense", "Animal Upgrades", "Boss Battles"], "zh-Hant": ["英雄防守", "動物升級", "Boss 戰"] },
       previewVideo: "assets/previews/animal-guard-yard-battle.webm",
-      art: { kind: "image", background: "assets/animal-guard-yard-poster.webp?wp-media=d4197a38060de988", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-guard-yard.webp?wp-media=5c12fda1ab27e8c8", hideHero: true },
     },
     {
       id: "animal-crystal-survivor",
@@ -1860,7 +1860,6 @@ window.WONDER_LOBBY = {
       art: {
         kind: "image",
         background: "assets/animal-crystal-survivor-otter-cover-v26.webp?wp-media=d889479062210310",
-        lobbyScene: "assets/animal-crystal-survivor-lobby-scene-v1.webp?wp-media=eae33afb8654ada6",
         hideHero: true,
       },
     },
@@ -1881,7 +1880,7 @@ window.WONDER_LOBBY = {
       },
       meta: { en: ["30 Stages", "6 Chapters", "Animal Facts"], "zh-Hant": ["30 關", "6 章節", "動物知識"] },
       previewVideo: "assets/previews/animal-quiz-battle.webm",
-      art: { kind: "image", background: "assets/quiz-cover.webp?wp-media=8a1583f625370555", hideHero: true },
+      art: { kind: "image", background: "/assets/animal-quiz/cover-block-v1.png.webp?wp-media=13cd7d613ac62542", hideHero: true },
     },
     {
       id: "zoo-helper-day",
@@ -1900,7 +1899,7 @@ window.WONDER_LOBBY = {
       },
       meta: { en: ["30 Shifts", "Picture Items", "Care Routines"], "zh-Hant": ["30 個班次", "圖片道具", "照顧任務"] },
       previewVideo: "assets/previews/zoo-helper-day-battle.webm",
-      art: { kind: "image", background: "assets/zoo-helper-day-cover.webp?wp-media=39824851f93e7960", hideHero: true },
+      art: { kind: "image", background: "/assets/zoo-helper-day/cover-block-v1.png.webp?wp-media=069b987c24ab39cc", hideHero: true },
     },
     {
       id: "shape-train",
@@ -1919,7 +1918,7 @@ window.WONDER_LOBBY = {
       },
       meta: { en: ["30 Routes", "Shape Matching", "Memory Challenges"], "zh-Hant": ["30 條路線", "形狀配對", "記憶挑戰"] },
       previewVideo: "assets/previews/shape-train-battle.webm",
-      art: { kind: "image", background: "assets/shape-train-cover.webp?wp-media=d462a097d2ed1a22", hideHero: true },
+      art: { kind: "image", background: "/assets/shape-train/cover-block-v1.png.webp?wp-media=14aa7ebc760a64c2", hideHero: true },
     },
     {
       id: "tiny-weather-rescue",
@@ -1938,7 +1937,7 @@ window.WONDER_LOBBY = {
       },
       meta: { en: ["30 Missions", "Picture Items", "Scene Clues"], "zh-Hant": ["30 個任務", "圖片道具", "情境線索"] },
       previewVideo: "assets/previews/tiny-weather-rescue-battle.webm",
-      art: { kind: "image", background: "assets/tiny-weather-rescue-cover.webp?wp-media=07769ac56ab26556", hideHero: true },
+      art: { kind: "image", background: "/assets/tiny-weather-rescue/cover-block-v1.png.webp?wp-media=96dbc897f68597af", hideHero: true },
     },
     {
       id: "beast-deck",
@@ -1955,7 +1954,7 @@ window.WONDER_LOBBY = {
         "zh-Hant": "用動物能力牌挑戰 30 個任務、破解十種區域機制，並擊敗六隻會換階段的森林首領。"
       },
       meta: { en: ["30 Missions", "Card Combos", "Six Bosses"], "zh-Hant": ["30 個任務", "卡牌連動", "六隻首領"] },
-      art: { kind: "image", background: "assets/beast-deck-cover.webp?wp-media=21ce335cd15d7e8f", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/beast-deck.webp?wp-media=28cf21b650f86b23", hideHero: true },
     },
     {
       id: "animal-relic-hunters",
@@ -1972,7 +1971,7 @@ window.WONDER_LOBBY = {
         "zh-Hant": "完成 30 個三房遠征，掌握十種特殊威脅、收集遺物裝備，並擊敗六位會轉換階段的守護者。"
       },
       meta: { en: ["30 Expeditions", "Ten Threat Rules", "Six Guardians"], "zh-Hant": ["30 個遠征", "十種威脅規則", "六位守護者"] },
-      art: { kind: "image", background: "assets/animal-relic-hunters-cover.png.webp?wp-media=7f606b5182b78804", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-relic-hunters.webp?wp-media=6f6c3a2e99b89a6b", hideHero: true },
     },
     {
       id: "animal-rune-tactics",
@@ -2040,7 +2039,7 @@ window.WONDER_LOBBY = {
         "zh-Hant": "改變敵人行進路線，配置動物士兵和 WeightPlay 英雄，守住六個區域的 30 關，迎戰各有打法的首領。"
       },
       meta: { en: ["Tower Defense", "30 Stages", "Six Bosses"], "zh-Hant": ["塔防", "30 關", "六名 Boss"] },
-      art: { kind: "image", background: "assets/beast-tactician-cover.webp?wp-media=5d11977d09c374f8", hideHero: true },
+      art: { kind: "image", background: "assets/wonder-crash-related-beast-tactician-cover-block-v1.webp?wp-media=5d11977d09c374f8", hideHero: true },
     },
     {
       id: "shadow-wolf",
@@ -2057,7 +2056,7 @@ window.WONDER_LOBBY = {
         "zh-Hant": "挑戰 30 關平台動作戰役、反制特殊影獸、配置四種屬性，並擊敗六名不同區域首領。"
       },
       meta: { en: ["30 Stages", "Special Enemies", "Six Bosses"], "zh-Hant": ["30 關", "特殊敵人", "六名首領"] },
-      art: { kind: "image", background: "assets/shadow-wolf-cover.webp?wp-media=7e70b6e62f436715", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/shadow-wolf.webp?wp-media=82d7f457dd3698b9", hideHero: true },
     },
     {
       id: "animal-block-grove",
@@ -2101,7 +2100,7 @@ window.WONDER_LOBBY = {
         "pt-BR": ["30 missões", "Tabuleiro 8×8", "Bosque infinito"], de: ["30 Missionen", "8×8-Brett", "Endloswald"],
       },
       previewVideo: "assets/previews/animal-block-grove-battle.webm",
-      art: { kind: "image", background: "assets/animal-block-grove-cover.webp?wp-media=6950fba813245640", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-block-grove.webp?wp-media=debed59afdbe9610", hideHero: true },
     },
     {
       id: "animal-color-springs",
@@ -2143,7 +2142,7 @@ window.WONDER_LOBBY = {
       },
       previewVideo: "assets/previews/animal-color-springs-battle.webm",
       relatedGameRules: { guidePlacement: "primary" },
-      art: { kind: "image", background: "games/animal-color-springs/assets/animal-color-springs-cover.webp?wp-media=818fb5267a36b39a", hideHero: true },
+      art: { kind: "image", background: "/assets/animal-color-springs/cover-block-v1.png.webp?wp-media=8e2f05499147fb9c", hideHero: true },
     },
     {
       id: "animal-rune-reels",
@@ -2196,7 +2195,7 @@ window.WONDER_LOBBY = {
         ar: ["30 معركة", "توقف متتابع", "1–3 وحوش"],
       },
       previewVideo: "assets/previews/animal-rune-reels-battle.webm",
-      art: { kind: "image", background: "assets/animal-rune-reels/block-v1/cover-block-v1.webp?wp-media=d7c009aba80ab3d5", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-rune-reels.webp?wp-media=3f536fa74baeca9f", hideHero: true },
     },
     {
       id: "animal-spectrum-pulse",
@@ -2264,7 +2263,7 @@ window.WONDER_LOBBY = {
       },
       relatedGameRules: { requirePublic: true, useInGuide: true, gameIds: ["animal-crystal-survivor", "animal-hero-trials"] },
       previewVideo: "assets/previews/animal-spectrum-pulse-battle.webm",
-      art: { kind: "image", background: "assets/animal-spectrum-pulse/cover.webp?wp-media=071dde9117e60153", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-spectrum-pulse.webp?wp-media=a7d00916b1490d3a", hideHero: true },
     },
     {
       id: "animal-rootvault-pins",
@@ -2311,7 +2310,7 @@ window.WONDER_LOBBY = {
         ru: ["30 камер", "Реакции веществ", "Рунные замки"],
       },
       previewVideo: "assets/previews/animal-rootvault-pins-battle.webm",
-      art: { kind: "image", background: "assets/animal-rootvault-pins/animal-rootvault-pins-cover.webp?wp-media=2dcec6aa1a1d0b59", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-rootvault-pins.webp?wp-media=2cef7cc00c76ec56", hideHero: true },
     },
     {
       id: "animal-sketchwheel-rally",
@@ -2357,7 +2356,7 @@ window.WONDER_LOBBY = {
         ru: ["30 гонок", "Свободный рисунок", "Смена на ходу"],
       },
       previewVideo: "assets/previews/animal-sketchwheel-rally-battle.webm",
-      art: { kind: "image", background: "assets/animal-sketchwheel-rally/animal-sketchwheel-rally-cover.webp?wp-media=9263cc0a1fb9258a", hideHero: true },
+      art: { kind: "image", background: "/assets/animal-sketchwheel-rally/animal-sketchwheel-rally-cover-v18.webp?wp-media=b09df215847aacd8", hideHero: true },
     },
     {
       id: "animal-sanctuary-loop",
@@ -2404,7 +2403,7 @@ window.WONDER_LOBBY = {
         ru: ["30 миссий", "Замкните петлю", "Теневые охотники"],
       },
       previewVideo: "assets/previews/animal-sanctuary-loop-battle.webm",
-      art: { kind: "image", background: "assets/lobby-posters/animal-sanctuary-loop-square-v1.webp?wp-media=425eac3c7d1c7fec", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-sanctuary-loop.webp?wp-media=e5256e823bfd9b8d", hideHero: true },
     },
     {
       id: "animal-prism-battalion",
@@ -2454,7 +2453,7 @@ window.WONDER_LOBBY = {
         ru: ["30 штурмов", "Ворота-множители", "Призменная перегрузка"],
       },
       previewVideo: "assets/previews/animal-prism-battalion-battle.webm",
-      art: { kind: "image", background: "assets/lobby-posters/animal-prism-battalion-square-v1.webp?wp-media=1b9ec8f16775bbfe", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-prism-battalion.webp?wp-media=71d2209749f83467", hideHero: true },
     },
     {
       id: "animal-skybridge-rivals",
@@ -2503,7 +2502,7 @@ window.WONDER_LOBBY = {
         ru: ["30 гонок", "Собирай и складывай", "Выбирай любой путь"],
       },
       previewVideo: "assets/previews/animal-skybridge-rivals-battle.webm",
-      art: { kind: "image", background: "assets/lobby-posters/animal-skybridge-rivals-square-v1.webp?wp-media=f12355e9dc8672f1", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-skybridge-rivals.webp?wp-media=51c098704a3202b9", hideHero: true },
     },
     {
       id: "animal-skyspire-drop",
@@ -2547,7 +2546,7 @@ window.WONDER_LOBBY = {
         ru: ["30 башен", "Вращение и падение", "Кометный пробой"],
       },
       previewVideo: "assets/previews/animal-skyspire-drop-battle.webm",
-      art: { kind: "image", background: "assets/lobby-posters/animal-skyspire-drop-square-v1.webp?wp-media=3850b559fa191053", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-skyspire-drop.webp?wp-media=304d67352c8485e1", hideHero: true },
     },
     {
       id: "animal-rift-salvage",
@@ -2596,7 +2595,7 @@ window.WONDER_LOBBY = {
         ru: ["30 зон", "Рост через сбор", "Соперники и спасение"],
       },
       previewVideo: "assets/previews/animal-rift-salvage-battle.webm",
-      art: { kind: "image", background: "assets/animal-rift-salvage/cover.webp?wp-media=011f51ff21a9b0a4", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-rift-salvage.webp?wp-media=57f0308d1bc211ab", hideHero: true },
     },
     {
       id: "animal-skyport-dispatch",
@@ -2614,7 +2613,7 @@ window.WONDER_LOBBY = {
       },
       meta: { en: ["Route Planning", "30 Shifts", "Skyport Growth"], "zh-Hant": ["\u822a\u7dda\u898f\u5283", "30 \u500b\u73ed\u6b21", "\u5929\u7a7a\u6e2f\u6210\u9577"] },
       previewVideo: "assets/previews/animal-skyport-dispatch-battle.webm",
-      art: { kind: "image", background: "assets/animal-skyport-dispatch-cover.webp?wp-media=f4b0450d8fa5e1d8", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-skyport-dispatch.webp?wp-media=a883150c6bf6113b", hideHero: true },
     },
     {
       id: "animal-starlight-trails",
@@ -2633,7 +2632,7 @@ window.WONDER_LOBBY = {
         "zh-Hant": "依照星印、箭頭與編號連起星星，解開 30 幅星座路線謎題。"
       },
       meta: { en: ["30 Stages", "One-Stroke Routes", "Six Rule Families"], "zh-Hant": ["30 關", "一筆星路", "六種規則"] },
-      art: { kind: "image", background: "assets/animal-starlight-trails-cover.webp?wp-media=89f71a060788e5ba", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-starlight-trails.webp?wp-media=71acd104b5757f8a", hideHero: true },
     },
     {
       id: "animal-one-line",
@@ -2653,7 +2652,7 @@ window.WONDER_LOBBY = {
         "zh-Hans": "按住一笔通过 30 条原创路线，避开墙壁与移动影子，带领米米抵达脚印门。"
       },
       meta: { en: ["30 Trails", "One Continuous Hold", "Moving Shadows"], "zh-Hant": ["30 條路線", "全程按住", "移動影子"], "zh-Hans": ["30 条路线", "全程按住", "移动影子"] },
-      art: { kind: "image", background: "assets/animal-one-line-cover.webp?wp-media=b763e715308d8d9b", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-one-line.webp?wp-media=3c30cfc8c8bf2476", hideHero: true },
     },
     {
       id: "animal-abyss-diver",
@@ -2670,7 +2669,7 @@ window.WONDER_LOBBY = {
         "zh-Hant": "選擇潛水路線、管理氧氣、帶回深海遺物，並在風險過高前安全上浮。",
       },
       meta: { en: ["Route Choices", "Oxygen Risk", "Relic Recovery"], "zh-Hant": ["路線選擇", "氧氣風險", "遺物回收"] },
-      art: { kind: "image", background: "assets/animal-abyss-diver-cover.webp?wp-media=31868ecdb4592f43", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-abyss-diver.webp?wp-media=f7fc0ae8bd70265b", hideHero: true },
     },
     {
       id: "animal-bubble-safari",
@@ -2689,7 +2688,7 @@ window.WONDER_LOBBY = {
       },
       meta: { en: ["30 Levels", "Four Power Bubbles", "Bank Shots"], "zh-Hant": ["30 關", "四種力量泡泡", "反彈射擊"] },
       previewVideo: "assets/previews/animal-bubble-safari-battle.webm",
-      art: { kind: "image", background: "assets/animal-bubble-safari-cover.webp?wp-media=18a953a8658e6277", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-bubble-safari.webp?wp-media=6dc326286239a10b", hideHero: true },
     },
     {
       id: "animal-coloring-studio",
@@ -2727,7 +2726,7 @@ window.WONDER_LOBBY = {
         "pt-BR": ["12 desenhos", "Preencher e pincel", "Galeria local"], de: ["12 Tierbilder", "Füller und Pinsel", "Lokale Galerie"],
       },
       previewVideo: "assets/previews/animal-coloring-studio-battle.webm",
-      art: { kind: "image", background: "assets/animal-coloring-studio-cover.webp?wp-media=17bfb9cfebf3ecfd", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-coloring-studio.webp?wp-media=bc21f290f2925337", hideHero: true },
     },
     {
       id: "animal-screw-workshop",
@@ -2768,7 +2767,7 @@ window.WONDER_LOBBY = {
         "pt-BR": ["30 fases", "Placas sobrepostas", "Parafusos travados"], de: ["30 Rätsel", "Überlappende Platten", "Gesperrte Schrauben"],
       },
       previewVideo: "assets/previews/animal-screw-workshop-battle.webm",
-      art: { kind: "image", background: "assets/animal-screw-workshop-cover.webp?wp-media=ec48b637ed2b0b31", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-screw-workshop.webp?wp-media=6501ece3cfd0e2f1", hideHero: true },
     },
     {
       id: "animal-parking-patrol",
@@ -2806,7 +2805,7 @@ window.WONDER_LOBBY = {
         "pt-BR": ["30 rotas", "Trânsito em 4 vias", "Sinais e comboios"], de: ["30 Routen", "Vier-Wege-Verkehr", "Signale und Konvois"],
       },
       previewVideo: "assets/previews/animal-parking-patrol-battle.webm",
-      art: { kind: "image", background: "assets/animal-parking-patrol-cover.webp?wp-media=55af26990b2ea51e", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-parking-patrol.webp?wp-media=9c76f719279b6d8d", hideHero: true },
     },
     {
       id: "animal-habitat-mahjong",
@@ -2825,7 +2824,7 @@ window.WONDER_LOBBY = {
       },
       meta: { en: ["30 Boards", "Trail Seals", "Family Rescue"], "zh-Hant": ["30 關", "路徑封印", "家族救援"] },
       previewVideo: "assets/previews/animal-habitat-mahjong-battle.webm",
-      art: { kind: "image", background: "assets/animal-habitat-mahjong-cover.webp?wp-media=4198c25310a5721a", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-habitat-mahjong.webp?wp-media=e124acc5342b0e69", hideHero: true },
     },
     {
       id: "animal-word-trails",
@@ -2844,7 +2843,7 @@ window.WONDER_LOBBY = {
       },
       meta: { en: ["Bilingual Words", "Path Logic", "Animal Clues"], "zh-Hant": ["雙語字詞", "路徑邏輯", "動物線索"] },
       previewVideo: "assets/previews/animal-word-trails-battle.webm",
-      art: { kind: "image", background: "assets/animal-word-trails-cover.webp?wp-media=faa698d1f1c3a6e0", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-word-trails.webp?wp-media=eeaea672461e6f86", hideHero: true },
     },
     {
       id: "animal-cratebound",
@@ -2858,7 +2857,7 @@ window.WONDER_LOBBY = {
       href: "games/animal-cratebound/",
       description: { en: "Walk, push, pull and route rune cargo through 30 authored sky-ark warehouses with ice rails, signals, magnets and linked crates.", "zh-Hant": "在 30 座手工設計的天空方舟倉庫中行走、推拉並運送符文貨箱，破解冰軌、號誌、磁力與連動貨箱。", "zh-Hans": "在 30 座手工设计的天空方舟仓库中行走、推拉并运送符文货箱，破解冰轨、信号、磁力与联动货箱。", ja: "30の手作り天空倉庫でルーン貨物を押し引きし、氷のレール、信号、磁石、連結箱を攻略します。", ko: "30개의 수제 하늘 창고에서 룬 화물을 밀고 당기며 얼음 레일, 신호, 자석, 연결 상자를 해결하세요.", es: "Empuja, atrae y guía cargamentos rúnicos por 30 almacenes celestes con hielo, señales, imanes y cajas enlazadas.", "pt-BR": "Empurre, puxe e conduza cargas rúnicas por 30 armazéns celestes com gelo, sinais, ímãs e caixas ligadas.", fr: "Poussez, tirez et acheminez des cargaisons runiques dans 30 entrepôts célestes avec glace, signaux, aimants et caisses liées.", de: "Schiebe, ziehe und leite Runenfracht durch 30 handgebaute Himmelslager mit Eisbahnen, Signalen, Magneten und Koppelkisten.", it: "Spingi, attira e instrada carichi runici in 30 magazzini celesti con ghiaccio, segnali, magneti e casse collegate.", ru: "Толкайте, тяните и направляйте рунические грузы через 30 небесных складов с ледяными рельсами, сигналами, магнитами и связанными ящиками.", hi: "30 हस्तनिर्मित आकाश-गोदामों में चलें, संदूक धकेलें और खींचें, तथा बर्फीली पटरियों, संकेतों और चुंबकों को सुलझाएँ।", ar: "تحرّك وادفع واسحب صناديق الرون عبر 30 مستودعًا سماويًا مصممًا يدويًا مع سكك جليدية وإشارات ومغناطيسات." },
       meta: { en: ["30 Warehouses", "Push and Pull", "Six Rule Chapters"], "zh-Hant": ["30 座倉庫", "推拉規劃", "六章機關"], "zh-Hans": ["30 座仓库", "推拉规划", "六章机关"], ja: ["30の倉庫", "押す・引く", "6章の仕掛け"], ko: ["30개 창고", "밀기와 당기기", "6개 규칙 장"], es: ["30 almacenes", "Empujar y atraer", "Seis capítulos"], "pt-BR": ["30 armazéns", "Empurrar e puxar", "Seis capítulos"], fr: ["30 entrepôts", "Pousser et tirer", "Six chapitres"], de: ["30 Lager", "Schieben und Ziehen", "Sechs Regelkapitel"], it: ["30 magazzini", "Spingi e attira", "Sei capitoli"], ru: ["30 складов", "Толкать и тянуть", "Шесть глав"], hi: ["30 गोदाम", "धकेलें और खींचें", "छह नियम अध्याय"], ar: ["30 مستودعًا", "دفع وسحب", "ستة فصول قواعد"] },
-      art: { kind: "image", background: "assets/animal-cratebound/cover.webp?wp-media=c84bb50ee8445936", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-cratebound.webp?wp-media=b7cddbc833786c60", hideHero: true },
       previewVideo: "assets/previews/animal-cratebound-battle.webm",
     },
     {
@@ -2875,7 +2874,7 @@ window.WONDER_LOBBY = {
       description: { en: "Read row and column runs to reveal 30 unique animal mosaics, from guided 5×5 signs to deduction-rich 12×12 portraits.", "zh-Hant": "解讀橫列與直行數字，在 30 幅唯一解謎圖中，從 5×5 引導圖案進階到 12×12 動物肖像。", "zh-Hans": "解读横列与直行数字，在 30 幅唯一解谜图中，从 5×5 引导图案进阶到 12×12 动物肖像。", ja: "行と列の数字を読み、5×5の入門図から12×12の動物肖像まで、唯一解の30枚を完成させます。", ko: "행과 열 단서를 읽고 5×5 안내 퍼즐부터 12×12 동물 초상까지 유일해 30개를 완성하세요.", es: "Lee las pistas de filas y columnas y revela 30 mosaicos únicos, desde cuadrículas 5×5 hasta retratos 12×12.", "pt-BR": "Leia as pistas de linhas e colunas e revele 30 mosaicos únicos, de grades 5×5 a retratos 12×12.", fr: "Lisez les indices des lignes et colonnes pour révéler 30 mosaïques uniques, des grilles 5×5 aux portraits 12×12.", de: "Lies Zeilen- und Spaltenhinweise und enthülle 30 eindeutig lösbare Tiermosaike von 5×5 bis 12×12.", it: "Leggi gli indizi di righe e colonne e svela 30 mosaici unici, dalle griglie 5×5 ai ritratti 12×12.", ru: "Читайте подсказки строк и столбцов и открывайте 30 мозаик с единственным решением — от 5×5 до 12×12.", hi: "पंक्ति और स्तंभ संकेत पढ़कर 30 अनोखे पशु मोज़ेक खोलें—5×5 अभ्यास से 12×12 चित्रों तक।", ar: "اقرأ إشارات الصفوف والأعمدة لكشف 30 فسيفساء حيوانية فريدة، من شبكات 5×5 إلى صور 12×12." },
       meta: { en: ["30 Unique Puzzles", "No Guessing", "5×5 to 12×12"], "zh-Hant": ["30 幅唯一解", "無需猜測", "5×5 至 12×12"], "zh-Hans": ["30 幅唯一解", "无需猜测", "5×5 至 12×12"], ja: ["唯一解30問", "推測不要", "5×5から12×12"], ko: ["유일해 30개", "추측 불필요", "5×5에서 12×12"], es: ["30 puzles únicos", "Sin adivinar", "De 5×5 a 12×12"], "pt-BR": ["30 puzzles únicos", "Sem adivinhação", "De 5×5 a 12×12"], fr: ["30 grilles uniques", "Sans deviner", "De 5×5 à 12×12"], de: ["30 eindeutige Rätsel", "Ohne Raten", "5×5 bis 12×12"], it: ["30 puzzle unici", "Senza tentativi", "Da 5×5 a 12×12"], ru: ["30 уникальных задач", "Без угадывания", "От 5×5 до 12×12"], hi: ["30 अनोखी पहेलियाँ", "बिना अनुमान", "5×5 से 12×12"], ar: ["30 لغزًا فريدًا", "من دون تخمين", "من 5×5 إلى 12×12"] },
       previewVideo: "assets/previews/animal-mosaic-clues-battle.webm",
-      art: { kind: "image", background: "assets/animal-mosaic-clues/cover.webp?wp-media=4ce2db1835684eb5", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-mosaic-clues.webp?wp-media=a5087edfbbd44bff", hideHero: true },
     },
     {
       id: "animal-prism-breakers",
@@ -2890,7 +2889,7 @@ window.WONDER_LOBBY = {
       relatedGameRules: { guidePlacement: "primary" },
       description: {"en": "Use the paddle angle to clear 30 repeatable crystal formations. Some chapter combos create extra orbs directly; mirrors and gravity alter the return path.", "zh-Hant": "用球板角度打破 30 組可重現的水晶陣形。部分章節的連擊會直接產生額外光球，反射鏡和重力會改變回彈路線。", "zh-Hans": "用球板角度打破 30 组可重现的水晶阵形。部分章节的连击会直接产生额外光球，反射镜和重力会改变回弹路线。", "ja": "パドルの角度を使って、再現可能な30のクリスタル配置を攻略します。一部の章では連続ヒットで光球が直接増え、鏡や重力で軌道が変わります。", "ko": "패들 각도로 재현 가능한 30개 크리스털 배치를 공략하세요. 일부 챕터의 연속 적중은 광구를 바로 늘리고, 거울과 중력은 반사 경로를 바꿉니다.", "es": "Usa el ángulo de la pala para superar 30 formaciones reproducibles. Algunos combos crean orbes al instante; los espejos y la gravedad cambian el rebote.", "pt-BR": "Use o ângulo da raquete para vencer 30 formações reproduzíveis. Alguns combos geram esferas na hora; espelhos e gravidade mudam o rebote.", "fr": "Orientez la raquette pour franchir 30 formations reproductibles. Certains combos créent directement des orbes, et miroirs et gravité modifient le rebond.", "de": "Richte das Paddle aus und löse 30 wiederholbare Formationen. Kombos mancher Kapitel erzeugen direkt zusätzliche Kugeln; Spiegel und Schwerkraft ändern den Rücklauf.", "it": "Usa l’angolo della racchetta per superare 30 schemi ripetibili. Alcune combo generano subito sfere extra; specchi e gravità alterano i rimbalzi.", "ru": "Меняйте угол платформы и проходите 30 воспроизводимых схем. В некоторых главах серии ударов сразу создают шары, а зеркала и гравитация меняют отскок.", "hi": "पैडल का कोण बदलकर 30 दोहराए जा सकने वाले क्रिस्टल विन्यास तोड़ें। कुछ अध्यायों में कॉम्बो सीधे गोले बनाते हैं, और दर्पण व गुरुत्व उनका रास्ता बदलते हैं।", "ar": "وجّه المضرب لتجاوز 30 ترتيبًا قابلًا للتكرار. تولّد بعض السلاسل كرات إضافية مباشرة، وتغيّر المرايا والجاذبية مسار الارتداد."},
       meta: { en: ["30 Formations", "Angle Control", "Six Arcade Chapters"], "zh-Hant": ["30 組陣形", "角度操控", "六章街機變化"], "zh-Hans": ["30 组阵形", "角度操控", "六章街机变化"], ja: ["30の陣形", "角度操作", "6章のアーケード"], ko: ["30개 진형", "각도 조절", "6개 아케이드 장"], es: ["30 formaciones", "Control de ángulo", "Seis capítulos"], "pt-BR": ["30 formações", "Controle de ângulo", "Seis capítulos"], fr: ["30 formations", "Contrôle de l'angle", "Six chapitres"], de: ["30 Formationen", "Winkelkontrolle", "Sechs Arcade-Kapitel"], it: ["30 formazioni", "Controllo dell'angolo", "Sei capitoli"], ru: ["30 построений", "Контроль угла", "Шесть глав"], hi: ["30 संरचनाएँ", "कोण नियंत्रण", "छह आर्केड अध्याय"], ar: ["30 تشكيلًا", "تحكم بالزاوية", "ستة فصول آركيد"] },
-      art: { kind: "image", background: "assets/animal-prism-breakers/cover.webp?wp-media=4a565ca28964096d", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-prism-breakers.webp?wp-media=8423614db87ef24a", hideHero: true },
       previewVideo: "assets/previews/animal-prism-breakers-battle.webm",
     },
   ],
@@ -2911,7 +2910,7 @@ for (const game of window.WONDER_LOBBY.games) {
     game.type["zh-Hant"] = "房間動作 Roguelike";
     game.description["zh-Hant"] = "探索遺跡、收集能量球、開啟寶箱並替英雄裝備戰利品，最後挑戰首領。";
     game.meta["zh-Hant"] = ["動作 Roguelike", "3 個房間", "裝備欄位"];
-    game.art.background = "assets/animal-relic-hunters-cover.webp?wp-media=b84515b790da8433";
+    game.art.background = "/assets/interface7-redrawn/animal-relic-hunters.webp?wp-media=6f6c3a2e99b89a6b";
   }
 }
 
@@ -2936,7 +2935,7 @@ for (const game of window.WONDER_LOBBY.games) {
     ageLabel: localize(Array(13).fill("6+")),
     href: "games/animal-layer-grove/",
     previewVideo: "assets/previews/animal-layer-grove-battle.webm",
-    art: { kind: "image", background: "assets/lobby-posters/animal-layer-grove-square-v1.webp?wp-media=7b520d0e31eed164", hideHero: true },
+    art: { kind: "image", background: "/assets/interface7-redrawn/animal-layer-grove.webp?wp-media=51a321a31d5f5d1b", hideHero: true },
   };
   planned.type = localize(["Habitat depth campaign", "棲地深度篇章益智", "栖地深度篇章益智", "生息地の奥行きキャンペーン", "서식지 깊이 캠페인 퍼즐", "Campaña de profundidad del hábitat", "Campanha de profundidade do habitat", "Campagne de profondeur d’habitat", "Habitat-Tiefenkampagne", "Campagna di profondità dell’habitat", "Кампания глубины среды", "अभयारण्य गहराई अभियान", "حملة عمق الموطن"]);
   planned.description = localize(["A cuboid owl guides you through the grove; a habitat keeper restores animal scenes. Reorder three to five transparent layers to solve 30 clue-based puzzles.", "方塊貓頭鷹帶你走進林地，棲地守護員修復動物場景。重排三到五片透明圖層，依線索破解 30 道謎題。", "方块猫头鹰带你走进林地，栖地守护员修复动物场景。重排三到五片透明图层，根据线索破解 30 道谜题。", "立方体のフクロウが森を案内し、生息地の番人が動物たちの景色をよみがえらせます。3〜5枚の透明レイヤーを並べ替え、手掛かりから30問を解きましょう。", "정육면체 부엉이가 숲길을 안내하고 서식지 관리자가 동물 장면을 복원해요. 세 장에서 다섯 장의 투명 레이어를 재배열해 단서가 있는 퍼즐 30개를 풀어요.", "El búho cúbico te guía por el bosque; quien cuida los hábitats restaura las escenas de animales. Reordena de tres a cinco capas transparentes para resolver 30 rompecabezas con pistas.", "A coruja cúbica guia você pela mata, e quem cuida dos habitats restaura as cenas dos animais. Reordene de três a cinco camadas transparentes para resolver 30 desafios com pistas.", "La chouette cubique vous guide dans le bosquet ; la personne qui veille sur les habitats restaure les scènes animales. Réordonnez trois à cinq couches transparentes pour résoudre 30 énigmes à partir d’indices.", "Die würfelförmige Eule führt dich durch den Hain; die Hainhüterin stellt Tierszenen wieder her. Ordne drei bis fünf transparente Ebenen neu und löse 30 Rätsel mit Hinweisen.", "Il gufo cubico ti guida nel bosco; chi si prende cura degli habitat ripristina le scene degli animali. Riordina da tre a cinque livelli trasparenti e risolvi 30 enigmi con indizi.", "Кубическая сова проведёт вас по роще, а хранитель среды восстановит сцены с животными. Переставляйте от трёх до пяти прозрачных слоёв и решите 30 загадок по подсказкам.", "घनाकार उल्लू आपको उपवन में रास्ता दिखाता है; आवासों का रक्षक जानवरों के दृश्य बहाल करता है। तीन से पाँच पारदर्शी परतें सजाकर संकेतों वाली 30 पहेलियाँ सुलझाएँ।", "ترشدك البومة المكعبة عبر البستان، ويعيد حارس الموائل مشاهد الحيوانات. أعد ترتيب ثلاث إلى خمس طبقات شفافة لحل 30 لغزًا اعتمادًا على القرائن."]);
@@ -2948,7 +2947,7 @@ for (const game of window.WONDER_LOBBY.games) {
 
 window.WONDER_LOBBY.games.push({"id":"storm-evacuation","audience":"general","status":"playable","href":"games/storm-evacuation/","title":{"__localizedExact":true,"en":"Storm Evacuation","zh-Hant":"風暴撤離","zh-Hans":"风暴撤离","ja":"嵐からの脱出","ko":"폭풍 탈출","es":"Evacuación en la tormenta","pt-BR":"Fuga da Tempestade","fr":"Fuite sous la tempête","de":"Flucht vor dem Sturm","it":"Fuga dalla tempesta","ru":"Побег от бури","hi":"तूफ़ान से बचाव","ar":"الهروب من العاصفة"},"type":{"__localizedExact":true,"en":"Evacuation action game","zh-Hant":"撤離動作遊戲","zh-Hans":"撤离动作游戏","ja":"脱出アクション","ko":"탈출 액션 게임","es":"Juego de acción y evacuación","pt-BR":"Jogo de ação e evacuação","fr":"Jeu d’action et d’évacuation","de":"Actionspiel mit Evakuierung","it":"Gioco d’azione ed evacuazione","ru":"Экшен с эвакуацией","hi":"निकासी ऐक्शन गेम","ar":"لعبة حركة وإخلاء"},"description":{"__localizedExact":true,"en":"Choose a route, pick up a weapon mod and reach the tram before the storm.","zh-Hant":"挑選路線，拾取改裝件開路，趕在風暴前搭上撤離車。","zh-Hans":"挑选路线，拾取改装件开路，赶在风暴前搭上撤离车。","ja":"道を選び、装備を拾って進み、嵐が来る前に退避車に乗ろう。","ko":"길을 고르고 개조 부품을 챙겨 폭풍이 오기 전에 대피 차량에 타세요.","es":"Elige una ruta, recoge una mejora y sube al tranvía antes de la tormenta.","pt-BR":"Escolha a rota, pegue uma melhoria e embarque antes da tempestade.","fr":"Choisis ton chemin, récupère une amélioration et monte à bord avant la tempête.","de":"Wähle den Weg, sammle einen Aufsatz und steig vor dem Sturm in die Bahn.","it":"Scegli la via, raccogli un accessorio e sali sul tram prima della tempesta.","ru":"Выбери маршрут, подбери модуль и доберись до трамвая до начала бури.","hi":"रास्ता चुनें, हथियार का पुर्जा लें और तूफ़ान से पहले ट्राम पर चढ़ें।","ar":"اختر طريقك والتقط قطعة تعديل واركب العربة قبل وصول العاصفة."},"art":{"kind":"image","background":"games/storm-evacuation/assets/cover.webp?wp-media=bf0346c12e718ed4","hideHero":true},"age":"13+","categories":["Action","Animal Games"],"skills":["Timing","Hand-Eye Coordination","Spatial Awareness"],"previewVideo":"assets/previews/storm-evacuation-battle.webm"});
 window.WONDER_LOBBY.games.push({
-  id:"animal-penalty-cup",audience:"general",status:"playable",href:"games/animal-penalty-cup/",previewVideo:"assets/previews/animal-penalty-cup-battle.webm",categories:["Featured","Animal Games","Arcade","Family"],skills:["Timing","Reaction","Pattern Reading"],ages:["9","family"],ageLabel:{en:"9+","zh-Hant":"9+","zh-Hans":"9+",ja:"9+",ko:"9+",es:"9+","pt-BR":"9+",fr:"9+",de:"9+",it:"9+",ru:"9+",hi:"9+",ar:"9+"},art:{kind:"image",background:"games/animal-penalty-cup/assets/animal-penalty-cup-cover-v1.webp?wp-media=a03bfac0ac20a599",hideHero:true},
+  id:"animal-penalty-cup",audience:"general",status:"playable",href:"games/animal-penalty-cup/",previewVideo:"assets/previews/animal-penalty-cup-battle.webm",categories:["Featured","Animal Games","Arcade","Family"],skills:["Timing","Reaction","Pattern Reading"],ages:["9","family"],ageLabel:{en:"9+","zh-Hant":"9+","zh-Hans":"9+",ja:"9+",ko:"9+",es:"9+","pt-BR":"9+",fr:"9+",de:"9+",it:"9+",ru:"9+",hi:"9+",ar:"9+"},art:{kind:"image",background:"/assets/interface7-redrawn/animal-penalty-cup.webp?wp-media=9433cb8cf497590a",hideHero:true},
   title:{en:"Animal Penalty Cup","zh-Hant":"動物十二碼盃","zh-Hans":"动物点球杯",ja:"アニマルPKカップ",ko:"애니멀 승부차기 컵",es:"Copa de Penaltis Animal","pt-BR":"Copa Animal de Pênaltis",fr:"Coupe des Tirs au But Animaux",de:"Tierischer Elfmeterpokal",it:"Coppa dei Rigori Animali",ru:"Кубок звериных пенальти",hi:"पशु पेनल्टी कप",ar:"كأس ركلات جزاء الحيوانات"},
   statusText:{en:"Playable","zh-Hant":"立即遊玩","zh-Hans":"立即游玩",ja:"プレイ可能",ko:"플레이 가능",es:"Disponible","pt-BR":"Disponível",fr:"Disponible",de:"Spielbar",it:"Disponibile",ru:"Доступно",hi:"खेलने योग्य",ar:"متاحة للعب"},
   type:{en:"Penalty shootout","zh-Hant":"十二碼攻守","zh-Hans":"点球攻防",ja:"PK戦",ko:"승부차기",es:"Tanda de penaltis","pt-BR":"Disputa de pênaltis",fr:"Tirs au but",de:"Elfmeterschießen",it:"Calci di rigore",ru:"Серия пенальти",hi:"पेनल्टी शूटआउट",ar:"ركلات الترجيح"},
@@ -2957,7 +2956,7 @@ window.WONDER_LOBBY.games.push({
 });
 
 window.WONDER_LOBBY.games.push({
-id:"animal-tide-tally",audience:"general",status:"planned",href:"games/animal-tide-tally/",internalTrial:"index.html?preview=1",categories:["Featured","Animal Games","Puzzle","Family"],skills:["Counting","Logic","Focus"],ages:["6","family"],ageLabel:{en:"6+", "zh-Hant":"6+", "zh-Hans":"6+",ja:"6+",ko:"6+",es:"6+", "pt-BR":"6+",fr:"6+",de:"6+",it:"6+",ru:"6+",hi:"6+",ar:"6+"},art:{kind:"image",background:"games/animal-tide-tally/assets/animal-tide-tally-cover.webp?wp-media=cb03d53b565b2a48",hideHero:true},
+id:"animal-tide-tally",audience:"general",status:"planned",href:"games/animal-tide-tally/",internalTrial:"index.html?preview=1",categories:["Featured","Animal Games","Puzzle","Family"],skills:["Counting","Logic","Focus"],ages:["6","family"],ageLabel:{en:"6+", "zh-Hant":"6+", "zh-Hans":"6+",ja:"6+",ko:"6+",es:"6+", "pt-BR":"6+",fr:"6+",de:"6+",it:"6+",ru:"6+",hi:"6+",ar:"6+"},art:{kind:"image",background:"/assets/interface7-redrawn/animal-tide-tally.webp?wp-media=59e4e31a23bf2413",hideHero:true},
   title:{en:"Animal Tide Tally","zh-Hant":"動物潮汐總管","zh-Hans":"动物潮汐总管",ja:"どうぶつ潮汐カウント",ko:"애니멀 조수 세기",es:"Conteo de Mareas Animal","pt-BR":"Contagem de Marés Animal",fr:"Compte des Marées Animales",de:"Tierische Gezeitenzählung",it:"Conteggio delle Maree Animali",ru:"Звериный счёт прилива",hi:"पशु ज्वार गिनती",ar:"عدّ مدّ الحيوانات"},
   statusText:{en:"Coming Soon","zh-Hant":"敬請期待","zh-Hans":"敬请期待",ja:"近日公開",ko:"출시 예정",es:"Próximamente","pt-BR":"Em breve",fr:"Bientôt disponible",de:"Demnächst",it:"Prossimamente",ru:"Скоро",hi:"जल्द आ रहा है",ar:"قريبًا"},
   type:{en:"Tide counting puzzle","zh-Hant":"潮汐計數謎題","zh-Hans":"潮汐计数谜题",ja:"潮汐カウントパズル",ko:"조수 세기 퍼즐",es:"Rompecabezas de mareas","pt-BR":"Quebra-cabeça de marés",fr:"Puzzle de comptage des marées",de:"Gezeiten-Zählpuzzle",it:"Puzzle del conteggio delle maree",ru:"Головоломка о приливе",hi:"ज्वार गिनती पहेली",ar:"لغز عدّ المدّ"},
@@ -2985,7 +2984,7 @@ window.WONDER_LOBBY.games.push({
   },
   art: {
     kind: "image",
-    background: "assets/animal-reef-fisher-cover.webp?wp-media=5429f8bf1b44917d",
+    background: "/assets/interface7-redrawn/animal-reef-fisher.webp?wp-media=318e49144cccc88d",
     hideHero: true,
   },
 });
@@ -3035,7 +3034,7 @@ window.WONDER_LOBBY.games.push({
     it: ["Tabellone 8×8", "Scelte diagonali", "Premio di promozione"], ru: ["Доска 8×8", "Диагональный выбор", "Награда за превращение"],
     hi: ["8×8 बोर्ड", "तिरछी पसंद", "प्रमोशन इनाम"], ar: ["لوحة 8×8", "اختيارات قطرية", "مكافأة الترقية"],
   },
-  art: { kind: "image", background: "assets/checkers-cover.webp?wp-media=fd02dec7dfc81773", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/checkers.webp?wp-media=042e798d9e555b2c", hideHero: true },
 });
 
 window.WONDER_LOBBY.games.push({
@@ -3083,7 +3082,7 @@ window.WONDER_LOBBY.games.push({
     it: ["Tensione dei sei errori", "Scelta dell’indizio", "Rivincita rapida"], ru: ["Напряжение шести ошибок", "Цена подсказки", "Быстрый повтор"],
     hi: ["छह गलतियों का तनाव", "संकेत का चुनाव", "त्वरित रीमैच"], ar: ["توتر الأخطاء الستة", "مفاضلة التلميح", "إعادة سريعة"],
   },
-  art: { kind: "image", background: "assets/hangman-cover-v1.webp?wp-media=6558de3067f8a5b2", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/hangman.webp?wp-media=92dfbd28d0d12440", hideHero: true },
 });
 if (!window.WONDER_LOBBY.audiences.generalGameIds.includes("hangman")) window.WONDER_LOBBY.audiences.generalGameIds.push("hangman");
 
@@ -3131,7 +3130,7 @@ window.WONDER_LOBBY.games.push({
     it: ["Tabellone 3×3", "Rivale tattico", "Risultati naturali"], ru: ["Поле 3×3", "Тактический соперник", "Естественные результаты"],
     hi: ["3×3 बोर्ड", "रणनीतिक प्रतिद्वंद्वी", "स्वाभाविक परिणाम"], ar: ["لوحة 3×3", "خصم تكتيكي", "نتائج طبيعية"],
   },
-  art: { kind: "image", background: "assets/tic-tac-toe-cover.webp?wp-media=ee0f6a53d45fcfce", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/tic-tac-toe.webp?wp-media=7693d4c4d2bf0285", hideHero: true },
 });
 
 window.WONDER_LOBBY.games.push({
@@ -3154,7 +3153,7 @@ window.WONDER_LOBBY.games.push({
     "zh-Hant": ["30 \u500b\u71df\u696d\u65e5", "\u516d\u7ae0\u898f\u5247", "\u5b58\u6a94\u5347\u7d1a"],
   },
       previewVideo: "assets/previews/animal-cafe-rush-battle.webm",
-      art: { kind: "image", background: "assets/animal-cafe-rush-cover.webp?wp-media=741a0f11b19faa63", hideHero: true },
+      art: { kind: "image", background: "/assets/interface7-redrawn/animal-cafe-rush.webp?wp-media=d44a29aad66368b4", hideHero: true },
 });
 
 window.WONDER_LOBBY.games.push({
@@ -3177,7 +3176,7 @@ window.WONDER_LOBBY.games.push({
     en: ["Four Heroes", "Trial Blessings", "Saved Mastery"],
     "zh-Hant": ["四位英雄", "試煉祝福", "永久精通"],
   },
-  art: { kind: "image", background: "assets/animal-hero-trials-cover.webp?wp-media=7fb261c0e81bb28a", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/animal-hero-trials.webp?wp-media=77e93f5574b61b74", hideHero: true },
 });
 
 window.WONDER_LOBBY.games.push({
@@ -3195,7 +3194,7 @@ window.WONDER_LOBBY.games.push({
     "zh-Hant": "替魯克斯排列 11×7 裝備行囊，反制特殊敵人，完成 30 關與六位不同首領。",
   },
   meta: { en: ["30 Expeditions", "Pack Synergies", "Six Guardians"], "zh-Hant": ["30 關遠征", "行囊連鎖", "六位首領"] },
-  art: { kind: "image", background: "assets/animal-gearpack-expedition-cover.webp?wp-media=5742809380dbf51b", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/animal-gearpack-expedition.webp?wp-media=cb9649775d31f0eb", hideHero: true },
 });
 
 window.WONDER_LOBBY.games.push({
@@ -3213,7 +3212,7 @@ window.WONDER_LOBBY.games.push({
     "zh-Hant": "帶領星爪菲亞穿越月光巡邏路線、找回失落文物，並決定是否冒險取得額外寶藏再撤離。",
   },
   meta: { en: ["Five Missions", "Stealth Gadgets", "Safehouse Growth"], "zh-Hant": ["五個任務", "潛行技能", "安全屋成長"] },
-  art: { kind: "image", background: "assets/animal-moonlight-heist-cover.webp?wp-media=56a8289a5128d9a9", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/animal-moonlight-heist.webp?wp-media=a94037fd4ba80672", hideHero: true },
 });
 
 const nextClassicCardGames = [
@@ -3222,7 +3221,7 @@ const nextClassicCardGames = [
     type: { en: "Classic Evasion Trick-Taking", "zh-Hant": "經典避分吃墩牌戲", "zh-Hans": "经典避分吃墩牌戏", ja: "クラシックなトリックテイキング", ko: "클래식 트릭 테이킹", es: "Bazas de evasión clásica", "pt-BR": "Vazas de evasão clássicas", fr: "Jeu de plis d’évitement", de: "Klassisches Stichspiel", it: "Prese a evitare", ru: "Классическая игра на взятки", hi: "क्लासिक ट्रिक-टेकिंग", ar: "لعبة حيل كلاسيكية" },
     description: { en: "Avoid Hearts and the Queen of Spades, or risk collecting every penalty card for Shooting the Moon.", "zh-Hant": "避開紅心與黑桃皇后，也可以冒險收齊所有負分牌完成 Shooting the Moon。", "zh-Hans": "避开红心与黑桃皇后，也可以冒险收齐所有负分牌完成 Shooting the Moon。", ja: "ハートとスペードのクイーンを避け、すべての罰点札を集めるシュート・ザ・ムーンにも挑戦。", ko: "하트와 스페이드 퀸을 피하거나 모든 벌점 카드를 모아 슈팅 더 문을 노리세요.", es: "Evita los corazones y la reina de picas, o reúne todas las penalizaciones para lanzar la luna.", "pt-BR": "Evite copas e a dama de espadas, ou reúna todas as penalidades para atirar na lua.", fr: "Évitez les cœurs et la dame de pique, ou réunissez toutes les pénalités pour viser la lune.", de: "Meide Herzen und Pik-Dame oder sammle alle Strafkarten für den Mondschuss.", it: "Evita cuori e donna di picche, oppure raccogli tutte le penalità per conquistare la luna.", ru: "Избегайте червей и дамы пик или соберите все штрафные карты для лунного выстрела.", hi: "हर्ट्स और स्पेड्स क्वीन से बचें या सभी दंड कार्ड लेकर शूटिंग द मून करें।", ar: "تجنب القلوب وملكة البستوني أو اجمع كل بطاقات العقوبة لتصيب القمر." },
     meta: { en: ["4-player trick-taking", "Shooting the Moon", "AI table"], "zh-Hant": ["4 人吃墩", "射月", "AI 牌桌"] },
-    art: { kind: "image", background: "assets/card-games-hearts-cover.webp?wp-media=a879a4e3f532f387", hideHero: true },
+    art: { kind: "image", background: "/assets/interface7-redrawn/hearts.webp?wp-media=bf9010e120f13f54", hideHero: true },
   },
   {
     id: "spades", title: { en: "Spades", "zh-Hant": "黑桃", "zh-Hans": "黑桃", ja: "スペード", ko: "스페이드", es: "Picas", "pt-BR": "Espadas", fr: "Pique", de: "Pik", it: "Picche", ru: "Пики", hi: "स्पेड्स", ar: "البستوني" },
@@ -3278,7 +3277,7 @@ const nextClassicCardGames = [
       "penalità pesca due", "penalità pesca quattro", "gioco di carte con penalità", "gioco di salto turno", "штраф взять две", "штраф взять четыре", "карточная игра со штрафом", "карточная игра с пропуском хода",
       "दो कार्ड दंड", "चार कार्ड दंड", "दंड वाला कार्ड खेल", "बारी छोड़ने वाला कार्ड खेल", "عقوبة سحب بطاقتين", "عقوبة سحب أربع بطاقات", "لعبة بطاقات بعقوبة سحب", "لعبة بطاقات لتخطي الدور",
     ],
-    art: { kind: "image", background: "assets/card-games-crazy-eights-cover.webp?wp-media=c0e3269cdd525d6c", hideHero: true },
+    art: { kind: "image", background: "/assets/interface7-redrawn/crazy-eights.webp?wp-media=4626398a51bcfc5c", hideHero: true },
   },
   {
     id: "cribbage", title: { en: "Cribbage", "zh-Hant": "克里比奇", "zh-Hans": "克里比奇", ja: "クリベッジ", ko: "크리비지", es: "Cribbage", "pt-BR": "Cribbage", fr: "Cribbage", de: "Cribbage", it: "Cribbage", ru: "Криббедж", hi: "क्रिबेज", ar: "كريبدج" },
@@ -3340,14 +3339,14 @@ const nextClassicCardGames = [
     type: { en: "Family Collection Card Game", "zh-Hant": "家庭收集牌戲", "zh-Hans": "家庭收集牌戏", ja: "家族向けコレクションゲーム", ko: "가족 수집 카드 게임", es: "Juego familiar de colecciones", "pt-BR": "Jogo familiar de coleções", fr: "Jeu familial de collections", de: "Familienspiel zum Sammeln", it: "Gioco familiare di raccolta", ru: "Семейная игра на сбор наборов", hi: "परिवारिक संग्रह कार्ड गेम", ar: "لعبة جمع عائلية" },
     description: { en: "Ask for ranks, collect four-of-a-kind books, and read the table.", "zh-Hant": "詢問點數、收集四張同點數牌組，觀察桌面資訊。", "zh-Hans": "询问点数、收集四张同点数牌组，观察桌面信息。", ja: "ランクを尋ね、同じランク4枚の組を集め、場を読む。", ko: "랭크를 물어보고 같은 랭크 네 장 세트를 모으세요.", es: "Pregunta por rangos, reúne grupos de cuatro y lee la mesa.", "pt-BR": "Peça valores, reúna grupos de quatro e leia a mesa.", fr: "Demandez des valeurs, réunissez des familles de quatre et lisez la table.", de: "Frage nach Rängen, sammle Vierlinge und lies den Tisch.", it: "Chiedi valori, raccogli quartetti e osserva il tavolo.", ru: "Спрашивайте ранги, собирайте четвёрки и следите за столом.", hi: "रैंक पूछें, चार समान पत्तों के सेट बनाएँ और मेज पढ़ें।", ar: "اسأل عن الرتب واجمع أربع بطاقات متطابقة واقرأ الطاولة." },
     meta: { en: ["2–4 players", "Four-card books", "AI players"], "zh-Hant": ["2～4 人", "四張一組", "AI 玩家"] },
-    art: { kind: "image", background: "assets/card-games-go-fish-cover.webp?wp-media=687ebec9c3c55c09", hideHero: true },
+    art: { kind: "image", background: "/assets/interface7-redrawn/go-fish.webp?wp-media=a67bf86fe701ef82", hideHero: true },
   },
   {
     id: "war", title: { en: "War", "zh-Hant": "戰爭", "zh-Hans": "战争", ja: "戦争", ko: "전쟁", es: "Guerra", "pt-BR": "Guerra", fr: "Bataille", de: "Krieg", it: "Guerra", ru: "Война", hi: "युद्ध", ar: "الحرب" },
     type: { en: "Reveal-and-Collision Card Game", "zh-Hant": "翻牌碰撞牌戲", "zh-Hans": "翻牌碰撞牌戏", ja: "めくり対決カードゲーム", ko: "뒤집기 대결 카드 게임", es: "Juego de revelación y choque", "pt-BR": "Jogo de revelação e confronto", fr: "Jeu de révélation et de bataille", de: "Aufdeck- und Kampfspiel", it: "Gioco di rivelazione e confronto", ru: "Игра на открытие карт", hi: "फ्लिप और टक्कर कार्ड गेम", ar: "لعبة كشف وتصادم" },
     description: { en: "Reveal cards together; tied ranks trigger a dramatic War.", "zh-Hant": "雙方同時翻牌；點數相同就進入刺激的 War。", "zh-Hans": "双方同时翻牌；点数相同就进入刺激的 War。", ja: "同時にカードをめくり、同ランクなら戦争へ。", ko: "동시에 카드를 뒤집고 같은 랭크면 전쟁을 시작하세요.", es: "Revela cartas a la vez; los empates provocan una guerra.", "pt-BR": "Vire as cartas juntos; empates iniciam uma guerra.", fr: "Révélez les cartes ensemble ; une égalité déclenche la bataille.", de: "Decke Karten gleichzeitig auf; gleiche Ränge lösen Krieg aus.", it: "Rivela le carte insieme; i pareggi scatenano la guerra.", ru: "Открывайте карты одновременно; при равенстве начинается война.", hi: "साथ में पत्ते पलटें; बराबर रैंक पर युद्ध शुरू होता है।", ar: "اكشف البطاقات معاً؛ التعادل يطلق الحرب." },
     meta: { en: ["One-button play", "War collisions", "Classic rules"], "zh-Hant": ["單鍵操作", "War 碰撞", "經典規則"] },
-    art: { kind: "image", background: "assets/card-games-war-cover.webp?wp-media=a70e48a8ec71268f", hideHero: true },
+    art: { kind: "image", background: "/assets/interface7-redrawn/war.webp?wp-media=8b30c2ae3d42c46a", hideHero: true },
   },
   {
     id: "speed", title: { en: "Speed", "zh-Hant": "快手接龍", "zh-Hans": "快手接龙", ja: "スピード", ko: "스피드", es: "Speed", "pt-BR": "Speed", fr: "Speed", de: "Speed", it: "Speed", ru: "Скорость", hi: "स्पीड", ar: "السرعة" },
@@ -3367,7 +3366,7 @@ const nextClassicCardGames = [
     description: { en: "Capture table cards by matching rank or adding values, and build combinations for later plays.", "zh-Hant": "以相同點數或數值相加捕獲桌牌，也能建立 Build 供之後捕牌。", "zh-Hans": "以相同点数或数值相加捕获桌牌，也能建立 Build 供之后捕牌。", ja: "同じランクや合計値で場札を取り、ビルドを作って次の捕獲に備える。", ko: "같은 랭크나 합계로 테이블 카드를 잡고 빌드를 만들어 다음 수를 준비하세요.", es: "Captura cartas por rango o suma sus valores y crea construcciones para futuros turnos.", "pt-BR": "Capture cartas por valor ou soma e monte construções para jogadas futuras.", fr: "Capturez par valeur ou par somme et créez des builds pour les prochains coups.", de: "Fange Karten nach Rang oder Summe und bilde Builds für spätere Züge.", it: "Cattura per valore o somma e crea build per le mosse successive.", ru: "Забирайте карты по рангу или сумме и создавайте билды для будущих ходов.", hi: "रैंक या योग से टेबल कार्ड पकड़ें और अगले खेल के लिए बिल्ड बनाएँ।", ar: "التقط بطاقات الطاولة بالرتبة أو الجمع وابنِ مجموعات للعب لاحقاً." },
     meta: { en: ["Rank + sum captures", "Build strategy", "Classic scoring"], "zh-Hant": ["同點數＋加總捕牌", "Build 策略", "經典計分"] },
   },
-].map((game) => ({ ...game, status: "planned", statusText: { en: "Coming Soon", "zh-Hant": "敬請期待", "zh-Hans": "敬请期待", ja: "近日公開", ko: "출시 예정", es: "Próximamente", "pt-BR": "Em breve", fr: "Bientôt disponible", de: "Demnächst", it: "Prossimamente", ru: "Скоро", hi: "जल्द आ रहा है", ar: "قريباً" }, categories: ["Card", "Family", "Strategy"], skills: ["Planning", "Focus", "Pattern Recognition"], ages: ["9", "family"], ageLabel: { en: "9+", "zh-Hant": "9+", "zh-Hans": "9+", ja: "9+", ko: "9+", es: "9+", "pt-BR": "9+", fr: "9+", de: "9+", it: "9+", ru: "9+", hi: "9+", ar: "9+" }, href: `games/${game.id}/`, internalTrial: "index.html?preview=1", art: { kind: "image", background: `assets/card-games-${game.id}-cover.webp`, hideHero: true } }));
+].map((game) => ({ ...game, status: "planned", statusText: { en: "Coming Soon", "zh-Hant": "敬請期待", "zh-Hans": "敬请期待", ja: "近日公開", ko: "출시 예정", es: "Próximamente", "pt-BR": "Em breve", fr: "Bientôt disponible", de: "Demnächst", it: "Prossimamente", ru: "Скоро", hi: "जल्द आ रहा है", ar: "قريباً" }, categories: ["Card", "Family", "Strategy"], skills: ["Planning", "Focus", "Pattern Recognition"], ages: ["9", "family"], ageLabel: { en: "9+", "zh-Hant": "9+", "zh-Hans": "9+", ja: "9+", ko: "9+", es: "9+", "pt-BR": "9+", fr: "9+", de: "9+", it: "9+", ru: "9+", hi: "9+", ar: "9+" }, href: `games/${game.id}/`, internalTrial: "index.html?preview=1", art: { kind: "image", background: `assets/interface7-redrawn/${game.id}.webp`, hideHero: true } }));
 window.WONDER_LOBBY.games.push(...nextClassicCardGames);
 
 // Owner-preview batch: these classic rulesets are playable only through
@@ -3429,7 +3428,7 @@ const classicLogicEntries = [
   description: classicLogicText(description),
   meta: classicLogicMetaOverrides[id] || classicLogicMeta(meta),
   ...(Array.isArray(searchAliases) ? { searchAliases } : {}),
-  art: { kind: "image", background: id === "chess" ? "assets/chess-cover-v1.webp?wp-media=ee78d979cb47a62d" : id === "reversi" ? "assets/reversi-cover-v1.webp?wp-media=a77cf09a5e02610f" : id === "tower-of-hanoi" ? "assets/tower-of-hanoi-cover-v1.webp?wp-media=c88f88766b0c2081" : id === "naval-battle" ? "assets/naval-battle-cover-v1.webp?wp-media=89a2948c4a20ef22" : id === "cat-color-sudoku" ? "assets/cat-color-sudoku-cover-v1.webp?wp-media=594232ff22c5cbec" : id === "sudoku" ? "assets/sudoku-cover-v1.webp?wp-media=b6f5482719662256" : id === "lights-out" ? "assets/lights-out-cover-v2.webp?wp-media=8d55779d12222cc2" : id === "peg-solitaire" ? "assets/peg-solitaire-cover-v2.webp?wp-media=70d233b725d1b8e9" : id === "mahjong-solitaire" ? "assets/mahjong-solitaire-cover-v1.webp?wp-media=e023062289ed2190" : id === "code-breaker" ? "assets/code-breaker-cover-v2.webp?wp-media=f24cfdda16c00e8d" : id === "sliding-15" ? "assets/sliding-15-cover-v1.webp?wp-media=9f80fa8d6e79904a" : id === "four-in-a-row" ? "assets/four-in-a-row-cover-v1.webp?wp-media=95ac9bd4be4ef81f" : "assets/classic-logic-lab-cover.webp?wp-media=ba55e2b0401d3f09", hideHero: true },
+  art: { kind: "image", background: id === "chess" ? "/assets/interface7-redrawn/chess.webp?wp-media=8e4161eafafaaafe" : id === "reversi" ? "/assets/interface7-redrawn/reversi.webp?wp-media=9f1806207c9e1263" : id === "tower-of-hanoi" ? "/assets/interface7-redrawn/tower-of-hanoi.webp?wp-media=69c7ab196d06d2f3" : id === "naval-battle" ? "/assets/interface7-redrawn/naval-battle.webp?wp-media=9bdb91ad0bd77ce2" : id === "cat-color-sudoku" ? "/assets/interface7-redrawn/cat-color-sudoku.webp?wp-media=d37a70f11190545d" : id === "sudoku" ? "/assets/interface7-redrawn/sudoku.webp?wp-media=736075590e47b430" : id === "lights-out" ? "/assets/interface7-redrawn/lights-out.webp?wp-media=776f8dd3c427e91b" : id === "peg-solitaire" ? "/assets/interface7-redrawn/peg-solitaire.webp?wp-media=9d6e690c79c7a4af" : id === "mahjong-solitaire" ? "/assets/interface7-redrawn/mahjong-solitaire.webp?wp-media=b0a1362fe10b2989" : id === "code-breaker" ? "/assets/interface7-redrawn/code-breaker-voxel-v2.webp?wp-media=eba5a38a2a5bff21" : id === "sliding-15" ? "/assets/interface7-redrawn/sliding-15.webp?wp-media=36fa5d94b93fb39d" : id === "four-in-a-row" ? "/assets/interface7-redrawn/four-in-a-row.webp?wp-media=24c8b1adc9dfc816" : "/assets/interface7-redrawn/minefield-logic.webp?wp-media=27cdb4d2404b072b", hideHero: true },
 }));
 window.WONDER_LOBBY.games.push(...classicLogicEntries);
 // The Classic Logic Lab owner-preview routes are General-audience games. Keep
@@ -3678,7 +3677,7 @@ for (const game of window.WONDER_LOBBY.games) {
     ageLabel: localize(Array(13).fill("6+")),
     href: "games/animal-hollow-fit/",
     internalTrial: "index.html?preview=1",
-    art: { kind: "image", background: "games/animal-hollow-fit/assets/animal-hollow-fit-cover.png.webp?wp-media=610dbc9cde174cb2", hideHero: true }
+    art: { kind: "image", background: "/games/animal-hollow-fit/assets/animal-hollow-fit-cover-v10.webp?wp-media=6b0454cdb1cd6e3b", hideHero: true }
   };
   for (const field of ["title", "statusText", "type", "description", "meta", "ageLabel"]) Object.defineProperty(planned[field], "__localizedExact", { value: true, enumerable: false });
   if (!window.WONDER_LOBBY.games.some((game) => game.id === planned.id)) window.WONDER_LOBBY.games.push(planned);
@@ -3734,7 +3733,7 @@ for (const game of window.WONDER_LOBBY.games) {
     ageLabel: localize(Array(13).fill("6+")),
     href: "games/animal-cozy-camp/",
     internalTrial: "index.html?preview=1",
-    art: { kind: "image", background: "games/animal-cozy-camp/assets/animal-cozy-camp-cover.png.webp?wp-media=fc487b929c2ec594", hideHero: true }
+    art: { kind: "image", background: "/assets/interface7-redrawn/animal-cozy-camp.webp?wp-media=11dcc9cb8a825db7", hideHero: true }
   };
   for (const field of ["title", "statusText", "type", "description", "meta", "ageLabel"]) Object.defineProperty(planned[field], "__localizedExact", { value: true, enumerable: false });
   if (!window.WONDER_LOBBY.games.some((game) => game.id === planned.id)) window.WONDER_LOBBY.games.push(planned);
@@ -3791,7 +3790,7 @@ for (const game of window.WONDER_LOBBY.games) {
     ageLabel: localize(Array(13).fill("6+")),
     href: "games/animal-canopy-compass/",
     internalTrial: "index.html?preview=1",
-    art: { kind: "image", background: "games/animal-canopy-compass/assets/animal-canopy-compass-cover.png.webp?wp-media=792ddc52f401adc8", hideHero: true },
+    art: { kind: "image", background: "/assets/interface7-redrawn/animal-canopy-compass.webp?wp-media=5a0322768654c7c6", hideHero: true },
   };
   for (const field of ["title", "statusText", "type", "description", "meta", "ageLabel"]) Object.defineProperty(planned[field], "__localizedExact", { value: true, enumerable: false });
   if (!window.WONDER_LOBBY.games.some((game) => game.id === planned.id)) window.WONDER_LOBBY.games.push(planned);
@@ -3819,7 +3818,7 @@ for (const game of window.WONDER_LOBBY.games) {
     ageLabel: localize(Array(13).fill("6+")),
     href: "games/animal-orbit-orchard/",
     internalTrial: "index.html?preview=1",
-    art: { kind: "image", background: "games/animal-orbit-orchard/assets/animal-orbit-orchard-cover.svg", hideHero: true },
+    art: { kind: "image", background: "assets/interface7-redrawn/animal-orbit-orchard.webp?wp-media=76b2b8e7bc8f153b", hideHero: true },
   };
   for (const field of ["title", "statusText", "type", "description", "meta", "ageLabel"]) Object.defineProperty(planned[field], "__localizedExact", { value: true, enumerable: false });
   if (!window.WONDER_LOBBY.games.some((game) => game.id === planned.id)) window.WONDER_LOBBY.games.push(planned);
@@ -3847,7 +3846,7 @@ for (const game of window.WONDER_LOBBY.games) {
     ageLabel: localize(Array(13).fill("6+")),
     href: "games/animal-habitat-counts/",
     internalTrial: "index.html?preview=1",
-    art: { kind: "image", background: "games/animal-habitat-counts/assets/animal-habitat-counts-cover.svg", hideHero: true },
+    art: { kind: "image", background: "assets/interface7-redrawn/animal-habitat-counts.webp?wp-media=6ae37dde82573361", hideHero: true },
   };
   for (const field of ["title", "statusText", "type", "description", "meta", "ageLabel"]) Object.defineProperty(planned[field], "__localizedExact", { value: true, enumerable: false });
   if (!window.WONDER_LOBBY.games.some((game) => game.id === planned.id)) window.WONDER_LOBBY.games.push(planned);
@@ -3875,7 +3874,7 @@ for (const game of window.WONDER_LOBBY.games) {
     ageLabel: localize(Array(13).fill("6+")),
     href: "games/animal-tideglass/",
     internalTrial: "index.html?preview=1",
-    art: { kind: "image", background: "games/animal-tideglass/assets/animal-tideglass-cover.svg", hideHero: true },
+    art: { kind: "image", background: "assets/interface7-redrawn/animal-tideglass.webp?wp-media=350b9a917ef63210", hideHero: true },
   };
   for (const field of ["title", "statusText", "type", "description", "meta", "ageLabel"]) Object.defineProperty(planned[field], "__localizedExact", { value: true, enumerable: false });
   if (!window.WONDER_LOBBY.games.some((game) => game.id === planned.id)) window.WONDER_LOBBY.games.push(planned);
@@ -3904,7 +3903,7 @@ for (const game of window.WONDER_LOBBY.games) {
     href: "games/animal-cushion-stack/",
     internalTrial: "index.html?preview=1",
     relatedGameRules: { guidePlacement: "primary" },
-    art: { kind: "image", background: "games/animal-cushion-stack/assets/animal-cushion-stack-cover.svg", hideHero: true },
+    art: { kind: "image", background: "assets/interface7-redrawn/animal-cushion-stack.webp?wp-media=db5142a0fc4507c4", hideHero: true },
   };
   for (const field of ["title", "statusText", "type", "description", "meta", "ageLabel"]) Object.defineProperty(planned[field], "__localizedExact", { value: true, enumerable: false });
   if (!window.WONDER_LOBBY.games.some((game) => game.id === planned.id)) window.WONDER_LOBBY.games.push(planned);
@@ -3960,7 +3959,7 @@ for (const game of window.WONDER_LOBBY.games) {
     ageLabel: localize(Array(13).fill("6+")),
     href: "games/animal-tangle-rescue/",
     internalTrial: "index.html?preview=1",
-    art: { kind: "image", background: "games/animal-tangle-rescue/assets/animal-tangle-rescue-cover.webp?wp-media=bf850be4476017d6", hideHero: true },
+    art: { kind: "image", background: "/assets/interface7-redrawn/animal-tangle-rescue.webp?wp-media=cb2ac6bc1b480e1a", hideHero: true },
   };
   for (const field of ["title", "statusText", "type", "description", "meta", "ageLabel"]) Object.defineProperty(planned[field], "__localizedExact", { value: true, enumerable: false });
   if (!window.WONDER_LOBBY.games.some((game) => game.id === planned.id)) window.WONDER_LOBBY.games.push(planned);
@@ -4043,7 +4042,7 @@ for (const game of window.WONDER_LOBBY.games) {
     ageLabel: localize(Array(13).fill("6+")),
     href: "games/animal-footprint-folio/",
     internalTrial: "index.html?preview=1",
-    art: { kind: "image", background: "games/animal-footprint-folio/assets/animal-footprint-folio-cover.png.webp?wp-media=520f0f5fb08f59a2", hideHero: true },
+    art: { kind: "image", background: "/assets/interface7-redrawn/animal-footprint-folio.webp?wp-media=f7c1a2a35eda054b", hideHero: true },
   };
   for (const field of ["title", "statusText", "type", "description", "meta", "ageLabel"]) Object.defineProperty(planned[field], "__localizedExact", { value: true, enumerable: false });
   if (!window.WONDER_LOBBY.games.some((game) => game.id === planned.id)) window.WONDER_LOBBY.games.push(planned);
@@ -4070,7 +4069,7 @@ const animalConstellationKeeperPlanned = {
   ageLabel: animalConstellationKeeperLocalized(Array(13).fill("6+")),
   href: "games/animal-constellation-keeper/",
   internalTrial: "index.html?preview=1",
-  art: { kind: "image", background: "games/animal-constellation-keeper/assets/animal-constellation-keeper-cover.png.webp?wp-media=6ed10ea44b671f52", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/animal-constellation-keeper.webp?wp-media=f2b1aee33e1f91aa", hideHero: true },
 };
 const animalConstellationKeeperCampaignDescriptions = {
   en: "Read two sky rules, choose the only animal constellation that obeys them, and restore six five-map arcs across a 30-map night campaign.",
@@ -4150,7 +4149,7 @@ const animalLanternLatticePlanned = {
   estimatedPlayTime: "1-3 minutes per stage",
   playerNote: animalLanternLatticeLocalized(["No account is needed. Cleared paths and best checks stay in this browser.", "不需要帳號；已完成的夜路與最佳檢查次數只保存在這個瀏覽器。", "不需要账号；已完成的夜路与最佳检查次数只保存在这个浏览器。", "アカウントは不要です。クリアした道とベスト記録はこのブラウザーに保存されます。", "계정은 필요하지 않아요. 완료한 밤길과 최고 기록은 이 브라우저에 저장돼요.", "No necesitas una cuenta. Los caminos completados y tus mejores marcas se guardan en este navegador.", "Não é preciso criar conta. Os caminhos concluídos e os melhores resultados ficam neste navegador.", "Aucun compte n’est nécessaire. Les chemins terminés et vos meilleurs résultats restent dans ce navigateur.", "Du brauchst kein Konto. Abgeschlossene Pfade und Bestwerte bleiben in diesem Browser gespeichert.", "Non serve un account. I percorsi completati e i record restano in questo browser.", "Аккаунт не нужен. Пройденные пути и лучшие результаты хранятся в этом браузере.", "खाते की ज़रूरत नहीं है। पूरे किए रास्ते और सर्वश्रेष्ठ रिकॉर्ड इसी ब्राउज़र में रहते हैं।", "لا حاجة إلى حساب. تُحفظ المسارات المكتملة وأفضل النتائج في هذا المتصفح."]),
   href: "games/animal-lantern-lattice/",
-  art: { kind: "image", background: "assets/lobby-posters/animal-lantern-lattice-square-v1.webp?wp-media=5a5eb305c74244bd", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/animal-lantern-lattice.webp?wp-media=4d8d58eb530798ce", hideHero: true },
   previewVideo: "assets/previews/animal-lantern-lattice-battle.webm",
 };
 for (const field of ["title", "type", "description", "seoDescription", "meta", "statusText", "ageLabel", "playerNote"]) Object.defineProperty(animalLanternLatticePlanned[field], "__localizedExact", { value: true, enumerable: false });
@@ -4232,7 +4231,7 @@ const animalMagnetMeadowPlanned = {
   ageLabel: animalMagnetMeadowLocalized(Array(13).fill("6+")),
   href: "games/animal-magnet-meadow/",
   internalTrial: "index.html?preview=1",
-  art: { kind: "image", background: "games/animal-magnet-meadow/assets/animal-magnet-meadow-cover-v1.png.webp?wp-media=62a7b61c4ca62860", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/animal-magnet-meadow.webp?wp-media=a701206c7c40f451", hideHero: true },
 };
 for (const field of ["title", "type", "description", "meta", "statusText", "ageLabel"]) Object.defineProperty(animalMagnetMeadowPlanned[field], "__localizedExact", { value: true, enumerable: false });
 if (!window.WONDER_LOBBY.games.some((game) => game.id === animalMagnetMeadowPlanned.id)) window.WONDER_LOBBY.games.push(animalMagnetMeadowPlanned);
@@ -4258,7 +4257,7 @@ const animalDawnShuttersPlanned = {
   ageLabel: animalDawnShuttersLocalized(Array(13).fill("6+")),
   href: "games/animal-dawn-shutters/",
   internalTrial: "index.html?preview=1",
-  art: { kind: "image", background: "assets/lobby-posters/animal-dawn-shutters-square-v1.webp?wp-media=0f400436902ab92f", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/animal-dawn-shutters.webp?wp-media=53d9fcbb9af39f7c", hideHero: true },
 };
 for (const field of ["title", "type", "description", "meta", "statusText", "ageLabel"]) Object.defineProperty(animalDawnShuttersPlanned[field], "__localizedExact", { value: true, enumerable: false });
 if (!window.WONDER_LOBBY.games.some((game) => game.id === animalDawnShuttersPlanned.id)) window.WONDER_LOBBY.games.push(animalDawnShuttersPlanned);
@@ -4298,7 +4297,7 @@ const animalNestWeighPlanned = {
   ageLabel: animalNestWeighLocalized(Array(13).fill("6+")),
   href: "games/animal-nest-weigh/",
   internalTrial: "index.html?preview=1",
-  art: { kind: "image", background: "games/animal-nest-weigh/assets/animal-nest-weigh-cover.webp?wp-media=f280259d08e146bc", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/animal-nest-weigh.webp?wp-media=a0707086fac88f40", hideHero: true },
 };
 for (const field of ["title", "type", "description", "meta", "statusText", "ageLabel"]) Object.defineProperty(animalNestWeighPlanned[field], "__localizedExact", { value: true, enumerable: false });
 if (!window.WONDER_LOBBY.games.some((game) => game.id === animalNestWeighPlanned.id)) window.WONDER_LOBBY.games.push(animalNestWeighPlanned);
@@ -4339,7 +4338,7 @@ const animalGlyphGardenPlanned = {
   ageLabel: animalGlyphGardenLocalized(Array(13).fill("6+")),
   href: "games/animal-glyph-garden/",
   internalTrial: "index.html?preview=1",
-  art: { kind: "image", background: "assets/lobby-posters/animal-glyph-garden-square-v1.webp?wp-media=f62589a07e5182af", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/animal-glyph-garden.webp?wp-media=778d1c51bc353ee1", hideHero: true },
 };
 for (const field of ["title", "type", "description", "meta", "statusText", "ageLabel"]) Object.defineProperty(animalGlyphGardenPlanned[field], "__localizedExact", { value: true, enumerable: false });
 if (!window.WONDER_LOBBY.games.some((game) => game.id === animalGlyphGardenPlanned.id)) window.WONDER_LOBBY.games.push(animalGlyphGardenPlanned);
@@ -4364,7 +4363,7 @@ const animalRingGardenPlanned = {
   ageLabel: animalRingGardenLocalized(Array(13).fill("6+")),
   href: "games/animal-ring-garden/",
   internalTrial: "index.html?preview=1",
-  art: { kind: "image", background: "games/animal-ring-garden/assets/animal-ring-garden-cover.svg", hideHero: true },
+  art: { kind: "image", background: "assets/interface7-redrawn/animal-ring-garden.webp?wp-media=3a69e3fa29dbd7b1", hideHero: true },
 };
 for (const field of ["title", "type", "description", "meta", "statusText", "ageLabel"]) Object.defineProperty(animalRingGardenPlanned[field], "__localizedExact", { value: true, enumerable: false });
 if (!window.WONDER_LOBBY.games.some((game) => game.id === animalRingGardenPlanned.id)) window.WONDER_LOBBY.games.push(animalRingGardenPlanned);
@@ -4390,7 +4389,7 @@ const animalBalanceGrovePlanned = {
   ageLabel: animalBalanceGroveLocalized(Array(13).fill("6+")),
   href: "games/animal-balance-grove/",
   internalTrial: "index.html?preview=1",
-  art: { kind: "image", background: "games/animal-balance-grove/assets/animal-balance-grove-cover.png.webp?wp-media=3360add009a12c07", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/animal-balance-grove.webp?wp-media=7d9b98857d0e3343", hideHero: true },
 };
 for (const field of ["title", "type", "description", "meta", "statusText", "ageLabel"]) Object.defineProperty(animalBalanceGrovePlanned[field], "__localizedExact", { value: true, enumerable: false });
 if (!window.WONDER_LOBBY.games.some((game) => game.id === animalBalanceGrovePlanned.id)) window.WONDER_LOBBY.games.push(animalBalanceGrovePlanned);
@@ -4457,7 +4456,7 @@ const animalDewlinePlanned = {
   ageLabel: animalDewlineLocalized(Array(13).fill("9+")),
   href: "games/animal-dewline/",
   internalTrial: "index.html?preview=1",
-  art: { kind: "image", background: "assets/lobby-posters/animal-dewline-square-v1.webp?wp-media=3b8583e49f9aa6ac", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/animal-dewline.webp?wp-media=c2002ee9763ced1a", hideHero: true },
 };
 for (const field of ["title", "type", "description", "meta", "statusText", "ageLabel"]) Object.defineProperty(animalDewlinePlanned[field], "__localizedExact", { value: true, enumerable: false });
 if (!window.WONDER_LOBBY.games.some((game) => game.id === animalDewlinePlanned.id)) window.WONDER_LOBBY.games.push(animalDewlinePlanned);
@@ -4540,7 +4539,7 @@ const animalPeachOathOwnerPreview = {
     hi: ["ऑटो बैटल RPG", "नायक विकास", "बॉस अभियान"],
     ar: ["RPG قتال تلقائي", "تطوير الأبطال", "حملة الزعماء"],
   },
-  art: { kind: "image", background: "games/animal-peach-oath/assets/cover.webp?wp-media=78a51b45dab5d953", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/animal-peach-oath.webp?wp-media=533a12a1e6c61b65", hideHero: true },
 };
 
 if (!window.WONDER_LOBBY.games.some((game) => game.id === animalPeachOathOwnerPreview.id)) {
@@ -4607,7 +4606,7 @@ for (const [id, titles, categories, skills] of classicOwnerPreviewGames) {
       ageLabel: classicOwnerPreviewLocalized(Array(13).fill("9+")),
       href: `games/${id}/`,
       internalTrial: id === "breakout" ? "index.html?preview=1" : "index.html?preview=1",
-      art: { kind: "image", background: id === "chess" ? "assets/chess-cover-v1.webp?wp-media=ee78d979cb47a62d" : id === "reversi" ? "assets/reversi-cover-v1.webp?wp-media=a77cf09a5e02610f" : id === "tower-of-hanoi" ? "assets/tower-of-hanoi-cover-v1.webp?wp-media=c88f88766b0c2081" : id === "tetris" ? "assets/tetris-cover.webp?wp-media=7b0cf222d15f0bc4" : id === "breakout" ? "assets/breakout-cover-v1.webp?wp-media=cc07003aa09f990f" : id === "hangman" ? "assets/hangman-cover-v1.webp?wp-media=6558de3067f8a5b2" : id === "wordle" ? "assets/wordle-cover-v1.webp?wp-media=a8114fa04ba30dec" : id === "pong" ? "assets/pong-cover-v1.webp?wp-media=189545a62720af79" : id === "lights-out" ? "assets/lights-out-cover-v2.webp?wp-media=8d55779d12222cc2" : id === "mahjong-solitaire" ? "assets/mahjong-solitaire-cover-v1.webp?wp-media=e023062289ed2190" : "assets/classic-logic-lab-cover.webp?wp-media=ba55e2b0401d3f09", hideHero: true },
+      art: { kind: "image", background: id === "chess" ? "/assets/interface7-redrawn/chess.webp?wp-media=8e4161eafafaaafe" : id === "reversi" ? "/assets/interface7-redrawn/reversi.webp?wp-media=9f1806207c9e1263" : id === "tower-of-hanoi" ? "/assets/interface7-redrawn/tower-of-hanoi.webp?wp-media=69c7ab196d06d2f3" : id === "tetris" ? "/assets/interface7-redrawn/tetris.webp?wp-media=abc5c35c48a02b09" : id === "breakout" ? "/assets/interface7-redrawn/breakout.webp?wp-media=6972aca7bb9572f1" : id === "hangman" ? "/assets/interface7-redrawn/hangman.webp?wp-media=92dfbd28d0d12440" : id === "wordle" ? "/assets/interface7-redrawn/wordle.webp?wp-media=4f66fbed7f4ef698" : id === "pong" ? "/assets/interface7-redrawn/pong.webp?wp-media=1f2edb3519d47934" : id === "lights-out" ? "/assets/interface7-redrawn/lights-out.webp?wp-media=776f8dd3c427e91b" : id === "mahjong-solitaire" ? "/assets/interface7-redrawn/mahjong-solitaire.webp?wp-media=b0a1362fe10b2989" : "/assets/interface7-redrawn/minefield-logic.webp?wp-media=27cdb4d2404b072b", hideHero: true },
     });
   }
   if (!window.WONDER_LOBBY.audiences.generalGameIds.includes(id)) window.WONDER_LOBBY.audiences.generalGameIds.push(id);
@@ -4790,7 +4789,7 @@ const nextFiveGeneralCandidates = [
     type: { en: "Trap-Learning Platform Trail", "zh-Hant": "陷阱學習平台闖關", "zh-Hans": "陷阱学习平台闯关", ja: "罠を学ぶ platform アクション", ko: "함정 학습 플랫폼 액션", es: "Plataformas y trampas", "pt-BR": "Plataformas e armadilhas", fr: "Plateformes et pièges", de: "Plattformen und Fallen", it: "Piattaforme e trappole", ru: "Платформы и ловушки", hi: "प्लेटफ़ॉर्म और जाल", ar: "منصات وفخاخ" },
     description: {"en": "Read trap cues, use the optional Pulse to reveal the next hint, and reach the lantern across 30 authored stages. A mistake resets only the current room.", "zh-Hant": "讀取陷阱線索，選用脈衝短暫顯示下一個提示，在 30 個設計關卡中抵達燈籠。失誤只會重置目前房間。", "zh-Hans": "读懂陷阱线索，选用脉冲短暂显示下一个提示，在 30 个设计关卡中抵达灯笼。失误只会重置当前房间。", "ja": "罠の合図を読み、任意のパルスで次のヒントを短く示して、全30ステージを進みランタンへ。失敗しても現在の部屋だけがリセットされます。", "ko": "함정 신호를 읽고 선택 기능인 펄스로 다음 단서를 잠깐 확인하며 30개 스테이지를 지나 등불에 도달하세요. 실패해도 현재 방만 초기화됩니다.", "es": "Lee las señales de las trampas, usa Pulso como pista opcional y alcanza el farol en 30 fases diseñadas. Un error reinicia solo la sala actual.", "pt-BR": "Leia os sinais das armadilhas, use o Pulso como pista opcional e alcance a lanterna em 30 fases criadas à mão. Um erro reinicia apenas a sala atual.", "fr": "Lis les signaux des pièges, utilise l’Impulsion comme indice facultatif et rejoins la lanterne en 30 niveaux conçus à la main. Une erreur réinitialise seulement la salle actuelle.", "de": "Lies die Fallenhinweise, nutze den optionalen Puls als kurzen Tipp und erreiche die Laterne in 30 gestalteten Stufen. Ein Fehler setzt nur den aktuellen Raum zurück.", "it": "Leggi gli indizi delle trappole, usa l’Impulso come suggerimento facoltativo e raggiungi la lanterna in 30 livelli creati a mano. Un errore azzera solo la stanza attuale.", "ru": "Читайте сигналы ловушек, используйте необязательный Импульс как подсказку и доберитесь до фонаря на 30 продуманных этапах. Ошибка сбрасывает только текущую комнату.", "hi": "जाल के संकेत पढ़ें, वैकल्पिक पल्स से अगली झलक पाएँ और हाथ से बनाए 30 चरणों में लालटेन तक पहुँचें। गलती से केवल मौजूदा कमरा रीसेट होता है।", "ar": "اقرأ إشارات الفخاخ، واستخدم النبضة الاختيارية كتلميح، واصل إلى الفانوس عبر 30 مرحلة مصممة. الخطأ يعيد الغرفة الحالية فقط."},
     meta: { en: ["Trap Tells", "4 Chapters", "Retry Learning"], "zh-Hant": ["陷阱提示", "4 個章節", "死亡學習"], "zh-Hans": ["陷阱提示", "4 个章节", "死亡学习"] },
-    art: { kind: "image", background: "assets/animal-trap-trail-cover.webp?wp-media=2cfca05d310843c8", hideHero: true },
+    art: { kind: "image", background: "/assets/interface7-redrawn/animal-trap-trail.webp?wp-media=b293ac502f70949f", hideHero: true },
     previewVideo: "assets/previews/animal-trap-trail-battle.webm",
     categories: ["Action", "Platform", "Animal"], skills: ["Reaction", "Route Reading"], ages: ["9", "family"], href: "games/animal-trap-trail/", internalTrial: "index.html?preview=1",
   },
@@ -4800,7 +4799,7 @@ const nextFiveGeneralCandidates = [
     type: { en: "Swipe Fruit Reaction", "zh-Hant": "水果滑動反應", "zh-Hans": "水果滑动反应", ja: "フルーツスワイプ反応", ko: "과일 스와이프 반응", es: "Reacción con frutas", "pt-BR": "Reação com frutas", fr: "Réaction fruitée", de: "Frucht-Reaktion", it: "Reazione con frutta", ru: "Фруктовая реакция", hi: "फल स्वाइप प्रतिक्रिया", ar: "رد فعل تقطيع الفاكهة" },
     description: { en: "Swipe safe fruit, build a chain, and avoid dark seed pods in a fast canopy challenge.", "zh-Hant": "滑過安全水果建立連擊，在快速樹冠挑戰中避開黑色種莢。", "zh-Hans": "滑过安全水果建立连击，在快速树冠挑战中避开黑色种荚。", ja: "安全な果物をスワイプして連鎖を作り、速い樹冠チャレンジで黒い種さやを避けよう。", ko: "안전한 과일을 스와이프해 연쇄를 만들고 빠른 캐노피 도전에서 검은 씨앗 꼬투리를 피하세요.", es: "Desliza frutas seguras, crea cadenas y evita las vainas oscuras en un reto veloz.", "pt-BR": "Deslize frutas seguras, crie uma sequência e evite vagens escuras no desafio rápido.", fr: "Glisse sur les fruits sûrs, crée une chaîne et évite les gousses sombres dans ce défi rapide.", de: "Wische sichere Früchte, bilde Ketten und meide dunkle Samenhülsen in der schnellen Herausforderung.", it: "Scorri sulla frutta sicura, crea catene ed evita i baccelli scuri nella sfida veloce.", ru: "Проводите по безопасным плодам, создавайте цепи и избегайте тёмных стручков в быстрой игре.", hi: "सुरक्षित फलों पर स्वाइप करें, श्रृंखला बनाएँ और तेज़ चुनौती में गहरे बीज-फलियों से बचें।", ar: "مرر على الثمار الآمنة وابنِ سلسلة وتجنب قرون البذور الداكنة في تحد سريع." },
     meta: { en: ["Swipe", "Combo Chains", "Hazard Pods"], "zh-Hant": ["滑動", "連擊", "危險種莢"], "zh-Hans": ["滑动", "连击", "危险种荚"] },
-    art: { kind: "image", background: "assets/animal-canopy-cut-cover.webp?wp-media=33051c60d58975bc", hideHero: true },
+    art: { kind: "image", background: "/assets/interface7-redrawn/animal-canopy-cut.webp?wp-media=b27e6070c051fe4c", hideHero: true },
     previewVideo: "assets/previews/animal-canopy-cut-battle.webm",
     categories: ["Action", "Arcade", "Animal"], skills: ["Reaction", "Focus"], ages: ["9", "family"], href: "games/animal-canopy-cut/", internalTrial: "index.html?preview=1",
   },
@@ -4816,7 +4815,7 @@ const nextFiveGeneralCandidates = [
       "empurrar o rival", "pousser le rival", "Gegner wegstoßen", "spingere il rivale",
       "оттолкнуть соперника", "प्रतिद्वंद्वी को धक्का", "دفع الخصم",
     ],
-    art: { kind: "image", background: "assets/animal-bounce-brawl-cover.webp?wp-media=3dc8c925d9311934", hideHero: true },
+    art: { kind: "image", background: "/assets/interface7-redrawn/animal-bounce-brawl.webp?wp-media=2ca39205f1d57a21", hideHero: true },
     categories: ["Action", "Arcade", "Animal"], skills: ["Timing", "Reaction"], ages: ["9", "family"], href: "games/animal-bounce-brawl/", internalTrial: "index.html?preview=1",
   },
   {
@@ -4825,7 +4824,7 @@ const nextFiveGeneralCandidates = [
     type: { en: "Changeable Ice Maze", "zh-Hant": "可變冰牆迷宮", "zh-Hans": "可变冰墙迷宫", ja: "変化する氷迷路", ko: "변형 얼음 미로", es: "Laberinto de hielo cambiante", "pt-BR": "Labirinto de gelo mutável", fr: "Labyrinthe de glace modulable", de: "Wandelndes Eislabyrinth", it: "Labirinto di ghiaccio modificabile", ru: "Меняющийся ледяной лабиринт", hi: "बदलता बर्फीला भूलभुलैया", ar: "متاهة جليدية قابلة للتغيير" },
     description: { en: "Open the frozen route, collect every berry, and stay one step ahead of the snow drifter.", "zh-Hant": "打開冰封路線，收集所有莓果，並永遠比雪地漂行者快一步。", "zh-Hans": "打开冰封路线，收集所有莓果，始终领先雪地漂行者一步。", ja: "凍った道を開き、すべてのベリーを集め、雪の漂流者より一歩先へ進もう。", ko: "얼어붙은 길을 열고 모든 베리를 모으며 눈의 방랑자보다 한발 앞서세요.", es: "Abre la ruta helada, recoge todas las bayas y adelántate al errante de nieve.", "pt-BR": "Abra a rota congelada, pegue todas as frutas e fique à frente do andarilho da neve.", fr: "Ouvre la route glacée, ramasse toutes les baies et garde une longueur d'avance sur le rôdeur.", de: "Öffne den gefrorenen Weg, sammle alle Beeren und bleibe dem Schneewanderer voraus.", it: "Apri il percorso ghiacciato, raccogli tutte le bacche e resta avanti al vagabondo della neve.", ru: "Откройте замёрзший путь, соберите все ягоды и опередите снежного странника.", hi: "जमी हुई राह खोलें, सभी बेरियाँ इकट्ठी करें और बर्फीले भटकने वाले से आगे रहें।", ar: "افتح الطريق المتجمد واجمع كل التوت وابق متقدماً على المتجول الثلجي." },
     meta: { en: ["Build / Break Ice", "4 Chapters", "Enemy Routes"], "zh-Hant": ["建造／破壞冰牆", "4 個章節", "敵人路線"], "zh-Hans": ["建造／破坏冰墙", "4 个章节", "敌人路线"] },
-    art: { kind: "image", background: "assets/animal-frost-maze-cover.webp?wp-media=2956a2dbd81c8eb3", hideHero: true },
+    art: { kind: "image", background: "/assets/interface7-redrawn/animal-frost-maze.webp?wp-media=71f900957e8c86a6", hideHero: true },
     categories: ["Puzzle", "Action", "Animal"], skills: ["Route Planning", "Timing"], ages: ["9", "family"], href: "games/animal-frost-maze/",
   },
   {
@@ -4834,7 +4833,7 @@ const nextFiveGeneralCandidates = [
     type: { en: "Precision Flip Challenge", "zh-Hant": "精準翻轉挑戰", "zh-Hans": "精准翻转挑战", ja: "精密フリップチャレンジ", ko: "정밀 플립 도전", es: "Desafío de giros precisos", "pt-BR": "Desafio de giros precisos", fr: "Défi de flips précis", de: "Präzisions-Flip", it: "Sfida di flip precisi", ru: "Точное испытание переворотов", hi: "सटीक फ्लिप चुनौती", ar: "تحدي القلب الدقيق" },
     description: {"en":"Deliver a crystal through 60 stages. Aim, pass the rings and land; four deliveries clear each stage.","zh-Hant":"把水晶送過 60 關。瞄準、穿環再落地，每關完成四次運送。","zh-Hans":"把水晶送过 60 关。瞄准、穿环再落地，每关完成四次运送。","ja":"結晶を 60 ステージへ届けよう。狙ってリングを通り着地。4回の配達でクリア。","ko":"60개 스테이지! 고리를 지나 착지하세요. 네 번 운반하면 통과!","es":"Entrega cristales en 60 fases. Apunta, cruza los anillos y aterriza; cuatro entregas completan cada fase.","pt-BR":"Entregue cristais por 60 fases. Mire, atravesse os anéis e pouse; quatro entregas completam cada fase.","fr":"Livre un cristal dans 60 étapes. Vise, traverse les anneaux et atterris ; quatre livraisons terminent une étape.","de":"Liefere Kristalle durch 60 Stufen. Zielen, Ringe durchqueren, landen: vier Lieferungen pro Stufe.","it":"Consegna cristalli in 60 livelli. Mira, attraversa gli anelli e atterra: quattro consegne completano un livello.","ru":"Доставьте кристалл через 60 этапов. Прицельтесь, пройдите кольца и приземлитесь. Четыре доставки завершают этап.","hi":"60 चरणों में क्रिस्टल पहुँचाएँ। निशाना लगाएँ, छल्लों से गुजरें और उतरें। चार डिलीवरी से चरण पूरा होता है।","ar":"سلّم البلور عبر 60 مرحلة. صوّب واعبر الحلقات واهبط؛ أربع عمليات تسليم تكمل المرحلة."},
     meta: {"en":["Swipe Force","Stage 60","Polarity"],"zh-Hant":["滑動力度","關卡 60","磁極"],"zh-Hans":["滑动力度","关卡 60","磁极"],"ja":["スワイプの強さ","ステージ 60","極性"],"ko":["스와이프 힘","스테이지 60","극성"],"es":["Fuerza del deslizamiento","Fase 60","Polaridad"],"pt-BR":["Força do deslize","Fase 60","Polaridade"],"fr":["Force du geste","Étape 60","Polarité"],"de":["Wischstärke","Stufe 60","Polarität"],"it":["Forza dello swipe","Livello 60","Polarità"],"ru":["Сила свайпа","Этап 60","Полярность"],"hi":["स्वाइप की ताकत","चरण 60","ध्रुव"],"ar":["قوة السحب","المرحلة 60","القطبية"],"__localizedExact":true},
-    art: { kind: "image", background: "assets/animal-flip-foundry-cover.webp?wp-media=690934c739a80102", hideHero: true },
+    art: { kind: "image", background: "/assets/interface7-redrawn/animal-flip-foundry.webp?wp-media=dacb8a8211077a3e", hideHero: true },
     categories: ["Arcade", "Physics", "Animal"], skills: ["Timing", "Precision"], ages: ["9", "family"], href: "games/animal-flip-foundry/", internalTrial: "index.html?preview=1",
   },
 ];
@@ -4922,7 +4921,7 @@ const deepSeaSalvagePreview = {
   ageLabel: { en: "13+", "zh-Hant": "13+", "zh-Hans": "13+", ja: "13+", ko: "13+", es: "13+", "pt-BR": "13+", fr: "13+", de: "13+", it: "13+", ru: "13+", hi: "13+", ar: "13+" },
   href: "games/animal-deep-sea-salvage/",
   internalTrial: "index.html?preview=1",
-  art: { kind: "image", background: "games/animal-deep-sea-salvage/assets/animal-deep-sea-salvage-cover.webp?wp-media=c7a303f4ece7635a", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/animal-deep-sea-salvage.webp?wp-media=6a1eef57180fd0e4", hideHero: true },
 };
 for (const field of ["title", "type", "description", "meta", "statusText", "ageLabel"]) Object.defineProperty(deepSeaSalvagePreview[field], "__localizedExact", { value: true, enumerable: false });
 if (!window.WONDER_LOBBY.games.some((game) => game.id === deepSeaSalvagePreview.id)) window.WONDER_LOBBY.games.push(deepSeaSalvagePreview);
@@ -4939,7 +4938,7 @@ const marketFiveCandidates = [
     type: marketFiveLocalized(["Arc-and-Power Basketball", "弧線與力道籃球", "弧线与力度篮球", "軌道と強さのバスケット", "궤적·파워 농구", "Baloncesto de arco y fuerza", "Basquete de arco e força", "Basket d’arc et de puissance", "Bogen-und-Kraft-Basketball", "Basket di arco e potenza", "Баскетбол траектории и силы", "चाप और ताकत बास्केटबॉल", "كرة سلة بالقوس والقوة"]),
     description: {"en":"60 courts. Read the defense. Build a relay.","zh-Hant":"60 座球場：看穿防守，傳球接力。","zh-Hans":"60 座球场：看穿防守，传球接力。","ja":"60 コート。守りを読み、パスをつなごう。","ko":"60개 코트에서 수비를 읽고 패스를 이으세요.","es":"60 canchas. Lee la defensa y enlaza pases.","pt-BR":"60 quadras. Leia a defesa e conecte passes.","fr":"60 terrains. Lisez la défense, liez les passes.","de":"60 Plätze. Lies die Abwehr und spiele Pässe.","it":"60 campi. Leggi la difesa e collega i passaggi.","ru":"60 площадок. Читай защиту и связывай передачи.","hi":"60 कोर्ट। रक्षा पढ़ें और पास जोड़ें।","ar":"60 ملعبًا. اقرأ الدفاع واربط التمريرات."},
     meta: {"en":"60 · Backboard Circuit · Relay Skyline","zh-Hant":"60 · 擦板巡迴 · 天際接力","zh-Hans":"60 · 擦板巡回 · 天际接力","ja":"60 · バンクサーキット · 空中リレー","ko":"60 · 뱅크 서킷 · 스카이 릴레이","es":"60 · Circuito de tablero · Relevo aéreo","pt-BR":"60 · Circuito da tabela · Revezamento aéreo","fr":"60 · Circuit du panneau · Relais aérien","de":"60 · Brett-Rundkurs · Himmelsstaffel","it":"60 · Circuito del tabellone · Staffetta aerea","ru":"60 · Турнир щита · Небесная эстафета","hi":"60 · बैकबोर्ड सर्किट · आकाश रिले","ar":"60 · دوري اللوحة · تتابع السماء"},
-    categories: ["Sports", "Arcade", "Animal"], skills: ["Timing", "Aim"], art: { kind: "image", background: "games/animal-hoop-league/assets/animal-hoop-league-cover.webp?wp-media=23bebb88e427d67e", hideHero: true }, href: "games/animal-hoop-league/", internalTrial: "index.html?preview=1",
+    categories: ["Sports", "Arcade", "Animal"], skills: ["Timing", "Aim"], art: { kind: "image", background: "/assets/interface7-redrawn/animal-hoop-league.webp?wp-media=bc07575d972ec968", hideHero: true }, href: "games/animal-hoop-league/", internalTrial: "index.html?preview=1",
   },
   {
     id: "animal-habitat-atlas",
@@ -4947,7 +4946,7 @@ const marketFiveCandidates = [
     type: marketFiveLocalized(["Rescue Strategy","救援策略","救援策略","救助ストラテジー","구조 전략","Estrategia de rescate","Estratégia de resgate","Stratégie de sauvetage","Rettungsstrategie","Strategia di salvataggio","Стратегия спасения","बचाव रणनीति","استراتيجية إنقاذ"]),
     description: marketFiveLocalized(["Rescue wildlife across 60 valleys. Build bridges, manage supplies and time the falling water.","走過 60 座河谷，架橋、調度補給，趁退水時救回動物。","走过 60 座河谷，架桥、调度补给，趁退水时救回动物。","60の谷で動物を救助。橋と物資を使い、水位を見て進もう。","60개 계곡에서 구조하세요. 다리와 보급품을 쓰고 물이 빠질 때 이동하세요.","Rescata fauna en 60 valles. Construye puentes, gestiona suministros y aprovecha la bajada del agua.","Resgate animais em 60 vales. Construa pontes, use suprimentos e aproveite a água baixa.","Sauve la faune de 60 vallées. Construis des ponts, gère les vivres et profite de l’eau basse.","Rette Tiere in 60 Tälern. Baue Brücken, verwalte Vorräte und nutze das Niedrigwasser.","Salva gli animali in 60 valli. Costruisci ponti, gestisci scorte e sfrutta l’acqua bassa.","Спасайте животных в 60 долинах. Стройте мосты, берегите припасы и используйте отлив.","60 घाटियों में जीवों को बचाएँ। पुल बनाएँ, आपूर्ति सँभालें और घटते पानी का लाभ लें।","أنقذ الحيوانات في 60 وادياً. ابن الجسور وأدر المؤن واستفد من انخفاض الماء."]),
     meta: marketFiveLocalized([["60 Stages","Bridge","Pump"],["60 關卡","架橋","抽水"],["60 关卡","架桥","抽水"],["60 ステージ","架橋","排水"],["60 단계","다리 건설","배수"],["60 Fases","Puente","Bombear"],["60 Fases","Ponte","Bombear"],["60 Niveaux","Pont","Pomper"],["60 Stufen","Brücke","Pumpen"],["60 Livelli","Ponte","Pompa"],["60 Этапы","Мост","Откачать"],["60 चरण","पुल","पंप"],["60 مراحل","جسر","ضخ"]]),
-    categories: ["Puzzle", "Geography", "Animal"], skills: ["Deduction", "Observation"], art: { kind: "image", background: "games/animal-habitat-atlas/assets/animal-habitat-atlas-cover.webp?wp-media=ab1fa2aa19383788", hideHero: true }, href: "games/animal-habitat-atlas/", internalTrial: "index.html?preview=1",
+    categories: ["Puzzle", "Geography", "Animal"], skills: ["Deduction", "Observation"], art: { kind: "image", background: "/assets/interface7-redrawn/animal-habitat-atlas.webp?wp-media=369b4ef1a5b17bf9", hideHero: true }, href: "games/animal-habitat-atlas/", internalTrial: "index.html?preview=1",
   },
   {
     id: "animal-moonlight-workshop",
@@ -4985,7 +4984,7 @@ const marketFiveCandidates = [
       "accendi tutti gli interruttori e fuggi", "attiva gli interruttori e prendi la chiave", "sblocca il percorso dell'officina", "fuga con chiave e limite mosse", "включите все переключатели и сбегите", "активируйте переключатели и возьмите ключ", "откройте маршрут мастерской", "побег с ключом и лимитом ходов",
       "सभी स्विच जलाएँ और भागें", "स्विच सक्रिय करके चाबी पाएँ", "वर्कशॉप का रास्ता खोलें", "चाल सीमा वाली चाबी एस्केप", "أضئ كل المفاتيح واهرب", "فعّل المفاتيح وخذ المفتاح", "افتح مسار الورشة", "هروب المفتاح بحد الحركات",
     ],
-    categories: ["Puzzle", "Escape", "Animal"], skills: ["Route Planning", "Logic"], art: { kind: "image", background: "games/animal-moonlight-workshop/assets/animal-moonlight-workshop-cover.webp?wp-media=c9064518359a4915", hideHero: true }, href: "games/animal-moonlight-workshop/", internalTrial: "index.html?preview=1",
+    categories: ["Puzzle", "Escape", "Animal"], skills: ["Route Planning", "Logic"], art: { kind: "image", background: "/assets/interface7-redrawn/animal-moonlight-workshop.webp?wp-media=61a99367c64f392f", hideHero: true }, href: "games/animal-moonlight-workshop/", internalTrial: "index.html?preview=1",
   },
   {
     id: "animal-chameleon-blend",
@@ -5008,7 +5007,7 @@ const marketFiveCandidates = [
       "कैमोफ्लाज मेमोरी", "रंग और पैटर्न मिलाएँ", "टेक्सचर याददाश्त", "स्पॉटलाइट से छिपें", "कैमोफ्लाज पहेली",
       "ذاكرة التمويه", "طابق اللون والنمط", "ذاكرة الملمس", "اختبئ من الكشاف", "لغز التمويه",
     ],
-    categories: ["Puzzle", "Memory", "Animal"], skills: ["Visual Memory", "Focus"], art: { kind: "image", background: "games/animal-chameleon-blend/assets/animal-chameleon-blend-cover.webp?wp-media=4c89d07d811b9da1", hideHero: true }, href: "games/animal-chameleon-blend/", internalTrial: "index.html?preview=1",
+    categories: ["Puzzle", "Memory", "Animal"], skills: ["Visual Memory", "Focus"], art: { kind: "image", background: "/assets/interface7-redrawn/animal-chameleon-blend.webp?wp-media=32b380af64a57db6", hideHero: true }, href: "games/animal-chameleon-blend/", internalTrial: "index.html?preview=1",
   },
   {
     id: "animal-habitat-builder",
@@ -5016,7 +5015,7 @@ const marketFiveCandidates = [
     type: marketFiveLocalized(["Habitat Tile Strategy", "棲地板塊策略", "栖地板块策略", "生息地タイル戦略", "서식지 타일 전략", "Estrategia de hábitats", "Estratégia de habitats", "Stratégie d’habitats", "Lebensraum-Strategie", "Strategia degli habitat", "Стратегия среды", "आवास टाइल रणनीति", "استراتيجية بلاطات المواطن"]),
     description: marketFiveLocalized(["Place water, shelter, meadow, and forest tiles so every visiting animal has what it needs.", "配置水源、庇護所、草地與森林，滿足每隻動物的需求。", "配置水源、庇护所、草地与森林，满足每只动物的需求。", "水・隠れ家・草地・森を配置し、動物の必要条件を満たそう。", "물, 쉼터, 초원, 숲을 놓아 모든 동물의 필요를 채우세요.", "Coloca agua, refugio, pradera y bosque para cada animal.", "Coloque água, abrigo, campo e floresta para cada animal.", "Place eau, abri, prairie et forêt pour chaque animal.", "Platziere Wasser, Schutz, Wiese und Wald für alle Tiere.", "Posiziona acqua, rifugio, prato e foresta per ogni animale.", "Размещайте воду, укрытия, луга и лес для всех животных.", "पानी, आश्रय, घास और जंगल लगाकर हर जानवर की जरूरत पूरी करें।", "ضع الماء والمأوى والمرج والغابة لكل حيوان."]),
     meta: marketFiveLocalized([["6 Reserves", "Four Tile Types", "Placement Budget"], ["6 座保護區", "四種板塊", "配置額度"], ["6 座保护区", "四种板块", "配置额度"], ["6つの保護区", "4種のタイル", "配置手数"], ["6개 보호구역", "네 가지 타일", "배치 제한"], ["6 reservas", "Cuatro losetas", "Límite de colocación"], ["6 reservas", "Quatro peças", "Limite de colocação"], ["6 réserves", "Quatre tuiles", "Budget de placement"], ["6 Reservate", "Vier Feldtypen", "Platzierungslimit"], ["6 riserve", "Quattro tessere", "Limite di posa"], ["6 заповедников", "Четыре плитки", "Лимит размещений"], ["6 अभयारण्य", "चार टाइल प्रकार", "स्थान सीमा"], ["6 محميات", "أربعة أنواع", "حد للوضع"]]),
-    categories: ["Strategy", "Builder", "Animal"], skills: ["Planning", "Resource Balance"], art: { kind: "image", background: "games/animal-habitat-builder/assets/animal-habitat-builder-cover.webp?wp-media=4f5042bef11444b9", hideHero: true }, href: "games/animal-habitat-builder/", internalTrial: "index.html?preview=1",
+    categories: ["Strategy", "Builder", "Animal"], skills: ["Planning", "Resource Balance"], art: { kind: "image", background: "/assets/interface7-redrawn/animal-habitat-builder.webp?wp-media=c2bcb2346e7c6aa2", hideHero: true }, href: "games/animal-habitat-builder/", internalTrial: "index.html?preview=1",
   },
 ];
 for (const candidate of marketFiveCandidates) {
@@ -5063,7 +5062,7 @@ const researchedNextBatchCandidates = [
     type: { en: "Grapple-and-Swing Route Action", "zh-Hant": "抓鉤擺盪路線動作", "zh-Hans": "抓钩摆荡路线动作", ja: "グラップル・スイングアクション", ko: "그래플 스윙 루트 액션", es: "Acción de rutas con garfio", "pt-BR": "Ação de rotas com gancho", fr: "Action de parcours au grappin", de: "Greifhaken-Routenaktion", it: "Azione di percorso con rampino", ru: "Маршрутный экшен с крюком", hi: "ग्रैपल-स्विंग रूट एक्शन", ar: "حركة مسارات بخطاف" },
     description: { en: "Catch cloud rings, build a pendulum swing, and deliver every parcel without touching the storm teeth.", "zh-Hant": "抓住雲環建立擺盪節奏，在不碰到風暴齒刺的情況下送達每件包裹。", "zh-Hans": "抓住云环建立摆荡节奏，在不碰到风暴齿刺的情况下送达每件包裹。", ja: "雲のリングをつかんで振り子の勢いを作り、嵐の棘に触れず荷物を届けよう。", ko: "구름 고리를 잡아 진자처럼 흔들고 폭풍 가시에 닿지 않게 소포를 배달하세요.", es: "Atrapa anillos de nube, crea un balanceo pendular y entrega cada paquete sin tocar los dientes de la tormenta.", "pt-BR": "Agarre anéis de nuvem, crie um balanço pendular e entregue cada pacote sem tocar nos dentes da tempestade.", fr: "Attrape les anneaux nuageux, crée un élan de pendule et livre chaque colis sans toucher aux crocs de l’orage.", de: "Greife Wolkenringe, baue Schwung auf und liefere jedes Paket ab, ohne die Sturmzähne zu berühren.", it: "Aggancia gli anelli di nuvola, crea un'oscillazione a pendolo e consegna ogni pacco senza toccare i denti della tempesta.", ru: "Цепляйтесь за облачные кольца, раскачивайтесь и доставляйте посылки, не касаясь штормовых шипов.", hi: "बादल के छल्ले पकड़ें, झूले की गति बनाएँ और तूफानी दाँतों को छुए बिना हर पैकेट पहुँचाएँ।", ar: "التقط حلقات السحاب وابنِ تأرجحاً بندولياً وسلّم كل طرد دون لمس أنياب العاصفة." },
     meta: { en: ["Pendulum Routes", "6 Skyways", "Precision Release"], "zh-Hant": ["擺盪路線", "6 條天路", "精準放手"], "zh-Hans": ["摆荡路线", "6 条天路", "精准放手"], ja: ["振り子ルート", "6つの空路", "精密リリース"], ko: ["진자 루트", "6개 하늘길", "정밀 해제"], es: ["Rutas pendulares", "6 cielos", "Soltar con precisión"], "pt-BR": ["Rotas pendulares", "6 céus", "Soltar com precisão"], fr: ["Routes pendulaires", "6 voies célestes", "Lâcher précis"], de: ["Pendelrouten", "6 Himmelswege", "Präzises Loslassen"], it: ["Rotte a pendolo", "6 cieli", "Rilascio preciso"], ru: ["Маятниковые маршруты", "6 небесных трасс", "Точный отпуск"], hi: ["झूला मार्ग", "6 आकाश-पथ", "सटीक छोड़ना"], ar: ["مسارات بندولية", "6 طرق سماوية", "إفلات دقيق"] },
-    art: { kind: "image", background: "games/animal-cloudhook-courier/cover-v2.webp?wp-media=de78f72eb588497f", hideHero: true },
+    art: { kind: "image", background: "assets/interface7-redrawn/animal-cloudhook-courier.webp?wp-media=f872047a7d13226b", hideHero: true },
     categories: ["Action", "Arcade", "Animal"], skills: ["Timing", "Route Planning"], ages: ["9", "family"], ageLabel: { en: "9+", "zh-Hant": "9+", "zh-Hans": "9+", ja: "9+", ko: "9+", es: "9+", "pt-BR": "9+", fr: "9+", de: "9+", it: "9+", ru: "9+", hi: "9+", ar: "9+" }, href: "games/animal-cloudhook-courier/", internalTrial: "index.html?preview=1",
   },
   {
@@ -5072,7 +5071,7 @@ const researchedNextBatchCandidates = [
     type: { en: "Synchronized Platform Puzzle", "zh-Hant": "同步雙角色平台益智", "zh-Hans": "同步双角色平台益智", ja: "同期ツイン・プラットフォームパズル", ko: "동기화 트윈 플랫폼 퍼즐", es: "Puzle de plataformas sincronizadas", "pt-BR": "Puzzle de plataformas sincronizadas", fr: "Puzzle de plateformes synchronisées", de: "Synchronisiertes Plattformpuzzle", it: "Puzzle di piattaforme sincronizzate", ru: "Синхронная платформенная головоломка", hi: "सिंक्रोनाइज़्ड प्लेटफ़ॉर्म पहेली", ar: "لغز منصات متزامنة" },
     description: { en: "Guide two different jumpers through split lanes, flip signal gates, and gather every relay shard together.", "zh-Hant": "引導兩位跳躍者通過分岔路線，切換訊號閘門，一起收集所有接力碎片。", "zh-Hans": "引导两位跳跃者通过分岔路线，切换信号闸门，一起收集所有接力碎片。", ja: "異なるジャンパーを分岐レーンへ導き、信号ゲートを切り替え、すべての中継シャードを一緒に集めよう。", ko: "서로 다른 점퍼를 갈라진 레인으로 이끌고 신호 게이트를 전환해 모든 릴레이 조각을 함께 모으세요.", es: "Guía a dos saltadores por carriles divididos, cambia las compuertas de señal y reúne todos los fragmentos de relevo.", "pt-BR": "Guie dois saltadores por pistas separadas, alterne portões de sinal e reúna todos os fragmentos de relé.", fr: "Guide deux sauteurs sur des voies séparées, active les portes de signal et rassemble tous les éclats relais.", de: "Führe zwei Springer durch getrennte Bahnen, schalte Signaltore um und sammle gemeinsam alle Relais-Splitter.", it: "Guida due saltatori su corsie divise, cambia i varchi di segnale e raccogli insieme tutti i frammenti relè.", ru: "Проведите двух прыгунов по разным дорожкам, переключайте сигнальные ворота и соберите все осколки реле вместе.", hi: "दो अलग कूदने वालों को विभाजित लेन से ले जाएँ, सिग्नल गेट बदलें और सभी रिले टुकड़े साथ जुटाएँ।", ar: "قد لاعبين قافزين عبر مسارات منفصلة وبدّل بوابات الإشارة واجمعا كل شظايا الترحيل معاً." },
     meta: { en: ["Two-Lane Sync", "6 Switchyards", "Shared Timing"], "zh-Hant": ["雙線同步", "6 個燈場", "共同時機"], "zh-Hans": ["双线同步", "6 个灯场", "共同时机"], ja: ["2レーン同期", "6つの切替場", "共有タイミング"], ko: ["2레인 동기화", "6개 스위치야드", "공유 타이밍"], es: ["Sincronía de dos carriles", "6 estaciones", "Ritmo compartido"], "pt-BR": ["Sincronia em duas pistas", "6 pátios", "Ritmo compartilhado"], fr: ["Synchronisation à deux voies", "6 relais", "Timing partagé"], de: ["Zwei-Bahnen-Sync", "6 Schaltfelder", "Gemeinsames Timing"], it: ["Sincronia a due corsie", "6 scambi", "Tempismo condiviso"], ru: ["Синхрон двух дорожек", "6 станций", "Общий ритм"], hi: ["दो लेन सिंक", "6 स्विचयार्ड", "साझा समय"], ar: ["تزامن مسارين", "6 ساحات تبديل", "توقيت مشترك"] },
-    art: { kind: "image", background: "games/animal-twin-switchyard/cover-v2.webp?wp-media=1af838cf7a646a31", hideHero: true },
+    art: { kind: "image", background: "/assets/interface7-redrawn/animal-twin-switchyard.webp?wp-media=85623975908ce20c", hideHero: true },
     previewVideo: "assets/previews/animal-twin-switchyard-battle.webm",
     categories: ["Puzzle", "Platform", "Animal"], skills: ["Coordination", "Planning"], ages: ["9", "family"], ageLabel: { en: "9+", "zh-Hant": "9+", "zh-Hans": "9+", ja: "9+", ko: "9+", es: "9+", "pt-BR": "9+", fr: "9+", de: "9+", it: "9+", ru: "9+", hi: "9+", ar: "9+" }, href: "games/animal-twin-switchyard/", internalTrial: "index.html?preview=1",
   },
@@ -5115,7 +5114,7 @@ const animalMoonMarketPlanned = {
   href: "games/animal-moon-market/",
   relatedGameRules: { guidePlacement: "primary" },
   internalTrial: "index.html?preview=1",
-  art: { kind: "image", background: "games/animal-moon-market/assets/animal-moon-market-cover.webp", hideHero: true },
+  art: { kind: "image", background: "assets/interface7-redrawn/animal-moon-market.webp?wp-media=9ccf7709ff6a2c6e", hideHero: true },
 };
 for (const field of ["title", "type", "description", "meta", "statusText", "ageLabel"]) Object.defineProperty(animalMoonMarketPlanned[field], "__localizedExact", { value: true, enumerable: false });
 if (!window.WONDER_LOBBY.games.some((game) => game.id === animalMoonMarketPlanned.id)) window.WONDER_LOBBY.games.push(animalMoonMarketPlanned);
@@ -5173,7 +5172,7 @@ const animalPuttTrailsOwnerPreview = {
   relatedGameRules: { requirePublic: true, useInGuide: true, guidePlacement: "primary", gameIds: ["nori-bankshot", "lantern-lasso"] },
   description: marketFiveLocalized(["Read each trail, choose a line and power, then guide the ball around banks and gentle water to the flag.", "讀懂每條小徑，選擇路線與力道，利用反彈並避開溫和水域，把球送到旗竿。", "读懂每条小径，选择路线与力度，利用反弹并避开温和水域，把球送到旗杆。", "コースを読み、ラインと強さを選び、バンクと穏やかな水を避けてボールを旗へ運びます。", "코스를 읽고 라인과 힘을 정해 둑과 잔잔한 물을 피해 공을 깃발까지 보내세요.", "Lee cada sendero, elige línea y fuerza, rodea bordes y agua suave hasta la bandera.", "Leia cada trilha, escolha linha e força e contorne bordas e água calma até a bandeira.", "Lis chaque sentier, choisis la ligne et la puissance, puis évite les bordures et l’eau jusqu’au drapeau.", "Lies jeden Pfad, wähle Linie und Kraft und umspiele Banden und ruhiges Wasser bis zur Fahne.", "Leggi ogni sentiero, scegli linea e potenza e aggira bordi e acqua calma fino alla bandierina.", "Читайте тропу, выбирайте линию и силу, обходите борта и тихую воду до флажка.", "हर पथ पढ़ें, रेखा और ताकत चुनें, किनारों व शांत पानी को पार कर गेंद झंडे तक पहुँचाएँ।", "اقرأ كل مسار واختر الخط والقوة وتجاوز الحواف والماء الهادئ حتى الراية."]),
   meta: marketFiveLocalized([["Five Holes", "Aim + Power", "Bank Planning"], ["五洞球場", "瞄準＋力道", "反彈規劃"], ["五洞球场", "瞄准＋力度", "反弹规划"], ["5ホール", "狙い＋強さ", "バンク計画"], ["5홀", "조준 + 힘", "둑 계획"], ["Cinco hoyos", "Línea y fuerza", "Plan de rebotes"], ["Cinco buracos", "Linha e força", "Planejamento de bordas"], ["Cinq trous", "Ligne et puissance", "Plan des rebonds"], ["Fünf Löcher", "Linie und Kraft", "Bandenplanung"], ["Cinque buche", "Linea e potenza", "Piano dei rimbalzi"], ["Пять лунок", "Линия и сила", "План рикошета"], ["पाँच होल", "निशाना और ताकत", "किनारा योजना"], ["خمس حفرات", "خط وقوة", "تخطيط الارتداد"]]),
-  art: { kind: "image", background: "games/animal-putt-trails/assets/animal-putt-trails-cover-v2.png.webp?wp-media=50d12561d867123f", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/animal-putt-trails.webp?wp-media=82ee5ac2a6dc5082", hideHero: true },
 };
 for (const field of ["title", "type", "description", "meta", "statusText", "ageLabel"]) Object.defineProperty(animalPuttTrailsOwnerPreview[field], "__localizedExact", { value: true, enumerable: false });
 if (!window.WONDER_LOBBY.games.some((game) => game.id === animalPuttTrailsOwnerPreview.id)) window.WONDER_LOBBY.games.push(animalPuttTrailsOwnerPreview);
@@ -5196,7 +5195,7 @@ const animalKiteKeeperPlanned = {
   ageLabel: marketFiveLocalized(Array(13).fill("6+")),
   href: "games/animal-kite-keeper/",
   internalTrial: "index.html?preview=1",
-  art: { kind: "image", background: "assets/lobby-posters/animal-kite-keeper-square-v1.webp?wp-media=afd0acb717673733", hideHero: true },
+  art: { kind: "image", background: "/games/animal-kite-keeper/assets/animal-kite-keeper-cover-block-v1.webp?wp-media=e844aacb14903442", hideHero: true },
 };
 for (const field of ["title", "type", "description", "meta", "statusText", "ageLabel"]) Object.defineProperty(animalKiteKeeperPlanned[field], "__localizedExact", { value: true, enumerable: false });
 if (!window.WONDER_LOBBY.games.some((game) => game.id === animalKiteKeeperPlanned.id)) window.WONDER_LOBBY.games.push(animalKiteKeeperPlanned);
@@ -5234,7 +5233,7 @@ const animalGustGardenPlanned = {
   ageLabel: marketFiveLocalized(Array(13).fill("9+")),
   href: "games/animal-gust-garden/",
   internalTrial: "index.html?preview=1",
-  art: { kind: "image", background: "games/animal-gust-garden/assets/animal-gust-garden-cover.webp?wp-media=87708c41ebc28237", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/animal-gust-garden.webp?wp-media=c0790d7d057688a9", hideHero: true },
 };
 for (const field of ["title", "type", "description", "meta", "statusText", "ageLabel"]) Object.defineProperty(animalGustGardenPlanned[field], "__localizedExact", { value: true, enumerable: false });
 if (!window.WONDER_LOBBY.games.some((game) => game.id === animalGustGardenPlanned.id)) window.WONDER_LOBBY.games.push(animalGustGardenPlanned);
@@ -5257,7 +5256,7 @@ const animalHabitatBlueprintPlanned = {
   ageLabel: marketFiveLocalized(Array(13).fill("9+")),
   href: "games/animal-habitat-blueprint/",
   internalTrial: "index.html?preview=1",
-  art: { kind: "image", background: "assets/lobby-posters/animal-habitat-blueprint-square-v1.webp?wp-media=e9a47c8215a522c0", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/animal-habitat-blueprint.webp?wp-media=a9178c2872e16f82", hideHero: true },
 };
 for (const field of ["title", "type", "description", "meta", "statusText", "ageLabel"]) Object.defineProperty(animalHabitatBlueprintPlanned[field], "__localizedExact", { value: true, enumerable: false });
 if (!window.WONDER_LOBBY.games.some((game) => game.id === animalHabitatBlueprintPlanned.id)) window.WONDER_LOBBY.games.push(animalHabitatBlueprintPlanned);
@@ -5278,7 +5277,7 @@ const animalWeatherWatchPlanned = {
   ages: ["6", "family"],
   ageLabel: marketFiveLocalized(Array(13).fill("6+")),
   href: "games/animal-weather-watch/",
-  art: { kind: "image", background: "games/animal-weather-watch/assets/animal-weather-watch-cover-art.webp?wp-media=34fb69e89f4cb7a7", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/animal-weather-watch.webp?wp-media=ef810b73014d88f5", hideHero: true },
 };
 for (const field of ["title", "type", "description", "meta", "statusText", "ageLabel"]) Object.defineProperty(animalWeatherWatchPlanned[field], "__localizedExact", { value: true, enumerable: false });
 if (!window.WONDER_LOBBY.games.some((game) => game.id === animalWeatherWatchPlanned.id)) window.WONDER_LOBBY.games.push(animalWeatherWatchPlanned);
@@ -5301,7 +5300,7 @@ const animalRiverGatesPlanned = {
   ageLabel: marketFiveLocalized(Array(13).fill("6+")),
   href: "games/animal-river-gates/",
   internalTrial: "index.html?preview=1",
-  art: { kind: "image", background: "assets/lobby-posters/animal-river-gates-square-v1.webp?wp-media=d1fa0d35b3087de0", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/animal-river-gates.webp?wp-media=37f510e3f195e99b", hideHero: true },
 };
 for (const field of ["title", "type", "description", "meta", "statusText", "ageLabel"]) Object.defineProperty(animalRiverGatesPlanned[field], "__localizedExact", { value: true, enumerable: false });
 if (!window.WONDER_LOBBY.games.some((game) => game.id === animalRiverGatesPlanned.id)) window.WONDER_LOBBY.games.push(animalRiverGatesPlanned);
@@ -5338,7 +5337,7 @@ const animalEchoOrchardPlanned = {
   ageLabel: marketFiveLocalized(Array(13).fill("6+")),
   href: "games/animal-echo-orchard/",
   internalTrial: "index.html?preview=1",
-  art: { kind: "image", background: "games/animal-echo-orchard/assets/animal-echo-orchard-cover.webp?wp-media=edf60b36b9b0d524", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/animal-echo-orchard.webp?wp-media=07fa457473fd6768", hideHero: true },
 };
 for (const field of ["title", "type", "description", "meta", "statusText", "ageLabel"]) Object.defineProperty(animalEchoOrchardPlanned[field], "__localizedExact", { value: true, enumerable: false });
 if (!window.WONDER_LOBBY.games.some((game) => game.id === animalEchoOrchardPlanned.id)) window.WONDER_LOBBY.games.push(animalEchoOrchardPlanned);
@@ -5383,7 +5382,7 @@ const animalAcornAuctionPlanned = {
   ageLabel: marketFiveLocalized(Array(13).fill("9+")),
   href: "games/animal-acorn-auction/",
   internalTrial: "index.html?preview=1",
-  art: { kind: "image", background: "games/animal-acorn-auction/assets/animal-acorn-auction-cover.webp?wp-media=9541f84b373b01af", hideHero: true },
+  art: { kind: "image", background: "/assets/interface7-redrawn/animal-acorn-auction.webp?wp-media=5b13a8d50a99c3bd", hideHero: true },
 };
 for (const field of ["title", "type", "description", "meta", "statusText", "ageLabel"]) Object.defineProperty(animalAcornAuctionPlanned[field], "__localizedExact", { value: true, enumerable: false });
 if (!window.WONDER_LOBBY.games.some((game) => game.id === animalAcornAuctionPlanned.id)) window.WONDER_LOBBY.games.push(animalAcornAuctionPlanned);
@@ -5406,7 +5405,7 @@ const animalPatchworkPawsPlanned = {
   ageLabel: marketFiveLocalized(Array(13).fill("6+")),
   href: "games/animal-patchwork-paws/",
   internalTrial: "index.html?preview=1",
-  art: { kind: "image", background: "games/animal-patchwork-paws/assets/animal-patchwork-paws-cover.svg", hideHero: true },
+  art: { kind: "image", background: "assets/interface7-redrawn/animal-patchwork-paws.webp?wp-media=f74679f72bbb874f", hideHero: true },
 };
 animalPatchworkPawsPlanned.description = marketFiveLocalized(["Stitch 30 little habitats. Turn, connect, and discover six clever ways to weave.","縫合 30 座小小棲地。轉動、連接，探索六種巧妙的編織機關。","缝合 30 座小小栖地。转动、连接，探索六种巧妙的编织机关。","30の小さな生息地を縫いつなごう。回して、つないで、6種類の仕掛けを発見。","작은 서식지 30곳을 이어 보세요. 돌리고 연결하며 여섯 가지 장치를 발견하세요.","Cose 30 pequeños hábitats. Gira, conecta y descubre seis mecanismos.","Costure 30 pequenos habitats. Gire, conecte e descubra seis mecanismos.","Cousez 30 petits habitats. Tournez, reliez et découvrez six mécanismes.","Nähe 30 kleine Lebensräume. Drehe, verbinde und entdecke sechs Mechanismen.","Cuci 30 piccoli habitat. Gira, collega e scopri sei meccanismi.","Сшейте 30 маленьких уголков природы. Вращайте детали и откройте шесть механизмов.","30 छोटे आवास सिलें। घुमाएँ, जोड़ें और छह तरह की युक्तियाँ खोजें।","خِط 30 موطنًا صغيرًا. أدر القطع واربطها واكتشف ست آليات."]);
 animalPatchworkPawsPlanned.meta = marketFiveLocalized([["30 · 2×2 / 3×3","Fabric collection","Permanent fabric · appearance only · 8 diamonds"],["30 · 2×2 / 3×3","布面收藏","永久布面・只改外觀・8 顆鑽石"],["30 · 2×2 / 3×3","布面收藏","永久布面・只改外观・8 颗钻石"],["30 · 2×2 / 3×3","布コレクション","永久の布・見た目のみ・ダイヤ8個"],["30 · 2×2 / 3×3","천 컬렉션","영구 천 · 외형만 변경 · 다이아 8개"],["30 · 2×2 / 3×3","Colección de telas","Tela permanente · solo aspecto · 8 diamantes"],["30 · 2×2 / 3×3","Coleção de tecidos","Tecido permanente · só aparência · 8 diamantes"],["30 · 2×2 / 3×3","Collection de tissus","Tissu permanent · apparence uniquement · 8 diamants"],["30 · 2×2 / 3×3","Stoffsammlung","Dauerhafter Stoff · nur Aussehen · 8 Diamanten"],["30 · 2×2 / 3×3","Collezione di stoffe","Stoffa permanente · solo aspetto · 8 diamanti"],["30 · 2×2 / 3×3","Коллекция тканей","Навсегда · только внешний вид · 8 алмазов"],["30 · 2×2 / 3×3","कपड़ा संग्रह","स्थायी कपड़ा · केवल रूप बदलता है · 8 हीरे"],["30 · 2×2 / 3×3","مجموعة الأقمشة","قماش دائم · للمظهر فقط · 8 ألماسات"]]);
@@ -5471,7 +5470,7 @@ const animalSignalScoutPlanned = {
   description: marketFiveLocalized(["Read one clue per patrol, map animals to signal colors, and solve 30 patrols by copying, reversing or remembering the required order.", "每次巡邏讀一條線索，將動物配對到訊號顏色，透過照排、倒序或記憶指定順序完成 30 次巡邏。", "每次巡逻读一条线索，将动物配对到信号颜色，通过照排、倒序或记忆指定顺序完成 30 次巡逻。", "巡回ごとに1つのヒントを読み、動物と信号の色を対応させます。順番を再現・反転したり、覚えて入力したりして全30巡回を解きます。", "순찰마다 단서 하나를 읽고 동물에 맞는 신호 색을 고르세요. 순서를 따라 하거나 뒤집거나 기억하며 30개 순찰을 해결하세요.", "Lee una pista por patrulla, relaciona cada animal con su color de señal y resuelve 30 patrullas copiando, invirtiendo o recordando el orden pedido.", "Leia uma pista por patrulha, associe cada animal à cor do seu sinal e resolva 30 patrulhas copiando, invertendo ou memorizando a ordem pedida.", "Lisez un indice par patrouille, associez les animaux aux couleurs des signaux, puis résolvez 30 patrouilles en reproduisant, inversant ou mémorisant l’ordre demandé.", "Lies pro Patrouille einen Hinweis und ordne den Tieren Signalfarben zu. Löse 30 Patrouillen, indem du Folgen nachbildest, umkehrst oder dir merkst.", "Leggi un indizio per pattuglia e abbina gli animali ai colori dei segnali. Completa 30 pattuglie ripetendo, invertendo o ricordando l’ordine richiesto.", "Читайте по одной подсказке за патруль и сопоставляйте зверей с цветами сигналов. Пройдите 30 патрулей, повторяя, переворачивая или запоминая порядок.", "हर गश्त में एक संकेत पढ़ें और जानवरों को संकेत के रंगों से मिलाएँ। सही क्रम दोहराकर, उलटकर या याद रखकर 30 गश्तें पूरी करें।", "اقرأ تلميحًا واحدًا في كل دورية وطابق الحيوانات مع ألوان الإشارات. أكمل 30 دورية بتكرار الترتيب المطلوب أو عكسه أو تذكّره."]),
   meta: marketFiveLocalized([["30 Patrols", "Match + Copy", "Calm Retry"], ["30 次巡邏", "配對＋照抄", "平靜重試"], ["30 次巡逻", "配对＋照抄", "平静重试"], ["30の巡回", "合わせてまねる", "穏やかな再挑戦"], ["30개 순찰", "맞추고 따라하기", "차분한 재시도"], ["30 patrullas", "Relaciona y copia", "Reintento tranquilo"], ["30 patrulhas", "Associe e copie", "Nova tentativa calma"], ["30 patrouilles", "Associer et copier", "Reprise sereine"], ["30 Patrouillen", "Zuordnen + Kopieren", "Ruhiger Versuch"], ["30 pattuglie", "Abbina e copia", "Riprova calma"], ["30 патрулей", "Сопоставь и повтори", "Спокойный повтор"], ["30 गश्तें", "मिलाएँ और दोहराएँ", "शांत पुनः प्रयास"], ["30 دورية", "طابق وانسخ", "محاولة هادئة"]]),
   categories: ["Puzzle", "Logic", "Pattern Recognition", "Family", "Animal"], skills: ["Observation", "Working Memory", "Focus"], ages: ["6", "family"], ageLabel: marketFiveLocalized(Array(13).fill("6+")),
-  href: "games/animal-signal-scout/", art: { kind: "image", background: "Assets/lobby-posters/animal-signal-scout-square-v1.webp?wp-media=de78f72eb588497f", hideHero: true },
+  href: "games/animal-signal-scout/", art: { kind: "image", background: "/assets/interface7-redrawn/animal-signal-scout.webp?wp-media=a600bd7e47d91818", hideHero: true },
 };
 for (const field of ["title", "type", "description", "meta", "statusText", "ageLabel"]) Object.defineProperty(animalSignalScoutPlanned[field], "__localizedExact", { value: true, enumerable: false });
 if (!window.WONDER_LOBBY.games.some((game) => game.id === animalSignalScoutPlanned.id)) window.WONDER_LOBBY.games.push(animalSignalScoutPlanned);
@@ -5490,7 +5489,7 @@ const animalSilhouetteScoutPlanned = {
   meta: marketFiveLocalized([["30 Lookouts", "See + Match", "Optional Diamond Gear"], ["30 座瞭望台", "觀察＋配對", "鑽石選購裝備"], ["30 座瞭望台", "观察＋配对", "钻石可选装备"], ["30の見張り台", "見て合わせる", "任意のダイヤ装備"], ["전망대 30개", "보고 맞추기", "선택 다이아 장비"], ["30 miradores", "Mira y combina", "Equipo con diamantes"], ["30 mirantes", "Veja e associe", "Equipamento com diamantes"], ["30 belvédères", "Observe et associe", "Équipement en diamants"], ["30 Ausgucke", "Sehen + Zuordnen", "Optionale Diamant-Ausrüstung"], ["30 vedette", "Guarda e abbina", "Equipaggiamento in diamanti"], ["30 вышек", "Смотри и сопоставляй", "Снаряжение за алмазы"], ["30 चौकियाँ", "देखें और मिलाएँ", "वैकल्पिक हीरा उपकरण"], ["30 نقاط مراقبة", "انظر وطابق", "معدات ألماس اختيارية"]]),
   categories: ["Puzzle", "Observation", "Visual Recognition", "Family", "Animal"],
   skills: ["Observation", "Focus", "Visual Reasoning"], ages: ["6", "family"], ageLabel: marketFiveLocalized(Array(13).fill("6+")),
-  href: "games/animal-silhouette-scout/", internalTrial: "index.html?preview=1", art: { kind: "image", background: "assets/lobby-posters/animal-silhouette-scout-square-v1.webp?wp-media=f2a284c831e6d499", hideHero: true },
+  href: "games/animal-silhouette-scout/", internalTrial: "index.html?preview=1", art: { kind: "image", background: "/assets/interface7-redrawn/animal-silhouette-scout.webp?wp-media=e2aee4e0d31e1b4f", hideHero: true },
 };
 for (const field of ["title", "type", "description", "meta", "statusText", "ageLabel"]) Object.defineProperty(animalSilhouetteScoutPlanned[field], "__localizedExact", { value: true, enumerable: false });
 if (!window.WONDER_LOBBY.games.some((game) => game.id === animalSilhouetteScoutPlanned.id)) window.WONDER_LOBBY.games.push(animalSilhouetteScoutPlanned);
@@ -5545,7 +5544,7 @@ window.WONDER_LOBBY.games.push(
     href: "games/snake/", previewVideo: "assets/previews/snake-battle.webm",
     description: { en: "Guide a growing star-serpent through a bounded grid, collect six food sparks, and protect your Best score.", "zh-Hant": "帶領成長中的星蛇穿過有限格線，收集六枚食物火花並守住最佳分數。", "zh-Hans": "带领成长中的星蛇穿过有限格线，收集六枚食物火花并守住最佳分数。", ja: "成長する星のヘビをグリッドで導き、6つのフードスパークを集めてベストスコアを守ります。", ko: "성장하는 별뱀을 격자에서 조종해 먹이 불꽃 6개를 모으고 최고 점수를 지키세요.", es: "Guía una serpiente estelar que crece por una cuadrícula, recoge seis chispas y protege tu mejor puntuación.", "pt-BR": "Guie uma serpente estelar crescente pela grade, colete seis faíscas de comida e proteja seu melhor placar.", fr: "Guide un serpent-étoile qui grandit sur une grille, collecte six étincelles et protège ton meilleur score.", de: "Führe eine wachsende Sternenschlange durch ein Raster, sammle sechs Futterfunken und schütze deinen Bestwert.", it: "Guida un serpente stellare in crescita su una griglia, raccogli sei scintille e proteggi il tuo record.", ru: "Проведите растущую звёздную змейку по сетке, соберите шесть искр еды и защитите лучший результат.", hi: "बढ़ते सितारा-साँप को ग्रिड में चलाएँ, छह भोजन-चिंगारियाँ लें और अपना सर्वश्रेष्ठ स्कोर बचाएँ।", ar: "قد ثعباناً نجمياً ينمو عبر شبكة، واجمع ست شرارات طعام واحمِ أفضل نتيجة لك." },
     meta: { en: ["Six Food Sparks", "Grid Steering", "Best Score"], "zh-Hant": ["六枚食物火花", "格線操控", "最佳分數"], "zh-Hans": ["六枚食物火花", "格线操控", "最佳分数"], ja: ["6つのフード", "グリッド操作", "ベストスコア"], ko: ["먹이 불꽃 6개", "격자 조종", "최고 점수"], es: ["Seis chispas", "Control en cuadrícula", "Mejor puntuación"], "pt-BR": ["Seis faíscas", "Controle em grade", "Melhor placar"], fr: ["Six étincelles", "Pilotage sur grille", "Meilleur score"], de: ["Sechs Funken", "Rastersteuerung", "Bestwert"], it: ["Sei scintille", "Guida su griglia", "Record"], ru: ["Шесть искр", "Управление в сетке", "Лучший результат"], hi: ["छह चिंगारियाँ", "ग्रिड नियंत्रण", "सर्वश्रेष्ठ स्कोर"], ar: ["ست شرارات", "تحكم شبكي", "أفضل نتيجة"] },
-    art: { kind: "image", background: "assets/snake-cover.webp?wp-media=1e96019f771a528d", hideHero: true },
+    art: { kind: "image", background: "/assets/interface7-redrawn/snake.webp?wp-media=1b91927db2b7004d", hideHero: true },
   },
 );
 
@@ -5562,7 +5561,7 @@ window.WONDER_LOBBY.games.push(
     href: "games/maze-chase/", previewVideo: "assets/previews/maze-chase-battle.webm",
     description: { en: "Guide Orla through a moonlit archive, gather every star mote, and reverse four Wisp chase patterns with a Beacon.", "zh-Hant": "引導奧拉穿過月光檔案館，收集所有星塵，並用信標反轉四種光靈追逐模式。", "zh-Hans": "引导奥拉穿过月光档案馆，收集所有星尘，并用信标反转四种光灵追逐模式。", ja: "オーラを月夜のアーカイブへ導き、星を集め、ビーコンで4種の追跡を逆転させます。", ko: "오라와 달빛 기록 보관소를 누비며 별가루를 모으고 비컨으로 네 가지 위습 추격을 뒤집으세요.", es: "Guía a Orla por un archivo lunar, reúne cada mota y revierte cuatro patrones de persecución con una baliza.", "pt-BR": "Guie Orla pelo arquivo lunar, colete cada partícula e vire quatro padrões de perseguição com uma baliza.", fr: "Guidez Orla dans une archive lunaire, prenez chaque poussière et inversez quatre poursuites avec une balise.", de: "Führe Orla durch das Mondarchiv, sammle jeden Funken und drehe vier Jagdmuster mit einem Leuchtfeuer um.", it: "Guida Orla nell’archivio lunare, raccogli ogni scintilla e ribalta quattro schemi d’inseguimento con un faro.", ru: "Проведите Орлу по лунному архиву, соберите все искры и измените четыре схемы погони маяком.", hi: "ओरला को चाँदनी अभिलेखागार में ले जाएँ, हर तारा-कण लें और बीकन से चार पीछा-पैटर्न पलटें।", ar: "قد أورلا في الأرشيف القمري، اجمع كل الذرات واقلب أربعة أنماط مطاردة بالمنارة." },
     meta: { en: ["3 Faster Stages", "4 Wisp Minds", "Beacon Counterattack"], "zh-Hant": ["3 個加速關卡", "4 種光靈 AI", "信標反擊"], "zh-Hans": ["3 个加速关卡", "4 种光灵 AI", "信标反击"], ja: ["3ステージ", "4種のAI", "ビーコン反撃"], ko: ["3개 스테이지", "4종 AI", "비컨 반격"], es: ["3 etapas", "4 mentes", "Contraataque"], "pt-BR": ["3 fases", "4 IAs", "Contra-ataque"], fr: ["3 étapes", "4 esprits", "Contre-attaque"], de: ["3 Stufen", "4 KI-Muster", "Gegenangriff"], it: ["3 livelli", "4 menti", "Contrattacco"], ru: ["3 этапа", "4 типа ИИ", "Контратака"], hi: ["3 चरण", "4 AI", "पलटवार"], ar: ["3 مراحل", "4 أنماط", "هجوم معاكس"] },
-    art: { kind: "image", background: "assets/maze-chase-cover.webp?wp-media=86dccd738af475c5", hideHero: true }
+    art: { kind: "image", background: "/assets/interface7-redrawn/maze-chase.webp?wp-media=e3a95d8f5eb331c7", hideHero: true }
   },
   {
     id: "space-rocks",
@@ -5574,7 +5573,7 @@ window.WONDER_LOBBY.games.push(
     href: "games/space-rocks/", previewVideo: "assets/previews/space-rocks-battle.webm",
     description: { en: "Pilot Rux through three drifting waves, split crystal rocks from large to small, and save your Shield for the guardian core.", "zh-Hant": "駕駛魯克穿越三波漂移礦群，讓晶礦由大分裂到小，並把護盾留給守護核心。", "zh-Hans": "驾驶鲁克穿越三波漂移矿群，让晶矿由大分裂到小，并把护盾留给守护核心。", ja: "ルクを操り、3ウェーブの結晶岩を大から小へ分裂させ、守護コアにシールドを温存します。", ko: "룩스를 조종해 세 번의 표류 광석 웨이브를 깨고 수호 코어를 위해 실드를 아끼세요.", es: "Pilota a Rux en tres oleadas, divide rocas cristalinas de grandes a pequeñas y guarda el escudo para el núcleo guardián.", "pt-BR": "Pilote Rux por três ondas, divida rochas cristalinas de grandes a pequenas e guarde o escudo para o núcleo guardião.", fr: "Pilotez Rux à travers trois vagues, divisez les roches cristallines et gardez le bouclier pour le noyau gardien.", de: "Steuere Rux durch drei Driftwellen, teile Kristallfelsen von groß zu klein und spare den Schild für den Wächterkern.", it: "Pilota Rux in tre ondate, dividi le rocce cristalline da grandi a piccole e conserva lo scudo per il nucleo guardiano.", ru: "Проведите Рукса через три волны, раскалывайте кристаллические глыбы и берегите щит для ядра-стража.", hi: "रक्स को तीन बहती लहरों में चलाएँ, बड़े क्रिस्टल पत्थरों को छोटे टुकड़ों में बाँटें और रक्षक कोर के लिए शील्ड बचाएँ।", ar: "قد روكس عبر ثلاث موجات، شطر الصخور البلورية من الكبيرة إلى الصغيرة واحتفظ بالدرع للنواة الحارسة." },
     meta: { en: ["3 Waves", "Split Rocks", "Shield + Rapid Fire"], "zh-Hant": ["3 波挑戰", "分裂礦石", "護盾＋連射"], "zh-Hans": ["3 波挑战", "分裂矿石", "护盾＋连射"], ja: ["3ウェーブ", "分裂する岩", "シールド＋連射"], ko: ["3개 웨이브", "분열 바위", "실드 + 연사"], es: ["3 oleadas", "Rocas divisibles", "Escudo + fuego rápido"], "pt-BR": ["3 ondas", "Rochas divisíveis", "Escudo + fogo rápido"], fr: ["3 vagues", "Roches divisibles", "Bouclier + tir rapide"], de: ["3 Wellen", "Geteilte Felsen", "Schild + Schnellfeuer"], it: ["3 ondate", "Rocce divisibili", "Scudo + fuoco rapido"], ru: ["3 волны", "Раскол глыб", "Щит + скорострельность"], hi: ["3 लहरें", "टूटते पत्थर", "शील्ड + रैपिड फायर"], ar: ["3 موجات", "صخور متشظية", "درع + إطلاق سريع"] },
-    art: { kind: "image", background: "assets/space-rocks-cover.webp?wp-media=7a83ee909ad6cb02", hideHero: true }
+    art: { kind: "image", background: "/assets/interface7-redrawn/space-rocks.webp?wp-media=4aeb62762a56a6aa", hideHero: true }
   }
 );
 
@@ -5584,21 +5583,21 @@ const newPuzzlePlannedCopy = {
     type: { en: "Order Puzzle", "zh-Hant": "順序解謎", "zh-Hans": "顺序解谜", ja: "順番パズル", ko: "순서 퍼즐", es: "Rompecabezas de orden", "pt-BR": "Quebra-cabeça de ordem", fr: "Puzzle d'ordre", de: "Reihenfolge-Puzzle", it: "Puzzle d'ordine", ru: "Головоломка на порядок", hi: "क्रम पहेली", ar: "لغز ترتيب" },
     description: { en: "Remove arrow blocks in the correct order across 30 escape puzzles.", "zh-Hant": "依照正確順序移除箭頭方塊，破解 30 個逃脫關卡。", "zh-Hans": "按照正确顺序移除箭头方块，破解 30 个逃脱关卡。", ja: "矢印ブロックを正しい順番で外し、30の脱出ステージを攻略します。", ko: "화살표 블록을 올바른 순서로 제거해 30개의 탈출 스테이지를 해결하세요.", es: "Retira los bloques con flechas en el orden correcto y supera 30 puzles de escape.", "pt-BR": "Remova os blocos com setas na ordem certa e resolva 30 fases de fuga.", fr: "Retirez les blocs fléchés dans le bon ordre et résolvez 30 niveaux d'évasion.", de: "Entferne Pfeilblöcke in der richtigen Reihenfolge und löse 30 Fluchtlevel.", it: "Rimuovi i blocchi con frecce nell'ordine corretto e risolvi 30 livelli di fuga.", ru: "Убирайте блоки со стрелками в правильном порядке и пройдите 30 уровней побега.", hi: "तीर वाले ब्लॉकों को सही क्रम में हटाकर 30 बचाव स्तर पूरे करें।", ar: "أزل كتل الأسهم بالترتيب الصحيح وحل 30 مرحلة هروب." },
     meta: { en: ["30 Stages", "Order Logic", "No Timer"], "zh-Hant": ["30 關", "順序邏輯", "沒有計時"], "zh-Hans": ["30 关", "顺序逻辑", "没有计时"], ja: ["30ステージ", "順番ロジック", "制限時間なし"], ko: ["30 스테이지", "순서 논리", "시간 제한 없음"], es: ["30 niveles", "Lógica de orden", "Sin temporizador"], "pt-BR": ["30 fases", "Lógica de ordem", "Sem cronômetro"], fr: ["30 niveaux", "Logique d'ordre", "Sans chronomètre"], de: ["30 Level", "Reihenfolgelogik", "Ohne Zeitlimit"], it: ["30 livelli", "Logica d'ordine", "Senza timer"], ru: ["30 уровней", "Логика порядка", "Без таймера"], hi: ["30 स्तर", "क्रम तर्क", "बिना टाइमर"], ar: ["30 مرحلة", "منطق الترتيب", "بلا مؤقت"] },
-    art: { kind: "image", background: "assets/arrow-escape/cover.webp?wp-media=17c9100f3d46a7a7", hideHero: true },
+    art: { kind: "image", background: "/assets/interface7-redrawn/arrow-escape.webp?wp-media=f9fb724889a5218b", hideHero: true },
   },
   "block-blast": {
     title: { en: "Block Blast", "zh-Hant": "方塊爆破", "zh-Hans": "方块爆破", ja: "ブロックブラスト", ko: "블록 블라스트", es: "Explosión de bloques", "pt-BR": "Explosão de blocos", fr: "Explosion de blocs", de: "Blockexplosion", it: "Esplosione di blocchi", ru: "Взрыв блоков", hi: "ब्लॉक ब्लास्ट", ar: "تفجير المكعبات" },
     type: { en: "Block Puzzle", "zh-Hant": "方塊解謎", "zh-Hans": "方块解谜", ja: "ブロックパズル", ko: "블록 퍼즐", es: "Rompecabezas de bloques", "pt-BR": "Quebra-cabeça de blocos", fr: "Puzzle de blocs", de: "Blockpuzzle", it: "Puzzle a blocchi", ru: "Головоломка с блоками", hi: "ब्लॉक पहेली", ar: "لغز المكعبات" },
     description: { en: "Place three shapes on an 8×8 board and clear complete rows and columns.", "zh-Hant": "把三個形狀放進 8×8 棋盤，消除完整橫排與直列。", "zh-Hans": "把三个形状放进 8×8 棋盘，消除完整横排与直列。", ja: "3つの形を8×8盤面に置き、完成した行と列を消します。", ko: "세 가지 모양을 8×8 보드에 놓고 완성된 행과 열을 지우세요.", es: "Coloca tres formas en un tablero de 8×8 y elimina filas y columnas completas.", "pt-BR": "Coloque três formas no tabuleiro 8×8 e elimine linhas e colunas completas.", fr: "Placez trois formes sur une grille 8×8 et effacez les lignes et colonnes complètes.", de: "Platziere drei Formen auf dem 8×8-Brett und lösche vollständige Reihen und Spalten.", it: "Posiziona tre forme sulla griglia 8×8 ed elimina righe e colonne complete.", ru: "Размещайте три фигуры на поле 8×8 и очищайте заполненные ряды и столбцы.", hi: "8×8 बोर्ड पर तीन आकृतियाँ रखें और पूरी पंक्तियाँ व स्तंभ साफ करें।", ar: "ضع ثلاثة أشكال على لوحة 8×8 وامسح الصفوف والأعمدة المكتملة." },
     meta: { en: ["8×8 Board", "Three Shapes", "Line Clears"], "zh-Hant": ["8×8 棋盤", "三個形狀", "行列消除"], "zh-Hans": ["8×8 棋盘", "三个形状", "行列消除"], ja: ["8×8盤面", "3つの形", "ライン消去"], ko: ["8×8 보드", "세 가지 모양", "줄 지우기"], es: ["Tablero 8×8", "Tres formas", "Líneas completas"], "pt-BR": ["Tabuleiro 8×8", "Três formas", "Limpeza de linhas"], fr: ["Grille 8×8", "Trois formes", "Lignes effacées"], de: ["8×8-Brett", "Drei Formen", "Reihen löschen"], it: ["Griglia 8×8", "Tre forme", "Elimina linee"], ru: ["Поле 8×8", "Три фигуры", "Очистка линий"], hi: ["8×8 बोर्ड", "तीन आकृतियाँ", "लाइन साफ़ करें"], ar: ["لوحة 8×8", "ثلاثة أشكال", "مسح الخطوط"] },
-    art: { kind: "image", background: "assets/block-blast/cover.webp?wp-media=32da9072ecb212c0", hideHero: true },
+    art: { kind: "image", background: "/assets/interface7-redrawn/block-blast.webp?wp-media=4746906ebf2abcb9", hideHero: true },
   },
   "hexa-sort": {
     title: { en: "Hexa Sort", "zh-Hant": "六角堆疊", "zh-Hans": "六角堆叠", ja: "ヘキサソート", ko: "헥사 소트", es: "Clasificación hexagonal", "pt-BR": "Classificação Hexa", fr: "Tri hexagonal", de: "Hexa-Sort", it: "Ordinamento esagonale", ru: "Сортировка гексов", hi: "हेक्सा सॉर्ट", ar: "فرز السداسيات" },
     type: { en: "Hex Stack Puzzle", "zh-Hant": "六角堆疊解謎", "zh-Hans": "六角堆叠解谜", ja: "六角スタックパズル", ko: "육각 스택 퍼즐", es: "Puzle de pilas hexagonales", "pt-BR": "Quebra-cabeça de pilhas hexagonais", fr: "Puzzle de piles hexagonales", de: "Hexa-Stapelpuzzle", it: "Puzzle di pile esagonali", ru: "Головоломка с шестигранными стопками", hi: "षट्भुज स्टैक पहेली", ar: "لغز تكديس سداسي" },
     description: { en: "Stack colored hex chips, merge matching top colors, and trigger chain clears.", "zh-Hant": "堆疊彩色六角籌碼，合併相同頂層顏色並觸發連鎖消除。", "zh-Hans": "堆叠彩色六角筹码，合并相同顶层颜色并触发连锁消除。", ja: "色付き六角チップを積み、同じ最上段の色をまとめて連鎖消去を狙います。", ko: "색깔 육각 칩을 쌓고 같은 맨 위 색을 합쳐 연쇄 제거를 일으키세요.", es: "Apila fichas hexagonales de colores, une los colores superiores iguales y activa cadenas.", "pt-BR": "Empilhe fichas hexagonais coloridas, junte cores iguais no topo e ative limpezas em cadeia.", fr: "Empilez des jetons hexagonaux colorés, fusionnez les couleurs supérieures identiques et déclenchez des chaînes.", de: "Stapele farbige Sechseckchips, verbinde gleiche obere Farben und löse Ketten aus.", it: "Impila gettoni esagonali colorati, unisci i colori superiori uguali e attiva catene.", ru: "Складывайте цветные шестигранники, объединяйте одинаковые верхние цвета и запускайте цепочки.", hi: "रंगीन षट्भुज चिप्स जमाएँ, समान ऊपरी रंग मिलाएँ और श्रृंखला सफाई शुरू करें।", ar: "كدّس القطع السداسية الملونة وادمج الألوان العلوية المتطابقة لتفعيل سلاسل المسح." },
     meta: { en: ["30 Stages", "10-Chip Clears", "Chain Merges"], "zh-Hant": ["30 關", "10 片消除", "連鎖合併"], "zh-Hans": ["30 关", "10 片消除", "连锁合并"], ja: ["30ステージ", "10枚で消去", "連鎖合体"], ko: ["30 스테이지", "10개 제거", "연쇄 합치기"], es: ["30 niveles", "Elimina 10 fichas", "Fusiones en cadena"], "pt-BR": ["30 fases", "Limpe 10 fichas", "Fusões em cadeia"], fr: ["30 niveaux", "10 jetons à effacer", "Fusions en chaîne"], de: ["30 Level", "10 Chips löschen", "Kettenfusionen"], it: ["30 livelli", "Elimina 10 gettoni", "Fusioni a catena"], ru: ["30 уровней", "Очистка 10 фишек", "Цепные слияния"], hi: ["30 स्तर", "10 चिप साफ़ करें", "श्रृंखला विलय"], ar: ["30 مرحلة", "مسح 10 قطع", "دمج متسلسل"] },
-    art: { kind: "image", background: "assets/hexa-sort/cover.webp?wp-media=0077be638b35b876", hideHero: true },
+    art: { kind: "image", background: "/assets/interface7-redrawn/hexa-sort.webp?wp-media=708af3cede795e9c", hideHero: true },
   },
 };
 
@@ -5638,7 +5637,7 @@ const spiderSolitairePublic = window.WONDER_LOBBY.games.find((entry) => entry.id
 if (spiderSolitairePublic) {
   spiderSolitairePublic.status = "playable";
   spiderSolitairePublic.previewVideo = "assets/previews/spider-solitaire-battle.webm";
-  spiderSolitairePublic.art.background = "assets/spider-solitaire-cover.webp?wp-media=487dea18925c3085";
+  spiderSolitairePublic.art.background = "/assets/interface7-redrawn/spider-solitaire.webp?wp-media=b15095b6d29ae868";
   delete spiderSolitairePublic.statusText;
   delete spiderSolitairePublic.internalTrial;
 }
@@ -5979,7 +5978,7 @@ if (animalBounceBrawlPublic) {
     ages: ["6", "family"],
     ageLabel: localize(Array(13).fill("6+")),
     href: "games/animal-rain-roost/",
-    art: { kind: "image", background: "assets/lobby-posters/animal-rain-roost-square-v1.webp?wp-media=650fc66c9aa39a2a", hideHero: true }
+    art: { kind: "image", background: "/assets/interface7-redrawn/animal-rain-roost.webp?wp-media=5d673dc61221e3aa", hideHero: true }
   };
   for (const field of ["title", "type", "description", "meta", "ageLabel"]) Object.defineProperty(planned[field], "__localizedExact", { value: true, enumerable: false });
   if (!window.WONDER_LOBBY.games.some((game) => game.id === planned.id)) window.WONDER_LOBBY.games.push(planned);
@@ -6008,7 +6007,7 @@ if (animalBounceBrawlPublic) {
     ageLabel: localize(Array(13).fill("6+")),
     href: "../games/animal-orchard-steward/",
     internalTrial: "index.html?preview=1",
-    art: { kind: "image", background: "assets/lobby-posters/animal-orchard-steward-square-v1.webp?wp-media=ffee37dbf7825512", hideHero: true }
+    art: { kind: "image", background: "/assets/interface7-redrawn/animal-orchard-steward.webp?wp-media=e37d273c690e1d7c", hideHero: true }
   };
   for (const field of ["title", "statusText", "type", "description", "meta", "ageLabel"]) Object.defineProperty(planned[field], "__localizedExact", { value: true, enumerable: false });
   if (!window.WONDER_LOBBY.games.some((game) => game.id === planned.id)) window.WONDER_LOBBY.games.push(planned);
@@ -6038,7 +6037,7 @@ if (animalBounceBrawlPublic) {
     href: "games/animal-grove-dominoes/",
     internalTrial: "index.html?preview=1",
     relatedGameRules: { guidePlacement: "primary" },
-    art: { kind: "image", background: "games/animal-grove-dominoes/assets/animal-grove-dominoes-cover.webp?wp-media=416713f7d11d3930", hideHero: true },
+    art: { kind: "image", background: "/assets/interface7-redrawn/animal-grove-dominoes.webp?wp-media=49feb26fd4bf1a61", hideHero: true },
   };
   for (const field of ["title", "statusText", "type", "description", "meta", "ageLabel"]) Object.defineProperty(planned[field], "__localizedExact", { value: true, enumerable: false });
   if (!window.WONDER_LOBBY.games.some((game) => game.id === planned.id)) window.WONDER_LOBBY.games.push(planned);
@@ -10178,7 +10177,7 @@ window.WONDER_LOBBY.games.push({
 window.WONDER_LOBBY.audiences.generalGameIds.push("purrch-grove");
 
 // Signal Snap: scoped original new-game identity.
-window.WONDER_LOBBY.games.push({"id": "signal-snap", "title": {"en": "Signal Snap", "zh-Hant": "訊光快拍", "zh-Hans": "讯光快拍", "ja": "シグナルスナップ", "ko": "시그널 스냅", "es": "Destello reflejo", "pt-BR": "Sinal Relâmpago", "fr": "Signal éclair", "de": "Signalblitz", "it": "Scatto segnale", "ru": "Сигнальный рывок", "hi": "संकेत झटपट", "ar": "ومضة الإشارة"}, "type": {"en": "Reaction Timing", "zh-Hant": "反應時機", "zh-Hans": "反应时机"}, "description": {"en": "Read the two beacons: tap the solid diamond on its side, wait through crossed echoes, and build a clean reaction streak.", "zh-Hant": "看清兩側燈台：實心菱形亮起就拍同側，交叉殘影不出手，練出乾淨俐落的反應連段。", "zh-Hans": "看清两侧灯台：实心菱形亮起就拍同侧，交叉残影不出手，练出干净利落的反应连段。"}, "categories": ["Reaction", "Arcade", "Animal Games"], "skills": ["Reaction", "Timing", "Focus"], "ages": ["9", "family"], "status": "planned", "href": "games/signal-snap/", "internalTrial": "index.html?preview=1", "art": {"kind": "image", "background": "games/signal-snap/poster.png.webp?wp-media=cef9ae228bb2182e", "hideHero": true}, "meta": {"en": ["Two beacons", "No-go echoes", "30 short stages"], "zh-Hant": ["雙燈反應", "殘影不拍", "30個短關卡"]}});
+window.WONDER_LOBBY.games.push({"id": "signal-snap", "title": {"en": "Signal Snap", "zh-Hant": "訊光快拍", "zh-Hans": "讯光快拍", "ja": "シグナルスナップ", "ko": "시그널 스냅", "es": "Destello reflejo", "pt-BR": "Sinal Relâmpago", "fr": "Signal éclair", "de": "Signalblitz", "it": "Scatto segnale", "ru": "Сигнальный рывок", "hi": "संकेत झटपट", "ar": "ومضة الإشارة"}, "type": {"en": "Reaction Timing", "zh-Hant": "反應時機", "zh-Hans": "反应时机"}, "description": {"en": "Read the two beacons: tap the solid diamond on its side, wait through crossed echoes, and build a clean reaction streak.", "zh-Hant": "看清兩側燈台：實心菱形亮起就拍同側，交叉殘影不出手，練出乾淨俐落的反應連段。", "zh-Hans": "看清两侧灯台：实心菱形亮起就拍同侧，交叉残影不出手，练出干净利落的反应连段。"}, "categories": ["Reaction", "Arcade", "Animal Games"], "skills": ["Reaction", "Timing", "Focus"], "ages": ["9", "family"], "status": "planned", "href": "games/signal-snap/", "internalTrial": "index.html?preview=1", "art": {"kind": "image", "background": "games/signal-snap/poster.webp?wp-media=4f7af13159dc8ad0", "hideHero": true}, "meta": {"en": ["Two beacons", "No-go echoes", "30 short stages"], "zh-Hant": ["雙燈反應", "殘影不拍", "30個短關卡"]}});
 window.WONDER_LOBBY.audiences.generalGameIds.push("signal-snap");
 
 // Railguard Express: original scoped planned identity.
@@ -10610,7 +10609,7 @@ window.WONDER_LOBBY.audiences.generalGameIds.push("smallwood-lives");
 })();
 
 // WP_DIAMOND_PILOT_META_BEGIN — exactly five owner-requested games, labels only.
-// Names mirror each game's diamond-special.js?wp-media=de78f72eb588497f title dictionary; no helpers,
+// Names mirror each game's diamond-special.js?wp-media=11c2e62a862291b2 title dictionary; no helpers,
 // mechanics, prices, publication, classification or SEO fields load/change here.
 (() => {
   const locales = ["en", "zh-Hant", "zh-Hans", "ja", "ko", "es", "pt-BR", "fr", "de", "it", "ru", "hi", "ar"];

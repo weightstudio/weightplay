@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=8628752083145db4`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=8e509649e6408cf2`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -231,22 +231,22 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <!-- ember-rounds-meta:end -->
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/src/game-page-info.css?wp-media=2f8bc5fe09056fe6" data-wp-entry-required="">
-<link rel="stylesheet" href="/src/stage-selector-standard.css?wp-media=feada70a1a9f2a59" data-wp-entry-required="">
+<link rel="stylesheet" href="/src/stage-selector-standard.css?wp-media=eac71f8bdcaf09e0" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/battle-canvas-standard.css?wp-media=6bd8d284694a2c35" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/game-screen-frame.css?v=985d2022b905&wp-media=d12dea68699036b5" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/game-ui-icons.css?v=i10-f31eced2718c&wp-media=08578acea34db389" data-wp-entry-required="">
-<link rel="stylesheet" href="/src/game-play-ui.css?v=i10-a9c0e10d90fb&wp-media=37547031fe461095" data-wp-entry-required="">
+<link rel="stylesheet" href="/src/game-play-ui.css?v=i10-a9c0e10d90fb&wp-media=db502dadc9cf0b10" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/game-ui-theme.css?v=i10-7d95604542e9&wp-media=fcf833e9b1c24851" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/interface9-shared-screens.css?v=i10-ade402c90273&wp-media=911b8d90babeac8a" data-wp-entry-required="">
 <link rel="stylesheet" href="/src/tutorial.css?wp-media=29f5bae8c10b8e32" data-wp-entry-required="">
 <link rel="stylesheet" href="/games/ember-rounds/style.css?v=17c5324ccc82&amp;wp-build=9bde8fb1a1b8213b&wp-media=824a3b68e83a0743" data-wp-entry-required="">
 <script src="/src/game-layout-config.js?wp-media=69c7d14719aeee9f" data-wp-entry-required=""></script>
-<script src="/src/weightplay-audio.js?wp-media=dfde53336de7e23f" data-wp-entry-required></script>
-<script src="/src/site-config.js?wp-media=ce74cdfd50236150" data-wp-entry-required></script>
+<script src="/src/weightplay-audio.js?wp-media=4e3303390ac9db97" data-wp-entry-required></script>
+<script src="/src/site-config.js?wp-media=f4948607b02bb44f" data-wp-entry-required></script>
 <script src="/src/i18n.js?wp-media=7643626692cfe833"></script>
 <script src="/src/wallet.js?wp-media=12395c7791872b91"></script>
-<script src="/src/weightplay-castle.js?wp-media=8bcc6e031f4035da" data-weightplay-castle-runtime></script>
-<script src="/src/analytics.js?wp-media=71e97ce564e0a0dc"></script>
+<script src="/src/weightplay-castle.js?wp-media=664f2ddb99ba13dc" data-weightplay-castle-runtime></script>
+<script src="/src/analytics.js?wp-media=bcf3691e9be89c0a"></script>
 <script src="/src/game-title-registry.js?v=20260908-approved-game-names1&wp-media=af666b2448ade29e" data-wp-game-title-registry></script>
 <script defer src="/src/game-official-name.js?v=20260908-approved-game-names1-search20&wp-media=3ef36a4903118daa"></script>
 <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=27eecb53e3c92a3d"></script>
@@ -258,7 +258,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <meta name="weightplay-interface-version" content="10">
 <script defer src="/src/effects/play.js?v=c3e479fbdaa7&wp-media=3424ed885cf71a7d" data-family="action" data-kids="0"></script>
 </head>
-<body data-game-id="ember-rounds" data-wp-game-id="ember-rounds" data-wp-game-version="v9" data-wp-audience="general" data-wp-interface-version="10" data-tutorial-owner="action-guide" data-tutorial-auto-show="false" data-screen="main" class="wp-frame-main-active"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="ぬくもり巡回" data-state="loading" data-error-title="ゲームを読み込めませんでした" data-error-message="一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">ぬくもり巡回を読み込み中…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="ぬくもり巡回を読み込み中…" aria-valuetext="ぬくもり巡回を読み込み中…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">再試行</button><a class="wp-game-entry-loader-button" href="/ja/">ロビーに戻る</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。 <a href="/ja/">ロビーに戻る</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=ce74cdfd50236150" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+<body data-game-id="ember-rounds" data-wp-game-id="ember-rounds" data-wp-game-version="v9" data-wp-audience="general" data-wp-interface-version="10" data-tutorial-owner="action-guide" data-tutorial-auto-show="false" data-screen="main" class="wp-frame-main-active"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="ぬくもり巡回" data-state="loading" data-error-title="ゲームを読み込めませんでした" data-error-message="一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">ぬくもり巡回を読み込み中…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="ぬくもり巡回を読み込み中…" aria-valuetext="ぬくもり巡回を読み込み中…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">再試行</button><a class="wp-game-entry-loader-button" href="/ja/">ロビーに戻る</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。 <a href="/ja/">ロビーに戻る</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=f4948607b02bb44f" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
 <div id="gameFrame" data-wp-stage-tools data-wp-frame-root data-wp-entry-root="" data-wp-frame="2" hidden>
   <div id="mainGroup" class="wp-frame-main-flow">
     <section id="mainScreen" data-wp-frame-scene="main">
@@ -291,7 +291,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <details><summary>暖房台がまた消えるのはなぜ？</summary><p>風よけのない場所は寒波が通ると凍る。風が過ぎたら灯そう。</p></details><details><summary>寒波はどう止める？</summary><p>第2章で風向板のそばからパルスを撃つ。動いた風向板に寒波が当たると止まる。防風板は足元に一時的な安全圏を作る。</p></details>
 <!-- ember-rounds-faq:end --></div>
       <div><!-- ember-rounds-related:start -->
-<section class="game-info-section game-info-related-section" data-wp-guide-related-interface="9"><h3>関連ゲーム</h3><div class="game-info-related-cards"><a class="game-info-related-card" data-game-id="breach-rescue" data-wp-related-id="breach-rescue" href="/ja/games/breach-rescue/"><span class="game-info-related-poster"><img src="/games/breach-rescue/art/cover.webp?wp-media=dac4e65e167a4ab8" width="96" height="96" alt="" loading="lazy"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">壁破り救助</strong></span></a><a class="game-info-related-card" data-game-id="surge-tow" data-wp-related-id="surge-tow" href="/ja/games/surge-tow/"><span class="game-info-related-poster"><img src="/games/surge-tow/art/poster.webp?wp-media=1cc64f823e61e1da" width="96" height="96" alt="" loading="lazy"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">川の救助隊</strong></span></a><a class="game-info-related-card" data-game-id="windstep-circuit" data-wp-related-id="windstep-circuit" href="/ja/games/windstep-circuit/"><span class="game-info-related-poster"><img src="/games/windstep-circuit/art/cover.webp?wp-media=7bbd4a630c24fe99" width="96" height="96" alt="" loading="lazy"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">ペースラン</strong></span></a></div></section>
+<section class="game-info-section game-info-related-section" data-wp-guide-related-interface="9"><h3>関連ゲーム</h3><div class="game-info-related-cards"><a class="game-info-related-card" data-game-id="breach-rescue" data-wp-related-id="breach-rescue" href="/ja/games/breach-rescue/"><span class="game-info-related-poster"><img src="/games/breach-rescue/art/poster.webp?wp-media=575550496afb768a" width="96" height="96" alt="" loading="lazy"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">壁破り救助</strong></span></a><a class="game-info-related-card" data-game-id="surge-tow" data-wp-related-id="surge-tow" href="/ja/games/surge-tow/"><span class="game-info-related-poster"><img src="/games/surge-tow/art/poster.webp?wp-media=1cc64f823e61e1da" width="96" height="96" alt="" loading="lazy"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">川の救助隊</strong></span></a><a class="game-info-related-card" data-game-id="windstep-circuit" data-wp-related-id="windstep-circuit" href="/ja/games/windstep-circuit/"><span class="game-info-related-poster"><img src="/games/windstep-circuit/art/cover.webp?wp-media=7bbd4a630c24fe99" width="96" height="96" alt="" loading="lazy"></span><span class="game-info-related-copy"><strong data-runtime-localize="off">ペースラン</strong></span></a></div></section>
 <!-- ember-rounds-related:end --></div>
     <article class="game-info-section" data-wp-intro-faq><h3>よくある質問</h3><dl><dt>このゲームでは何をしますか？</dt><dd>時間か体温が尽きる前に、すべての暖房台を同時に灯そう。</dd></dl></article><p data-wp-game-access="2.0" lang="ja" data-runtime-localize="off">ブラウザーで無料で遊べ、ダウンロードは不要です。WeightPlay は WeightStudio のゲームプラットフォームです。</p></section>
   </div>
@@ -344,7 +344,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
 <script src="/src/game-play-ui.js?v=16d6c50ebfb2&wp-media=c3b3b74d095962b2" data-wp-entry-required=""></script>
 <script src="/src/battle-canvas-standard.js?wp-media=1c26d15110084f05" data-wp-entry-required=""></script>
-<script src="/src/game-screen-frame.js?v=i10-cee3509b2632-search20-geo-access-retained&wp-media=ce74cdfd50236150" data-wp-entry-required=""></script>
+<script src="/src/game-screen-frame.js?v=i10-cee3509b2632-search20-geo-access-retained&wp-media=f4948607b02bb44f" data-wp-entry-required=""></script>
 <script src="/src/tutorial.js?wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>
 <script type="module" src="/games/ember-rounds/game.mjs?v=5d4b02d228c1&amp;wp-build=f362d3f4168587c2&wp-media=95379f826e61fa1e" data-wp-entry-required=""></script>
 </body>

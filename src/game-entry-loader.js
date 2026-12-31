@@ -169,12 +169,12 @@
     // Some standalone entries declare neither the site config nor the frame bootstrap.
     const ensureSite = () => {
       if (!/^https?:$/.test(location.protocol) || window.WONDER_SITE || window.__weightPlaySiteConfigRequested
-        || document.querySelector('script[src*="site-config.js?wp-media=ce74cdfd50236150"],script[src*="shared-interface-bootstrap.js?wp-media=ce74cdfd50236150"]')
+        || document.querySelector('script[src*="site-config.js?wp-media=f4948607b02bb44f"],script[src*="shared-interface-bootstrap.js?wp-media=f4948607b02bb44f"]')
         || document.querySelector('meta[name="weightplay-audience"]')?.content === "kids"
         || document.body?.dataset?.audience === "kids" || /\/kids\//i.test(path)) return;
       window.__weightPlaySiteConfigRequested = true;
       const config = document.createElement("script");
-      config.src = "/src/site-config.js?wp-media=ce74cdfd50236150";
+      config.src = "/src/site-config.js?wp-media=f4948607b02bb44f";
       document.head.append(config);
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ensureSite, {once:true});
@@ -274,8 +274,8 @@
       // Existing unmarked engine/resource failures keep their recovery path.
       if (failed.getAttribute?.("data-wp-entry-optional") === "diamond-special" &&
           document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-          [`/games/${GAME_ID}/diamond-special.js?wp-media=ba95a0cabf37dd72`, "/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a"].includes(new URL(source, window.location.origin).pathname)) return;
-      if (failed.hasAttribute("data-wp-entry-required") || source.includes(`/games/${GAME_ID}/`) || source.includes("/src/game-screen-frame.js?wp-media=ce74cdfd50236150")) {
+          [`/games/${GAME_ID}/diamond-special.js?wp-media=49c8d39f7a6f7e1f`, "/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a"].includes(new URL(source, window.location.origin).pathname)) return;
+      if (failed.hasAttribute("data-wp-entry-required") || source.includes(`/games/${GAME_ID}/`) || source.includes("/src/game-screen-frame.js?wp-media=f4948607b02bb44f")) {
         fail(undefined, () => window.location.reload());
       }
     }

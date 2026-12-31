@@ -23,13 +23,13 @@
     }
   },
   "geometry": {
-    "source": "Authored procedural cuboid character, mechanical guardian and astronomical terrace geometry in scene.mjs?wp-media=2774256139e78934",
+    "source": "Authored procedural cuboid character, mechanical guardian and astronomical terrace geometry in scene.mjs?wp-media=60a02f7c9d18d0cc",
     "engine": "shared pinned Three.js r180; upstream MIT license retained in shared vendor directory",
     "licenseClaim": "No third-party model or texture was imported"
   },
   "assets": [
     {
-      "path": "cover.png.webp",
+      "path": "/games/starpip-vanguard/art/cover.webp?wp-media=1b6bb38aed692c2e",
       "bytes": 2695253,
       "sha256": "d703e14e39d2c4de74423ca1473c30b513b55552cd6367f764e74a94f1f82443"
     },

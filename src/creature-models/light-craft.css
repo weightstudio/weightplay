@@ -85,7 +85,7 @@ body[data-wp-game-id="animal-echo-orchard"] #battleScreen .fruit-icon::after {
   position: absolute;
   pointer-events: none;
   inset: 13% -5%;
-  background-image: url("../../games/animal-echo-orchard/assets/animal-echo-orchard-chime-atlas-v1.png.webp?wp-media=91d9106111305217");
+  background-image: url("../../games/animal-echo-orchard/assets/animal-echo-orchard-chime-atlas-v1.png");
   background-repeat: no-repeat;
   background-size: 200% 200%;
   background-position: inherit;

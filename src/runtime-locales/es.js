@@ -1989,7 +1989,7 @@ window.WeightPlayGameRuntimeLocales["es"] = {
   "Collegamento carovana": "Colegio carovana",
   "Colmillos cruzados": "Colmillos cruzados",
   "Coloca al menos un objeto antes de luchar.": "Coloca al menos un objeto antes de luchar.",
-  "Coloca las tres formas y completa filas o columnas.": "Coloca las tres formas y completas filas o columnas.",
+  "Coloca las tres formas y completa filas o columnas.": "Coloca las tres formas y completa filas o columnas.",
   "Coloque {food} na marmita {color}.": "Coloque {food} en marmita {color}.",
   "Color again": "Colorea de nuevo",
   "Color at least one area first.": "Colorea al menos un área primero.",

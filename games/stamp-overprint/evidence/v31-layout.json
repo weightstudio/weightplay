@@ -6,12 +6,13 @@
     ],
     "locale": "zh-Hant",
     "button": [
-      58.525634765625,
+      70.97435760498047,
       44.5
     ],
     "hitSamples": 9,
     "overlap": [],
     "manualClock": true,
+    "wetStateChecked": false,
     "errors": []
   },
   {
@@ -21,12 +22,13 @@
     ],
     "locale": "zh-Hant",
     "button": [
-      62.183502197265625,
-      44.488800048828125
+      75.41026306152344,
+      44.48883056640625
     ],
     "hitSamples": 9,
     "overlap": [],
     "manualClock": true,
+    "wetStateChecked": false,
     "errors": []
   },
   {
@@ -36,12 +38,13 @@
     ],
     "locale": "zh-Hant",
     "button": [
-      65.84133911132812,
-      44.495208740234375
+      79.84615325927734,
+      44.49517822265625
     ],
     "hitSamples": 9,
     "overlap": [],
     "manualClock": true,
+    "wetStateChecked": false,
     "errors": []
   },
   {
@@ -57,6 +60,7 @@
     "hitSamples": 9,
     "overlap": [],
     "manualClock": true,
+    "wetStateChecked": false,
     "errors": []
   },
   {
@@ -67,11 +71,12 @@
     "locale": "zh-Hant",
     "button": [
       58.525634765625,
-      44.5
+      44.50000762939453
     ],
     "hitSamples": 9,
     "overlap": [],
     "manualClock": true,
+    "wetStateChecked": false,
     "errors": []
   },
   {
@@ -87,6 +92,7 @@
     "hitSamples": 9,
     "overlap": [],
     "manualClock": true,
+    "wetStateChecked": false,
     "errors": []
   },
   {
@@ -102,6 +108,7 @@
     "hitSamples": 9,
     "overlap": [],
     "manualClock": true,
+    "wetStateChecked": true,
     "errors": []
   },
   {
@@ -117,6 +124,7 @@
     "hitSamples": 9,
     "overlap": [],
     "manualClock": true,
+    "wetStateChecked": false,
     "errors": []
   },
   {
@@ -132,6 +140,7 @@
     "hitSamples": 9,
     "overlap": [],
     "manualClock": true,
+    "wetStateChecked": false,
     "errors": []
   },
   {
@@ -147,6 +156,7 @@
     "hitSamples": 9,
     "overlap": [],
     "manualClock": true,
+    "wetStateChecked": false,
     "errors": []
   },
   {
@@ -162,6 +172,7 @@
     "hitSamples": 9,
     "overlap": [],
     "manualClock": true,
+    "wetStateChecked": false,
     "errors": []
   },
   {
@@ -177,6 +188,7 @@
     "hitSamples": 9,
     "overlap": [],
     "manualClock": true,
+    "wetStateChecked": false,
     "errors": []
   },
   {
@@ -192,6 +204,7 @@
     "hitSamples": 9,
     "overlap": [],
     "manualClock": true,
+    "wetStateChecked": false,
     "errors": []
   },
   {
@@ -207,6 +220,7 @@
     "hitSamples": 9,
     "overlap": [],
     "manualClock": true,
+    "wetStateChecked": false,
     "errors": []
   },
   {
@@ -222,6 +236,7 @@
     "hitSamples": 9,
     "overlap": [],
     "manualClock": true,
+    "wetStateChecked": false,
     "errors": []
   },
   {
@@ -237,6 +252,7 @@
     "hitSamples": 9,
     "overlap": [],
     "manualClock": true,
+    "wetStateChecked": false,
     "errors": []
   },
   {
@@ -252,6 +268,7 @@
     "hitSamples": 9,
     "overlap": [],
     "manualClock": true,
+    "wetStateChecked": false,
     "errors": []
   },
   {
@@ -267,6 +284,7 @@
     "hitSamples": 9,
     "overlap": [],
     "manualClock": true,
+    "wetStateChecked": false,
     "errors": []
   }
 ]

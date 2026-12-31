@@ -3,10 +3,10 @@
   const comparisonOnly = Boolean(document.currentScript?.hasAttribute?.("data-wp-comparison-only"));
   const sharedPlayUI = Boolean(document.querySelector('[data-wp-play-ui="1"]'));
   const sharedAssetBase = new URL(".", document.currentScript?.src || location.href);
-  if (!comparisonOnly && !sharedPlayUI && !document.querySelector('link[href*="stage-selector-standard.css?wp-media=feada70a1a9f2a59"]')) {
+  if (!comparisonOnly && !sharedPlayUI && !document.querySelector('link[href*="stage-selector-standard.css?wp-media=eac71f8bdcaf09e0"]')) {
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = new URL("stage-selector-standard.css?v=20260720-explicit-recommendation3&wp-media=feada70a1a9f2a59", sharedAssetBase).href;
+    link.href = new URL("stage-selector-standard.css?v=20260720-explicit-recommendation3&wp-media=eac71f8bdcaf09e0", sharedAssetBase).href;
     link.dataset.wpStageStandard = "true";
     document.head.appendChild(link);
   }
@@ -3874,7 +3874,7 @@
     "golf-solitaire": "golf-solitaire-cover.svg",
     "klondike-solitaire": "klondike-solitaire-cover.webp",
     "pyramid-solitaire": "pyramid-solitaire-cover-v2.webp",
-    "spider-solitaire": "spider-solitaire-cover.png.webp",
+    "spider-solitaire": "spider-solitaire-cover.png",
     "tripeaks-solitaire": "tripeaks-solitaire-cover-v2.webp",
     "yukon-solitaire": "yukon-solitaire-cover.svg",
     "wonder-crash": "wonder-crash-cover-block-v1.webp",
@@ -3896,7 +3896,7 @@
     "animal-habitat-mahjong": "animal-habitat-mahjong-cover.webp",
     "animal-hidden-safari": "animal-hidden-safari-cover.webp",
     "animal-crystal-survivor": "animal-crystal-survivor-otter-cover-v26.webp",
-    "animal-guard-yard": "interface7-redrawn/animal-guard-yard.webp?wp-media=e72bafa7b07e0b39",
+    "animal-guard-yard": "interface7-redrawn/animal-guard-yard.webp?wp-media=e45916d0b0df84dc",
     "animal-quiz": "quiz-cover.webp",
     "zoo-helper-day": "zoo-helper-day-cover.webp",
     "shape-train": "shape-train-cover.webp",
@@ -3907,9 +3907,9 @@
     "animal-orb-fortress": "animal-orb-fortress-cover-block-v1.webp",
     "animal-auto-squad": "animal-auto-squad-cover-block-v2.webp",
     "beast-tactician": "beast-tactician-cover.webp",
-    "animal-prism-battalion": "animal-prism-battalion/cover.webp?wp-media=e72bafa7b07e0b39",
-    "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=e72bafa7b07e0b39",
-    "animal-cratebound": "animal-cratebound/cover.webp?wp-media=e72bafa7b07e0b39",
+    "animal-prism-battalion": "animal-prism-battalion/cover.webp?wp-media=e45916d0b0df84dc",
+    "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=e45916d0b0df84dc",
+    "animal-cratebound": "animal-cratebound/cover.webp?wp-media=e45916d0b0df84dc",
     "animal-bamboo-pipes": "animal-bamboo-pipes-cover.webp",
     "shadow-wolf": "shadow-wolf-cover.webp",
   };
@@ -6513,9 +6513,9 @@
     if (ready()) return Promise.resolve(true);
     if (relatedRegistryLoadPromise) return relatedRegistryLoadPromise;
     relatedRegistryLoadPromise = Promise.all([
-      ["WEIGHTPLAY_PUBLIC_GAME_CATALOG", "public-game-catalog.js?wp-media=adc3e5c9d52b4a4e", "data-wp-public-game-catalog"],
+      ["WEIGHTPLAY_PUBLIC_GAME_CATALOG", "public-game-catalog.js?wp-media=1f72c739a1fcc441", "data-wp-public-game-catalog"],
       ["WEIGHTPLAY_GAME_TITLES", "game-title-registry.js?wp-media=af666b2448ade29e", "data-wp-game-title-registry"],
-      ["WEIGHTPLAY_INTERFACE7_POSTERS", "interface7-poster-registry.js?wp-media=0d37e954e634110a", "data-wp-interface7-poster-registry"],
+      ["WEIGHTPLAY_INTERFACE7_POSTERS", "interface7-poster-registry.js?wp-media=20e29accd046000d", "data-wp-interface7-poster-registry"],
     ].map(([globalName, filename, dataAttribute]) => {
       if (window[globalName]) return Promise.resolve(true);
       return new Promise((resolve) => {
@@ -6873,8 +6873,8 @@
     genre: ["Strategy", "Spatial Inventory", "Roguelite", "Animal"],
     relatedIds: ["animal-rift-salvage", "animal-cratebound", "animal-bamboo-pipes"],
     relatedCoverMap: {
-      "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=e72bafa7b07e0b39",
-      "animal-cratebound": "animal-cratebound/cover.webp?wp-media=e72bafa7b07e0b39",
+      "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=e45916d0b0df84dc",
+      "animal-cratebound": "animal-cratebound/cover.webp?wp-media=e45916d0b0df84dc",
       "animal-bamboo-pipes": "animal-bamboo-pipes-cover.webp",
     },
     skills: ["Planning", "Spatial Reasoning", "Adaptation"],
@@ -12272,6 +12272,8 @@
       `;
       if (gameAccess) section.append(gameAccess);
       main.insertAdjacentElement("afterend", section);
+      // Curated markup may have been copied before its locale refresh completed.
+      if (curatedRelated) void enhanceStaticRelatedGuide(section);
       repairRelatedImages(section);
       return;
     }
@@ -12398,6 +12400,8 @@
     `;
     if (gameAccess) section.append(gameAccess);
     main.insertAdjacentElement("afterend", section);
+    // Refresh the copied curated cards after every locale-driven render.
+    if (curatedRelated) void enhanceStaticRelatedGuide(section);
     repairRelatedImages(section);
 
     const faqJsonLd = {

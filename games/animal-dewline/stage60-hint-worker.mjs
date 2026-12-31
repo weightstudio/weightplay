@@ -1,1 +1,1 @@
-import{handleHintRequest as s}from"./stage60-hint-protocol.mjs?v=20261027-dewline-v19-finale60-1&wp-media=ceeec881091b50e2";globalThis.addEventListener("message",e=>{globalThis.postMessage(s(e.data))});
+import{handleHintRequest as s}from"./stage60-hint-protocol.mjs?v=20261231-dewline-v75&wp-media=87e21be7841181e8";globalThis.addEventListener("message",e=>{globalThis.postMessage(s(e.data))});

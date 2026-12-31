@@ -272,7 +272,7 @@ html :is(body[data-wp-frame="2"], body [data-wp-frame="2"])[data-wp-play-ui="1"]
 html :is(body[data-wp-frame="2"], body [data-wp-frame="2"])[data-wp-play-ui="1"] .wp-stage-i9-briefing-copy > strong {font-weight:700!important}
 html :is(body[data-wp-frame="2"], body [data-wp-frame="2"])[data-wp-play-ui="1"] .wp-stage-i9-briefing-details {
   position:absolute!important;inset:auto 0 calc(100% + 8 * var(--wp-play-unit,1px))!important;
-  max-height:calc(160 * var(--wp-play-unit,1px))!important;overflow:auto!important;padding:calc(12 * var(--wp-play-unit,1px))!important;
+  max-height:min(calc(260 * var(--wp-play-unit,1px)), 45vh)!important;overflow:auto!important;padding:calc(12 * var(--wp-play-unit,1px))!important;
   border:1px solid #6496a4!important;border-radius:calc(12 * var(--wp-play-unit,1px))!important;background:#092332fa!important;
   font:400 calc(13 * var(--wp-play-unit,1px))/1.4 system-ui!important;
 }

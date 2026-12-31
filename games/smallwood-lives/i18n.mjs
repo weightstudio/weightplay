@@ -11,7 +11,7 @@ import it from './locales/it.mjs?wp-media=ac158881bcd22146';
 import ru from './locales/ru.mjs?wp-media=efdad91ddc9c3a4b';
 import hi from './locales/hi.mjs?wp-media=cb764ad21dcce9fa';
 import ar from './locales/ar.mjs?wp-media=15fdd8365d480364';
-import {LOCALES,ROUTES} from './content.mjs?wp-media=5668fefae5daed61';
+import {LOCALES,ROUTES} from './content.mjs?wp-media=83d42250a3bb04ea';
 export const UI_KEYS='start continue stages collection chapter season wish optional actions choice confirm cancel endSeason remaining requirements noChange forecast relationships memories result saved saveLife next retry return leaveQuestion replaceQuestion replace empty room place remove locked completed ordinary wishDone promise due fulfilled missed rescheduled declined on off buy owned price cosmetics needClear chooseSlot needRoom close help pause continueRun otherTab saveFailed saveCorrupt unavailable lockUnavailable contextLost contextRestored graphicsError notEnough shopError kept stageLocked seed newLife resume swapRun tutorial freeExit confirmMiss confirmUnused loading settings remote local legacyProgress history resultIntro echo finishedWork guide related copyright objects viewAll practice saveDuplicate selected'.split(' ');
 export const ACTION_KEYS='explore craft rest company fulfil reschedule bookStudy farPath lunch repairTools walkTogether legacyWork give makeTogether keep choosePerson decline promiseOne promiseBoth repairSelf repairFriend repairHelp leave learnCraft learnNature listen move stay shelter supplies mentorCraft mentorNature allocateA join ownTime buildSelf buildTogether delegate blueprint letter visit later rememberBirth rememberHome rememberChoice workshop garden trail'.split(' ');
 export const FAMILY_KEYS='gift invite promise repair learn move weather mentor allocate boundary build contact memory legacy'.split(' ');
@@ -32,14 +32,14 @@ export const format=(text,args={})=>String(text).replace(/\{(\w+)\}/g,(_,key)=>a
 export const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 export function renderGuide(locale='en'){
  const l=normalizeLocale(locale),c=CATALOGS[l],g=RAW[l].guide,route=ROUTES[LOCALES.indexOf(l)];
- return `<section id="gameGuide" class="game-page-info game-page-info-static" data-wp-game-guide data-wp-guide-renderer="i18n.mjs?wp-media=08c411f72d902a1d#renderGuide" data-wp-guide-locale="${l}" aria-label="${escape(c.guide)}">
+ return `<section id="gameGuide" class="game-page-info game-page-info-static" data-wp-game-guide data-wp-guide-renderer="i18n.mjs?wp-media=dc4bdca88d663932#renderGuide" data-wp-guide-locale="${l}" aria-label="${escape(c.guide)}">
  <div class="game-info-hero"><div class="game-info-title"><h2>${escape(c.title)}</h2><p>${escape(g.intro)}</p></div></div>
  <div class="game-info-sections"><article class="game-info-section"><h3>${escape(g.head)}</h3><ol>${g.steps.map(s=>`<li>${escape(s)}</li>`).join('')}</ol></article>
  <article class="game-info-section"><h3>${escape(c.actions)}</h3><p>${escape(g.rules)}</p></article>
  <article class="game-info-section"><h3>${escape(c.collection)}</h3><p>${escape(g.collection)}</p></article>
  <article class="game-info-section"><h3>${escape(c.stages)}</h3><ol>${[0,5,10,15,20,25].map(i=>`<li>${escape(c.arcs[i/5])} — ${escape(c.wishes[i])}</li>`).join('')}</ol></article>
  <article class="game-info-section"><h3>${escape(c.help)}</h3><dl>${g.faq.map(([q,a])=>`<dt>${escape(q)}</dt><dd>${escape(a)}</dd>`).join('')}</dl></article></div>
- <div class="game-info-related-section" data-wp-guide-related-interface="9"><h3>${escape(g.related)}</h3><div class="game-info-related-grid">${['animal-peach-oath','animal-carnival-claw'].map(id=>`<a class="game-info-related-card" href="/${route}/games/${id}/" data-game-id="${id}"><span class="game-info-related-poster"><img loading="lazy" src="/games/${id}/assets/cover.webp?wp-media=aefbc4a5cc4bf118" alt=""></span><strong>${id}</strong></a>`).join('')}</div></div></section>`;
+ <div class="game-info-related-section" data-wp-guide-related-interface="9"><h3>${escape(g.related)}</h3><div class="game-info-related-grid">${['animal-peach-oath','animal-carnival-claw'].map(id=>`<a class="game-info-related-card" href="/${route}/games/${id}/" data-game-id="${id}"><span class="game-info-related-poster"><img loading="lazy" src="/games/${id}/assets/cover.webp?wp-media=f8f29b5c7c76852b" alt=""></span><strong>${id}</strong></a>`).join('')}</div></div></section>`;
 }
 // Scoped finalization after the canonical route generator: only game-owned
 // copy markers are changed; shared controls and related-card records retain

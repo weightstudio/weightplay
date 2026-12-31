@@ -168,7 +168,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=5b9423cd8ba1b24a`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=6b0f06fead6caac8`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -212,15 +212,15 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <link rel="stylesheet" href="/src/game-screen-frame.css?v=985d2022b905&wp-media=d12dea68699036b5" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/interface9-shared-screens.css?v=i10-ade402c90273&wp-media=911b8d90babeac8a" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-ui-icons.css?v=i10-f31eced2718c&wp-media=08578acea34db389" data-wp-entry-required="">
-  <link rel="stylesheet" href="/src/game-play-ui.css?v=i11-6a6131065b67&wp-media=37547031fe461095" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-play-ui.css?v=i11-6a6131065b67&wp-media=db502dadc9cf0b10" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-page-info.css?v=20261014-guide-related-i9-v1&wp-media=2f8bc5fe09056fe6" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/play-viewport.css?wp-media=7b200bfa6910e11e" data-wp-entry-required="">
   <script src="/src/game-layout-config.js?wp-media=69c7d14719aeee9f" data-wp-entry-required=""></script>
-  <script src="/src/site-config.js?wp-media=ce74cdfd50236150" data-wp-entry-required></script>
-  <script src="/src/weightplay-audio.js?wp-media=dfde53336de7e23f" data-wp-entry-required></script>
+  <script src="/src/site-config.js?wp-media=f4948607b02bb44f" data-wp-entry-required></script>
+  <script src="/src/weightplay-audio.js?wp-media=4e3303390ac9db97" data-wp-entry-required></script>
 <script src="/src/wallet.js?wp-media=12395c7791872b91" data-wp-entry-required></script>
     <script src="/src/i18n.js?wp-media=7643626692cfe833" data-wp-entry-required></script>
-  <script src="/src/game-page-info.js?v=20260908-approved-game-names1-search20-snippets-names-guide-tags2-search20-related-geo-access-retained&wp-media=e02bf8e282a590b0" defer></script>
+  <script src="/src/game-page-info.js?v=20260908-approved-game-names1-search20-snippets-names-guide-tags2-search20-related-geo-access-retained&wp-media=161d42f10809ff3f" defer></script>
 
 
   <script type="module" src="/src/game-guide-intro-faq.mjs?wp-media=27eecb53e3c92a3d"></script>
@@ -248,7 +248,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 </head>
 <body data-game-id="leafskip" data-audience="general" data-game-version="v10" data-interface-version="0"
   data-wp-game-id="leafskip" data-wp-game-version="v10" data-wp-interface-version="11" data-has-stage="true"
-  data-screen="main" data-runtime-localize="off" data-wp-game-owned-guide="true" data-wp-game-age-tags="9,family" class="wp-frame-main-active"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Прыжки по листьям" data-state="loading" data-error-title="Не удалось загрузить игру" data-error-message="Не удалось загрузить некоторые ресурсы. Повторите попытку или вернитесь в лобби." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Загрузка Прыжки по листьям…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Загрузка Прыжок листа…" aria-valuetext="Загрузка Прыжок листа…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Повторить</button><a class="wp-game-entry-loader-button" href="/ru/">В лобби</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>Не удалось загрузить некоторые ресурсы. Повторите попытку или вернитесь в лобби. <a href="/ru/">В лобби</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=ce74cdfd50236150" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+  data-screen="main" data-runtime-localize="off" data-wp-game-owned-guide="true" data-wp-game-age-tags="9,family" class="wp-frame-main-active"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Прыжки по листьям" data-state="loading" data-error-title="Не удалось загрузить игру" data-error-message="Не удалось загрузить некоторые ресурсы. Повторите попытку или вернитесь в лобби." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Загрузка Прыжки по листьям…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Загрузка Прыжок листа…" aria-valuetext="Загрузка Прыжок листа…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Повторить</button><a class="wp-game-entry-loader-button" href="/ru/">В лобби</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>Не удалось загрузить некоторые ресурсы. Повторите попытку или вернитесь в лобби. <a href="/ru/">В лобби</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=f4948607b02bb44f" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
   <section id="comingSoon"><h2 data-name data-wp-game-title data-runtime-localize="off">Прыжки по листьям</h2><p data-copy="coming">Теплица ещё растёт.</p><a href="/ru/" data-copy="backLink">Вернуться в WeightPlay</a></section>
   <div id="gameFrame" data-wp-stage-tools data-wp-frame-root data-wp-play-ui="1" hidden data-wp-frame="2" data-wp-entry-root="">
     <div id="mainGroup">
@@ -291,7 +291,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   </div>
   <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
   <script src="/src/game-play-ui.js?v=16d6c50ebfb2&wp-media=c3b3b74d095962b2" data-wp-entry-required=""></script>
-  <script src="/src/game-screen-frame.js?v=i10-cee3509b2632-search20-geo-access-retained&wp-media=ce74cdfd50236150" data-wp-entry-required=""></script>
+  <script src="/src/game-screen-frame.js?v=i10-cee3509b2632-search20-geo-access-retained&wp-media=f4948607b02bb44f" data-wp-entry-required=""></script>
   <script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required></script><script type="module" src="/games/leafskip/game.mjs?v=i11-b0319eae2ddb&amp;wp-build=656059a328cfaf0b&wp-media=d408ca9dd80d7133" data-wp-entry-required=""></script>
 </body>
 </html>

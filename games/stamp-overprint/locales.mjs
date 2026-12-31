@@ -84,7 +84,7 @@ L’exposition mondiale de philatélie de Taipei a ouvert le 20 novembre 2026 av
 Comment éviter les bavures ?|Attendez le séchage de la première couleur, ventilez ou choisissez une pression légère si la commande le permet.|À quoi sert le guide large ?|Équipez-le après le service 5 pour élargir la fenêtre de repérage.
 `),o("de",`
 Spiel starten|Spielanleitung|Timing|Schichten|Ausrüstung|Zurück|Pause|Hilfe|Fortsetzen|Erste Übung wiederholen|Nächste Schicht|Erneut versuchen|Bereit|Gesperrt|Abgeschlossen|
-Erste Druckplatten|Meisterpresse|Schicht {n}|Werkstattprüfung|Drucke {n} saubere Marken|Gedruckt|Reservepapier|Übungsschicht|Drucken|Leicht|Stark|Beliebiger Druck|Platte drehen|Aufrecht|Kopfüber|
+Erste Druckplatten|Meisterpresse|Schicht {n}|Werkstattprüfung|Drucke {n} saubere Marken|Gedruckt|Papier|Übungsschicht|Drucken|Leicht|Stark|Beliebiger Druck|Platte drehen|Aufrecht|Kopfüber|
 Lüften|Nasse Farbe|Trockene Farbe|Farbe trocken geblasen|Keine Lüfterladungen mehr|Die Farbe ist schon trocken|Schicht {a}/{b}|Danach|Nur auf dem Hinweg|Warte auf den Hinweg|Ausgerichtet|Zu früh|Zu spät|Warte auf die Ausrichtung|
 Platte falsch herum|Falscher Druck|Farbe verschmiert|Erste Farbe gedruckt|Marke gedruckt|Schicht beendet|Kein Reservepapier mehr|Auftrag erfüllt|Versuch es erneut|Übungsergebnisse werden nicht gespeichert.|
 Fortschritt gespeichert|Speichern fehlgeschlagen. Versuche es erneut, wenn Speicher frei ist.|Drucke deine erste Briefmarke|Das Papier ist ausgerichtet. Drücke einmal auf Drucken.|
