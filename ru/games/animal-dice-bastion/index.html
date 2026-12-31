@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=d8a8be2b994d8aee`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=e6ef4145c819f82c`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -205,7 +205,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <meta name="robots" content="index,follow" />
   <meta name="weightplay-audience" content="general">
   <meta name="theme-color" content="#071c2d">
-  <meta name="weightplay-game-version" content="v197">
+  <meta name="weightplay-game-version" content="v199">
   <meta name="weightplay-interface-version" content="11">
   <title data-runtime-localize="off">Башенная оборона с кубиками – Защита со случайным слиянием | WeightPlay</title>
   <meta name="description" content="Призывайте случайных стражей, объединяйте бойцов одного ранга и отдавайте тактические приказы. Подстройте оборону под отряд и следующую волну." />
@@ -213,7 +213,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <link rel="stylesheet" href="../../src/stage-selector-standard.css?wp-media=eac71f8bdcaf09e0" data-wp-stage-standard data-wp-entry-required="">
   <link rel="stylesheet" href="../../src/battle-canvas-standard.css?wp-media=6bd8d284694a2c35" data-wp-battle-standard data-wp-entry-required="">
   <link rel="stylesheet" href="../../src/game-page-info.css?v=20261014-guide-related-i9-v1&wp-media=2f8bc5fe09056fe6" data-wp-entry-required="">
-  <link rel="stylesheet" href="style.css?v=v197-dec0d08be06e&amp;wp-build=a85ba8dfbb0fdcdd&wp-media=77aca9151aee1c08" data-wp-entry-required="">
+  <link rel="stylesheet" href="style.css?v=v199-48175da31393&amp;wp-build=93b842141190ee00&wp-media=a7dc71a3744dec70" data-wp-entry-required="">
 
 
 
@@ -232,7 +232,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <script defer src="/src/game-official-name.js?v=20260908-approved-game-names1-search20&wp-media=3ef36a4903118daa"></script>
 <script defer src="/src/effects/play.js?v=c3e479fbdaa7&wp-media=3424ed885cf71a7d" data-family="magic" data-kids="0"></script>
 </head>
-<body data-screen="main" data-game-id="animal-dice-bastion" data-wp-game-id="animal-dice-bastion" data-wp-game-version="v197" data-wp-interface-version="11" data-wp-combined-sound="true" data-runtime-localize="off" class="wp-frame-main-active" data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Башенная оборона с кубиками" data-state="loading" data-error-title="Не удалось загрузить игру" data-error-message="Не удалось загрузить некоторые ресурсы. Повторите попытку или вернитесь в лобби." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Загрузка Башенная оборона с кубиками…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Загрузка Башенная оборона с кубиками…" aria-valuetext="Загрузка Башенная оборона с кубиками…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Повторить</button><a class="wp-game-entry-loader-button" href="/ru/">В лобби</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>Не удалось загрузить некоторые ресурсы. Повторите попытку или вернитесь в лобби. <a href="/ru/">В лобби</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=d0b08bc598b35b7b" data-wp-entry-required></script><!-- wp-entry-initial-body:end --><script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required></script><script src="/src/field-teaching-copy.js?v=20261110-reroll-availability-v42&wp-media=9cd5e02ecdfcd6db" data-wp-entry-required></script>
+<body data-screen="main" data-game-id="animal-dice-bastion" data-wp-game-id="animal-dice-bastion" data-wp-game-version="v199" data-wp-interface-version="11" data-wp-combined-sound="true" data-runtime-localize="off" class="wp-frame-main-active" data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Башенная оборона с кубиками" data-state="loading" data-error-title="Не удалось загрузить игру" data-error-message="Не удалось загрузить некоторые ресурсы. Повторите попытку или вернитесь в лобби." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Загрузка Башенная оборона с кубиками…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Загрузка Башенная оборона с кубиками…" aria-valuetext="Загрузка Башенная оборона с кубиками…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Повторить</button><a class="wp-game-entry-loader-button" href="/ru/">В лобби</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>Не удалось загрузить некоторые ресурсы. Повторите попытку или вернитесь в лобби. <a href="/ru/">В лобби</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=d0b08bc598b35b7b" data-wp-entry-required></script><!-- wp-entry-initial-body:end --><script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required></script><script src="/src/field-teaching-copy.js?v=20261110-reroll-availability-v42&wp-media=9cd5e02ecdfcd6db" data-wp-entry-required></script>
   <section id="loadingPanel" class="loading-panel" role="status" aria-live="polite">
     <div class="loading-card">
       <img src="../../assets/weightplay-logo.png.webp?wp-media=f20dea6b0fa26c33" alt="">
@@ -427,7 +427,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <script src="/games/animal-dice-bastion/stage-config.js?v=v186-231a2d961585&amp;wp-build=1ed1b370da4727db&wp-media=44257936f23b7235" data-wp-entry-required=""></script>
   <script src="frame.js?v=i11-e3440ca2f839&amp;wp-build=c6eb6e81848ba0ef&wp-media=10dacb651e383da6" data-wp-entry-required=""></script>
   <script src="/src/creature-models/joint-sprites.js?v=99d1141a5f90&wp-media=254340040567baa4" data-wp-entry-required=""></script>
-  <script src="game.js?v=v197-42442163a616&amp;wp-build=5c5171e55a549a3b&wp-media=974cd8c52ad6b181" data-wp-entry-required=""></script>
+  <script src="game.js?v=v199-caae4a61471d&amp;wp-build=1b783f77f1c9f5c9&wp-media=62b1d3161066c5ab" data-wp-entry-required=""></script>
   <script src="../../src/stage-selector-standard.js?v=20260809-stage-v6-2&wp-media=f7aec167d2b13542" data-wp-stage-standard></script>
   <script src="../../src/battle-canvas-standard.js?wp-media=1c26d15110084f05" data-wp-battle-standard data-wp-entry-required=""></script>
   <script src="../../src/game-page-info.js?v=20261014-guide-related-i9-v1-search20-snippets-names-guide-tags2-geo-access-retained&wp-media=6a62e2b194df4278" charset="utf-8"></script>
