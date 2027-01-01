@@ -1,0 +1,1 @@
+import e from"node:assert/strict";import{readFileSync as o}from"node:fs";import r from"node:test";r("finished flights cannot open a dialog over the result",()=>{const t=o(new URL("./game.js?wp-media=0e08bba54679bc61",import.meta.url),"utf8").split("function openDialog(kind){")[1];e.match(t,/^\s*if\(scene==='battle'&&state\?\.done\)return;/)});

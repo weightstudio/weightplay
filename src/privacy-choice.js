@@ -13,19 +13,19 @@
       ["preview","trial","qa","test","lobbyPreview","lobby-preview"].some(k => new URLSearchParams(location.search).has(k)))) return;
   window.__wpChoiceMounted = true;
   const copy = {
-    en: ["Allow Google Analytics cookies to help improve games?", "Allow", "Decline", "Privacy"],
-    "zh-Hant": ["允許 Google Analytics 使用 Cookie，協助改善遊戲嗎？", "允許", "拒絕", "隱私政策"],
-    "zh-Hans": ["允许 Google Analytics 使用 Cookie，帮助改进游戏吗？", "允许", "拒绝", "隐私政策"],
-    ja: ["ゲーム改善のため Google Analytics の Cookie を許可しますか？", "許可", "拒否", "プライバシー"],
-    ko: ["게임 개선을 위해 Google Analytics 쿠키를 허용할까요?", "허용", "거부", "개인정보 처리방침"],
-    es: ["¿Permites cookies de Google Analytics para mejorar los juegos?", "Permitir", "Rechazar", "Privacidad"],
-    "pt-BR": ["Permitir cookies do Google Analytics para melhorar os jogos?", "Permitir", "Recusar", "Privacidade"],
-    fr: ["Autoriser les cookies Google Analytics pour améliorer les jeux ?", "Accepter", "Refuser", "Confidentialité"],
-    de: ["Google Analytics-Cookies zur Verbesserung der Spiele erlauben?", "Zulassen", "Ablehnen", "Datenschutz"],
-    it: ["Consentire i cookie di Google Analytics per migliorare i giochi?", "Accetta", "Rifiuta", "Privacy"],
-    ru: ["Разрешить cookie Google Analytics для улучшения игр?", "Разрешить", "Отклонить", "Конфиденциальность"],
-    hi: ["गेम सुधारने के लिए Google Analytics की कुकी की अनुमति दें?", "अनुमति दें", "अस्वीकार करें", "गोपनीयता"],
-    ar: ["هل تسمح بملفات تعريف ارتباط Google Analytics لتحسين الألعاب؟", "سماح", "رفض", "الخصوصية"],
+    en: ["Allow Google Analytics cookies and let WeightPlay save dates in this browser to measure game visits, play time and returns?", "Allow", "Decline", "Privacy"],
+    "zh-Hant": ["允許 Google Analytics 使用 Cookie，並讓 WeightPlay 在瀏覽器儲存日期，統計進入遊戲的人數、遊玩時間與回訪嗎？", "允許", "拒絕", "隱私政策"],
+    "zh-Hans": ["允许 Google Analytics 使用 Cookie，并让 WeightPlay 在浏览器中保存日期，统计进入游戏的人数、游玩时间和回访吗？", "允许", "拒绝", "隐私政策"],
+    ja: ["Google Analytics の Cookie と、WeightPlay がブラウザに日付を保存してゲームへのアクセス、プレイ時間、再訪を集計することを許可しますか？", "許可", "拒否", "プライバシー"],
+    ko: ["Google Analytics 쿠키 사용과 WeightPlay가 브라우저에 날짜를 저장해 게임 방문, 플레이 시간, 재방문을 집계하는 것을 허용할까요?", "허용", "거부", "개인정보 처리방침"],
+    es: ["¿Permites las cookies de Google Analytics y que WeightPlay guarde fechas en este navegador para medir visitas a los juegos, tiempo de juego y regresos?", "Permitir", "Rechazar", "Privacidad"],
+    "pt-BR": ["Permitir cookies do Google Analytics e que o WeightPlay salve datas neste navegador para medir visitas aos jogos, tempo de jogo e retornos?", "Permitir", "Recusar", "Privacidade"],
+    fr: ["Autorisez-vous les cookies Google Analytics et l’enregistrement de dates dans ce navigateur par WeightPlay pour mesurer les visites, le temps de jeu et les retours ?", "Accepter", "Refuser", "Confidentialité"],
+    de: ["Google Analytics-Cookies zulassen und WeightPlay erlauben, Besuchstage im Browser zu speichern, um Spielaufrufe, Spielzeit und erneute Besuche zu messen?", "Zulassen", "Ablehnen", "Datenschutz"],
+    it: ["Consenti i cookie di Google Analytics e permetti a WeightPlay di salvare le date nel browser per misurare accessi ai giochi, tempo di gioco e ritorni?", "Accetta", "Rifiuta", "Privacy"],
+    ru: ["Разрешить файлы cookie Google Analytics и сохранение дат в браузере, чтобы WeightPlay мог учитывать посещения игр, время игры и повторные визиты?", "Разрешить", "Отклонить", "Конфиденциальность"],
+    hi: ["क्या आप Google Analytics की कुकी और WeightPlay को इस ब्राउज़र में तारीखें सहेजने की अनुमति देते हैं ताकि गेम खोलने, खेलने के समय और दोबारा आने के आँकड़े मिल सकें?", "अनुमति दें", "अस्वीकार करें", "गोपनीयता"],
+    ar: ["هل تسمح بملفات تعريف ارتباط Google Analytics وبأن يحفظ WeightPlay التواريخ في هذا المتصفح لقياس زيارات الألعاب ووقت اللعب والعودة للعب؟", "سماح", "رفض", "الخصوصية"],
   };
   const panel = policy || document.createElement("dialog");
   const style = document.createElement("style");
@@ -95,8 +95,10 @@
       const raw = localStorage.getItem(key);
       if (raw === "deny") return raw;
       const record = JSON.parse(raw);
+      if (record?.value === "deny") return "deny";
       const age = Date.now() - record?.at;
-      if (Number.isSafeInteger(record?.at) && age >= 0 && age < 180 * 86400000) return record.value;
+      if (record?.gameStats === true && record.value === "allow" &&
+          Number.isSafeInteger(record.at) && age >= 0 && age < 180 * 86400000) return "allow";
     } catch { /* An undated grant cannot establish current consent. */ }
     return null;
   }
@@ -113,7 +115,7 @@
     button.type = "button";
     button.onclick = () => {
       try {
-        localStorage.setItem(key, JSON.stringify({value, at: Date.now()}));
+        localStorage.setItem(key, JSON.stringify({value, at: Date.now(), gameStats: value === "allow"}));
         failed = readStored() !== value;
         if (!failed) {
           // A previous failed withdrawal must be cleared before a new grant can take effect.
@@ -132,6 +134,9 @@
         try { localStorage.removeItem(key); } catch {}
       } else {
         window.__wpAnalyticsChoiceDenied = false;
+      }
+      if (failed || value === "deny") {
+        try { localStorage.removeItem("wp.gameStats.days"); } catch {}
       }
       window.dispatchEvent(new CustomEvent("wp-privacy-change", {detail: {failed}}));
       // Storage events do not fire when a write fails. Notify other open tabs when supported.

@@ -23,7 +23,7 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
   const kidsPage = /(?:^|\/)kids(?:\/|$)/i.test(location.pathname)
     || document.body?.dataset?.audience === "kids"
     || document.querySelector('meta[name="weightplay-audience"]')?.content === "kids";
-  function choice() {
+  function choice(requireGameStats = false) {
     if (kidsPage || window.navigator?.globalPrivacyControl === true || window.__wpAnalyticsChoiceDenied) return "deny";
     try {
       if (String(document.cookie).split(";").some(part => part.trim() === "wp_analytics_denied=1") ||
@@ -33,6 +33,7 @@ if (!window.__weightPlayTopicGameIds) window.__weightPlayTopicGameIds = new Set(
       if (value === "deny" || value === "allow") return "deny"; // Undated legacy grants require renewal.
       const record = JSON.parse(value);
       if (!Number.isSafeInteger(record?.at) || !["allow", "deny"].includes(record.value)) return "deny";
+      if (requireGameStats && record.gameStats !== true) return "deny";
       const age = Date.now() - record.at;
       return age >= 0 && age < 180 * 86400000 ? record.value : "deny";
     }
@@ -901,6 +902,105 @@ function castleJournal(){
     return track("game_complete", { game_id: gameId, stage_id: String(stageId).trim() });
   }
 
+  // Separate from GA4. Only dates persist locally. The request ID belongs to
+  // one increment and never links players, games, tabs or calendar days.
+  function createGameStats(gameId) {
+    if (!productionHost || testContext || kidsPage || location.protocol !== "https:" ||
+        query.has("practice") || currentLaunchDomain(gameId) === "kids" ||
+        !/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?games\/[a-z0-9-]+(?:\/(?:index\.html)?)?$/i.test(location.pathname) ||
+        !window.navigator?.locks?.request || !window.crypto?.randomUUID || typeof fetch !== "function") return null;
+    const key = "wp.gameStats.days";
+    const dayMs = 86400000, offset = 8 * 3600000;
+    const dayAt = time => Math.floor((time + offset) / dayMs);
+    const permitted = () => analyticsEnabled && config.enabled !== false && choice(true) === "allow"
+      && document.body && document.body.dataset?.audience !== "kids" && !document.body.dataset?.forestPractice
+      && document.querySelector('meta[name="weightplay-audience"]')?.content !== "kids";
+    let enabled = false, generation = 0, entryDay, playDay, lastSent;
+    const pending = new Map();
+    function submit(day, milliseconds) {
+      const epoch = generation;
+      const seconds = Math.round(milliseconds) / 1000;
+      const valid = () => enabled && epoch === generation && permitted();
+      function transmit(entered, played, returned) {
+        const body = JSON.stringify({
+          day: new Date(day * dayMs).toISOString().slice(0, 10),
+          id: window.crypto.randomUUID(), entered, played, returned, seconds,
+        });
+        const post = () => fetch("https://stats.weightplay.com/v1/collect", {
+          method: "POST", body, keepalive: true, credentials: "omit",
+          referrerPolicy: "no-referrer", redirect: "error", cache: "no-store",
+        });
+        // A lost response can be retried once using the very same packet ID.
+        post().then(response => {
+          if (response.status >= 500 && valid()) return post();
+        }, () => { if (valid()) return post(); }).catch(() => {});
+      }
+      try {
+        // Once the daily flags have been claimed we can start a keepalive
+        // synchronously, even during pagehide, without waiting for another lock.
+        if (seconds && playDay === day && valid()) return transmit(0, 0, 0);
+        window.navigator.locks.request(key, () => {
+          if (!valid()) return;
+          const dates = JSON.parse(localStorage.getItem(key) || '{"entered":[],"played":[]}');
+          const entered = Number(!dates.entered.includes(day));
+          const played = Number(seconds > 0 && !dates.played.includes(day));
+          const returned = Number(played && dates.played.some(d => d < day && d >= day - 30));
+          if (entered || played) {
+            if (entered) dates.entered.push(day);
+            if (played) dates.played.push(day);
+            const today = dayAt(Date.now());
+            localStorage.setItem(key, JSON.stringify({
+              entered: dates.entered.filter(d => d >= today - 1 && d <= today),
+              played: dates.played.filter(d => d >= today - 31 && d <= today),
+            }));
+          }
+          if (seconds) playDay = day;
+          if (entered || seconds) transmit(entered, played, returned);
+        }).catch(() => {});
+      } catch { /* Unavailable storage, locks or transport must never affect play. */ }
+    }
+    function enter() {
+      const today = dayAt(Date.now());
+      if (!enabled || entryDay === today) return;
+      entryDay = today;
+      submit(today, 0);
+    }
+    function refresh(visible) {
+      const next = Boolean(permitted());
+      if (enabled !== next) {
+        generation++;
+        enabled = next;
+        entryDay = playDay = lastSent = undefined;
+        pending.clear();
+      }
+      if (visible) enter();
+    }
+    function add(duration, elapsed) {
+      if (!enabled || !duration) return;
+      // Input-mode activity can end before the end of this interval.
+      const start = Date.now() - elapsed, day = dayAt(start);
+      const before = Math.min(duration, (day + 1) * dayMs - offset - start);
+      pending.set(day, (pending.get(day) || 0) + before);
+      if (before < duration) pending.set(day + 1, (pending.get(day + 1) || 0) + duration - before);
+      // Claim first play on the first measured input, even when a round has
+      // no screen transitions before the user closes the tab.
+      if (lastSent === undefined || dayAt(lastSent) !== day || before < duration) flush();
+    }
+    function flush(force = false) {
+      if (!enabled || !pending.size) return;
+      const now = Date.now(), today = dayAt(now);
+      for (const [day, duration] of pending) {
+        if (day === today && !force && lastSent !== undefined && dayAt(lastSent) === today &&
+            now >= lastSent && now - lastSent < 60000) continue;
+        if (duration < 0.5 && day === today) continue;
+        pending.delete(day);
+        if (day === today) lastSent = now;
+        submit(day, duration);
+      }
+    }
+    return { refresh, add, flush };
+  }
+
   // All per-game timers and transport stay here. Scene/engine owners only notify.
   function createGameTracking() {
     const gameId = window.WONDER_SITE?.gameIdFromPath?.()
@@ -914,6 +1014,10 @@ function castleJournal(){
     let locale = getLocale();
     let screen = null, entered = null, entryPending = false, screenNode = null, screenOwner = null;
     let visible = !document.hidden, suspended = false, destroyed = false;
+    const stats = createGameStats(gameId);
+    const refreshStats = () => stats?.refresh(visible && !suspended && !destroyed);
+    if (stats && document.body) refreshStats();
+    else if (stats) listen(document, "DOMContentLoaded", refreshStats, { once: true });
     let last = now(), lastInput = last, visibleMs = 0, activeMs = 0;
     let timer = null, round = null, nextRound = 0, mode = "input", idleMs = 120000;
     const pauses = new Set();
@@ -936,13 +1040,16 @@ function castleJournal(){
       if (allowed() && visible && !suspended && screen && delta >= 0 && delta <= 120000) {
         visibleMs += delta;
         if (screen === "battle" && round !== null && pauses.size === 0) {
-          activeMs += mode === "state" ? delta : Math.max(0, Math.min(current, lastInput + idleMs) - last);
+          const duration = mode === "state" ? delta : Math.max(0, Math.min(current, lastInput + idleMs) - last);
+          activeMs += duration;
+          stats?.add(duration, delta);
         }
       }
       last = current;
     }
     function flush() {
       settle();
+      stats?.flush();
       const screenSeconds = visibleMs / 1000, playSeconds = activeMs / 1000;
       // Clear before forwarding; visibilitychange followed by pagehide cannot resend.
       visibleMs = 0; activeMs = 0;
@@ -1064,9 +1171,11 @@ function castleJournal(){
     }
     function changeVisibility(isVisible, isSuspended = suspended) {
       flush();
+      if (!isVisible || isSuspended) stats?.flush(true);
       const wasVisible = visible && !suspended;
       visible = isVisible; suspended = isSuspended; last = now();
       if (!wasVisible && visible && !suspended) lastInput = last;
+      refreshStats();
       enter(); schedule();
     }
     // A game/engine publishes a reader from its authoritative state mutations.
@@ -1147,6 +1256,7 @@ function castleJournal(){
     function markRestart() { restartRequested = true; if (stateReader) observeState(stateReader); }
     function collectionChanged() {
       // Drop unsubmitted time across consent/collection changes, never backfill it.
+      refreshStats();
       visibleMs = 0; activeMs = 0; last = now(); lastInput = last;
       if (!allowed()) { round = null; roundRewardEligible = true; roundEligibilitySnapshotActive = false; pauses.clear(); entered = null; entryPending = Boolean(screen); observedRound = null; observedEnded = false; restartRequested = false; observedReopenKey = null; }
       else if (stateReader) observeState(stateReader);
@@ -1211,17 +1321,24 @@ function castleJournal(){
       screen: setScreen, start, restart, pause, resume, end, activity, configure, flush, collectionChanged, observeState, markRestart,
       complete: () => end("complete"),
       snapshot: () => ({ gameId, screen, roundActive: round !== null, paused: pauses.size > 0, mode }),
-      destroy() { flush(); destroyed = true; abort.abort(); if (timer !== null) clearTimeout(timer); if (inputTask !== null) clearTimeout(inputTask); inputTask = null; timer = null; screenNode = null; screenOwner = null; round = null; roundRewardEligible = true; roundEligibilitySnapshotActive = false; stateReader = null; pauses.clear(); },
+      destroy() { flush(); stats?.flush(true); destroyed = true; abort.abort(); if (timer !== null) clearTimeout(timer); if (inputTask !== null) clearTimeout(inputTask); inputTask = null; timer = null; screenNode = null; screenOwner = null; round = null; roundRewardEligible = true; roundEligibilitySnapshotActive = false; stateReader = null; pauses.clear(); },
     });
   }
 
   loadGoogleAnalytics();
   loadCastleRuntime();
   const game = createGameTracking();
+  let statsConsent = choice(true);
   let disabledByChoice = false;
   function refreshConsent(event) {
     const next = event?.detail?.failed ? "deny" : choice();
-    if (next === consent) return;
+    const nextStats = event?.detail?.failed ? "deny" : choice(true);
+    const statsChanged = nextStats !== statsConsent;
+    statsConsent = nextStats;
+    if (next === consent) {
+      if (statsChanged) game?.collectionChanged();
+      return;
+    }
     consent = next;
     if (next !== "allow") {
       if (gaMeasurementId && !window[`ga-disable-${gaMeasurementId}`]) {
