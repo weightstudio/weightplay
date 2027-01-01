@@ -28,6 +28,23 @@
     ar: ["هل تسمح بملفات تعريف ارتباط Google Analytics وبأن يحفظ WeightPlay التواريخ في هذا المتصفح لقياس زيارات الألعاب ووقت اللعب والعودة للعب؟", "سماح", "رفض", "الخصوصية"],
   };
   const panel = policy || document.createElement("dialog");
+  // Same language order as copy. "Close" dismisses the notice, never authorizes storage.
+  const regionalCopy = [
+    ["Limited Google Analytics is on for page views, game starts and time without analytics cookies. Closing keeps it on.", "Turn off tracking"],
+    ["目前已開啟 Google Analytics 有限量測，不使用分析 Cookie，只統計瀏覽、開局與時間。關閉通知會保留此設定。", "關閉追蹤"],
+    ["已开启 Google Analytics 有限统计，不使用分析 Cookie，只统计浏览、开局和时间。关闭提示会保留此设置。", "关闭跟踪"],
+    ["Google Analytics は分析 Cookie なしで閲覧、ゲーム開始、時間を計測中です。閉じても継続します。", "計測を停止"],
+    ["Google Analytics가 분석 쿠키 없이 조회, 게임 시작 및 시간을 측정합니다. 닫아도 계속됩니다.", "추적 끄기"],
+    ["Google Analytics mide visitas, partidas y tiempo sin cookies de análisis. Cerrar mantiene la medición.", "Desactivar seguimiento"],
+    ["O Google Analytics mede acessos, partidas e tempo sem cookies de análise. Fechar mantém a medição.", "Desativar rastreamento"],
+    ["Google Analytics mesure les vues, débuts de partie et durées sans cookies analytiques. Fermer laisse la mesure active.", "Désactiver le suivi"],
+    ["Google Analytics misst Aufrufe, Spielstarts und Dauer ohne Analyse-Cookies. Schließen lässt die Messung aktiv.", "Tracking ausschalten"],
+    ["Google Analytics misura visite, avvii e durata senza cookie di analisi. Chiudendo resta attivo.", "Disattiva il tracciamento"],
+    ["Google Analytics считает просмотры, запуски и время без аналитических cookie. После закрытия подсчёт продолжится.", "Отключить отслеживание"],
+    ["Google Analytics बिना विश्लेषण कुकी के पेज व्यू, खेल शुरू होने और समय को मापता है। सूचना बंद करने पर भी यह जारी रहेगा।", "ट्रैकिंग रोकें"],
+    ["يقيس Google Analytics المشاهدات وبدء اللعب والمدة دون ملفات تعريف ارتباط للتحليلات. يستمر القياس بعد إغلاق الإشعار.", "إيقاف التتبع"]
+  ];
+  let limited = false;
   const style = document.createElement("style");
   style.textContent = `
     .wp-choice {box-sizing:border-box;grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;
@@ -76,10 +93,18 @@
   const laterLabels = ["Maybe later", "稍後再說", "稍后再说", "あとで", "나중에", "Más tarde", "Mais tarde", "Plus tard", "Später", "Più tardi", "Позже", "बाद में", "لاحقًا"];
   const snoozeKey = "wp.analytics.later";
   if (!policy) {
+    panel.dataset.regional = "pending";
     try { dismissed = sessionStorage.getItem(snoozeKey) === "1"; } catch {}
+    window.addEventListener("wp-limited-measurement", () => {
+      if (dismissed || read() || navigator.globalPrivacyControl === true) return;
+      limited = true;
+      try { dismissed = sessionStorage.getItem(snoozeKey) === "limited"; } catch {}
+      render();
+      panel.dataset.regional = "informed";
+    });
     function postpone() {
       dismissed = true;
-      try { sessionStorage.setItem(snoozeKey, "1"); } catch {}
+      try { sessionStorage.setItem(snoozeKey, limited ? "limited" : "1"); } catch {}
       render();
     }
     close.onclick = later.onclick = postpone;
@@ -114,6 +139,8 @@
     const button = document.createElement("button");
     button.type = "button";
     button.onclick = () => {
+      limited = false;
+      try { sessionStorage.removeItem(snoozeKey); } catch {}
       try {
         localStorage.setItem(key, JSON.stringify({value, at: Date.now(), gameStats: value === "allow"}));
         failed = readStored() !== value;
@@ -179,6 +206,12 @@
     buttons[0].disabled = protectedMode;
     if (protectedMode) question.textContent = "Global Privacy Control · " + deny;
     buttons[1].textContent = deny;
+    if (limited && !choice && !failed) {
+      const [notice, stop] = regionalCopy[index];
+      question.textContent = notice + " " + prompt;
+      buttons[1].textContent = stop;
+      later.textContent = closeLabels[index];
+    }
     link.textContent = label;
     buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(choice === ["allow","deny"][i])));
     if (!policy) {

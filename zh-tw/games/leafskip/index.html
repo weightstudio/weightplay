@@ -168,7 +168,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=86f2190b5c2d4b46`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=6c59b219d72aa2a1`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -216,8 +216,8 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <link rel="stylesheet" href="/src/game-page-info.css?v=20261014-guide-related-i9-v1&wp-media=2f8bc5fe09056fe6" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/play-viewport.css?wp-media=7b200bfa6910e11e" data-wp-entry-required="">
   <script src="/src/game-layout-config.js?wp-media=69c7d14719aeee9f" data-wp-entry-required=""></script>
-  <script src="/src/site-config.js?wp-media=dc5cf90cbc61cd1d" data-wp-entry-required></script>
-  <script src="/src/weightplay-audio.js?wp-media=ece534d22a57367e" data-wp-entry-required></script>
+  <script src="/src/site-config.js?wp-media=c7d60b47b68fc43a" data-wp-entry-required></script>
+  <script src="/src/weightplay-audio.js?wp-media=1337d41545efaeb6" data-wp-entry-required></script>
 <script src="/src/wallet.js?wp-media=12395c7791872b91" data-wp-entry-required></script>
     <script src="/src/i18n.js?wp-media=7643626692cfe833" data-wp-entry-required></script>
   <script src="/src/game-page-info.js?v=20260908-approved-game-names1-search20-snippets-names-guide-tags2-search20-related-geo-access-retained&wp-media=c26643991759a016" defer></script>
@@ -248,7 +248,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 </head>
 <body data-game-id="leafskip" data-audience="general" data-game-version="v10" data-interface-version="0"
   data-wp-game-id="leafskip" data-wp-game-version="v10" data-wp-interface-version="11" data-has-stage="true"
-  data-screen="main" data-runtime-localize="off" data-wp-game-owned-guide="true" data-wp-game-age-tags="9,family" class="wp-frame-main-active"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="葉子跳跳" data-state="loading" data-error-title="遊戲載入失敗" data-error-message="部分遊戲資源無法載入。請重試或返回大廳。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">正在載入葉子跳跳…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="正在載入葉刃躍行…" aria-valuetext="正在載入葉刃躍行…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">重試</button><a class="wp-game-entry-loader-button" href="/zh-tw/">返回大廳</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>部分遊戲資源無法載入。請重試或返回大廳。 <a href="/zh-tw/">返回大廳</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=dc5cf90cbc61cd1d" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+  data-screen="main" data-runtime-localize="off" data-wp-game-owned-guide="true" data-wp-game-age-tags="9,family" class="wp-frame-main-active"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="葉子跳跳" data-state="loading" data-error-title="遊戲載入失敗" data-error-message="部分遊戲資源無法載入。請重試或返回大廳。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">正在載入葉子跳跳…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="正在載入葉刃躍行…" aria-valuetext="正在載入葉刃躍行…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">重試</button><a class="wp-game-entry-loader-button" href="/zh-tw/">返回大廳</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>部分遊戲資源無法載入。請重試或返回大廳。 <a href="/zh-tw/">返回大廳</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=c7d60b47b68fc43a" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
   <section id="comingSoon"><h2 data-name data-wp-game-title data-runtime-localize="off">葉子跳跳</h2><p data-copy="coming">溫室正在成長中。</p><a href="/zh-tw/" data-copy="backLink">返回 WeightPlay</a></section>
   <div id="gameFrame" data-wp-stage-tools data-wp-frame-root data-wp-play-ui="1" hidden data-wp-frame="2" data-wp-entry-root="">
     <div id="mainGroup">
@@ -291,7 +291,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   </div>
   <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
   <script src="/src/game-play-ui.js?v=16d6c50ebfb2&wp-media=c3b3b74d095962b2" data-wp-entry-required=""></script>
-  <script src="/src/game-screen-frame.js?v=i10-cee3509b2632-search20-geo-access-retained&wp-media=dc5cf90cbc61cd1d" data-wp-entry-required=""></script>
+  <script src="/src/game-screen-frame.js?v=i10-cee3509b2632-search20-geo-access-retained&wp-media=c7d60b47b68fc43a" data-wp-entry-required=""></script>
   <script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required></script><script type="module" src="/games/leafskip/game.mjs?v=i11-b0319eae2ddb&amp;wp-build=656059a328cfaf0b&wp-media=d408ca9dd80d7133" data-wp-entry-required=""></script>
 </body>
 </html>

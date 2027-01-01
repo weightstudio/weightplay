@@ -19,6 +19,14 @@
     .ck-clue-number[data-mark]::after,.ck-placement-rules button > span[data-mark]::after{
       content:attr(data-mark);color:#a9dfe4;font-size:15px;font-weight:800;line-height:1}
     .ck-sequence-target{border:2px dashed #8fe4d1!important}
+    body[data-wp-game-id="animal-constellation-keeper"] .ck-rotation-choice{
+      display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+      min-height:66px!important;height:auto!important;padding:4px!important;text-align:center;overflow-wrap:anywhere;
+      font-size:13px!important;line-height:1.2!important}
+    body[data-wp-game-id="animal-constellation-keeper"] #battleContent #choiceGrid:has(.ck-rotation-choice){
+      grid-template-rows:auto!important;height:auto!important}
+    .ck-rotation-choice span{max-width:100%;min-width:0;overflow-wrap:anywhere}
+    .ck-rotation-icon{direction:ltr;unicode-bidi:isolate;font-size:19px;color:#a5dfe5;font-weight:800}
     .ck-sequence-undo{min-height:44px}
     body[data-wp-game-id="animal-constellation-keeper"] #battleContent .ck-sequence-actions{
       position:static!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
@@ -54,4 +62,4 @@
     overflow-wrap:anywhere!important; flex-shrink:0!important;
   }
 }
-`,document.head.append(instructionStyle);const loadAfterAnchor=(src,onLoad)=>{const script=document.createElement("script");script.src=src,script.async=!1,onLoad&&script.addEventListener("load",onLoad,{once:!0}),anchor.after(script)};loadAfterAnchor("answer-slot-deck.js?v=v164-111a1e4bebb9&wp-media=58f1998970c35daa",()=>{loadAfterAnchor("stellar-presentation.js?v=v165-2e8bdedf8d39&wp-media=8586a633bfad7091",()=>{loadAfterAnchor("game-engine.js?v=v165-e557959821cd&wp-media=334cc17af44bea9c",installRelationMarkers)})})})(),window.addEventListener("wonder:locale-change",()=>requestAnimationFrame(()=>{const guide=document.querySelector("section.game-page-info-static[data-wp-preserve-static-guide]");guide&&window.WeightPlayGameInfo?.refreshStaticRelatedGuide(guide)}));
+`,document.head.append(instructionStyle);const loadAfterAnchor=(src,onLoad)=>{const script=document.createElement("script");script.src=src,script.async=!1,onLoad&&script.addEventListener("load",onLoad,{once:!0}),anchor.after(script)};loadAfterAnchor("answer-slot-deck.js?v=v170-4d6f004baadb&wp-media=29aed11d42551ed0",()=>{loadAfterAnchor("stellar-presentation.js?v=v165-2e8bdedf8d39&wp-media=8586a633bfad7091",()=>{loadAfterAnchor("game-engine.js?v=v170-104460d4e059&wp-media=442ccb5c912b4cd1",installRelationMarkers)})})})(),window.addEventListener("wonder:locale-change",()=>requestAnimationFrame(()=>{const guide=document.querySelector("section.game-page-info-static[data-wp-preserve-static-guide]");guide&&window.WeightPlayGameInfo?.refreshStaticRelatedGuide(guide)}));

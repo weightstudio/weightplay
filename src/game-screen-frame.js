@@ -10,7 +10,7 @@
       if (!(failed instanceof HTMLScriptElement) || !(failed.src || '').includes('/games/' + gameId + '/')) return;
       if (failed.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
           document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-          new URL(failed.src, location.origin).pathname === `/games/${gameId}/diamond-special.js?wp-media=73a7c2f0c927fc2b`) return;
+          new URL(failed.src, location.origin).pathname === `/games/${gameId}/diamond-special.js?wp-media=3bcd808f94ac4028`) return;
       const loader = window.WeightPlayGameEntryLoader;
       if (loader?.isActive && typeof loader.fail === 'function') loader.fail();
       else window.__weightPlayGameEntryPendingFailure = gameId;
@@ -62,7 +62,7 @@
   function ensureEntryLoader() {
     if (!/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?games\/[a-z0-9-]+(?:\/|\/index\.html)?$/i.test(location.pathname)
       || window.WeightPlayGameEntryLoader?.isActive
-      || document.querySelector('script[src*="/game-entry-loader.js?wp-media=73a7c2f0c927fc2b"]')) return;
+      || document.querySelector('script[src*="/game-entry-loader.js?wp-media=3bcd808f94ac4028"]')) return;
     // If the parser is still loading, wait only until a body exists. Deferring
     // to DOMContentLoaded lets a slow parser-blocking game script hide the
     // shared loader behind the legacy game panel.
@@ -71,7 +71,7 @@
       return;
     }
     const script = document.createElement('script');
-    script.src = '/src/game-entry-loader.js?v=20261026-audience-back-v1&wp-media=dc5cf90cbc61cd1d';
+    script.src = '/src/game-entry-loader.js?v=20261026-audience-back-v1&wp-media=c7d60b47b68fc43a';
     script.dataset.wpGameEntryLoaderBootstrap = 'true';
     // This bootstrap has no dependency on the game modules. Let it execute
     // independently of their ordered dynamic-script queue so a slow or failed
@@ -216,7 +216,7 @@
     window.WeightPlayScreenFrame.autoMountDocument?.();
     return;
   }
-  const frameScriptUrl = document.currentScript?.src || new URL('/src/game-screen-frame.js?wp-media=dc5cf90cbc61cd1d', location.origin).href;
+  const frameScriptUrl = document.currentScript?.src || new URL('/src/game-screen-frame.js?wp-media=c7d60b47b68fc43a', location.origin).href;
   const sharedAssetBase = new URL('.', frameScriptUrl);
 
   // A single Result layout for authored, generated and multi-purpose dialogs.
@@ -446,6 +446,18 @@
     const preview = new URLSearchParams(String(search || '')).get('preview') === '1' ? '?preview=1' : '';
     return `${pathname}${preview}`;
   }
+  function localPracticeLocaleParams() {
+    if (location.protocol !== 'http:' || !['localhost','127.0.0.1','[::1]'].includes(location.hostname)) return null;
+    const source = new URLSearchParams(location.search);
+    if (source.getAll('practice').length !== 1 || source.get('practice') !== '1') return null;
+    const params = new URLSearchParams({practice:'1'});
+    for (const [key, pattern] of [['practiceStage', /^\d{1,6}$/], ['practiceLoadout', /^[a-z][a-z0-9-]{0,30}$/]]) {
+      const values = source.getAll(key);
+      if (values.length > 1 || (values.length === 1 && !pattern.test(values[0]))) throw new Error('INVALID_LOCAL_PRACTICE_ROUTE');
+      if (values.length) params.set(key, values[0]);
+    }
+    return params;
+  }
   async function changeSettingsLocale(select, refresh, isActive) {
     const requested = select.value;
     cancelSettingsLocale(select);
@@ -469,6 +481,12 @@
         const gameId = value => value.match(/\/games\/([^/]+)/)?.[1];
         if (target.origin !== location.origin || gameId(target.pathname) !== gameId(location.pathname)) {
           throw new Error('LOCALE_ROUTE_OUT_OF_SCOPE');
+        }
+        const practice = localPracticeLocaleParams();
+        if (practice) {
+          const authorization = await fetch('/__weightplay/practice/session', {cache:'no-store', credentials:'same-origin', signal:pending.controller.signal});
+          if (!authorization.ok || (await authorization.json()).authorized !== true) throw new Error('LOCAL_PRACTICE_UNAUTHORIZED');
+          for (const [key, value] of practice) target.searchParams.set(key, value);
         }
         const response = await fetch(target, {method:'HEAD', redirect:'error', signal:pending.controller.signal});
         if (!response.ok) throw new Error('LOCALE_ROUTE_UNAVAILABLE');
