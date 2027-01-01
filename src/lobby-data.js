@@ -1842,6 +1842,7 @@ window.WONDER_LOBBY = {
     {
       id: "animal-crystal-survivor",
       title: { en: "Dungeon Venture", "zh-Hant": "勇闖地監" },
+      searchAliases: ["勇闖地監"],
       status: "playable",
       statusText: { en: "Playable", "zh-Hant": "可遊玩" },
       type: { en: "Action Survival", "zh-Hant": "動作生存" },
