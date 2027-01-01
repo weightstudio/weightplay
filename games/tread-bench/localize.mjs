@@ -11,7 +11,7 @@ for (const file of ['lobby-data.js?wp-media=1691610bb65eabc9','game-title-regist
 }
 const games = sandbox.window.WONDER_LOBBY.games;
 const registry = sandbox.window.WEIGHTPLAY_GAME_TITLES;
-const story = JSON.parse(readFileSync(new URL('../../docs/game-specs/tread-bench/newsroom-draft.json',import.meta.url),'utf8')).item.news;
+const story = JSON.parse(readFileSync(new URL('../../games/tread-bench/docs/spec/files/newsroom-draft.json',import.meta.url),'utf8')).item.news;
 const game = games.find(record => record.id === id);
 const publicGame = game?.status === 'playable' && !game.internalOnly && !game.internalTrial;
 const cover = origin + '/games/' + id + '/assets/cover.webp?wp-media=1691610bb65eabc9';

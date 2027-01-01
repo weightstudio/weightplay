@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" dir="ltr" data-wp-official-name data-wp-entry-renderer="localize.mjs?wp-media=17c8ca3441a75f8f#renderEntry" data-wp-publication-locale-completion data-wp-shared-entry="9" data-wp-entry-initial="1" data-wp-game-entry-loader-active="true" data-wp-shared-interface="7" data-wp-entry-poster="/games/tread-bench/assets/cover.webp?wp-media=03a989b61245de58" class="wp-frame-main-flow">
+<html lang="es" dir="ltr" data-wp-official-name data-wp-entry-renderer="localize.mjs?wp-media=65f0f4eb445f2d68#renderEntry" data-wp-publication-locale-completion data-wp-shared-entry="9" data-wp-entry-initial="1" data-wp-game-entry-loader-active="true" data-wp-shared-interface="7" data-wp-entry-poster="/games/tread-bench/assets/cover.webp?wp-media=03a989b61245de58" class="wp-frame-main-flow">
 <head data-wp-search-copy="2.0" data-wp-search-locale="es" data-wp-search-title="Banco de Neumáticos – Juego de simulación | WeightPlay" data-wp-search-name="Banco de Neumáticos"><meta charset="utf-8"><!-- wp-entry-initial-head:start --><style data-wp-game-entry-loader-style="true" data-wp-game-entry-loader-style-ready="true">.wp-game-entry-loader {
   /* One loading palette, independent of lobby/game theme variables. */
   --wp-loading-card: rgb(14 27 46 / 96%);
@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=b7ee3eb80005bb6b`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=b4dc5ec140682700`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -255,7 +255,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
           </div>
         </section>
       </section>
-      <section id="guideContent" class="game-page-info game-page-info-static" data-wp-game-guide data-wp-guide-renderer="localize.mjs?wp-media=17c8ca3441a75f8f#renderGuide" data-wp-entry-guide="" data-wp-preserve-static-guide aria-labelledby="guideTitle">
+      <section id="guideContent" class="game-page-info game-page-info-static" data-wp-game-guide data-wp-guide-renderer="localize.mjs?wp-media=65f0f4eb445f2d68#renderGuide" data-wp-entry-guide="" data-wp-preserve-static-guide aria-labelledby="guideTitle">
         <h2 id="guideTitle" data-word="guide">Cómo jugar</h2>
         <article class="game-info-section"><h3 data-word="load">Carga</h3><p data-word="goal" data-wp-intro-faq-source>Lleva la carga a la franja rayada y llena el medidor de muestras.</p></article>
         <article class="game-info-section"><h3 data-word="heat">Calor</h3><p data-word="rules">Mantén pulsado el ventilador para enfriar. La carga genera calor. Lo húmedo hace patinar y lo rugoso desgasta.</p></article>

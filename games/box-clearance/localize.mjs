@@ -13,7 +13,7 @@ const games = sandbox.window.WONDER_LOBBY.games;
 const registry = sandbox.window.WEIGHTPLAY_GAME_TITLES;
 const publicGame = games.find(entry => entry.id === id);
 const released = publicGame?.status === 'playable' && !publicGame.internalOnly && !publicGame.internalTrial;
-const story = JSON.parse(fs.readFileSync(new URL('../../docs/game-specs/box-clearance/newsroom-draft.json',import.meta.url),'utf8')).item.news;
+const story = JSON.parse(fs.readFileSync(new URL('../../games/box-clearance/docs/spec/files/newsroom-draft.json',import.meta.url),'utf8')).item.news;
 const image = origin + '/games/' + id + '/assets/cover.webp?wp-media=57f68cb2d776d745';
 const urlFor = locale => origin + '/' + routes[locale] + '/games/' + id + '/';
 const esc = value => String(value).replace(/[&<>"']/g,character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[character]);
