@@ -18,9 +18,9 @@ function base64Url(input) {
 }
 
 async function readLobbyGames() {
-  const code = await fs.readFile(path.join(root, "src", "lobby-data.js?wp-media=889b8d396e0e0f67"), "utf8");
+  const code = await fs.readFile(path.join(root, "src", "lobby-data.js"), "utf8");
   const sandbox = { window: {} };
-  vm.runInNewContext(code, sandbox, { filename: "lobby-data.js?wp-media=889b8d396e0e0f67" });
+  vm.runInNewContext(code, sandbox, { filename: "lobby-data.js" });
   return (sandbox.window.WONDER_LOBBY?.games || []).filter((game) => game.status === "playable");
 }
 
@@ -279,7 +279,10 @@ export function buildAnalyticsReport(stats, games, note = "", sync = null) {
 
 async function main() {
   const games = await readLobbyGames();
+  const requireFresh = process.argv.includes("--require-fresh");
+  if (!games.length) throw new Error("No playable lobby games loaded; keeping the previous stats.");
   if (!propertyId || !clientEmail || !privateKey) {
+    if (requireFresh) throw new Error("Missing GA4 configuration. Check the three repository secrets.");
     const note =
       "GA4 secrets are not configured yet. Add GA4_PROPERTY_ID, GA4_CLIENT_EMAIL, and GA4_PRIVATE_KEY to enable automatic public game stats.";
     try {
@@ -321,7 +324,7 @@ async function main() {
     // Reuse the authenticated token. Detailed reports never enter public assets.
     if (process.env.GA4_BEHAVIOR_REPORT_PATH) {
       try {
-        const { exportGameBehaviorReport } = await import("./lib/game-behavior-report.mjs?wp-media=889b8d396e0e0f67");
+        const { exportGameBehaviorReport } = await import("./lib/game-behavior-report.mjs");
         await exportGameBehaviorReport({
           retentionInputPath: process.env.GA4_RETENTION_INPUT_PATH || "",
           propertyId, accessToken, games, root,
@@ -333,6 +336,11 @@ async function main() {
       }
     }
   } catch (error) {
+    if (requireFresh) {
+      // Never persist OAuth or Analytics response bodies to the public repository.
+      const status = String(error?.message).match(/request failed: (\d{3})\b/)?.[1];
+      throw new Error(`GA4 stats refresh failed${status ? " (HTTP " + status + ")" : ""}. No update should be committed.`);
+    }
     const message = error instanceof Error ? error.message : String(error);
     const note = [
       `GA4 sync failed at ${new Date().toISOString()}.`,

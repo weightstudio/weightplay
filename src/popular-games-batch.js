@@ -1969,10 +1969,12 @@
     let snakeTimer = null;
     const ticUiClock = game.type === "tic" ? window.WeightPlayTicUiClock : null;
     let ticResultTimer = null;
+    let ticResultMinimumTimer = null;
     let ticReplyTimer = null;
     const stopCheckersAiTimer = () => { if (checkersAiTimer) { window.clearTimeout(checkersAiTimer); checkersAiTimer = null; } };
     const stopTicResultTimer = () => {
       if (ticResultTimer !== null) { (ticUiClock || window).clearTimeout(ticResultTimer); ticResultTimer = null; }
+      if (ticResultMinimumTimer !== null) { (ticUiClock || window).clearTimeout(ticResultMinimumTimer); ticResultMinimumTimer = null; }
     };
     const awaitTicWinningPresentation = () => {
       const completed = state, clock = ticUiClock || window;
@@ -1982,9 +1984,28 @@
         renderResult(); show("result");
       };
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce), (forced-colors: active)").matches;
-      // CSS animationend can be delivered immediately after a hidden tab resumes.
-      // Only the pausable presentation clock may advance the result.
-      ticResultTimer = clock.setTimeout(complete, reduced ? 0 : 1200);
+      if (reduced) {
+        ticResultTimer = clock.setTimeout(complete, 0);
+        return;
+      }
+      // Require the winning cells to finish and retain a pausable reading
+      // interval. The bounded fallback also covers missing CSS animations.
+      let minimumElapsed = false, animationFinished = false;
+      const maybeComplete = () => {
+        if (minimumElapsed && animationFinished && state === completed) complete();
+      };
+      const animations = [...document.querySelectorAll("#battleScreen .tic-cell.winning")]
+        .flatMap(cell => typeof cell.getAnimations === "function" ? cell.getAnimations() : []);
+      Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+        animationFinished = true;
+        maybeComplete();
+      });
+      ticResultMinimumTimer = clock.setTimeout(() => {
+        ticResultMinimumTimer = null;
+        minimumElapsed = true;
+        maybeComplete();
+      }, 600);
+      ticResultTimer = clock.setTimeout(complete, 1200);
     };
     const stopTicReplyTimer = () => { if (state) state.ticThinking = false; if (ticReplyTimer) { (ticUiClock || window).clearTimeout(ticReplyTimer); ticReplyTimer = null; } };
     let checkersLeaveDialog = null;

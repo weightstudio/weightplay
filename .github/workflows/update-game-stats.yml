@@ -11,6 +11,7 @@ permissions:
 jobs:
   update-game-stats:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,9 +24,10 @@ jobs:
           GA4_PRIVATE_KEY: ${{ secrets.GA4_PRIVATE_KEY }}
           GA4_SITE_PATH_PREFIX: ""
           GA4_LOOKBACK_DAYS: 7
-          GA4_BEHAVIOR_REPORT_PATH: ${{ runner.temp }}/weightplay-game-behavior.json
+          GA4_BEHAVIOR_REPORT_PATH: ${{ github.event.repository.private && format('{0}/weightplay-game-behavior.json', runner.temp) || '' }}
           GA4_BEHAVIOR_DAYS: 30
-        run: node scripts/update-game-stats.mjs
+        run: |
+          node scripts/update-game-stats.mjs --require-fresh
       - name: Commit updated stats
         run: |
           git config user.name "WeightPlay Bot"
@@ -40,6 +42,7 @@ jobs:
             git push
           fi
       - name: Save private game behavior report
+        if: github.event.repository.private && success()
         uses: actions/upload-artifact@v4
         continue-on-error: true
         with:
