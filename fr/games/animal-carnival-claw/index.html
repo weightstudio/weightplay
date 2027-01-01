@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=6678d55e4d3241cf`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=e44ee61747d0939e`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -372,6 +372,6 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <script src="../../src/game-play-ui.js?v=16d6c50ebfb2&wp-media=c3b3b74d095962b2" data-wp-entry-required=""></script>
   <script src="../../src/game-screen-frame.js?v=entry-initial-24b3dd67501c-search20-geo-access-retained&wp-media=c7d60b47b68fc43a" data-wp-entry-required=""></script>
   <script src="frame.js?v=entry-initial-d2dc308ea175&amp;wp-build=a8750d8d7436c6e2&wp-media=98122c6cece9855e" data-wp-entry-required=""></script>
-  <script src="locales.js?v=v171-0c88174fdfc0&amp;wp-build=016e1d00b0f0115b&wp-media=ad2306ae237d33bc"></script><script src="game.js?v=v172-d147692217b4&amp;wp-build=e0db68b8785af86b&wp-media=a75a3994ab3b8cbe" data-wp-entry-required=""></script>
+  <script src="locales.js?v=v171-0c88174fdfc0&amp;wp-build=016e1d00b0f0115b&wp-media=ad2306ae237d33bc"></script><script src="game.js?v=v172-d147692217b4&amp;wp-build=c242efa2118bc61f&wp-media=d3dda0d688def6c2" data-wp-entry-required=""></script>
 </body>
 </html>
