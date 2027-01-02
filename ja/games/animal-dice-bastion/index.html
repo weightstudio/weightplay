@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=c83230ba8b0bf2cc`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=4dbcb3d16e65417a`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -205,7 +205,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <meta name="robots" content="index,follow" />
   <meta name="weightplay-audience" content="general">
   <meta name="theme-color" content="#071c2d">
-  <meta name="weightplay-game-version" content="v234">
+  <meta name="weightplay-game-version" content="v235">
   <meta name="weightplay-interface-version" content="11">
   <title data-runtime-localize="off">ダイスタワーディフェンス – ランダム合成タワーディフェンス | WeightPlay</title>
   <meta name="description" content="ランダムに守り手を召喚し、同ランクを合体させて指示を出そう。引いたユニットと次の敵の波に合わせて守り方を変えます。" />
@@ -213,7 +213,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <link rel="stylesheet" href="../../src/stage-selector-standard.css?wp-media=eac71f8bdcaf09e0" data-wp-stage-standard data-wp-entry-required="">
   <link rel="stylesheet" href="../../src/battle-canvas-standard.css?wp-media=6bd8d284694a2c35" data-wp-battle-standard data-wp-entry-required="">
   <link rel="stylesheet" href="../../src/game-page-info.css?v=20261014-guide-related-i9-v1&wp-media=2f8bc5fe09056fe6" data-wp-entry-required="">
-  <link rel="stylesheet" href="style.css?v=v234-7f9ed81731bd&amp;wp-build=b4775ab1b31f69d5&wp-media=bdd11c4d3e8c90bc" data-wp-entry-required="">
+  <link rel="stylesheet" href="style.css?v=v235-42e9bf12ba80&amp;wp-build=b4775ab1b31f69d5&wp-media=bdd11c4d3e8c90bc" data-wp-entry-required="">
 
 
 
@@ -232,7 +232,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <script defer src="/src/game-official-name.js?v=20260908-approved-game-names1-search20&wp-media=3ef36a4903118daa"></script>
 <script defer src="/src/effects/play.js?v=c3e479fbdaa7&wp-media=3424ed885cf71a7d" data-family="magic" data-kids="0"></script>
 </head>
-<body data-screen="main" data-game-id="animal-dice-bastion" data-wp-game-id="animal-dice-bastion" data-wp-game-version="v234" data-wp-interface-version="11" data-wp-combined-sound="true" data-runtime-localize="off" class="wp-frame-main-active" data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="ダイスタワーディフェンス" data-state="loading" data-error-title="ゲームを読み込めませんでした" data-error-message="一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">ダイスタワーディフェンスを読み込み中…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="ダイスタワーディフェンスを読み込み中…" aria-valuetext="ダイスタワーディフェンスを読み込み中…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">再試行</button><a class="wp-game-entry-loader-button" href="/ja/">ロビーに戻る</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。 <a href="/ja/">ロビーに戻る</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=63623887e4cd2a7c" data-wp-entry-required></script><!-- wp-entry-initial-body:end --><script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required></script><script src="/src/field-teaching-copy.js?v=20261110-reroll-availability-v42&wp-media=9cd5e02ecdfcd6db" data-wp-entry-required></script>
+<body data-screen="main" data-game-id="animal-dice-bastion" data-wp-game-id="animal-dice-bastion" data-wp-game-version="v235" data-wp-interface-version="11" data-wp-combined-sound="true" data-runtime-localize="off" class="wp-frame-main-active" data-tutorial-owner="action-guide" data-tutorial-auto-show="false"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="ダイスタワーディフェンス" data-state="loading" data-error-title="ゲームを読み込めませんでした" data-error-message="一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。" role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">ダイスタワーディフェンスを読み込み中…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="ダイスタワーディフェンスを読み込み中…" aria-valuetext="ダイスタワーディフェンスを読み込み中…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">再試行</button><a class="wp-game-entry-loader-button" href="/ja/">ロビーに戻る</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>一部のゲーム素材を読み込めません。再試行するかロビーに戻ってください。 <a href="/ja/">ロビーに戻る</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=63623887e4cd2a7c" data-wp-entry-required></script><!-- wp-entry-initial-body:end --><script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required></script><script src="/src/field-teaching-copy.js?v=20261110-reroll-availability-v42&wp-media=9cd5e02ecdfcd6db" data-wp-entry-required></script>
   <section id="loadingPanel" class="loading-panel" role="status" aria-live="polite">
     <div class="loading-card">
       <img src="../../assets/weightplay-logo.png.webp?wp-media=f20dea6b0fa26c33" alt="">
@@ -420,15 +420,15 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <script src="/src/game-runtime-localizer.js?v=20260721-pattern1&wp-media=07677ad007b4a7cb"></script>
   <script src="../../src/wallet.js?wp-media=12395c7791872b91"></script>
   <script src="../../src/analytics.js?v=20260929-block-world-v3&wp-media=f01c36a7c340b615"></script>
-  <script src="locale-data.js?v=v234-c3deb1b0707d&amp;wp-build=3fcb230372b96751&wp-media=acd3456a72b02816"></script>
-  <script src="locales.js?v=v234-779f97a07747&amp;wp-build=81be77074a600e29&wp-media=febeb67bfc455360"></script>
+  <script src="locale-data.js?v=v235-c3deb1b0707d&amp;wp-build=3fcb230372b96751&wp-media=acd3456a72b02816"></script>
+  <script src="locales.js?v=v235-779f97a07747&amp;wp-build=81be77074a600e29&wp-media=febeb67bfc455360"></script>
   <script src="../../src/game-screen-frame.js?v=i11-e3440ca2f839&wp-media=63623887e4cd2a7c" data-wp-entry-required=""></script>
   <script src="/src/stage-rail-i9.js?v=i10-a1032a85ebac&wp-media=e99a07b236d031d2"></script>
   <script src="/src/game-play-ui.js?v=16d6c50ebfb2&wp-media=c3b3b74d095962b2" data-wp-entry-required=""></script>
   <script src="/games/animal-dice-bastion/stage-config.js?v=v186-231a2d961585&amp;wp-build=1ed1b370da4727db&wp-media=44257936f23b7235" data-wp-entry-required=""></script>
   <script src="frame.js?v=i11-e3440ca2f839&amp;wp-build=c6eb6e81848ba0ef&wp-media=10dacb651e383da6" data-wp-entry-required=""></script>
   <script src="/src/creature-models/joint-sprites.js?v=99d1141a5f90&wp-media=254340040567baa4" data-wp-entry-required=""></script>
-  <script src="game.js?v=v234-92fc64b4fb53&amp;wp-build=785e1ee9b8290e4c&wp-media=f0165db3ce3f1c0b" data-wp-entry-required=""></script>
+  <script src="game.js?v=v235-4e9c9d9cef3f&amp;wp-build=36d753776b74abf9&wp-media=65b7e75387ca2628" data-wp-entry-required=""></script>
   <script src="../../src/stage-selector-standard.js?v=20260809-stage-v6-2&wp-media=f7aec167d2b13542" data-wp-stage-standard></script>
   <script src="../../src/battle-canvas-standard.js?wp-media=3facce47710c2b51" data-wp-battle-standard data-wp-entry-required=""></script>
   <script src="../../src/game-page-info.js?v=20261014-guide-related-i9-v1-search20-snippets-names-guide-tags2-geo-access-retained&wp-media=83e9de0216e9ec30" charset="utf-8"></script>
