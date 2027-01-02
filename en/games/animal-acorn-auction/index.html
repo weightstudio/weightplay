@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=cddc1ea82f292c41`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=4f4babe6f67715fd`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -289,6 +289,6 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <script src="/src/site-config.js?v=20261017-shared-dark-loader1&wp-media=c3f8fa80eccb734e"></script>
   <script src="/src/tutorial.js?v=20261107-action-guide-v1&wp-media=caae0c7fd546ac7d" data-wp-entry-required></script><script src="/games/animal-acorn-auction/action-copy.js?v=entry-initial-48328b61e513&amp;wp-build=df32ffeeb3e3c1d8&wp-media=099703248aa15e7b" data-wp-entry-required=""></script><script type="importmap">{"imports":{"./market.mjs?v=v117-50517dffc4b8&wp-media=62e3b63204c75233":"./market.mjs?v=v117-50517dffc4b8&wp-media=62e3b63204c75233"}}</script><script src="game.js?v=v117-4b36e7788960&amp;wp-build=c1618bcdb304d68c&wp-media=774173cb1ccbc14e" data-wp-entry-required=""></script>
 <script src="/src/i18n.js?v=20260906-lobby-pagination1&wp-media=7643626692cfe833"></script>
-  <script src="/src/game-runtime-localizer-loader.js?v=20260804-rune-copy-v27&wp-media=46a0a7949b1b1731"></script>
+  <script src="/src/game-runtime-localizer-loader.js?v=20260804-rune-copy-v27&wp-media=66b76989cd199771"></script>
 </body>
 </html>
