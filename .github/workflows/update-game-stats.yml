@@ -18,6 +18,7 @@ jobs:
         with:
           node-version: "24"
       - name: Update GA4 game stats
+        id: refresh
         env:
           GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
           GA4_CLIENT_EMAIL: ${{ secrets.GA4_CLIENT_EMAIL }}
@@ -27,7 +28,7 @@ jobs:
           GA4_BEHAVIOR_REPORT_PATH: ${{ github.event.repository.private && format('{0}/weightplay-game-behavior.json', runner.temp) || '' }}
           GA4_BEHAVIOR_DAYS: 30
         run: |
-          node scripts/update-game-stats.mjs --require-fresh
+          node scripts/update-game-stats.mjs --require-fresh --allow-verified-publish
       - name: Commit updated stats
         run: |
           git config user.name "WeightPlay Bot"
@@ -42,7 +43,7 @@ jobs:
             git push
           fi
       - name: Save private game behavior report
-        if: github.event.repository.private && success()
+        if: github.event.repository.private && success() && steps.refresh.outputs.fallback != 'true'
         uses: actions/upload-artifact@v4
         continue-on-error: true
         with:

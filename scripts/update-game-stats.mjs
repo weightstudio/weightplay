@@ -277,11 +277,76 @@ export function buildAnalyticsReport(stats, games, note = "", sync = null) {
   return `${lines.join("\n")}\n`;
 }
 
+// Read only public, revision-pinned GitHub data. No token or GA credentials travel here.
+async function publicGithub(endpoint) {
+  const result = await fetch("https://api.github.com/repos/weightstudio/weightplay/" + endpoint,
+    { redirect: "error", signal: AbortSignal.timeout(15000) });
+  if (!result.ok) throw new Error("Publish verification failed: HTTP " + result.status);
+  return result.json();
+}
+
+export async function verifiedPublish(previous, read = publicGithub, now = Date.now()) {
+  const requireProof = (ok, label) => {
+    if (!ok) throw new Error("Unverified Publish ranking: " + label);
+  };
+  const [commit] = await read("commits?sha=main&path=src/game-stats.json&per_page=1");
+  const parent = commit?.parents?.[0]?.sha;
+  requireProof(/^[0-9a-f]{40}$/.test(commit?.sha) && /^[0-9a-f]{40}$/.test(parent)
+    && commit.parents.length===1 && commit.commit.message.trim()==="Update game stats"
+    && commit.commit.author.name==="WeightPlay Bot", "commit");
+  const {workflow_runs:runs} = await read("actions/workflows/update-game-stats.yml/runs?event=schedule&head_sha="+parent);
+  const run = runs.find(r=>r.head_sha===parent && r.head_branch==="main" && r.event==="schedule"
+    && r.status==="completed" && r.conclusion==="success" && Number.isSafeInteger(r.id));
+  requireProof(run,"scheduled workflow");
+  const {jobs,total_count} = await read("actions/runs/"+run.id+"/jobs");
+  requireProof(jobs.length===total_count && jobs.every(j=>j.run_id===run.id && j.conclusion==="success")
+    && jobs.some(j=>j.name==="update-game-stats" && ["Update GA4 game stats","Commit updated stats"]
+      .every(name=>j.steps.some(step=>step.name===name && step.conclusion==="success"))), "jobs");
+  const file = await read("contents/src/game-stats.json?ref="+commit.sha);
+  requireProof(file.type==="file" && file.encoding==="base64" && file.size<=1048576, "file");
+  const bytes = Buffer.from(file.content,"base64");
+  requireProof(bytes.length===file.size && crypto.createHash("sha1").update("blob "+bytes.length+"\0")
+    .update(bytes).digest("hex")===file.sha, "blob");
+  const stats = JSON.parse(bytes);
+  const when = Date.parse(stats.updatedAt);
+  requireProof(when>=Date.parse(run.run_started_at) && when<=Date.parse(run.updated_at)
+    && when<=now && when>=now-36*3600000 && (!previous?.updatedAt || when>=Date.parse(previous.updatedAt)), "freshness");
+  requireProof(stats.source==="ga4" && stats.metric==="game_start" && stats.windowDays===7
+    && stats.games && Object.keys(stats.games).length>0 && stats.totals, "schema");
+  const count = n=>Number.isSafeInteger(n) && n>=0;
+  for (const [id,row] of Object.entries(stats.games)) {
+    requireProof(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id) && row &&
+      ["plays7d","playsTotal","users7d","pageViews7d","pageViewsTotal"].every(k=>count(row[k])), "game");
+  }
+  const ranked = structuredClone(stats);
+  rankStats(ranked);
+  requireProof(["plays7d","playsTotal","users7d","pageViews7d","pageViewsTotal","lobbyVisits7d",
+    "lobbyVisitsTotal","lobbyUsers7d"].every(k=>count(stats.totals[k]) && stats.totals[k]===ranked.totals[k])
+    && Object.entries(stats.games).every(([id,row])=>row.rank7d===ranked.games[id].rank7d
+      && row.rankTotal===ranked.games[id].rankTotal), "totals or ranking");
+  return {stats,bytes,commit:commit.sha,run:run.id};
+}
+
 async function main() {
   const games = await readLobbyGames();
   const requireFresh = process.argv.includes("--require-fresh");
   if (!games.length) throw new Error("No playable lobby games loaded; keeping the previous stats.");
   if (!propertyId || !clientEmail || !privateKey) {
+    const localMain = !process.env.GITHUB_ACTIONS && process.argv.includes("--local-main")
+      && path.basename(root)==="WeightPlay";
+    if (requireFresh && (localMain || process.env.GITHUB_REPOSITORY==="TsengKuoYu/WeightPlay")
+        && process.argv.includes("--allow-verified-publish")) {
+      const prior = await fs.readFile(statsPath,"utf8");
+      const proof = await verifiedPublish(JSON.parse(prior));
+      if (await fs.readFile(statsPath,"utf8")!==prior) throw new Error("Stats changed while verifying Publish");
+      const note = "Public ranking from weightstudio/weightplay@" + proof.commit +
+        " (run " + proof.run + "). Main GA4 credentials missing. Private behavior report pending.";
+      console.warn("::warning::"+note);
+      await fs.writeFile(statsPath,proof.bytes);
+      await writeReport(proof.stats,games,note,{status:"publish-fallback",checkedAt:new Date().toISOString()});
+      if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT,"fallback=true\n");
+      return;
+    }
     if (requireFresh) throw new Error("Missing GA4 configuration. Check the three repository secrets.");
     const note =
       "GA4 secrets are not configured yet. Add GA4_PROPERTY_ID, GA4_CLIENT_EMAIL, and GA4_PRIVATE_KEY to enable automatic public game stats.";
