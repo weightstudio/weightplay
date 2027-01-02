@@ -383,6 +383,20 @@
     const layoutHeight = Number(document.documentElement.clientHeight) || 0;
     const width = Math.max(1, layoutWidth || Number(viewport?.width) || Number(innerWidth) || 0);
     const height = Math.max(1, layoutHeight || Number(viewport?.height) || Number(innerHeight) || 0);
+    // Fit these Interface 11 logical canvases inside the physical safe area
+    // before scaling. Their frame content inherits the resulting dimensions.
+    // Read CSS env values in physical pixels, outside the transformed root.
+    let safe = { top: 0, right: 0, bottom: 0, left: 0 };
+    if (["tic-tac-toe", "tower-of-hanoi", "lights-out", "stamp-overprint", "tideweave"].includes(gameId)) {
+      const probe = document.createElement("div");
+      probe.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";
+      document.documentElement.append(probe);
+      try {
+        const css = getComputedStyle(probe);
+        safe = { top: parseFloat(css.paddingTop) || 0, right: parseFloat(css.paddingRight) || 0,
+          bottom: parseFloat(css.paddingBottom) || 0, left: parseFloat(css.paddingLeft) || 0 };
+      } finally { probe.remove(); }
+    }
     const reserve = RESERVE_HEIGHT ? findReserve(root) : null;
     if (nestedPhysicalReserveGames.has(gameId)
       && reserve?.parentElement === root
@@ -395,6 +409,7 @@
     }
     const stateSignature = [
       document.body.className,
+      Object.values(safe).join(","),
       root.className,
       root.hidden ? "hidden" : "shown",
       reserve?.className || "",
@@ -414,8 +429,8 @@
       : Number.isFinite(requestedMaximumWidth) && requestedMaximumWidth > 0
         ? Math.min(DESKTOP_CANVAS_MAX_WIDTH, requestedMaximumWidth)
         : DESKTOP_CANVAS_MAX_WIDTH;
-    const availableWidth = Math.max(1, Math.min(width - GUTTER * 2, maximumWidth));
-    const availableHeight = Math.max(1, height - RESERVE_HEIGHT - GUTTER * 2);
+    const availableWidth = Math.max(1, Math.min(width - safe.left - safe.right - GUTTER * 2, maximumWidth));
+    const availableHeight = Math.max(1, height - safe.top - safe.bottom - RESERVE_HEIGHT - GUTTER * 2);
     const configuredPortraitWidth = Number.parseFloat(root.dataset.wpBattleMinWidth || "") || config[1];
     const configuredPortraitHeight = Number.parseFloat(root.dataset.wpBattleMinHeight || "") || config[2];
     const configuredLandscapeWidth = Number.parseFloat(root.dataset.wpBattleLandscapeWidth || "") || config[3];
@@ -438,8 +453,8 @@
     root.setAttribute("data-wp-logical-battle-canvas", `${logicalWidth.toFixed(3)}x${logicalHeight.toFixed(3)}`);
     const renderedWidth = availableWidth;
     const renderedHeight = availableHeight;
-    const top = GUTTER;
-    const left = GUTTER + Math.max(0, (width - GUTTER * 2 - availableWidth) / 2);
+    const top = safe.top + GUTTER;
+    const left = safe.left + GUTTER + Math.max(0, (width - safe.left - safe.right - GUTTER * 2 - availableWidth) / 2);
     const style = document.documentElement.style;
     style.setProperty("--wp-battle-viewport-height", `${height}px`);
     style.setProperty("--wp-battle-logical-width", `${logicalWidth}px`);
@@ -487,7 +502,7 @@
     activeReserve = reserve;
     if (reserve) {
       reserve.setAttribute("data-wp-battle-physical-reserve", "");
-      const reserveTop = availableHeight;
+      const reserveTop = top + availableHeight;
       const reserveLeft = left;
       const reserveWidth = renderedWidth;
       rememberAndSet(reserve, {

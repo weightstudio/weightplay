@@ -1,12 +1,12 @@
-// BEGIN generated from src/lobby-data.js?wp-media=2328201c6f8625a3 audiences.tabletopGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=29db40029bb82349
+// BEGIN generated from src/lobby-data.js?wp-media=2328201c6f8625a3 audiences.tabletopGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=b758b17dd851bf81
 if (!window.__weightPlayTabletopGameIds) window.__weightPlayTabletopGameIds = new Set(["klondike-solitaire","spider-solitaire","freecell-solitaire","pyramid-solitaire","tripeaks-solitaire","golf-solitaire","yukon-solitaire","hearts","spades","gin-rummy","crazy-eights","cribbage","go-fish","war","speed","old-maid","casino","checkers","tic-tac-toe","peg-solitaire","reversi","four-in-a-row","chess","mahjong-solitaire","hearthloop","perchweave","harbor-stacks"]);
 // END generated tabletop classification
-// BEGIN generated from src/lobby-data.js?wp-media=2328201c6f8625a3 audiences.castleBlockRewardExcludedGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=29db40029bb82349
+// BEGIN generated from src/lobby-data.js?wp-media=2328201c6f8625a3 audiences.castleBlockRewardExcludedGameIds; run scripts/sync-tabletop-classification.mjs?wp-media=b758b17dd851bf81
 if (!window.__weightPlayCastleBlockRewardExcludedGameIds) window.__weightPlayCastleBlockRewardExcludedGameIds = new Set(["animal-crownfall"]);
 // END generated Castle Block reward exclusions
 
 window.WONDER_SITE = {
-  version: "v0.49.16",
+  version: "v0.49.17",
   localization: {
     defaultLocale: "en",
     fallbackLocale: "en",
@@ -46,7 +46,7 @@ if (typeof document !== "undefined" && /(?:^|\/)games\/[^/]+(?:\/|$)/i.test(loca
   window.__weightPlaySharedInterfaceRequested = true;
   const currentScript = document.currentScript;
   const bootstrap = document.createElement("script");
-  bootstrap.src = new URL("shared-interface-bootstrap.js?v=20261022-registered-poster-fallback1&wp-media=c3f8fa80eccb734e", currentScript?.src || document.baseURI).href;
+  bootstrap.src = new URL("shared-interface-bootstrap.js?v=20261022-registered-poster-fallback1&wp-media=63623887e4cd2a7c", currentScript?.src || document.baseURI).href;
   bootstrap.dataset.wpSharedInterface = "7";
   document.head.append(bootstrap);
 }
@@ -60,7 +60,7 @@ if (typeof document !== "undefined" && /(?:^|\/)games\/[^/]+(?:\/|$)/i.test(loca
     const kids = /(?:^|\/)kids(?:\/|$)/i.test(location.pathname)
       || document.body?.dataset?.audience === "kids"
       || document.querySelector('meta[name="weightplay-audience"]')?.content === "kids";
-    if (!kids && !window.__wpChoiceRequested && !document.querySelector('script[src*="/privacy-choice.js?wp-media=29db40029bb82349"]')) {
+    if (!kids && !window.__wpChoiceRequested && !document.querySelector('script[src*="/privacy-choice.js?wp-media=b758b17dd851bf81"]')) {
       window.__wpChoiceRequested = true;
       const controls = document.createElement("script");
       controls.src = new URL("/src/privacy-choice.js?v=20270101-region&wp-media=491cf1ac4062236a", location.origin).href;

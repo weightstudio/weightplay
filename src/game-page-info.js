@@ -23,9 +23,9 @@
     link.dataset.wpBattleStandard = "true";
     document.head.appendChild(link);
   }
-  if (!comparisonOnly && !sharedPlayUI && document.body?.dataset.wpBattleLayout !== "native" && !document.querySelector('script[src*="battle-canvas-standard.js?wp-media=1c26d15110084f05"]')) {
+  if (!comparisonOnly && !sharedPlayUI && document.body?.dataset.wpBattleLayout !== "native" && !document.querySelector('script[src*="battle-canvas-standard.js?wp-media=3facce47710c2b51"]')) {
     const script = document.createElement("script");
-    script.src = new URL("battle-canvas-standard.js?v=20260911-folded-field-battle-envelope-v1&wp-media=1c26d15110084f05", sharedAssetBase).href;
+    script.src = new URL("battle-canvas-standard.js?v=20260911-folded-field-battle-envelope-v1&wp-media=3facce47710c2b51", sharedAssetBase).href;
     script.dataset.wpBattleStandard = "true";
     document.head.appendChild(script);
   }
@@ -3896,7 +3896,7 @@
     "animal-habitat-mahjong": "animal-habitat-mahjong-cover.webp",
     "animal-hidden-safari": "animal-hidden-safari-cover.webp",
     "animal-crystal-survivor": "animal-crystal-survivor-otter-cover-v26.webp",
-    "animal-guard-yard": "interface7-redrawn/animal-guard-yard.webp?wp-media=bc1de4b2229055bb",
+    "animal-guard-yard": "interface7-redrawn/animal-guard-yard.webp?wp-media=7cdced46dfb4fb89",
     "animal-quiz": "quiz-cover.webp",
     "zoo-helper-day": "zoo-helper-day-cover.webp",
     "shape-train": "shape-train-cover.webp",
@@ -3907,9 +3907,9 @@
     "animal-orb-fortress": "animal-orb-fortress-cover-block-v1.webp",
     "animal-auto-squad": "animal-auto-squad-cover-block-v2.webp",
     "beast-tactician": "beast-tactician-cover.webp",
-    "animal-prism-battalion": "animal-prism-battalion/cover.webp?wp-media=bc1de4b2229055bb",
-    "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=bc1de4b2229055bb",
-    "animal-cratebound": "animal-cratebound/cover.webp?wp-media=bc1de4b2229055bb",
+    "animal-prism-battalion": "animal-prism-battalion/cover.webp?wp-media=7cdced46dfb4fb89",
+    "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=7cdced46dfb4fb89",
+    "animal-cratebound": "animal-cratebound/cover.webp?wp-media=7cdced46dfb4fb89",
     "animal-bamboo-pipes": "animal-bamboo-pipes-cover.webp",
     "shadow-wolf": "shadow-wolf-cover.webp",
   };
@@ -6873,8 +6873,8 @@
     genre: ["Strategy", "Spatial Inventory", "Roguelite", "Animal"],
     relatedIds: ["animal-rift-salvage", "animal-cratebound", "animal-bamboo-pipes"],
     relatedCoverMap: {
-      "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=bc1de4b2229055bb",
-      "animal-cratebound": "animal-cratebound/cover.webp?wp-media=bc1de4b2229055bb",
+      "animal-rift-salvage": "animal-rift-salvage/cover.webp?wp-media=7cdced46dfb4fb89",
+      "animal-cratebound": "animal-cratebound/cover.webp?wp-media=7cdced46dfb4fb89",
       "animal-bamboo-pipes": "animal-bamboo-pipes-cover.webp",
     },
     skills: ["Planning", "Spatial Reasoning", "Adaptation"],

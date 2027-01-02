@@ -167,7 +167,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
     if (node instanceof HTMLLinkElement && node.rel === 'stylesheet' && node.sheet) return;
     if (node.getAttribute?.('data-wp-entry-optional') === 'diamond-special' &&
         document.querySelector('meta[name="weightplay-diamond-special"][content="1"]') &&
-        [`/games/${gameId}/diamond-special.js?wp-media=ee2efa196ac0868d`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
+        [`/games/${gameId}/diamond-special.js?wp-media=606ee7fd54246a40`, '/src/diamond-special-progression.js?wp-media=760a742ac4ff8b1a', '/src/diamond-special-progression.css?wp-media=0b3ccb1415162185'].includes(new URL(url, location.origin).pathname)) return;
     if (!node.hasAttribute('data-wp-entry-required') && !url.includes(`/games/${gameId}/`)) return;
     failed = true;
     window.__weightPlayGameEntryPendingFailure = gameId;
@@ -217,7 +217,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <meta name="twitter:image" content="https://weightplay.com/games/axle-circuit/assets/cover.webp?wp-media=235080de9c046c54">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"Circuito dei Rivetti","url":"https://weightplay.com/it/games/axle-circuit/","description":"Guida nell’arena, stacca i pezzi dei rivali e raccogli rivetti per riparare la tua auto.","image":"https://weightplay.com/games/axle-circuit/assets/cover.webp?wp-media=235080de9c046c54","inLanguage":"it","genre":["Gioco d’azione","Combattimento tra veicoli"],"gamePlatform":"Web browser","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"WeightStudio","url":"https://weightplay.com"},"audience":{"@type":"PeopleAudience","audienceType":"General players"}},{"@type":"FAQPage","inLanguage":"it","mainEntity":[{"@type":"Question","name":"Come rallento i rivali?","acceptedAnswer":{"@type":"Answer","text":"Colpisci una ruota di lato. Stacca la sonda anteriore per fermare i fasci arancioni."}},{"@type":"Question","name":"Come riparo l’auto?","acceptedAnswer":{"@type":"Answer","text":"Porta due rivetti sulla pedana verde. Recuperi una ruota o due punti di integrità."}},{"@type":"Question","name":"Come sblocco nuovi kit?","acceptedAnswer":{"@type":"Answer","text":"Vinci i round 5, 20 e 40 e monta il kit nell’officina."}}]}]}</script>
 <!-- axle-meta:end -->
-  <link rel="stylesheet" href="/src/game-screen-frame.css?v=985d2022b905&wp-media=d12dea68699036b5" data-wp-entry-required="">
+  <link rel="stylesheet" href="/src/game-screen-frame.css?v=985d2022b905&wp-media=b45f776ebf6ddfb4" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-page-info.css?wp-media=2f8bc5fe09056fe6" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-play-ui.css?wp-media=db502dadc9cf0b10" data-wp-entry-required="">
   <link rel="stylesheet" href="/src/game-ui-theme.css?wp-media=fcf833e9b1c24851" data-wp-entry-required="">
@@ -229,7 +229,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <script src="/src/game-layout-config.js?wp-media=69c7d14719aeee9f" data-wp-entry-required=""></script>
   <script src="/src/weightplay-audio.js?wp-media=1337d41545efaeb6" data-wp-entry-required></script>
   <script src="/src/game-official-name.js?v=20261111-search20&wp-media=3ef36a4903118daa"></script>
-  <script src="/src/site-config.js?wp-media=c3f8fa80eccb734e" data-wp-entry-required></script>
+  <script src="/src/site-config.js?wp-media=63623887e4cd2a7c" data-wp-entry-required></script>
   <script src="/src/i18n.js?wp-media=7643626692cfe833" data-wp-entry-required></script>
   <script src="/src/wallet.js?wp-media=12395c7791872b91" data-wp-entry-required></script>
   <script src="/src/weightplay-castle.js?wp-media=4c8aa37afd7a3ebb" data-wp-entry-required></script>
@@ -238,7 +238,7 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
 <script defer src="/src/effects/play.js?v=c3e479fbdaa7&wp-media=3424ed885cf71a7d" data-family="action" data-kids="0"></script><meta name="weightplay-game-version" content="v8">
 <meta name="weightplay-interface-version" content="11">
 </head>
-<body class="wp-frame-main-active" data-screen="main" data-game-id="axle-circuit" data-wp-game-id="axle-circuit" data-wp-game-version="v8" data-wp-interface-version="11" data-game-audience="general"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Circuito dei Rivetti" data-state="loading" data-error-title="Impossibile caricare il gioco" data-error-message="Alcune risorse non sono state caricate. Riprova o torna alla lobby." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Caricamento di Circuito dei Rivetti…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Caricamento di Circuito dei Rivetti…" aria-valuetext="Caricamento di Circuito dei Rivetti…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Riprova</button><a class="wp-game-entry-loader-button" href="/it/">Torna alla lobby</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>Alcune risorse non sono state caricate. Riprova o torna alla lobby. <a href="/it/">Torna alla lobby</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=c3f8fa80eccb734e" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
+<body class="wp-frame-main-active" data-screen="main" data-game-id="axle-circuit" data-wp-game-id="axle-circuit" data-wp-game-version="v8" data-wp-interface-version="11" data-game-audience="general"><!-- wp-entry-initial-body:start --><section class="wp-game-entry-loader" data-wp-entry-static="true" data-game-title="Circuito dei Rivetti" data-state="loading" data-error-title="Impossibile caricare il gioco" data-error-message="Alcune risorse non sono state caricate. Riprova o torna alla lobby." role="dialog" aria-modal="true" aria-labelledby="wp-game-entry-loader-title" aria-busy="true"><div class="wp-game-entry-loader-card"><strong class="wp-game-entry-loader-title" id="wp-game-entry-loader-title">Caricamento di Circuito dei Rivetti…</strong><span class="wp-game-entry-loader-status" aria-live="polite" hidden></span><span class="wp-game-entry-loader-track" role="progressbar" aria-label="Caricamento di Circuito dei Rivetti…" aria-valuetext="Caricamento di Circuito dei Rivetti…"></span><div class="wp-game-entry-loader-actions"><button type="button" class="wp-game-entry-loader-button is-primary" data-wp-entry-retry hidden onclick="location.reload()">Riprova</button><a class="wp-game-entry-loader-button" href="/it/">Torna alla lobby</a></div></div></section><noscript><style>[data-wp-entry-static]{display:none!important}html[data-wp-entry-initial][data-wp-game-entry-loader-active] [data-wp-entry-guide]{visibility:visible!important}</style><p>Alcune risorse non sono state caricate. Riprova o torna alla lobby. <a href="/it/">Torna alla lobby</a></p></noscript><script id="wp-game-entry-loader-runtime" src="/src/game-entry-loader.js?v=entry-pilot-0b8f547f3d44&wp-media=63623887e4cd2a7c" data-wp-entry-required></script><!-- wp-entry-initial-body:end -->
   <div id="gameFrame" data-wp-frame-root data-wp-stage-tools data-wp-entry-root="" data-wp-frame="2">
     <div id="mainGroup">
       <section id="mainScreen" data-wp-frame-scene="main">
@@ -312,8 +312,8 @@ html[data-wp-game-entry-loader-active="true"] [data-wp-entry-root]:not([hidden])
   <script src="/src/edge-guard.js?wp-media=e0d626d81f6288a4" data-wp-entry-required></script>
   <script src="/src/stage-rail-i9.js?wp-media=e99a07b236d031d2" data-wp-entry-required></script>
   <script src="/src/game-play-ui.js?v=16d6c50ebfb2&wp-media=c3b3b74d095962b2" data-wp-entry-required=""></script>
-  <script src="/src/battle-canvas-standard.js?wp-media=1c26d15110084f05" data-wp-entry-required=""></script>
-  <script src="/src/game-screen-frame.js?v=i10-cee3509b2632&wp-media=c3f8fa80eccb734e" data-wp-entry-required=""></script>
+  <script src="/src/battle-canvas-standard.js?wp-media=3facce47710c2b51" data-wp-entry-required=""></script>
+  <script src="/src/game-screen-frame.js?v=i10-cee3509b2632&wp-media=63623887e4cd2a7c" data-wp-entry-required=""></script>
   <script src="/src/tutorial.js?wp-media=caae0c7fd546ac7d" data-wp-entry-required></script>
   <script type="module" src="/games/axle-circuit/game.mjs?v=020ade923416&amp;wp-build=cc67a9fe935706b5&wp-media=fd453155c2f28612" data-wp-entry-required=""></script>
 </body>

@@ -1,4 +1,39 @@
 @import url('./game-ui-theme.css?v=20260923-play-header48&wp-media=fcf833e9b1c24851');
+/* Keep the five Interface 11 scenes inside physical device insets. */
+@layer wp-frame-contract {
+html body:is([data-wp-game-id="tower-of-hanoi"],[data-wp-game-id="stamp-overprint"],
+  [data-wp-game-id="lights-out"],[data-wp-game-id="tideweave"],[data-wp-game-id="tic-tac-toe"])
+  [data-wp-frame-scene="main"][data-wp-frame-scene] {
+  box-sizing:border-box!important;
+  padding:calc(8px + env(safe-area-inset-top,0px)) calc(8px + env(safe-area-inset-right,0px))
+    calc(8px + env(safe-area-inset-bottom,0px)) calc(8px + env(safe-area-inset-left,0px))!important;
+}
+/* Give Tideweave's direct-play field the full safe portrait width. */
+@media (max-width:480px) and (orientation:portrait) {
+  html body:is([data-wp-game-id="tideweave"],[data-wp-game-id="stamp-overprint"])
+    [data-wp-frame-scene="battle"][data-wp-frame-scene] {
+    padding-inline:0!important;
+  }
+  html body:is([data-wp-game-id="tideweave"],[data-wp-game-id="stamp-overprint"])
+    [data-wp-frame-scene="battle"][data-wp-frame-scene] > .wp-frame-header {
+    width:100%!important;
+    margin-inline:0!important;
+  }
+  html body[data-wp-game-id="lights-out"] #logicBattle .logic-board-panel {
+    padding-inline:2px!important;
+  }
+  html body[data-wp-game-id="tic-tac-toe"] #battleScreen .battle-panel {
+    padding-inline:4px!important;
+  }
+  html body[data-wp-game-id="lights-out"] #logicBattle .logic-lights-board {
+    width:min(calc(100cqw - 2px), calc(100cqh - 38px))!important;
+  }
+  html body[data-wp-game-id="tic-tac-toe"] #battleScreen .tic-board {
+    width:min(100cqw + 10px, 100cqh - 16px, 500px)!important;
+    height:min(100cqw + 10px, 100cqh - 16px, 500px)!important;
+  }
+}
+}
 /* Explicit frames inside a scaled Battle may opt into the existing physical
    control track. Keep scaling compensation in the shared owner, not game CSS. */
 @layer wp-frame-contract {
